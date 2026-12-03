@@ -1,0 +1,2 @@
+Encountered an error running "coder list", see "coder list --help" for more information
+error: query workspaces: Get "https://coder.sage.org.ai:9450/api/v2/workspaces?q=owner%3Ame": EOF

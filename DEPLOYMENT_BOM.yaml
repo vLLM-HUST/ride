@@ -1,0 +1,241 @@
+{
+  "platforms": {
+    "9455": "HTTPS reachable; no authenticated workspace identity",
+    "9450": "old endpoint EOF; current identity unknown"
+  },
+  "repos": {
+    "ride-ray-serve-llm-reference": {
+      "path": "/Users/myc/workspace/ride-ray-serve-llm-reference",
+      "head": "e4fb25ec6920624c29f1ad2f261a6e8a4e55755b",
+      "branch": "feat/ray-serve-llm-reference",
+      "worktree": [
+        "M pyproject.toml",
+        " M scripts/one-click.sh",
+        "?? acceptance/RIDE_v0.1_spec.html",
+        "?? acceptance/check_serve_provider.py",
+        "?? acceptance/contract.yaml",
+        "?? acceptance/frozen.sha256",
+        "?? acceptance/runs/",
+        "?? acceptance/test_verify_v01.py",
+        "?? acceptance/v01-target.json",
+        "?? acceptance/verify_v01.py",
+        "?? benchmarks/",
+        "?? docs/guides/RAY_SERVE_PLUGINS.md",
+        "?? examples/queue-budget-mod/",
+        "?? examples/ray-serve-llm-dual-model.yaml",
+        "?? examples/ray-serve-llm-request-throttling.yaml",
+        "?? examples/serve-dual.json",
+        "?? examples/serve-four.json",
+        "?? scripts/v01_lifecycle.py",
+        "?? src/ride/sdk/serve.py",
+        "?? src/ride/serve_model.py",
+        "?? tests/test_serve_model_adapter.py"
+      ]
+    },
+    "ride": {
+      "path": "/Users/myc/workspace/ride",
+      "head": "071976ebcaa0fa9ae3553adb512693f1326ce24d",
+      "branch": "codex/ride-framework",
+      "worktree": [
+        "M README.md",
+        " M scripts/acceptance_entry.py",
+        " M scripts/deployment_payload.py",
+        " M scripts/one-click.sh",
+        " M src/ride/__main__.py",
+        " M src/ride/registry.py",
+        " M src/ride/runtime.py",
+        " M src/ride/server.py",
+        " M tests/test_deployment_payload.py",
+        "?? mod.json",
+        "?? scripts/check_platform_acceptance.py",
+        "?? scripts/deploy_platform_acceptance.py",
+        "?? scripts/local_controller.py",
+        "?? scripts/qualify_inference_simulator.py",
+        "?? scripts/start_platform_processes.py",
+        "?? src/ride/inference_simulator.py",
+        "?? src/ride/local_process.py",
+        "?? src/ride_extension/",
+        "?? tests/test_acceptance_management_failure.py",
+        "?? tests/test_controller_scheduling_mode.py",
+        "?? tests/test_inference_simulator.py",
+        "?? tests/test_latency_controller_command.py",
+        "?? tests/test_local_controller.py",
+        "?? tests/test_simulator_qualification.py",
+        "?? tests/test_token_program_command.py"
+      ]
+    },
+    "ray-thunderagent-260": {
+      "path": "/Users/myc/workspace/ray-thunderagent-260",
+      "head": "4d02273c0ec6edd59cfa1f788ab905b103be5c2b",
+      "branch": "feat/thunderagent-request-throttling-260",
+      "worktree": [
+        "M doc/source/serve/doc_code/thunderagent/README.md",
+        " M doc/source/serve/doc_code/thunderagent/program_placement/pyproject.toml",
+        " M python/ray/llm/_internal/serve/core/ingress/builder.py",
+        "?? doc/source/serve/doc_code/thunderagent/figures/",
+        "?? doc/source/serve/doc_code/thunderagent/program_placement/rtc_serve_admission.py",
+        "?? doc/source/serve/doc_code/thunderagent/program_placement/rtc_serve_ingress.py",
+        "?? doc/source/serve/doc_code/thunderagent/program_placement/rtc_serve_kv.py"
+      ]
+    },
+    "request-throttling-controller": {
+      "path": "/Users/myc/workspace/request-throttling-controller",
+      "head": "f2ba1bb17562a5036c4a1986e1d8b2805f247085",
+      "branch": "codex/restructure-controller-layout",
+      "worktree": [
+        "M docs/README.md",
+        " M pyproject.toml",
+        " M src/thunderagent_controller_mod/observability/delivery_trace.py",
+        " M src/thunderagent_controller_mod/upstream/application.py",
+        "?? .codex-attachments/",
+        "?? deploy/",
+        "?? docs/reference/RAY_SERVE_260_DELTA.md",
+        "?? docs/reference/RAY_SERVE_LLM_260_ACCEPTANCE.md",
+        "?? docs/reference/program-aware-research/",
+        "?? examples/ray_serve_llm/",
+        "?? experiments/.DS_Store",
+        "?? experiments/physical-resource-model/",
+        "?? experiments/ride-online-admission-v1.2/",
+        "?? experiments/ride-online-admission-v1.3/",
+        "?? experiments/ride-reactive-research/",
+        "?? experiments/simulation/",
+        "?? experiments/workload/audit_cache_transfers.py",
+        "?? experiments/workload/audit_resident_eviction.py",
+        "?? experiments/workload/cache_prefix_match_trace.py",
+        "?? experiments/workload/cache_transfer_trace.py",
+        "?? experiments/workload/enable_cache_prefix_observer.py",
+        "?? experiments/workload/enable_cache_transfer_observer.py",
+        "?? experiments/workload/enable_feedback_journal.py",
+        "?? experiments/workload/enable_feedback_publication.py",
+        "?? experiments/workload/enable_resident_observer.py",
+        "?? experiments/workload/probe_thunderagent_http_stream.py",
+        "?? experiments/workload/probe_thunderagent_stream_policy.py",
+        "?? experiments/workload/replay_feedback_events.py",
+        "?? experiments/workload/resident_state_trace.py",
+        "?? experiments/workload/run_feedback_agent_probe.py",
+        "?? experiments/workload/run_resident_pair.py",
+        "?? experiments/workload/serve_feedback_journal.py",
+        "?? experiments/workload/swe_feedback_hook.py",
+        "?? experiments/workload/verify_cache_transaction_contract.py",
+        "?? outputs/",
+        "?? ride-research-master-v0.7.html",
+        "?? ride-research-proposal-v0.4.html",
+        "?? ride-research-v0.5.html",
+        "?? scripts/ray_serve_compat023.py",
+        "?? scripts/ray_serve_compat023_bootstrap/",
+        "?? scripts/ray_serve_compat023_deploy.py",
+        "?? src/thunderagent_controller_mod/feedback/",
+        "?? src/thunderagent_controller_mod/ray_serve.py",
+        "?? tests/test_cache_prefix_match_trace.py",
+        "?? tests/test_cache_transfer_trace.py",
+        "?? tests/test_delivery_trace.py",
+        "?? tests/test_feedback_application.py",
+        "?? tests/test_feedback_controller.py",
+        "?? tests/test_feedback_geometry.py",
+        "?? tests/test_feedback_journal.py",
+        "?? tests/test_feedback_program_outcome.py",
+        "?? tests/test_feedback_state.py",
+        "?? tests/test_ray_serve_thunderagent.py",
+        "?? tests/test_resident_state_trace.py",
+        "?? tests/test_swe_feedback_hook.py"
+      ]
+    },
+    "kv-controller": {
+      "path": "/Users/myc/workspace/kv-controller",
+      "head": "e26da639d45bcec771c31278ace7793196e4c9f1",
+      "branch": "codex/independent-controller",
+      "worktree": [
+        "M README.md",
+        " M src/kv_controller/backend.py",
+        " M src/kv_controller/controller.py",
+        " M src/kv_controller/service.py",
+        " M tests/test_service.py",
+        "?? docs/",
+        "?? experiments/",
+        "?? src/kv_controller/tokencake.py",
+        "?? tests/test_tokencake_tool_window.py"
+      ]
+    },
+    "instance-controller": {
+      "path": "/Users/myc/workspace/instance-controller",
+      "head": "8f1a5e2ce3c3555d1a090351361b30aa1426fc42",
+      "branch": "codex/independent-controller",
+      "worktree": []
+    },
+    "vllm-workflow-aware-serving": {
+      "path": "/Users/myc/workspace/vllm-workflow-aware-serving",
+      "head": "a79133d16cf63f752c8a32735a0365e8d46253a7",
+      "branch": "codex/kv-runtime-validation",
+      "worktree": [
+        "M docs/EXPERIMENTS.md",
+        "?? documents/design/ascend180_selfservice_platform.md",
+        "?? documents/design/ascend_cluster_scheduling.docx",
+        "?? documents/design/ascend_cluster_scheduling.md",
+        "?? documents/design/ascend_platform_techstack.md",
+        "?? documents/design/figures/",
+        "?? documents/design/longhorn_storage_acceptance.md",
+        "?? documents/design/mindcluster_install_ascend180.md",
+        "?? documents/design/platform_acceptance.md",
+        "?? documents/platform/",
+        "?? paper/program_centric_scheduling/",
+        "?? results/sim/",
+        "?? scripts/host_inventory.sh",
+        "?? scripts/idle_workspace_audit.py",
+        "?? scripts/reap_idle_coder_workspaces.py",
+        "?? scripts/sync_document_to_feishu.py"
+      ]
+    },
+    "vllm-hust-benchmark-feedback-1201": {
+      "path": "/Users/myc/workspace/vllm-hust-benchmark-feedback-1201",
+      "head": "9ba818f1da662d68298e48aa575f6c8258fba901",
+      "branch": "codex/feedback-agent-1201",
+      "worktree": []
+    }
+  },
+  "historical_runtime": {
+    "source": "/Users/myc/workspace/request-throttling-controller/results/standardization-20261203/ride-dual-model",
+    "ray": "2.60.0",
+    "vllm": "0.30.1rc1.dev535+gd2125ea68",
+    "driver": "550.144.03",
+    "image": "11.11.11.31:32050/nvidia-cloud/devbox-vllm@sha256:5ec4779226f0fa877acfcceabd23d7b89ee0b40365235ad4b716e59934789e29",
+    "models": {
+      "qwen-0.5b": {
+        "source": "/models/Qwen2.5-0.5B-Instruct",
+        "hidden_size": 896,
+        "config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+        "nonstream": "One common color name is \"blue\".",
+        "stream": "One common color that comes to mind is \"blue.\" Blue"
+      },
+      "qwen-7b": {
+        "source": "/share/myc-instance-9455-1119-r1-model",
+        "hidden_size": 3584,
+        "config_sha256": "816bb59cb57cc72533900435706aa36680b293aebb6512d6891652e587e00a86",
+        "nonstream": "Sure! One color in English is \"blue.\"",
+        "stream": "Sure! One color in English is \"blue.\""
+      }
+    },
+    "override_sha256": "dc4f40398b565c7af98c82f8a41c3ad3c58b310730a6c8b0c776b2ea62472a10",
+    "wheels": {
+      "boto3-1.40.70-py3-none-any.whl": "e8c2f4f4cb36297270f1023ebe5b100333e0e88ab6457a9687d80143d2e15bf9",
+      "botocore-1.40.70-py3-none-any.whl": "4a394ad25f5d9f1ef0bed610365744523eeb5c22de6862ab25d8c93f9f6d295c",
+      "grpcio_reflection-1.76.0-py3-none-any.whl": "d7c43f2047a2a9c9320a5905aa7133c677977436b5f63e6a868e507864a11c73",
+      "jmespath-1.0.1-py3-none-any.whl": "02e2e4cc71b5bcab88332eebf907519190dd9e6e82107fa7f83b1003a6252980",
+      "pyarrow-22.0.0-cp312-cp312-manylinux_2_28_x86_64.whl": "c6c791b09c57ed76a18b03f2631753a4960eefbbca80f846da8baefc6491fcfe",
+      "ray-2.60.0-cp312-cp312-manylinux2014_x86_64.whl": "b951b40965947a63615830916be04f26440d234de1e9a29dbf2155d03fa9ad2a",
+      "ray_haproxy-2.8.25-py3-none-manylinux_2_17_x86_64.whl": "51671f11afb571ed5b37042f9287daf48de235f2d32ad18b732ee9587e9ad076",
+      "s3transfer-0.14.0-py3-none-any.whl": "ea3b790c7077558ed1f02a3072fb3cb992bbbd253392f4b6e9e8976941c7d456"
+    },
+    "current_deployment": false
+  },
+  "candidate_provider": "985f71b1f05ab50990e03020e6459ad42840230f",
+  "current_deployment": null,
+  "current_engine_capabilities": {
+    "kv_prewarm": "UNSUPPORTED on this unverified target",
+    "kv_migrate": "UNSUPPORTED",
+    "safe_drain": "UNKNOWN",
+    "program_budget": "UNKNOWN"
+  },
+  "software_candidate_sha": "b64681271caf393e9ffd6a6ef078eb62aa30c335",
+  "installed_packages_evidence": "acceptance/runs/v01-preflight/install.log",
+  "isolation": "Only user-space CPU tests and wheel construction. No remote writes, GPU allocation or model endpoint."
+}

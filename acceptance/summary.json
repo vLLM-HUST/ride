@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Shanghai",
+  "classification": "engineering preview; release gates incomplete",
+  "source_commit": "b64681271caf393e9ffd6a6ef078eb62aa30c335",
+  "provider_commit": "985f71b1f05ab50990e03020e6459ad42840230f",
+  "deployed_endpoint": null,
+  "devices_observed": [
+    {
+      "alias": "campus-50007",
+      "host": "user-Super-Server",
+      "model": "NVIDIA A100 80GB PCIe",
+      "total": "81920 MiB",
+      "used": "41281 MiB",
+      "utilization": "0 %"
+    },
+    {
+      "alias": "campus-50007",
+      "host": "user-Super-Server",
+      "model": "NVIDIA A100 80GB PCIe",
+      "total": "81920 MiB",
+      "used": "41281 MiB",
+      "utilization": "0 %"
+    },
+    {
+      "alias": "campus-50030",
+      "host": "jm",
+      "model": "NVIDIA RTX A6000",
+      "total": "46068 MiB",
+      "used": "1520 MiB",
+      "utilization": "25 %"
+    },
+    {
+      "alias": "campus-50031",
+      "host": "tm1",
+      "model": "NVIDIA RTX A6000",
+      "total": "46068 MiB",
+      "used": "15 MiB",
+      "utilization": "0 %"
+    },
+    {
+      "alias": "campus-50032",
+      "host": "tm2",
+      "model": "NVIDIA RTX A6000",
+      "total": "46068 MiB",
+      "used": "11 MiB",
+      "utilization": "0 %"
+    },
+    {
+      "alias": "campus-50033",
+      "host": "tm3",
+      "model": "NVIDIA RTX A6000",
+      "total": "46068 MiB",
+      "used": "11 MiB",
+      "utilization": "0 %"
+    },
+    {
+      "alias": "campus-50034",
+      "host": "tm4",
+      "model": "NVIDIA RTX A6000",
+      "total": "46068 MiB",
+      "used": "1 MiB",
+      "utilization": "0 %"
+    }
+  ],
+  "resources_reserved_by_run": [],
+  "current_gpu_requests": 0,
+  "current_action_receipts": [],
+  "formal_runs": [],
+  "functional_gates": {
+    "G0": {
+      "status": "BLOCKED",
+      "reason": "版本、wheel、六台主机已核对；缺可验证 workspace → RayCluster → head 绑定及本次真实部署/卸载。",
+      "evidence": "runs/v01-preflight/9455-keyring-cli.log"
+    },
+    "G1": {
+      "status": "BLOCKED",
+      "reason": "实机模型请求 0 次。双模型、服务端取消、同模型四 Ready 副本及请求分布均待测。",
+      "evidence": "runs/v01-preflight/accept.json"
+    },
+    "G2": {
+      "status": "BLOCKED",
+      "reason": "外部 Mod 可安装，权限冲突、过期拒绝、幂等对账有 CPU 单测；线上启停、执行读回和崩溃降级待测。",
+      "evidence": "runs/v01-preflight/ride-tests-corrected.log"
+    },
+    "G3": {
+      "status": "BLOCKED",
+      "reason": "Admission 排队/放行、KV 真实状态改变、Elasticity 排空/Ready 均无本轮实机动作。",
+      "evidence": "runs/v01-preflight/deploy.json"
+    },
+    "G4": {
+      "status": "NOT RUN",
+      "reason": "未完成独立容量校准和场景冻结。正式批次、重复数及运行中的 Program 分母均为 0。",
+      "evidence": "runs/v01-preflight/calibration-v2.jsonl"
+    },
+    "G5": {
+      "status": "NOT RUN",
+      "reason": "干净 Python 环境通过安装；独立复部署、60 分钟混跑及真实安全卸载未执行。",
+      "evidence": "runs/v01-preflight/cleanup.json"
+    }
+  },
+  "benchmarks": {
+    "MB0": {
+      "status": "NOT RUN",
+      "hypothesis": "all-off 的控制开销有限",
+      "input": "0.3/0.8 倍容量，Chat 512/128，流式及非流式",
+      "arms": "可比 native、Ray 默认、RIDE all-off",
+      "mechanism_and_counterexample": "正确性、开销和 SLO goodput；高负载反例",
+      "individual_results": [],
+      "median": null,
+      "range": null,
+      "actual_arrivals": 0,
+      "performance_claim": false
+    },
+    "MB1": {
+      "status": "NOT RUN",
+      "hypothesis": "控制活跃 Program 可减少冷 prefill",
+      "input": "8 轮、4096/512/128，A1–A4；Act 0/2/10 秒",
+      "arms": "Ray 默认/前缀、all-off、校准静态窗口、动态限流",
+      "mechanism_and_counterexample": "KV hit/重算、首轮等待和任务 goodput；低复用重写负例",
+      "individual_results": [],
+      "median": null,
+      "range": null,
+      "actual_arrivals": 0,
+      "performance_claim": false
+    },
+    "MB2": {
+      "status": "NOT RUN",
+      "hypothesis": "足够 Act 间隙可覆盖真实预热代价",
+      "input": "冷续轮、0.25/1/4 倍预热时间、热缓存、背景负载",
+      "arms": "自然 APC、适用原生前缀路由、固定预热、KV Mod",
+      "mechanism_and_counterexample": "目标副本缓存身份、重算和预热成本；热缓存反例",
+      "individual_results": [],
+      "median": null,
+      "range": null,
+      "actual_arrivals": 0,
+      "performance_claim": false
+    },
+    "MB3": {
+      "status": "NOT RUN",
+      "hypothesis": "考虑 Act 状态可改善等卡时扩缩",
+      "input": "三次启动校准；持续峰、双峰、短峰、Act 中缩容",
+      "arms": "固定中间/最大容量、调优 Ray、弹性 Mod",
+      "mechanism_and_counterexample": "Ready/排空和累计卡时；双峰及短峰反例",
+      "individual_results": [],
+      "median": null,
+      "range": null,
+      "actual_arrivals": 0,
+      "performance_claim": false
+    },
+    "MB4": {
+      "status": "NOT RUN",
+      "hypothesis": "组合能在保护 Chat 时提高 Agent goodput",
+      "input": "同模型四副本，Chat 约 0.4 倍容量叠加 Agent",
+      "arms": "调优 Ray、all-off、三类单 Mod、有条件组合",
+      "mechanism_and_counterexample": "与最强单 Mod 对照；写冲突、过期、故障与取消",
+      "individual_results": [],
+      "median": null,
+      "range": null,
+      "actual_arrivals": 0,
+      "performance_claim": false
+    }
+  },
+  "release": false,
+  "external_mod_package": true,
+  "external_mod_hardware_effect": null,
+  "platform_e2e": false,
+  "calibration_trace_sha256": "45a4c69898cb0e5ff7a329e90248005c48659d38e5fb271e8d95b32db20cffe2",
+  "frozen_contract_sha256": "dbcf212510c2289ed24983f0b9fbd5072872eafd61f077ed8e1e59e9a079fd81",
+  "limitations": [
+    "未取得可验证的运行环境身份",
+    "原生限流、KV、弹性及统一权限热路径尚待实机集成",
+    "压测驱动目前仅实现流式校准；正式测量、故障矩阵、发布与卸载验收仍待完成"
+  ]
+}

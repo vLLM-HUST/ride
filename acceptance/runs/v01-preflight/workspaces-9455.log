@@ -1,0 +1,2 @@
+Encountered an error running "coder list", see "coder list --help" for more information
+error: You are not logged in. Try logging in using '/Users/myc/.local/bin/coder login <url>'.

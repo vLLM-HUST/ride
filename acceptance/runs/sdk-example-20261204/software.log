@@ -1,0 +1,13 @@
+$ python -m unittest discover -s examples/queue-budget-mod/tests -v (from outside both installed packages)
+test_condition_and_reconciliation_at_fixture (test_queue_activation.TestActivation.test_condition_and_reconciliation_at_fixture) ... ok
+test_withhold_on_unknown_and_out_of_scope (test_queue_activation.TestActivation.test_withhold_on_unknown_and_out_of_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.006s
+
+OK
+entry point EntryPoint(name='queue-activation', value='queue_budget_mod:Adapter', group='ride.controllers') verified True
+ride-control-plane 0.3.4
+ride-queue-activation-example 0.1.0
+SDK /tmp/ride-sample-tmp/iso.ZlyKszqp/venv/lib/python3.12/site-packages/ride/sdk/client.py
+Mod /tmp/ride-sample-tmp/iso.ZlyKszqp/venv/lib/python3.12/site-packages/queue_budget_mod/__init__.py

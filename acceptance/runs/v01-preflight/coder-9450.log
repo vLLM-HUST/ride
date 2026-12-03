@@ -1,0 +1,2 @@
+Encountered an error running "coder list", see "coder list --help" for more information
+error: wanted no args but got 1 [owner:me]

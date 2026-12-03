@@ -1,0 +1,7 @@
+{
+  "operation": "cleanup",
+  "service": "ride-v01-dual",
+  "endpoint": "http://HEAD_ADDRESS:8000/ride-v01-dual",
+  "status": "DRY_RUN",
+  "command": "python -m ride.serve_model /Users/myc/workspace/ride-ray-serve-llm-reference/examples/serve-dual.json 980e1853d82dc703aa7c56a24e35cac52bf58156ae2b07876b05bd8baa9c4dee"
+}

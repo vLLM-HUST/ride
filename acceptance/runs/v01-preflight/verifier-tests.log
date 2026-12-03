@@ -1,0 +1,12 @@
+test_disconnected_api_persists_nonpass (test_verify_v01.VerifierTest) ... Cannot create evidence file: [Errno 17] File exists: '/var/folders/4t/ds5wvh553_n15g9lvt9dkvnh0000gn/T/tmp_qmhsl4t/receipt.json'
+ok
+test_distribution_joins_exact_client_ids_to_distinct_ready_replicas (test_verify_v01.VerifierTest) ... ok
+test_ready_requires_distinct_actors (test_verify_v01.VerifierTest) ... ok
+test_self_report_or_historical_aggregate_is_not_replica_evidence (test_verify_v01.VerifierTest) ... ok
+test_stream_requires_identity_content_finish_and_done (test_verify_v01.VerifierTest) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.005s
+
+OK
+{"subcheck": "chat", "status": "BLOCKED", "error": "closed", "receipt": "/var/folders/4t/ds5wvh553_n15g9lvt9dkvnh0000gn/T/tmp_qmhsl4t/receipt.json"}

@@ -1,0 +1,6 @@
+version mismatch: client v2.36.6+165de21, server v2.39.1+6e6ab22
+download v2.39.1+6e6ab22 with: 'curl -fsSL https://coder-9455.sage.org.ai/install.sh | sh'
+Encountered an error running "coder list", see "coder list --help" for more information
+error: Trace=[query workspaces: ]
+You are signed out or your session has expired. Please sign in again to continue.
+Suggestion: Try logging in using 'coder login'.
