@@ -1,0 +1,42 @@
+Building wheel...
+running egg_info
+writing ride_queue_activation_example.egg-info/PKG-INFO
+writing dependency_links to ride_queue_activation_example.egg-info/dependency_links.txt
+writing entry points to ride_queue_activation_example.egg-info/entry_points.txt
+writing requirements to ride_queue_activation_example.egg-info/requires.txt
+writing top-level names to ride_queue_activation_example.egg-info/top_level.txt
+reading manifest file 'ride_queue_activation_example.egg-info/SOURCES.txt'
+writing manifest file 'ride_queue_activation_example.egg-info/SOURCES.txt'
+running bdist_wheel
+running build
+running build_py
+copying queue_budget_mod/__main__.py -> build/lib/queue_budget_mod
+running egg_info
+writing ride_queue_activation_example.egg-info/PKG-INFO
+writing dependency_links to ride_queue_activation_example.egg-info/dependency_links.txt
+writing entry points to ride_queue_activation_example.egg-info/entry_points.txt
+writing requirements to ride_queue_activation_example.egg-info/requires.txt
+writing top-level names to ride_queue_activation_example.egg-info/top_level.txt
+reading manifest file 'ride_queue_activation_example.egg-info/SOURCES.txt'
+writing manifest file 'ride_queue_activation_example.egg-info/SOURCES.txt'
+installing to build/bdist.macosx-11.0-arm64/wheel
+running install
+running install_lib
+creating build/bdist.macosx-11.0-arm64/wheel
+creating build/bdist.macosx-11.0-arm64/wheel/queue_budget_mod
+copying build/lib/queue_budget_mod/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./queue_budget_mod
+copying build/lib/queue_budget_mod/__main__.py -> build/bdist.macosx-11.0-arm64/wheel/./queue_budget_mod
+running install_egg_info
+Copying ride_queue_activation_example.egg-info to build/bdist.macosx-11.0-arm64/wheel/./ride_queue_activation_example-0.1.0+ridev01.1-py3.12.egg-info
+running install_scripts
+creating build/bdist.macosx-11.0-arm64/wheel/ride_queue_activation_example-0.1.0+ridev01.1.dist-info/WHEEL
+creating '/tmp/ride-pinned-4010838d/.tmp-x9esx6ts/ride_queue_activation_example-0.1.0+ridev01.1-py3-none-any.whl' and adding 'build/bdist.macosx-11.0-arm64/wheel' to it
+adding 'queue_budget_mod/__init__.py'
+adding 'queue_budget_mod/__main__.py'
+adding 'ride_queue_activation_example-0.1.0+ridev01.1.dist-info/METADATA'
+adding 'ride_queue_activation_example-0.1.0+ridev01.1.dist-info/WHEEL'
+adding 'ride_queue_activation_example-0.1.0+ridev01.1.dist-info/entry_points.txt'
+adding 'ride_queue_activation_example-0.1.0+ridev01.1.dist-info/top_level.txt'
+adding 'ride_queue_activation_example-0.1.0+ridev01.1.dist-info/RECORD'
+removing build/bdist.macosx-11.0-arm64/wheel
+Successfully built /tmp/ride-pinned-4010838d/ride_queue_activation_example-0.1.0+ridev01.1-py3-none-any.whl

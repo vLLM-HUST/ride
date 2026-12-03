@@ -1,0 +1,12 @@
+{"kind": "program", "rewrite_prefix": false, "program_id": "p120413-0", "offset": 0.0, "rounds": 3, "initial": 384, "growth": 64, "output": 32, "seed": 18159978471625869545, "act": [0.25, 1.0]}
+{"kind": "program", "rewrite_prefix": false, "program_id": "p120413-1", "offset": 0.010515608653157536, "rounds": 3, "initial": 384, "growth": 64, "output": 32, "seed": 7899213351533980385, "act": [0.0, 1.0]}
+{"kind": "program", "rewrite_prefix": false, "program_id": "p120413-2", "offset": 0.3623882806550376, "rounds": 3, "initial": 384, "growth": 64, "output": 32, "seed": 5256480476483400459, "act": [0.25, 0.25]}
+{"kind": "program", "rewrite_prefix": false, "program_id": "p120413-3", "offset": 0.43338091654001976, "rounds": 3, "initial": 384, "growth": 64, "output": 32, "seed": 18178827041099419803, "act": [0.0, 0.0]}
+{"kind": "program", "rewrite_prefix": false, "program_id": "p120413-4", "offset": 0.6392140464130183, "rounds": 3, "initial": 384, "growth": 64, "output": 32, "seed": 14159920589147637146, "act": [0.0, 0.25]}
+{"kind": "program", "rewrite_prefix": false, "program_id": "p120413-5", "offset": 0.7293256808392384, "rounds": 3, "initial": 384, "growth": 64, "output": 32, "seed": 10342123544387044566, "act": [0.0, 1.0]}
+{"kind": "program", "rewrite_prefix": false, "program_id": "p120413-6", "offset": 0.897748701409895, "rounds": 3, "initial": 384, "growth": 64, "output": 32, "seed": 5179564333928447140, "act": [0.0, 0.0]}
+{"kind": "program", "rewrite_prefix": false, "program_id": "p120413-7", "offset": 1.0356152869751651, "rounds": 3, "initial": 384, "growth": 64, "output": 32, "seed": 5894279506587308346, "act": [0.25, 0.25]}
+{"kind": "program", "rewrite_prefix": false, "program_id": "p120413-8", "offset": 1.0928401682887305, "rounds": 3, "initial": 384, "growth": 64, "output": 32, "seed": 8639281966647173974, "act": [0.25, 1.0]}
+{"kind": "program", "rewrite_prefix": false, "program_id": "p120413-9", "offset": 1.1379107930904286, "rounds": 3, "initial": 384, "growth": 64, "output": 32, "seed": 13508465576104655653, "act": [0.25, 1.0]}
+{"kind": "program", "rewrite_prefix": false, "program_id": "p120413-10", "offset": 1.366327240047689, "rounds": 3, "initial": 384, "growth": 64, "output": 32, "seed": 9295776573028293019, "act": [0.0, 0.0]}
+{"kind": "program", "rewrite_prefix": false, "program_id": "p120413-11", "offset": 1.5341730465628398, "rounds": 3, "initial": 384, "growth": 64, "output": 32, "seed": 10184250079717334579, "act": [1.0, 1.0]}

@@ -1,0 +1,1 @@
+["/usr/bin/python3", "-m", "vllm.entrypoints.openai.api_server", "--host", "127.0.0.1", "--port", "18782", "--model", "/models/Qwen2.5-0.5B-Instruct", "--served-model-name", "qwen", "--max-model-len", "1024", "--num-gpu-blocks-override", "96", "--enforce-eager", "--enable-prefix-caching", "--distributed-executor-backend", "ray"]

@@ -1,0 +1,14 @@
+{
+  "trace_sha256": "a208bf0f275daef031befd2fecc55d5909857fd3b0281dccea94a79ad4813bc4",
+  "model": "qwen",
+  "arrival_seconds": 5.0,
+  "drain_seconds": 180.0,
+  "deadline": 45.0,
+  "scheduled_programs": 4,
+  "started_unix": 1796322258.950147,
+  "release_programs": true,
+  "streaming": true,
+  "business_timeout": -1,
+  "mode": "paired-substudy",
+  "tokenizer": "/models/Qwen2.5-0.5B-Instruct"
+}

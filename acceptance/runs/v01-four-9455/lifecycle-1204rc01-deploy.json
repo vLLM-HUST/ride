@@ -1,0 +1,8 @@
+{
+  "run": "lifecycle-1204rc01",
+  "action": "deploy",
+  "job": "ride-v01-lifecycle-1204rc01",
+  "status": "RUNNING",
+  "log": "\u001b[36m(run pid=19340, ip=10.72.2.73)\u001b[0m LIFECYCLE_READY ride-model-myc-ride-v01-four-d6bd2ae1d327459dad51dfa3065af0ad-6b2fe099 ride-v01-dual-03000000",
+  "unix": 1796322581.61474
+}

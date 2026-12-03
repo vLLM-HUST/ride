@@ -1,0 +1,10 @@
+{
+  "phase": "calibration only",
+  "source": "ride-v01-calibration-a1.log",
+  "max_length_before": 1536,
+  "reported_usable_tokens": 1520,
+  "max_length_after": 1024,
+  "why": "Engine rejected configured max length. 1024 fits the fixed three-turn calibration history. Keep 96 physical blocks, seed and requests unchanged.",
+  "formal_enabled": false,
+  "source_sha256": "3c99658364dfe80acc4a72e9cdf91a546a206202f2f19e0a09cbe8053d302c9c"
+}

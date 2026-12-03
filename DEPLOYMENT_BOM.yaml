@@ -1,9 +1,74 @@
 {
   "platforms": {
-    "9455": "HTTPS reachable; no authenticated workspace identity",
+    "9455": "Authenticated dedicated Coder workspace admin/myc-ride-v01-four; exact outer Ray session pinned",
     "9450": "old endpoint EOF; current identity unknown"
   },
-  "repos": {
+  "historical_runtime": {
+    "source": "/Users/myc/workspace/request-throttling-controller/results/standardization-20261203/ride-dual-model",
+    "ray": "2.60.0",
+    "vllm": "0.30.1rc1.dev535+gd2125ea68",
+    "driver": "550.144.03",
+    "image": "11.11.11.31:32050/nvidia-cloud/devbox-vllm@sha256:5ec4779226f0fa877acfcceabd23d7b89ee0b40365235ad4b716e59934789e29",
+    "models": {
+      "qwen-0.5b": {
+        "source": "/models/Qwen2.5-0.5B-Instruct",
+        "hidden_size": 896,
+        "config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+        "nonstream": "One common color name is \"blue\".",
+        "stream": "One common color that comes to mind is \"blue.\" Blue"
+      },
+      "qwen-7b": {
+        "source": "/share/myc-instance-9455-1119-r1-model",
+        "hidden_size": 3584,
+        "config_sha256": "816bb59cb57cc72533900435706aa36680b293aebb6512d6891652e587e00a86",
+        "nonstream": "Sure! One color in English is \"blue.\"",
+        "stream": "Sure! One color in English is \"blue.\""
+      }
+    },
+    "override_sha256": "dc4f40398b565c7af98c82f8a41c3ad3c58b310730a6c8b0c776b2ea62472a10",
+    "wheels": {
+      "boto3-1.40.70-py3-none-any.whl": "e8c2f4f4cb36297270f1023ebe5b100333e0e88ab6457a9687d80143d2e15bf9",
+      "botocore-1.40.70-py3-none-any.whl": "4a394ad25f5d9f1ef0bed610365744523eeb5c22de6862ab25d8c93f9f6d295c",
+      "grpcio_reflection-1.76.0-py3-none-any.whl": "d7c43f2047a2a9c9320a5905aa7133c677977436b5f63e6a868e507864a11c73",
+      "jmespath-1.0.1-py3-none-any.whl": "02e2e4cc71b5bcab88332eebf907519190dd9e6e82107fa7f83b1003a6252980",
+      "pyarrow-22.0.0-cp312-cp312-manylinux_2_28_x86_64.whl": "c6c791b09c57ed76a18b03f2631753a4960eefbbca80f846da8baefc6491fcfe",
+      "ray-2.60.0-cp312-cp312-manylinux2014_x86_64.whl": "b951b40965947a63615830916be04f26440d234de1e9a29dbf2155d03fa9ad2a",
+      "ray_haproxy-2.8.25-py3-none-manylinux_2_17_x86_64.whl": "51671f11afb571ed5b37042f9287daf48de235f2d32ad18b732ee9587e9ad076",
+      "s3transfer-0.14.0-py3-none-any.whl": "ea3b790c7077558ed1f02a3072fb3cb992bbbd253392f4b6e9e8976941c7d456"
+    },
+    "current_deployment": false
+  },
+  "candidate_provider": "8475b05783f59ffe85c7faec7511b0b0d900f4af",
+  "current_deployment": null,
+  "current_engine_capabilities": {
+    "kv_prewarm": "UNSUPPORTED in current native adapter",
+    "kv_migrate": "UNSUPPORTED",
+    "safe_drain": "NOT RUN",
+    "admission": "queued work released on authoritative activation; native ThunderAgent pause/resume in calibration"
+  },
+  "software_candidate_sha": "8eb363ba67559d3f672b64872931eb55a9d50de5",
+  "installed_packages_evidence": "acceptance/runs/v01-four-9455/wheel-lock.json",
+  "isolation": "A dedicated workspace owns its reserved workers. Inner model applications are loopback-scoped; conditionally stopped by recorded Job identity.",
+  "tested_deployment": {
+    "workspace_id": "4010838d-df3c-4fca-bfac-86e1abd0c2b0",
+    "template": "nvidia-raycluster",
+    "revision": "cu130-nvrtc-production-20261112-r2",
+    "namespace": "coder",
+    "outer_ray": "2.56.1",
+    "inner_ray": "2.60.0",
+    "vllm": "0.30.1rc1.dev535+gd2125ea68",
+    "torch": "2.13.0+cu130",
+    "image_id": "sha256:5ec4779226f0fa877acfcceabd23d7b89ee0b40365235ad4b716e59934789e29",
+    "tested_gpu_hosts": [
+      "tm1",
+      "tm2",
+      "tm4"
+    ],
+    "dual_endpoint": "http://127.0.0.1:18671/ride-v01-dual",
+    "dual_application": "removed",
+    "thunderagent": "7ddc8610270e56d3b109eed8796b3a4360fc67c9"
+  },
+  "initial_inventory": {
     "ride-ray-serve-llm-reference": {
       "path": "/Users/myc/workspace/ride-ray-serve-llm-reference",
       "head": "e4fb25ec6920624c29f1ad2f261a6e8a4e55755b",
@@ -191,51 +256,5 @@
       "branch": "codex/feedback-agent-1201",
       "worktree": []
     }
-  },
-  "historical_runtime": {
-    "source": "/Users/myc/workspace/request-throttling-controller/results/standardization-20261203/ride-dual-model",
-    "ray": "2.60.0",
-    "vllm": "0.30.1rc1.dev535+gd2125ea68",
-    "driver": "550.144.03",
-    "image": "11.11.11.31:32050/nvidia-cloud/devbox-vllm@sha256:5ec4779226f0fa877acfcceabd23d7b89ee0b40365235ad4b716e59934789e29",
-    "models": {
-      "qwen-0.5b": {
-        "source": "/models/Qwen2.5-0.5B-Instruct",
-        "hidden_size": 896,
-        "config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
-        "nonstream": "One common color name is \"blue\".",
-        "stream": "One common color that comes to mind is \"blue.\" Blue"
-      },
-      "qwen-7b": {
-        "source": "/share/myc-instance-9455-1119-r1-model",
-        "hidden_size": 3584,
-        "config_sha256": "816bb59cb57cc72533900435706aa36680b293aebb6512d6891652e587e00a86",
-        "nonstream": "Sure! One color in English is \"blue.\"",
-        "stream": "Sure! One color in English is \"blue.\""
-      }
-    },
-    "override_sha256": "dc4f40398b565c7af98c82f8a41c3ad3c58b310730a6c8b0c776b2ea62472a10",
-    "wheels": {
-      "boto3-1.40.70-py3-none-any.whl": "e8c2f4f4cb36297270f1023ebe5b100333e0e88ab6457a9687d80143d2e15bf9",
-      "botocore-1.40.70-py3-none-any.whl": "4a394ad25f5d9f1ef0bed610365744523eeb5c22de6862ab25d8c93f9f6d295c",
-      "grpcio_reflection-1.76.0-py3-none-any.whl": "d7c43f2047a2a9c9320a5905aa7133c677977436b5f63e6a868e507864a11c73",
-      "jmespath-1.0.1-py3-none-any.whl": "02e2e4cc71b5bcab88332eebf907519190dd9e6e82107fa7f83b1003a6252980",
-      "pyarrow-22.0.0-cp312-cp312-manylinux_2_28_x86_64.whl": "c6c791b09c57ed76a18b03f2631753a4960eefbbca80f846da8baefc6491fcfe",
-      "ray-2.60.0-cp312-cp312-manylinux2014_x86_64.whl": "b951b40965947a63615830916be04f26440d234de1e9a29dbf2155d03fa9ad2a",
-      "ray_haproxy-2.8.25-py3-none-manylinux_2_17_x86_64.whl": "51671f11afb571ed5b37042f9287daf48de235f2d32ad18b732ee9587e9ad076",
-      "s3transfer-0.14.0-py3-none-any.whl": "ea3b790c7077558ed1f02a3072fb3cb992bbbd253392f4b6e9e8976941c7d456"
-    },
-    "current_deployment": false
-  },
-  "candidate_provider": "985f71b1f05ab50990e03020e6459ad42840230f",
-  "current_deployment": null,
-  "current_engine_capabilities": {
-    "kv_prewarm": "UNSUPPORTED on this unverified target",
-    "kv_migrate": "UNSUPPORTED",
-    "safe_drain": "UNKNOWN",
-    "program_budget": "UNKNOWN"
-  },
-  "software_candidate_sha": "b64681271caf393e9ffd6a6ef078eb62aa30c335",
-  "installed_packages_evidence": "acceptance/runs/v01-preflight/install.log",
-  "isolation": "Only user-space CPU tests and wheel construction. No remote writes, GPU allocation or model endpoint."
+  }
 }

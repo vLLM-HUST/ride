@@ -1,0 +1,93 @@
+2026-12-03 18:07:51,331	INFO job_manager.py:583 -- Runtime env is setting up.
+Running entrypoint for job ride-v01-dual-r7: python3 -u -c 'import zlib,base64;exec(compile(zlib.decompress(base64.b64decode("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")),"ride-v01-dual-r7","exec"))'
+2026-12-03 18:07:53,042	INFO worker.py:1683 -- Using address 10.72.0.169:6379 set in the environment variable RAY_ADDRESS
+2026-12-03 18:07:53,048	INFO worker.py:1833 -- Connecting to existing Ray cluster at address: 10.72.0.169:6379...
+2026-12-03 18:07:53,071	INFO worker.py:2015 -- Connected to Ray cluster. View the dashboard at [1m[32mhttp://10.72.0.169:8265 [39m[22m
+[36m(run pid=3195, ip=10.72.1.90)[0m WORKER ray-4010838d-df3c-4fca-bfac-86e1abd0c2b0-workers-worker-f55sc 0 12
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:01,151	INFO worker.py:1841 -- Connecting to existing Ray cluster at address: 10.72.2.73:57865...
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,187	INFO worker.py:2029 -- Connected to Ray cluster. View the dashboard at [1m[32mhttp://127.0.0.1:18675 [39m[22m
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:07:58,610	INFO usage_lib.py:448 -- Usage stats collection is disabled.
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:07:58,610	INFO scripts.py:1043 -- [37mLocal node IP[39m: [1m10.72.2.73[22m
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,143	SUCC scripts.py:1084 -- [32m--------------------[39m
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,144	SUCC scripts.py:1085 -- [32mRay runtime started.[39m
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,144	SUCC scripts.py:1086 -- [32m--------------------[39m
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,144	INFO scripts.py:1088 -- [36mNext steps[39m
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,144	INFO cli_output_helpers.py:16 -- [2mNote: The following commands are intended for use on[22m
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,144	INFO cli_output_helpers.py:17 -- [2mthe head node or within the cluster network.[22m
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,144	INFO scripts.py:1092 -- To add another node to this Ray cluster, run
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,145	INFO scripts.py:1095 -- [1m  ray start --address='10.72.2.73:57865'[22m
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,145	INFO scripts.py:1106 -- To connect to this Ray cluster:
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,145	INFO scripts.py:1108 -- [35mimport[39m[26m ray
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,145	INFO scripts.py:1109 -- ray[35m.[39m[26minit(_node_ip_address[35m=[39m[26m[33m'10.72.2.73'[39m[26m)
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,145	INFO scripts.py:1123 -- To submit a Ray job using the Ray Jobs CLI:
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,146	INFO scripts.py:1124 -- [1m  RAY_API_SERVER_ADDRESS='http://127.0.0.1:18675' ray job submit --working-dir . -- python my_script.py[22m
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,146	INFO scripts.py:1133 -- See https://docs.ray.io/en/latest/cluster/running-applications/job-submission/index.html 
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,146	INFO scripts.py:1137 -- for more information on submitting Ray jobs to the Ray cluster.
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,146	INFO scripts.py:1142 -- To terminate the Ray runtime, run
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,146	INFO scripts.py:1143 -- [1m  ray stop[22m
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,146	INFO scripts.py:1146 -- To view the status of the cluster, use
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,146	INFO scripts.py:1147 --   [1mray status[22m[26m
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,146	INFO scripts.py:1151 -- To monitor and debug Ray, view the dashboard at 
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,147	INFO scripts.py:1152 --   [1m127.0.0.1:18675[22m[26m
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,147	INFO scripts.py:1159 -- [4mIf connection to the dashboard fails, check your firewall settings and network configuration.[24m
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,147	INFO scripts.py:1265 -- [36m[1m--block[22m[39m
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,148	INFO scripts.py:1266 -- This command will now block forever until terminated by a signal.
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,148	INFO scripts.py:1269 -- Running subprocesses are monitored and a message will be printed if any of them terminate unexpectedly. Subprocesses exit with SIGTERM will be treated as graceful, thus NOT reported.
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:02,148	INFO scripts.py:1274 -- Process exit logs will be saved to: [1m/tmp/ride-rc-gpeprh8v/r/session_2026-12-03_18-07-58_610812_9248/logs/ray_process_exit.log[22m[26m
+[36m(run pid=9134, ip=10.72.2.73)[0m WORKER ray-4010838d-df3c-4fca-bfac-86e1abd0c2b0-workers-worker-x6lwd 0 12
+[36m(run pid=3195, ip=10.72.1.90)[0m 2026-12-03 18:08:25,565	INFO scripts.py:1234 -- [37mLocal node IP[39m: [1m10.72.1.90[22m
+[36m(run pid=3195, ip=10.72.1.90)[0m 2026-12-03 18:08:26,803	SUCC scripts.py:1252 -- [32m--------------------[39m[32m [repeated 2x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(run pid=3195, ip=10.72.1.90)[0m 2026-12-03 18:08:26,803	SUCC scripts.py:1251 -- [32mRay runtime started.[39m
+[36m(run pid=3195, ip=10.72.1.90)[0m 2026-12-03 18:08:26,804	INFO scripts.py:1265 -- [36m[1m--block[22m[39m
+[36m(run pid=3195, ip=10.72.1.90)[0m 2026-12-03 18:08:26,803	INFO scripts.py:1255 -- [1m  ray stop[22m
+[36m(run pid=3195, ip=10.72.1.90)[0m 2026-12-03 18:08:26,803	INFO scripts.py:1254 -- To terminate the Ray runtime, run
+[36m(run pid=3195, ip=10.72.1.90)[0m 2026-12-03 18:08:26,804	INFO scripts.py:1266 -- This command will now block forever until terminated by a signal.
+[36m(run pid=3195, ip=10.72.1.90)[0m 2026-12-03 18:08:26,804	INFO scripts.py:1269 -- Running subprocesses are monitored and a message will be printed if any of them terminate unexpectedly. Subprocesses exit with SIGTERM will be treated as graceful, thus NOT reported.
+[36m(run pid=3195, ip=10.72.1.90)[0m 2026-12-03 18:08:26,804	INFO scripts.py:1274 -- Process exit logs will be saved to: [1m/tmp/ride-rc-gpeprh8v/r/session_2026-12-03_18-07-58_610812_9248/logs/ray_process_exit.log[22m[26m
+[36m(run pid=9134, ip=10.72.2.73)[0m INNER_RESOURCE {"memory": 48719986688.0, "node:10.72.2.73": 1.0, "GPU": 2.0, "CPU": 8.0, "node:__internal_head__": 1.0, "accelerator_type:RTX-A6000": 2.0, "object_store_memory": 268435456.0, "node:10.72.1.90": 1.0}
+[36m(run pid=9134, ip=10.72.2.73)[0m [36m(ProxyActor pid=10077)[0m INFO 2026-12-03 18:08:29,023 proxy 10.72.2.73 -- Proxy starting on node df4ec162285d559b0c99969a921e16080b2d972df67175155ba8f018 (HTTP port: 18671).
+[36m(run pid=9134, ip=10.72.2.73)[0m INFO 2026-12-03 18:08:29,097 serve 9243 -- Started Serve in namespace "serve".
+[36m(run pid=9134, ip=10.72.2.73)[0m [36m(ProxyActor pid=10077)[0m INFO 2026-12-03 18:08:29,088 proxy 10.72.2.73 -- Got updated endpoints: {}.
+[36m(run pid=9134, ip=10.72.2.73)[0m 127.0.0.1 - - [03/Dec/2026 18:08:29] "GET /api/v1/capabilities HTTP/1.1" 200 -
+[36m(run pid=9134, ip=10.72.2.73)[0m 127.0.0.1 - - [03/Dec/2026 18:08:29] "POST /api/v1/model-services/ride-v01-dual/start HTTP/1.1" 202 -
+[36m(run pid=9134, ip=10.72.2.73)[0m RIDE_JOB ride-v01-dual ride-model-myc-ride-v01-four-f4bd6d7d914745fda6d75ddec66674ea-9f1a5209
+[36m(run pid=9134, ip=10.72.2.73)[0m [36m(JobSupervisor pid=10460)[0m Found multiple active Ray instances: {'10.72.2.73:57865', 'ray-4010838d-df3c-4fca-bfac-86e1abd0c2b0-head-svc.coder.svc.cluster.local:6379'}. Connecting to latest cluster at 10.72.2.73:57865. You can override this by setting the `--address` flag or `RAY_ADDRESS` environment variable.
+[36m(run pid=9134, ip=10.72.2.73)[0m [36m(JobSupervisor pid=10460)[0m 2026-12-03 18:08:31,267	INFO job_supervisor.py:375 -- Submitting job with RAY_ADDRESS = 10.72.2.73:57865 job_id=02000000 worker_id=a467c0fd1e65483210b7604fb3d0b0f23ce010ae307c5733e9c598ef node_id=df4ec162285d559b0c99969a921e16080b2d972df67175155ba8f018 actor_id=96a8832e1f031fe002261cd902000000 task_id=e082c90ab8422b0096a8832e1f031fe002261cd902000000 task_name=JobSupervisor.run task_func_name=ray.dashboard.modules.job.job_supervisor.JobSupervisor.run actor_name=_ray_internal_job_actor_ride-model-myc-ride-v01-four-f4bd6d7d914745fda6d75ddec66674ea-9f1a5209 timestamp_ns=1796321311267133269
+[36m(run pid=9134, ip=10.72.2.73)[0m [36m(JobSupervisor pid=10460)[0m 2026-12-03 18:08:41,133	INFO job_supervisor.py:437 -- Job ride-model-myc-ride-v01-four-f4bd6d7d914745fda6d75ddec66674ea-9f1a5209 entrypoint command exited with code 1 job_id=02000000 worker_id=a467c0fd1e65483210b7604fb3d0b0f23ce010ae307c5733e9c598ef node_id=df4ec162285d559b0c99969a921e16080b2d972df67175155ba8f018 actor_id=96a8832e1f031fe002261cd902000000 task_id=e082c90ab8422b0096a8832e1f031fe002261cd902000000 task_name=JobSupervisor.run task_func_name=ray.dashboard.modules.job.job_supervisor.JobSupervisor.run actor_name=_ray_internal_job_actor_ride-model-myc-ride-v01-four-f4bd6d7d914745fda6d75ddec66674ea-9f1a5209 timestamp_ns=1796321321133435621
+[36m(run pid=9134, ip=10.72.2.73)[0m [36m(JobSupervisor pid=10460)[0m Task was destroyed but it is pending!
+[36m(run pid=9134, ip=10.72.2.73)[0m [36m(JobSupervisor pid=10460)[0m task: <Task pending name='Task-7' coro=<Event.wait() running at /usr/lib/python3.12/asyncio/locks.py:212> wait_for=<Future pending cb=[Task.task_wakeup()]>>
+[36m(run pid=9134, ip=10.72.2.73)[0m 127.0.0.1 - - [03/Dec/2026 18:08:42] "GET /api/v1/capabilities HTTP/1.1" 200 -
+[36m(run pid=9134, ip=10.72.2.73)[0m CHECK_ERROR dual a/shared_upload/myc-ride-v01-4010838d/dual-r7/dual.json c8b7e5e14743b8de432b600fdff2dfe2ba07641f861132d3b3f17754429a6685
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:38,860	INFO worker.py:1691 -- Using address 10.72.2.73:57865 set in the environment variable RAY_ADDRESS
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:38,865	INFO worker.py:1841 -- Connecting to existing Ray cluster at address: 10.72.2.73:57865...
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:38,882	INFO worker.py:2029 -- Connected to Ray cluster. View the dashboard at [1m[32mhttp://127.0.0.1:18675 [39m[22m
+[36m(run pid=9134, ip=10.72.2.73)[0m Traceback (most recent call last):
+[36m(run pid=9134, ip=10.72.2.73)[0m   File "<frozen runpy>", line 198, in _run_module_as_main
+[36m(run pid=9134, ip=10.72.2.73)[0m   File "<frozen runpy>", line 88, in _run_code
+[36m(run pid=9134, ip=10.72.2.73)[0m   File "/tmp/ride-rc-gpeprh8v/site/ride/serve_model.py", line 97, in <module>
+[36m(run pid=9134, ip=10.72.2.73)[0m     main()
+[36m(run pid=9134, ip=10.72.2.73)[0m   File "/tmp/ride-rc-gpeprh8v/site/ride/serve_model.py", line 82, in main
+[36m(run pid=9134, ip=10.72.2.73)[0m     with urlopen(endpoint+"/-/routes", timeout=5) as response:
+[36m(run pid=9134, ip=10.72.2.73)[0m          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(run pid=9134, ip=10.72.2.73)[0m   File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+[36m(run pid=9134, ip=10.72.2.73)[0m     return opener.open(url, data, timeout)
+[36m(run pid=9134, ip=10.72.2.73)[0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(run pid=9134, ip=10.72.2.73)[0m   File "/usr/lib/python3.12/urllib/request.py", line 521, in open
+[36m(run pid=9134, ip=10.72.2.73)[0m     response = meth(req, response)
+[36m(run pid=9134, ip=10.72.2.73)[0m                ^^^^^^^^^^^^^^^^^^^
+[36m(run pid=9134, ip=10.72.2.73)[0m   File "/usr/lib/python3.12/urllib/request.py", line 630, in http_response
+[36m(run pid=9134, ip=10.72.2.73)[0m     response = self.parent.error(
+[36m(run pid=9134, ip=10.72.2.73)[0m                ^^^^^^^^^^^^^^^^^^
+[36m(run pid=9134, ip=10.72.2.73)[0m   File "/usr/lib/python3.12/urllib/request.py", line 559, in error
+[36m(run pid=9134, ip=10.72.2.73)[0m     return self._call_chain(*args)
+[36m(run pid=9134, ip=10.72.2.73)[0m            ^^^^^^^^^^^^^^^^^^^^^^^
+[36m(run pid=9134, ip=10.72.2.73)[0m   File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+[36m(run pid=9134, ip=10.72.2.73)[0m     result = func(*args)
+[36m(run pid=9134, ip=10.72.2.73)[0m              ^^^^^^^^^^^
+[36m(run pid=9134, ip=10.72.2.73)[0m   File "/usr/lib/python3.12/urllib/request.py", line 639, in http_error_default
+[36m(run pid=9134, ip=10.72.2.73)[0m     raise HTTPError(req.full_url, code, msg, hdrs, fp)
+[36m(run pid=9134, ip=10.72.2.73)[0m urllib.error.HTTPError: HTTP Error 503: Service Unavailable
+[36m(run pid=9134, ip=10.72.2.73)[0m 
+[36m(run pid=9134, ip=10.72.2.73)[0m 127.0.0.1 - - [03/Dec/2026 18:08:42] "POST /api/v1/model-services/ride-v01-dual/stop HTTP/1.1" 202 -
+[36m(run pid=9134, ip=10.72.2.73)[0m REMOVAL dual FAILED []
+[36m(run pid=9134, ip=10.72.2.73)[0m 2026-12-03 18:08:42,518	INFO node.py:698 -- Node df4ec162285d559b0c99969a921e16080b2d972df67175155ba8f018 received SIGTERM. Draining for up to 30.0 seconds before shutting down local processes.

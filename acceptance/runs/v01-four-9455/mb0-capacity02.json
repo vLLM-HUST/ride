@@ -1,0 +1,41 @@
+{
+  "arms": [
+    "ray-default"
+  ],
+  "traces": {
+    "capacity": {
+      "seed": 842110,
+      "count": 24,
+      "offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "window": 300,
+      "stream": true
+    }
+  },
+  "capacity_rule": "completed / last, saturated batch of 24 distinct prompts, 512/128; require all complete; use this calibration only for arrival rates",
+  "formal_rule": "3 paired physical A6000 repetitions, 0.3/0.8 of calibrated Ray capacity; 12 requests per cell; deterministic equally spaced arrivals; 45s deadline; arrival window = count/rate; drain 60s; separate seeds for streaming/nonstream and load, same seeds across arms; alternate load/mode cell order by repetition; P95 end-to-end nearest rank; declare both modes separately"
+}

@@ -1,0 +1,52 @@
+/Users/myc/workspace/request-throttling-controller/.venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+..F.........                                                             [100%]
+=================================== FAILURES ===================================
+__________________________ test_public_frozen_adapter __________________________
+
+tmp_path = PosixPath('/private/var/folders/4t/ds5wvh553_n15g9lvt9dkvnh0000gn/T/pytest-of-myc/pytest-81/test_public_frozen_adapter0')
+
+    def test_public_frozen_adapter(tmp_path):
+        cfg=config(tmp_path);path=tmp_path/'config.json';path.write_text(json.dumps(cfg))
+        spec={'id':cfg['id'],'endpoint':cfg['endpoint'],'configuration':str(path),'configuration_sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
+>       assert 'python -m thunderagent_controller_mod.ride_managed' in Adapter.command(spec)
+E       AssertionError: assert 'python -m thunderagent_controller_mod.ride_managed' in 'python3 -m thunderagent_controller_mod.ride_managed --configuration /private/var/folders/4t/ds5wvh553_n15g9lvt9dkvnh0...ic_frozen_adapter0/config.json --configuration-sha256 fd3f4453d1aebda6426e0970917d5c0e8ac9445d716160ac39bd6f2e8daae781'
+E        +  where 'python3 -m thunderagent_controller_mod.ride_managed --configuration /private/var/folders/4t/ds5wvh553_n15g9lvt9dkvnh0...ic_frozen_adapter0/config.json --configuration-sha256 fd3f4453d1aebda6426e0970917d5c0e8ac9445d716160ac39bd6f2e8daae781' = command({'id': 'myc-requests', 'endpoint': 'http://requests.invalid:9000', 'configuration': '/private/var/folders/4t/ds5wvh553...ozen_adapter0/config.json', 'configuration_sha256': 'fd3f4453d1aebda6426e0970917d5c0e8ac9445d716160ac39bd6f2e8daae781'})
+E        +    where command = Adapter.command
+
+tests/test_ride_managed.py:70: AssertionError
+=============================== warnings summary ===============================
+../../../../workspace/ThunderAgent/ThunderAgent/app.py:254
+  /Users/myc/workspace/ThunderAgent/ThunderAgent/app.py:254: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+../../../../workspace/request-throttling-controller/.venv/lib/python3.12/site-packages/fastapi/applications.py:4723
+../../../../workspace/request-throttling-controller/.venv/lib/python3.12/site-packages/fastapi/applications.py:4723
+  /Users/myc/workspace/request-throttling-controller/.venv/lib/python3.12/site-packages/fastapi/applications.py:4723: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+../../../../workspace/ThunderAgent/ThunderAgent/app.py:259
+  /Users/myc/workspace/ThunderAgent/ThunderAgent/app.py:259: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("shutdown")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_ride_managed.py::test_public_frozen_adapter - AssertionErro...
+1 failed, 11 passed, 4 warnings in 0.54s

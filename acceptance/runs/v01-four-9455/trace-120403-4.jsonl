@@ -1,0 +1,4 @@
+{"kind": "program", "rewrite_prefix": false, "program_id": "p120407-0", "offset": 0.0, "rounds": 3, "initial": 384, "growth": 64, "output": 32, "seed": 4040860870263214600, "act": [1.0, 0.0]}
+{"kind": "program", "rewrite_prefix": false, "program_id": "p120407-1", "offset": 0.11360330928345745, "rounds": 3, "initial": 384, "growth": 64, "output": 32, "seed": 7137441161043840399, "act": [1.0, 1.0]}
+{"kind": "program", "rewrite_prefix": false, "program_id": "p120407-2", "offset": 0.18369440935120557, "rounds": 3, "initial": 384, "growth": 64, "output": 32, "seed": 11561055490735819027, "act": [0.0, 0.0]}
+{"kind": "program", "rewrite_prefix": false, "program_id": "p120407-3", "offset": 0.36737470151273094, "rounds": 3, "initial": 384, "growth": 64, "output": 32, "seed": 5891127897294333427, "act": [0.0, 0.25]}

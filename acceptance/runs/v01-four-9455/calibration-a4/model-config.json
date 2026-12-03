@@ -1,0 +1,18 @@
+{
+  "model_loading_config": {
+    "model_id": "qwen",
+    "model_source": "/models/Qwen2.5-0.5B-Instruct"
+  },
+  "deployment_config": {
+    "num_replicas": 1
+  },
+  "engine_kwargs": {
+    "distributed_executor_backend": "ray",
+    "enforce_eager": true,
+    "enable_prefix_caching": true,
+    "disable_log_stats": false,
+    "max_model_len": 1024,
+    "num_gpu_blocks_override": 96
+  },
+  "log_engine_metrics": false
+}

@@ -1,0 +1,26 @@
+{
+  "ride_control_plane-0.3.4+ridev01.3-py3-none-any.whl": {
+    "sha": "8eb363ba67559d3f672b64872931eb55a9d50de5",
+    "exact_source_files": 18,
+    "unmatched": [],
+    "sha256": "6fb7b99186a2a6c938ffc7f669ef3146810586db0c9dc4fb4dcfb97087ae450b"
+  },
+  "ride_queue_activation_example-0.1.0+ridev01.1-py3-none-any.whl": {
+    "sha": "8eb363ba67559d3f672b64872931eb55a9d50de5",
+    "exact_source_files": 2,
+    "unmatched": [],
+    "sha256": "a9af1d905251fea9f7ce097d3bfac3fe688a4ad56017bb0188b49a0ab5a3ef2d"
+  },
+  "vllm_hust_thunderagent_controller-0.1.5+ridev01.1-py3-none-any.whl": {
+    "sha": "8475b05783f59ffe85c7faec7511b0b0d900f4af",
+    "exact_source_files": 69,
+    "unmatched": [],
+    "sha256": "dc17d0b7f5d6ecbd242db6e769d111a6730151997f644eec5b67b06dda1af628"
+  },
+  "thunderagent-0.1.0-py3-none-any.whl": {
+    "sha": "7ddc8610270e56d3b109eed8796b3a4360fc67c9",
+    "exact_source_files": 17,
+    "unmatched": [],
+    "sha256": "adb0c2434f454ffbbabfbca2261d9cf9eca2be450a72431c2375b6e61c31c55e"
+  }
+}

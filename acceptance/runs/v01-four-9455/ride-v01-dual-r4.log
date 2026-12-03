@@ -1,0 +1,60 @@
+2026-12-03 18:02:40,705	INFO job_manager.py:583 -- Runtime env is setting up.
+Running entrypoint for job ride-v01-dual-r4: python3 -u -c 'import zlib,base64;exec(compile(zlib.decompress(base64.b64decode("eJyVWXtv4zYS/9+fQuABF6mh5UfiPAywQJq4u2nzOtvZu57XEGSJjtXIkkpKSdxFvvvNkJQsO/a2J2A3pjgcDoczv3mIEDLkfmylCW9+eni0hv7KGnHxwq2bm1srE+mMw5zlJxZ/C+JCRi88XlmCS6QJrddUPHPhEkIa0TJLRW79LtOk/J3K8pcsZsAr4HL9ZlX9zPkym0cxL8d/Rno4F+nSyvx8EUczy8w9wLBREgp/1WiEfG6JIrGDNOTUEmmM/xeJF4XUytNnnjj9hgWPWbPwJfKrv5Jp8Mxz9Wbvljgp00IE3GLqjU1aoZ/7LbnwBQ+9IotTP2wtV0FTRCFvvrQ7zeN2p312dBYSRy1/XXAeS1gugSsPbc3OfYrTmU1+cF8XMXE0ZSaiJLfJv++Hvw6GhGr53CeeL1KZJ/6S2w5NpcuTl0ikCU7Y5PLx6sL7cj26/ulm4F0NvlxfDkbEoTFPbL2xQ+dwfws2FgXX20RzK0lzywjSIlHyBBcr3WxFHJe/RTKXtlEePsKPJLeGRZJHSz4QIhU2eYiSBM0Ad7BmRRLG3CoS/8WPYn8WK9PRJlLqIMoX1X27Y44a9sXqKhI8yFOxsjPB59EbI0qJImgSx/KlNU/jkIu1KHg75hr0lNMiMso5qSjmqTBSRYnR/Hp5JYmxNPe/UfYz/NWaUjv6IliArW+uKRlHyTxFvobIxXEM6qprq/6gQTElbbmCv+XCD3IbV1I4jbn47QduCCmQnIvEjz0/z4X1449W58T6p9VOO53O7h3LXd1gsUxD+7tMTk9P17vDomDBdpuE4H7ozVY5B7OoFvgSoKByKxfcods7sRUbx13wtzB64qgZxkgYHM+P20fnZ7PeSS849efnZ8FZd37mH3eCIz88Cnpns6NO+/So7Z8EZ7N2cHp6Muty/6R7fNr1O+317dqwVYuA+7fieNnywFvUyVoKlVpBKnjLSN7aOMGrACMxR9AiVizBmdi35/6LuuBn+oL3W/MxWLeEY5c+8+zK3Be5RCuyyfDiN48473VebpEBPHAbpy4ex5+92/urATtQgHRAq7fj+18Hd0y9pcPrq4E3vL8ZMAVievh4xwyYPfw2/nx/93Ax/sxkLlADDrWQ0Wgw/DLwAK69wd2F8v7r4eBy7I3Gw8HF7fXdJ0bahG5SDu8fx4Oh93k8fvDG17cDGDLS7NTJDLPPF97D8P4/v1VMHkcXnwbA/GI8MjRXas66v33w7h5vvfFn2PdqxAiwG98+gDTMOGmloHU4cBG6JxAMwDx5UOSIGpQ0CwL/BYQiqE9psODBswIuitcE/5wGAL8ATxLsAIIPgBLclwTMsPIFtyKZxqD8UEWzrnvStpSFALbA/4hJ3A8Wu4LY16QWxSjcP7Vk9ASWRWsiU4xdEFsABb8m+wJGxQmM1FDBryri4MZfE5GmOfu/gwmsKxKGa1trA52Q0l7IVBG4y+cwEraCcS/V2oOlxl1BFtfzQH0yShPPA+dENblt0ADG01c/yhGKwygAPVLJgzQJpdP/mmjzDhme3l2m4AtpEgW2c2hoNMXrAtBUOUrFxC5XG1zbZvAjcO2bGDOGubTITYy5hLCl7i3jws9BXrU2tIAClVHyVAxlzHlmd+A1bPFRO+BcZAqHNTHJSKROG/vLWej3bVBdiywA6Wox0AJI0BPzKInkgtcnafe4bcSAPfeS9S1t5LCVoQ6WIfto+UuwfLwdGYgoy2X5F94qxEG/aM5iyAjULz8MEd0YOdwQXCF1DoAP4gFVUiybQVZIdkzK4RMOO2qYzn6H4NuUEH95c8mXEIZZ5+i42zk97Z4pimWUNLXKmmi+rHt+3G7rGf9ta+akp2fgDM0gjngCnNHaS4KzXltvG0LEmKW+CJv+E1I9iSyoaI6Od9JgkOWJpuoAVU8LwXMRBbLJ33BiPXuCrqCCmnZcVoOdB7AmyBmXIVVq9RL+6kmYAPMqXUUZlVjVzPajoey4aDSWcpcsjWMMGlL5wh0k2bQHqnM2PGE/cX9XzjU31muhLYEbfKuQlOeFSBAx30u/APH8OF71/2I/tdeaBh/wnecojrMnuyKHGKTB0B1df4LocetsLikJlZZy7cLsuAdUkHyV/DcVinkJQ2sHNeZ2Zcxg3n5MKNipp81W/dQmS6ME6pCQe5Vt6MBQDT1MkiH4dE9dADQXjG09ZUzj5LRHtdV7yuq9baunHuaoHgAoq4OIjmZkekhaog49a99z82VW5RnKAVXqZU7m4WBCngLpmTdk+j02gmexH/C6a+82RlRhoGHSA7YqeQNT1JUBlHUE0q8u7ZzVLc8UGdd3d5AIDAej+8fh5YBQjHxuWCwzae/hulFIrPkpL9dpkb3I88xLMwRryb4RvBHSr18JwZsgfbyKDuAd/6OAJNEzRuNJ0keTfK/7iQ6chYgxyzQLqMk612RloHV/T2ceuPsyUi5dLv8lnY2ql5cKndZr/SxiOwhsgqfpt1qV+ErsXv0u9LYQqjGdwVOUGxrP3UWpUXFdlmLtJHYShs8VOxhvi60IUcQtjuMFRgFIfzHJUyW9+KDOvKRZz5gDMCO5/U3BjczADuEKN1KSOViEjktg7FhHkT5mpspa1UsXjQmKUAxolcX39+nzfduYBNtxBtuu2xGuPHGo0Z797Z0a+Z16ZlBycTU/G2wUPIPpTbTaPEj7OYwALAALTAww1lxjtfQTiERLuAC2vos9FnJCaImCnV6NByZYwfzJhsKMxxRzR0hzQWpnC4I1nlvfiCL0MCWEM3iQZs2jJ9Iv30ch6WtW5oV2VNJHzu+UhAAi6QpFri1FPEV0gdQMbkRtD6Q8eYoS7j2/gn4kkoUQ0kQ0KyDOeDpLSYU38wMoV2BXvFaCq0B3Afc4aAZyKoXGBBIDz8jNE3D0dveYEoPinspfpJeCvtGYSP/85P295oiMtNRa2frXK0+6bq/Zdns/Na8TkKYIcrImnbG9mTPUA7mfBLx5ftzrNaFSPm+KTlPxrTHAag87KlTrRmLZN7FJWGAAmuA1kT9ABhRgRqhPOw5dvzyFVzN4NXWmW3fnZ5npYaCjkEPcYpMCkIzttptOixzC+q3gii0E9CwbWR0S41ofieqxp4bl3wjaCbDF+wqzFLCf9EEGSsq7hkraGIiyCPXj/d3Z2qIsYBYxf9ucwXRWvQbsjfbWdCq9reBPmwihCBsovEM/9hEWG32HjZ7CdEs4mfGAQbkBUTdkeNZ8lXGGZqpz0CackdDy/AyPrw9a6MKCreXYeO9padj/JRxVZ2N186kSmjat4imExwQI+17VxfAw0nse6YNJtDvvW2eEwMbWKORqPzFAhUdGHdCqVAJ0YLpwMEZIIUmGvAdcBSMkzGKgdSZEj8qEuTIonSOo4umX+5/AAWAHIN2dAZTgFkNdbm+jmTKeOQZZzErU7hgjCmnDT8eNJJisWGK+unMpPjuS4Tq7OH3SzCZNyHTa/W3rwGcz/aw/qh+4mV64MFRlAvyFlO+lY1Bpjetd1SsU/RKrhavPBNlWu/1xH/4W8Cy37kdK+L5Z9LMP6fEm8W4xdcYHyqXnGzVEpR8tNts6xVD/3ZfHtECHpnEGt4sRQaVtLULRDrlAC70o8kUqoj/VFAD/TxzQVljkcKPE3mhqkem25eIT8tyPYqaACZHa3qNxM95GH3z+Yd0vo7zMUyyzPTqDNO37YharogwUEnBVRH/kAkeVTEszIfVzb7uAIg5yiAcsQUx9rjcIkUu9NfgyIQLsgnu6ja16DRrNd+oi22BZMpzo7aaTWugGsZD/Ztvx5uZW50Rkl55U00yyyYQEC9/0DXzJm6BiQhXyN000pHWM2n4LMW6q9kb0wCYuRkYLKzoLWFc5xEa1DqM9OZ7qWay1DYCizqpWV4eFio1nUzoh0l9mkFX+TdGnO24OFasUgcrVGtnj/3/RklSJLbbcCOg7mq88iOuqp0x/UGxVI6XIsyLX0UyFajUzaU+rcO3Ue5lbd2bAYaD+YM0CyLJdleNjMPny8+DyV28wHN4PIbAgsuO2fE9xpnTxoRlQPrviSZqpcLIdLhBf9yGTrkX/FsLTTnc3gi39KIEsl1XVJK533LqH7r7l9BVbwJb6DFOx2RdJsDn4mtSdCTY4JE3i9PXGoASecxuIdkhZRsXB7f2Xixuj/T3Hpkqg75xmx4V9vKgPzaZakkc69TRQtQ4XRR6C6Fi4HDT05wN2gI7bFMcHjUZVJBd5FLsSLDIsYiwtwIKganuKuCzzvDswh4s5bpyvRhXhSNOtGh9aNwc+lAgHTgPkT195CKGj03ZPu27XPT0CZ9WDjnveJu8NTHskMx9DIX7gXtdXAHQqJ8fLRPaKynx4mZALDH9AAvWeZZbcKuMVF2VDRcGo3r4kG5bJFplutEQ6TvU1mgcQjWVDfYlhZuSqEaRjb/ZRF86kW+f4RVUJpXoq6lcj9+Wz6mOB5aVgN7s7V1gTCexVwrHbDt6po1YCSOMf1zRM7I83smLfvwglEFWJhOOUQujvI/QAw/iB+pTIWFsj94FuIR5Q821JfyfX3zbVkVCJHETHNJKb404b2vAPhoPR4814BKvhxKhPdQjHafwPXwpTXA==")),"ride-v01-dual-r4","exec"))'
+2026-12-03 18:02:42,405	INFO worker.py:1683 -- Using address 10.72.0.169:6379 set in the environment variable RAY_ADDRESS
+2026-12-03 18:02:42,411	INFO worker.py:1833 -- Connecting to existing Ray cluster at address: 10.72.0.169:6379...
+2026-12-03 18:02:42,438	INFO worker.py:2015 -- Connected to Ray cluster. View the dashboard at [1m[32mhttp://10.72.0.169:8265 [39m[22m
+[36m(run pid=2102, ip=10.72.1.90)[0m WORKER ray-4010838d-df3c-4fca-bfac-86e1abd0c2b0-workers-worker-f55sc 0 12
+[36m(run pid=4913, ip=10.72.2.73)[0m 2026-12-03 18:02:54,860	INFO worker.py:2029 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:18675 [39m[22m
+[36m(run pid=2102, ip=10.72.1.90)[0m 2026-12-03 18:03:17,596	INFO scripts.py:1234 -- [37mLocal node IP[39m: [1m10.72.1.90[22m
+[36m(run pid=2102, ip=10.72.1.90)[0m 2026-12-03 18:03:18,832	SUCC scripts.py:1250 -- [32m--------------------[39m
+[36m(run pid=2102, ip=10.72.1.90)[0m 2026-12-03 18:03:18,832	SUCC scripts.py:1251 -- [32mRay runtime started.[39m
+[36m(run pid=2102, ip=10.72.1.90)[0m 2026-12-03 18:03:18,833	SUCC scripts.py:1252 -- [32m--------------------[39m
+[36m(run pid=2102, ip=10.72.1.90)[0m 2026-12-03 18:03:18,833	INFO scripts.py:1254 -- To terminate the Ray runtime, run
+[36m(run pid=2102, ip=10.72.1.90)[0m 2026-12-03 18:03:18,833	INFO scripts.py:1255 -- [1m  ray stop[22m
+[36m(run pid=2102, ip=10.72.1.90)[0m 2026-12-03 18:03:18,833	INFO scripts.py:1265 -- [36m[1m--block[22m[39m
+[36m(run pid=2102, ip=10.72.1.90)[0m 2026-12-03 18:03:18,834	INFO scripts.py:1266 -- This command will now block forever until terminated by a signal.
+[36m(run pid=2102, ip=10.72.1.90)[0m 2026-12-03 18:03:18,834	INFO scripts.py:1269 -- Running subprocesses are monitored and a message will be printed if any of them terminate unexpectedly. Subprocesses exit with SIGTERM will be treated as graceful, thus NOT reported.
+[36m(run pid=2102, ip=10.72.1.90)[0m 2026-12-03 18:03:18,834	INFO scripts.py:1274 -- Process exit logs will be saved to: [1m/tmp/ride-rc-nr44a531/r/session_2026-12-03_18-02-46_879164_5021/logs/ray_process_exit.log[22m[26m
+[36m(run pid=4913, ip=10.72.2.73)[0m WORKER ray-4010838d-df3c-4fca-bfac-86e1abd0c2b0-workers-worker-x6lwd 0 12
+[36m(run pid=4913, ip=10.72.2.73)[0m INNER_RESOURCE {"CPU": 8.0, "GPU": 2.0, "node:10.72.2.73": 1.0, "node:__internal_head__": 1.0, "object_store_memory": 268435456.0, "accelerator_type:RTX-A6000": 2.0, "memory": 48974389248.0, "node:10.72.1.90": 1.0}
+[36m(run pid=4913, ip=10.72.2.73)[0m [36m(ProxyActor pid=5807)[0m INFO 2026-12-03 18:03:21,620 proxy 10.72.2.73 -- Proxy starting on node 2e946a04708c44439908c76fb6384d93ba6066c5d9b1158c0d75d692 (HTTP port: 18671).
+[36m(run pid=4913, ip=10.72.2.73)[0m INFO 2026-12-03 18:03:21,696 serve 5021 -- Started Serve in namespace "serve".
+[36m(run pid=4913, ip=10.72.2.73)[0m [36m(ProxyActor pid=5807)[0m INFO 2026-12-03 18:03:21,684 proxy 10.72.2.73 -- Got updated endpoints: {}.
+[36m(run pid=4913, ip=10.72.2.73)[0m 127.0.0.1 - - [03/Dec/2026 18:03:21] "GET /api/v1/capabilities HTTP/1.1" 200 -
+[36m(run pid=4913, ip=10.72.2.73)[0m 127.0.0.1 - - [03/Dec/2026 18:03:32] "POST /api/v1/model-services/ride-v01-dual/start HTTP/1.1" 503 -
+[36m(run pid=4913, ip=10.72.2.73)[0m Traceback (most recent call last):
+[36m(run pid=4913, ip=10.72.2.73)[0m   File "/tmp/ride-rc-nr44a531/site/ride/sdk/client.py", line 31, in call
+[36m(run pid=4913, ip=10.72.2.73)[0m     with urlopen(request,timeout=self.timeout) as response:return json.load(response)
+[36m(run pid=4913, ip=10.72.2.73)[0m          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(run pid=4913, ip=10.72.2.73)[0m   File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+[36m(run pid=4913, ip=10.72.2.73)[0m     return opener.open(url, data, timeout)
+[36m(run pid=4913, ip=10.72.2.73)[0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(run pid=4913, ip=10.72.2.73)[0m   File "/usr/lib/python3.12/urllib/request.py", line 521, in open
+[36m(run pid=4913, ip=10.72.2.73)[0m     response = meth(req, response)
+[36m(run pid=4913, ip=10.72.2.73)[0m                ^^^^^^^^^^^^^^^^^^^
+[36m(run pid=4913, ip=10.72.2.73)[0m   File "/usr/lib/python3.12/urllib/request.py", line 630, in http_response
+[36m(run pid=4913, ip=10.72.2.73)[0m     response = self.parent.error(
+[36m(run pid=4913, ip=10.72.2.73)[0m                ^^^^^^^^^^^^^^^^^^
+[36m(run pid=4913, ip=10.72.2.73)[0m   File "/usr/lib/python3.12/urllib/request.py", line 559, in error
+[36m(run pid=4913, ip=10.72.2.73)[0m     return self._call_chain(*args)
+[36m(run pid=4913, ip=10.72.2.73)[0m            ^^^^^^^^^^^^^^^^^^^^^^^
+[36m(run pid=4913, ip=10.72.2.73)[0m   File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+[36m(run pid=4913, ip=10.72.2.73)[0m     result = func(*args)
+[36m(run pid=4913, ip=10.72.2.73)[0m              ^^^^^^^^^^^
+[36m(run pid=4913, ip=10.72.2.73)[0m   File "/usr/lib/python3.12/urllib/request.py", line 639, in http_error_default
+[36m(run pid=4913, ip=10.72.2.73)[0m     raise HTTPError(req.full_url, code, msg, hdrs, fp)
+[36m(run pid=4913, ip=10.72.2.73)[0m urllib.error.HTTPError: HTTP Error 503: Service Unavailable
+[36m(run pid=4913, ip=10.72.2.73)[0m 
+[36m(run pid=4913, ip=10.72.2.73)[0m The above exception was the direct cause of the following exception:
+[36m(run pid=4913, ip=10.72.2.73)[0m 
+[36m(run pid=4913, ip=10.72.2.73)[0m Traceback (most recent call last):
+[36m(run pid=4913, ip=10.72.2.73)[0m   File "<string>", line 59, in <module>
+[36m(run pid=4913, ip=10.72.2.73)[0m   File "/tmp/ride-rc-nr44a531/site/ride/sdk/client.py", line 52, in start
+[36m(run pid=4913, ip=10.72.2.73)[0m     return self.client.post(self.path(name)+'/start',dict(spec=spec,operation_id=operation_id,expected_job_id=expected_job_id))
+[36m(run pid=4913, ip=10.72.2.73)[0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(run pid=4913, ip=10.72.2.73)[0m   File "/tmp/ride-rc-nr44a531/site/ride/sdk/client.py", line 37, in post
+[36m(run pid=4913, ip=10.72.2.73)[0m     def post(self,path,body):return self.call('POST',path,body)
+[36m(run pid=4913, ip=10.72.2.73)[0m                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(run pid=4913, ip=10.72.2.73)[0m   File "/tmp/ride-rc-nr44a531/site/ride/sdk/client.py", line 35, in call
+[36m(run pid=4913, ip=10.72.2.73)[0m     raise ApiError(error.code,message) from error
+[36m(run pid=4913, ip=10.72.2.73)[0m ride.sdk.client.ApiError: RuntimeError

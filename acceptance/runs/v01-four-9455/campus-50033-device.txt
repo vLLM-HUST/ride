@@ -1,0 +1,2 @@
+tm3
+GPU-bcba43a6-eda3-826e-cf0c-2eda4c2e5240, NVIDIA RTX A6000

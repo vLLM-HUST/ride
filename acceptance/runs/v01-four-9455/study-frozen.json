@@ -1,0 +1,70 @@
+{
+  "scope": "Independent one-A6000 pairs, supplemental MB1 subset, no release claim",
+  "hardware": [
+    "tm1",
+    "tm2",
+    "tm4"
+  ],
+  "phase": "paired-substudy",
+  "source_calibration": "calibration-a4",
+  "model": "Qwen2.5-0.5B-Instruct",
+  "context": 1024,
+  "blocks": 96,
+  "usable_tokens": 1520,
+  "act": [
+    0,
+    0.25,
+    1
+  ],
+  "rounds": 3,
+  "prompt": 384,
+  "growth": 64,
+  "output": 32,
+  "rate": 8,
+  "seeds": [
+    120401,
+    120402,
+    120403
+  ],
+  "order": [
+    [
+      "native",
+      "ray-default",
+      "model",
+      "controller"
+    ],
+    [
+      "controller",
+      "model",
+      "ray-default",
+      "native"
+    ],
+    [
+      "model",
+      "native",
+      "controller",
+      "ray-default"
+    ]
+  ],
+  "arrival": 5,
+  "drain": 180,
+  "deadline": 45,
+  "baseline": "native vLLM; Ray default OpenAiIngress; installed RIDE LLMServer provider without policy; same provider with upstream admission",
+  "cache": "fresh engine per arm; count=4 measured first and count=12 second; use disjoint program traces and report cache initial state separately for the second window",
+  "measure": [
+    "all arrivals",
+    "goodput",
+    "TTFT P95",
+    "makespan",
+    "usage",
+    "cache and preemption deltas if exposed"
+  ],
+  "trace_hashes": {
+    "trace-120401-4.jsonl": "85c09ad1519a8118800f57e3ce442de7f1bd47eed6bc85db507e029d8f9356c1",
+    "trace-120401-12.jsonl": "ea48ee2f6b58cc893e43447bcf5c551ca55659c40bbb8240cbf91cfb4d938f35",
+    "trace-120402-4.jsonl": "706100a22b25e729caf422d0bceccadbedba3b92221b4185143211e21c0b8ac1",
+    "trace-120402-12.jsonl": "772b5349ed53d6a1b0162265d2a5d5383c7d48c55f22b4adfb8539c6a8d29b42",
+    "trace-120403-4.jsonl": "a208bf0f275daef031befd2fecc55d5909857fd3b0281dccea94a79ad4813bc4",
+    "trace-120403-12.jsonl": "5e2218089b5ec2ee8cd9e077d815e525a17a261660111fdb84de1779c8c09f1b"
+  }
+}

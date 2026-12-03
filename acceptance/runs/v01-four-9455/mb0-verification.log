@@ -1,0 +1,86 @@
+{
+  "low-stream": {
+    "pairs": [
+      {
+        "host": "tm1",
+        "latency_change_pct": 1430.6544381558049,
+        "goodput_change_pct": 0.0
+      },
+      {
+        "host": "tm2",
+        "latency_change_pct": -7.646299760671537,
+        "goodput_change_pct": 0.0
+      },
+      {
+        "host": "tm4",
+        "latency_change_pct": -13.511805877184003,
+        "goodput_change_pct": 0.0
+      }
+    ],
+    "median_latency_change_pct": -7.646299760671537,
+    "median_goodput_change_pct": 0.0
+  },
+  "low-full": {
+    "pairs": [
+      {
+        "host": "tm1",
+        "latency_change_pct": -5.627533287543396,
+        "goodput_change_pct": 0.0
+      },
+      {
+        "host": "tm2",
+        "latency_change_pct": 2022.8780741093703,
+        "goodput_change_pct": 0.0
+      },
+      {
+        "host": "tm4",
+        "latency_change_pct": -2.4698535206847505,
+        "goodput_change_pct": 0.0
+      }
+    ],
+    "median_latency_change_pct": -2.4698535206847505,
+    "median_goodput_change_pct": 0.0
+  },
+  "high-stream": {
+    "pairs": [
+      {
+        "host": "tm1",
+        "latency_change_pct": -0.2841766641804133,
+        "goodput_change_pct": 0.0
+      },
+      {
+        "host": "tm2",
+        "latency_change_pct": -19.845878516274983,
+        "goodput_change_pct": 0.0
+      },
+      {
+        "host": "tm4",
+        "latency_change_pct": 1511.4905712429493,
+        "goodput_change_pct": 0.0
+      }
+    ],
+    "median_latency_change_pct": -0.2841766641804133,
+    "median_goodput_change_pct": 0.0
+  },
+  "high-full": {
+    "pairs": [
+      {
+        "host": "tm1",
+        "latency_change_pct": -0.7244038686690768,
+        "goodput_change_pct": 0.0
+      },
+      {
+        "host": "tm2",
+        "latency_change_pct": 12.687656830028793,
+        "goodput_change_pct": 0.0
+      },
+      {
+        "host": "tm4",
+        "latency_change_pct": 2.693479790918629,
+        "goodput_change_pct": 0.0
+      }
+    ],
+    "median_latency_change_pct": 2.693479790918629,
+    "median_goodput_change_pct": 0.0
+  }
+}

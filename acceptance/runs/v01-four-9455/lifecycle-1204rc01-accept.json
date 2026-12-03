@@ -1,0 +1,8 @@
+{
+  "run": "lifecycle-1204rc01",
+  "action": "accept",
+  "job": "ride-v01-lifecycle-1204rc01",
+  "status": "RUNNING",
+  "log": "\u001b[36m(run pid=19340, ip=10.72.2.73)\u001b[0m LIFECYCLE_ACCEPTED ride-model-myc-ride-v01-four-d6bd2ae1d327459dad51dfa3065af0ad-6b2fe099",
+  "unix": 1796322619.707168
+}

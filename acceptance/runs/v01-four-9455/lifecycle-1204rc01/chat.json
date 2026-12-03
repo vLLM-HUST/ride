@@ -1,0 +1,133 @@
+{
+  "subcheck": "chat",
+  "observations": [
+    {
+      "url": "http://127.0.0.1:18671/ride-v01-dual/v1/models",
+      "request_id": "f678b759cb9147d68f2547b7d1a9394e",
+      "started_at": 1796322608.310883,
+      "payload": null,
+      "http_status": 200,
+      "content_type": "application/json",
+      "server_request_id": "f678b759cb9147d68f2547b7d1a9394e",
+      "body": "{\"data\":[{\"id\":\"qwen-0.5b\",\"object\":\"model\",\"owned_by\":\"organization-owner\",\"permission\":[],\"metadata\":{\"model_id\":\"qwen-0.5b\",\"input_modality\":\"text\",\"max_request_context_length\":1024}},{\"id\":\"qwen-7b\",\"object\":\"model\",\"owned_by\":\"organization-owner\",\"permission\":[],\"metadata\":{\"model_id\":\"qwen-7b\",\"input_modality\":\"text\",\"max_request_context_length\":1024}}],\"object\":\"list\"}",
+      "elapsed_s": 0.050952828489243984
+    },
+    {
+      "url": "http://127.0.0.1:18671/ride-v01-dual/v1/chat/completions",
+      "request_id": "95f28f80cac8458081be7f513025940b",
+      "started_at": 1796322608.3619013,
+      "payload": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Name one primary color in English."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 32,
+        "model": "qwen-0.5b",
+        "stream": false
+      },
+      "http_status": 200,
+      "content_type": "application/json",
+      "server_request_id": "95f28f80cac8458081be7f513025940b",
+      "body": "{\"id\":\"chatcmpl-95f28f80cac8458081be7f513025940b\",\"object\":\"chat.completion\",\"created\":1796322615,\"model\":\"qwen-0.5b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"One primary color in English is \\\"Red.\\\"\",\"refusal\":null,\"annotations\":null,\"audio\":null,\"function_call\":null,\"reasoning\":null},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.30.1rc1.dev535+gd2125ea68-b7a5b48e\",\"usage\":{\"prompt_tokens\":36,\"total_tokens\":46,\"completion_tokens\":10,\"prompt_tokens_details\":null,\"completion_tokens_details\":null},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+      "elapsed_s": 7.345964474603534
+    },
+    {
+      "url": "http://127.0.0.1:18671/ride-v01-dual/v1/chat/completions",
+      "request_id": "1643fd4d8bf8425b9a8c19ad32557cc0",
+      "started_at": 1796322615.708062,
+      "payload": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Name one primary color in English."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 32,
+        "model": "qwen-0.5b",
+        "stream": true
+      },
+      "http_status": 200,
+      "content_type": "text/event-stream",
+      "server_request_id": "1643fd4d8bf8425b9a8c19ad32557cc0",
+      "body": "data: {\"id\":\"chatcmpl-1643fd4d8bf8425b9a8c19ad32557cc0\",\"object\":\"chat.completion.chunk\",\"created\":1796322615,\"model\":\"qwen-0.5b\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"prompt_token_ids\":null,\"prompt_text\":null}\n\ndata: {\"id\":\"chatcmpl-1643fd4d8bf8425b9a8c19ad32557cc0\",\"object\":\"chat.completion.chunk\",\"created\":1796322615,\"model\":\"qwen-0.5b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"One\"},\"logprobs\":null,\"finish_reason\":null,\"token_ids\":null}]}\n\ndata: {\"id\":\"chatcmpl-1643fd4d8bf8425b9a8c19ad32557cc0\",\"object\":\"chat.completion.chunk\",\"created\":1796322615,\"model\":\"qwen-0.5b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" primary\"},\"logprobs\":null,\"finish_reason\":null,\"token_ids\":null}]}\n\ndata: {\"id\":\"chatcmpl-1643fd4d8bf8425b9a8c19ad32557cc0\",\"object\":\"chat.completion.chunk\",\"created\":1796322615,\"model\":\"qwen-0.5b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" color\"},\"logprobs\":null,\"finish_reason\":null,\"token_ids\":null}]}\n\ndata: {\"id\":\"chatcmpl-1643fd4d8bf8425b9a8c19ad32557cc0\",\"object\":\"chat.completion.chunk\",\"created\":1796322615,\"model\":\"qwen-0.5b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" in\"},\"logprobs\":null,\"finish_reason\":null,\"token_ids\":null}]}\n\ndata: {\"id\":\"chatcmpl-1643fd4d8bf8425b9a8c19ad32557cc0\",\"object\":\"chat.completion.chunk\",\"created\":1796322615,\"model\":\"qwen-0.5b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" English\"},\"logprobs\":null,\"finish_reason\":null,\"token_ids\":null}]}\n\ndata: {\"id\":\"chatcmpl-1643fd4d8bf8425b9a8c19ad32557cc0\",\"object\":\"chat.completion.chunk\",\"created\":1796322615,\"model\":\"qwen-0.5b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" is\"},\"logprobs\":null,\"finish_reason\":null,\"token_ids\":null}]}\n\ndata: {\"id\":\"chatcmpl-1643fd4d8bf8425b9a8c19ad32557cc0\",\"object\":\"chat.completion.chunk\",\"created\":1796322615,\"model\":\"qwen-0.5b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \\\"\"},\"logprobs\":null,\"finish_reason\":null,\"token_ids\":null}]}\n\ndata: {\"id\":\"chatcmpl-1643fd4d8bf8425b9a8c19ad32557cc0\",\"object\":\"chat.completion.chunk\",\"created\":1796322615,\"model\":\"qwen-0.5b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Red\"},\"logprobs\":null,\"finish_reason\":null,\"token_ids\":null}]}\n\ndata: {\"id\":\"chatcmpl-1643fd4d8bf8425b9a8c19ad32557cc0\",\"object\":\"chat.completion.chunk\",\"created\":1796322615,\"model\":\"qwen-0.5b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\".\\\"\"},\"logprobs\":null,\"finish_reason\":null,\"token_ids\":null}]}\n\ndata: {\"id\":\"chatcmpl-1643fd4d8bf8425b9a8c19ad32557cc0\",\"object\":\"chat.completion.chunk\",\"created\":1796322615,\"model\":\"qwen-0.5b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\"},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null}],\"system_fingerprint\":\"vllm-0.30.1rc1.dev535+gd2125ea68-b7a5b48e\"}\n\ndata: [DONE]\n\n",
+      "elapsed_s": 0.192780421115458
+    },
+    {
+      "url": "http://127.0.0.1:18671/ride-v01-dual/v1/chat/completions",
+      "request_id": "dcd807f9a1ad4056b4187ca052b0fa87",
+      "started_at": 1796322615.9010165,
+      "payload": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Name one primary color in English."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 32,
+        "model": "qwen-7b",
+        "stream": false
+      },
+      "http_status": 200,
+      "content_type": "application/json",
+      "server_request_id": "dcd807f9a1ad4056b4187ca052b0fa87",
+      "body": "{\"id\":\"chatcmpl-dcd807f9a1ad4056b4187ca052b0fa87\",\"object\":\"chat.completion\",\"created\":1796322616,\"model\":\"qwen-7b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"One primary color in English is \\\"red.\\\"\",\"refusal\":null,\"annotations\":null,\"audio\":null,\"function_call\":null,\"reasoning\":null},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null,\"routed_experts\":null}],\"service_tier\":null,\"system_fingerprint\":\"vllm-0.30.1rc1.dev535+gd2125ea68-a7b825c6\",\"usage\":{\"prompt_tokens\":36,\"total_tokens\":46,\"completion_tokens\":10,\"prompt_tokens_details\":null,\"completion_tokens_details\":null},\"prompt_logprobs\":null,\"prompt_token_ids\":null,\"prompt_text\":null,\"kv_transfer_params\":null,\"ec_transfer_params\":null,\"metrics\":null}",
+      "elapsed_s": 0.5154401455074549
+    },
+    {
+      "url": "http://127.0.0.1:18671/ride-v01-dual/v1/chat/completions",
+      "request_id": "5048ad46a4e74e7388513c2c288644ac",
+      "started_at": 1796322616.4165635,
+      "payload": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Name one primary color in English."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 32,
+        "model": "qwen-7b",
+        "stream": true
+      },
+      "http_status": 200,
+      "content_type": "text/event-stream",
+      "server_request_id": "5048ad46a4e74e7388513c2c288644ac",
+      "body": "data: {\"id\":\"chatcmpl-5048ad46a4e74e7388513c2c288644ac\",\"object\":\"chat.completion.chunk\",\"created\":1796322616,\"model\":\"qwen-7b\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"prompt_token_ids\":null,\"prompt_text\":null}\n\ndata: {\"id\":\"chatcmpl-5048ad46a4e74e7388513c2c288644ac\",\"object\":\"chat.completion.chunk\",\"created\":1796322616,\"model\":\"qwen-7b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"One\"},\"logprobs\":null,\"finish_reason\":null,\"token_ids\":null}]}\n\ndata: {\"id\":\"chatcmpl-5048ad46a4e74e7388513c2c288644ac\",\"object\":\"chat.completion.chunk\",\"created\":1796322616,\"model\":\"qwen-7b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" primary\"},\"logprobs\":null,\"finish_reason\":null,\"token_ids\":null}]}\n\ndata: {\"id\":\"chatcmpl-5048ad46a4e74e7388513c2c288644ac\",\"object\":\"chat.completion.chunk\",\"created\":1796322616,\"model\":\"qwen-7b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" color\"},\"logprobs\":null,\"finish_reason\":null,\"token_ids\":null}]}\n\ndata: {\"id\":\"chatcmpl-5048ad46a4e74e7388513c2c288644ac\",\"object\":\"chat.completion.chunk\",\"created\":1796322616,\"model\":\"qwen-7b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" in\"},\"logprobs\":null,\"finish_reason\":null,\"token_ids\":null}]}\n\ndata: {\"id\":\"chatcmpl-5048ad46a4e74e7388513c2c288644ac\",\"object\":\"chat.completion.chunk\",\"created\":1796322616,\"model\":\"qwen-7b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" English\"},\"logprobs\":null,\"finish_reason\":null,\"token_ids\":null}]}\n\ndata: {\"id\":\"chatcmpl-5048ad46a4e74e7388513c2c288644ac\",\"object\":\"chat.completion.chunk\",\"created\":1796322616,\"model\":\"qwen-7b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" is\"},\"logprobs\":null,\"finish_reason\":null,\"token_ids\":null}]}\n\ndata: {\"id\":\"chatcmpl-5048ad46a4e74e7388513c2c288644ac\",\"object\":\"chat.completion.chunk\",\"created\":1796322616,\"model\":\"qwen-7b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \\\"\"},\"logprobs\":null,\"finish_reason\":null,\"token_ids\":null}]}\n\ndata: {\"id\":\"chatcmpl-5048ad46a4e74e7388513c2c288644ac\",\"object\":\"chat.completion.chunk\",\"created\":1796322616,\"model\":\"qwen-7b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"red\"},\"logprobs\":null,\"finish_reason\":null,\"token_ids\":null}]}\n\ndata: {\"id\":\"chatcmpl-5048ad46a4e74e7388513c2c288644ac\",\"object\":\"chat.completion.chunk\",\"created\":1796322616,\"model\":\"qwen-7b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\".\\\"\"},\"logprobs\":null,\"finish_reason\":null,\"token_ids\":null}]}\n\ndata: {\"id\":\"chatcmpl-5048ad46a4e74e7388513c2c288644ac\",\"object\":\"chat.completion.chunk\",\"created\":1796322616,\"model\":\"qwen-7b\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\"},\"logprobs\":null,\"finish_reason\":\"stop\",\"stop_reason\":null,\"token_ids\":null}],\"system_fingerprint\":\"vllm-0.30.1rc1.dev535+gd2125ea68-a7b825c6\"}\n\ndata: [DONE]\n\n",
+      "elapsed_s": 0.3474285528063774
+    },
+    {
+      "url": "http://127.0.0.1:18671/ride-v01-dual/v1/chat/completions",
+      "request_id": "bb9736189fc24af0a981e32fd21431ae",
+      "started_at": 1796322616.764411,
+      "payload": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Name one primary color in English."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 32,
+        "model": "ride-unknown-923a6ed9c8e4472aa5301e6f4e9e18be"
+      },
+      "http_status": 404,
+      "content_type": "application/json",
+      "server_request_id": "bb9736189fc24af0a981e32fd21431ae",
+      "body": "{\"detail\":\"Got request for model \\\"ride-unknown-923a6ed9c8e4472aa5301e6f4e9e18be\\\". Could not find base model with ID \\\"ride-unknown-923a6ed9c8e4472aa5301e6f4e9e18be\\\".\"}",
+      "elapsed_s": 0.09306295216083527
+    }
+  ],
+  "status": "PASS",
+  "g1": "NOT_ASSESSED",
+  "uncovered": [
+    "engine generation identity",
+    "server-side cancellation",
+    "request-to-replica distribution",
+    "release gates G0-G5"
+  ]
+}

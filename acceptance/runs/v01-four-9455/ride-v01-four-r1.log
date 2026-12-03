@@ -1,0 +1,123 @@
+2026-12-03 17:58:05,601	INFO job_manager.py:583 -- Runtime env is setting up.
+Running entrypoint for job ride-v01-four-r1: python3 -u -c 'import zlib,base64;exec(compile(zlib.decompress(base64.b64decode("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")),"ride-v01-four-r1","exec"))'
+2026-12-03 17:58:07,295	INFO worker.py:1683 -- Using address 10.72.0.169:6379 set in the environment variable RAY_ADDRESS
+2026-12-03 17:58:07,301	INFO worker.py:1833 -- Connecting to existing Ray cluster at address: 10.72.0.169:6379...
+2026-12-03 17:58:07,325	INFO worker.py:2015 -- Connected to Ray cluster. View the dashboard at [1m[32mhttp://10.72.0.169:8265 [39m[22m
+[36m(run pid=391, ip=10.72.5.59)[0m WORKER ray-4010838d-df3c-4fca-bfac-86e1abd0c2b0-workers-worker-jl4jn 0 11
+[36m(run pid=391, ip=10.72.5.59)[0m 2026-12-03 17:58:11,741	WARNING authentication_token_setup.py:85 -- Token authentication is enabled for this Ray cluster. Set RAY_AUTH_MODE=disabled to opt out. For more information, see https://docs.ray.io/en/latest/ray-security/token-auth.html
+[36m(run pid=391, ip=10.72.5.59)[0m 2026-12-03 17:58:11,749	INFO authentication_token_setup.py:50 -- Generated new authentication token and saved to /root/.ray/auth_token
+[36m(run pid=391, ip=10.72.5.59)[0m 2026-12-03 17:58:19,469	INFO worker.py:2029 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:18675 [39m[22m
+[36m(run pid=524, ip=10.72.0.168)[0m [2026-12-03 17:58:40,088 W 640 640] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[36m(run pid=524, ip=10.72.0.168)[0m [2026-12-03 17:58:45,147 W 640 640] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect[32m [repeated 13x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(run pid=1790, ip=10.72.2.73)[0m [2026-12-03 17:58:50,346 W 1907 1907] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect[32m [repeated 16x across cluster][0m
+[36m(run pid=1790, ip=10.72.2.73)[0m [2026-12-03 17:58:55,406 W 1907 1907] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect[32m [repeated 15x across cluster][0m
+[36m(run pid=524, ip=10.72.0.168)[0m Traceback (most recent call last):
+[36m(run pid=524, ip=10.72.0.168)[0m   File "<frozen runpy>", line 198, in _run_module_as_main
+[36m(run pid=524, ip=10.72.0.168)[0m   File "<frozen runpy>", line 88, in _run_code
+[36m(run pid=524, ip=10.72.0.168)[0m   File "/tmp/ride-rc-h4e0visw/site/ray/scripts/scripts.py", line 3025, in <module>
+[36m(run pid=524, ip=10.72.0.168)[0m     main()
+[36m(run pid=524, ip=10.72.0.168)[0m   File "/tmp/ride-rc-h4e0visw/site/ray/scripts/scripts.py", line 3021, in main
+[36m(run pid=524, ip=10.72.0.168)[0m     return cli()
+[36m(run pid=524, ip=10.72.0.168)[0m            ^^^^^
+[36m(run pid=524, ip=10.72.0.168)[0m   File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1569, in __call__
+[36m(run pid=524, ip=10.72.0.168)[0m     return self.main(*args, **kwargs)
+[36m(run pid=524, ip=10.72.0.168)[0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(run pid=524, ip=10.72.0.168)[0m   File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1490, in main
+[36m(run pid=524, ip=10.72.0.168)[0m     rv = self.invoke(ctx)
+[36m(run pid=524, ip=10.72.0.168)[0m          ^^^^^^^^^^^^^^^^
+[36m(run pid=524, ip=10.72.0.168)[0m   File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1970, in invoke
+[36m(run pid=524, ip=10.72.0.168)[0m     return _process_result(sub_ctx.command.invoke(sub_ctx))
+[36m(run pid=524, ip=10.72.0.168)[0m                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(run pid=524, ip=10.72.0.168)[0m   File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1353, in invoke
+[36m(run pid=524, ip=10.72.0.168)[0m     return ctx.invoke(self.callback, **ctx.params)
+[36m(run pid=524, ip=10.72.0.168)[0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(run pid=524, ip=10.72.0.168)[0m   File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 907, in invoke
+[36m(run pid=524, ip=10.72.0.168)[0m     return callback(*args, **kwargs)
+[36m(run pid=524, ip=10.72.0.168)[0m            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(run pid=524, ip=10.72.0.168)[0m   File "/tmp/ride-rc-h4e0visw/site/ray/autoscaler/_private/cli_logger.py", line 812, in wrapper
+[36m(run pid=524, ip=10.72.0.168)[0m     return f(*args, **kwargs)
+[36m(run pid=524, ip=10.72.0.168)[0m            ^^^^^^^^^^^^^^^^^^
+[36m(run pid=524, ip=10.72.0.168)[0m   File "/tmp/ride-rc-h4e0visw/site/ray/scripts/scripts.py", line 1239, in start
+[36m(run pid=524, ip=10.72.0.168)[0m     node = ray._private.node.Node(
+[36m(run pid=524, ip=10.72.0.168)[0m            ^^^^^^^^^^^^^^^^^^^^^^^
+[36m(run pid=524, ip=10.72.0.168)[0m   File "/tmp/ride-rc-h4e0visw/site/ray/_private/node.py", line 192, in __init__
+[36m(run pid=524, ip=10.72.0.168)[0m     self._init_gcs_client()
+[36m(run pid=524, ip=10.72.0.168)[0m   File "/tmp/ride-rc-h4e0visw/site/ray/_private/node.py", line 1033, in _init_gcs_client
+[36m(run pid=524, ip=10.72.0.168)[0m 2026-12-03 17:58:40,076	INFO scripts.py:1234 -- [37mLocal node IP[39m: [1m10.72.0.168[22m
+[36m(run pid=1790, ip=10.72.2.73)[0m WORKER ray-4010838d-df3c-4fca-bfac-86e1abd0c2b0-workers-worker-x6lwd 0 11[32m [repeated 3x across cluster][0m
+[36m(run pid=524, ip=10.72.0.168)[0m     raise RuntimeError(
+[36m(run pid=524, ip=10.72.0.168)[0m RuntimeError: Failed to connect to GCS. Last connection error: Traceback (most recent call last):
+[36m(run pid=524, ip=10.72.0.168)[0m   File "/tmp/ride-rc-h4e0visw/site/ray/_private/node.py", line 996, in _init_gcs_client
+[36m(run pid=524, ip=10.72.0.168)[0m     client = GcsClient(
+[36m(run pid=524, ip=10.72.0.168)[0m              ^^^^^^^^^^
+[36m(run pid=524, ip=10.72.0.168)[0m   File "python/ray/_raylet.pyx", line 3198, in ray._raylet.GcsClient.__cinit__
+[36m(run pid=524, ip=10.72.0.168)[0m   File "python/ray/includes/gcs_client.pxi", line 78, in ray._raylet.InnerGcsClient.standalone
+[36m(run pid=524, ip=10.72.0.168)[0m   File "python/ray/includes/common.pxi", line 146, in ray._raylet.check_status_timeout_as_rpc_error
+[36m(run pid=524, ip=10.72.0.168)[0m   File "python/ray/includes/common.pxi", line 119, in ray._raylet.check_status
+[36m(run pid=524, ip=10.72.0.168)[0m ray.exceptions.AuthenticationError: RPC error: InvalidAuthToken: Authentication token is missing or incorrect. Note: RAY_AUTH_MODE is currently 'disabled' (not 'token'). Ensure that the token for the cluster is available in a local file (e.g., ~/.ray/auth_token or via RAY_AUTH_TOKEN_PATH) or as the `RAY_AUTH_TOKEN` environment variable. To generate a token for local development, use `ray get-auth-token --generate` For remote clusters, ensure that the token is propagated to all nodes of the cluster when token authentication is enabled. For more information, see: https://docs.ray.io/en/latest/ray-security/token-auth.html
+[36m(run pid=524, ip=10.72.0.168)[0m 
+[36m(run pid=1790, ip=10.72.2.73)[0m 
+[36m(run pid=689, ip=10.72.1.90)[0m [2026-12-03 17:59:00,082 W 806 806] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect[32m [repeated 13x across cluster][0m
+[36m(run pid=1790, ip=10.72.2.73)[0m   File "<string>", line 22, in <module>
+[36m(run pid=1790, ip=10.72.2.73)[0m RuntimeError: worker exited 1
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "ride-v01-four-r1", line 46, in <module>
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/auto_init_hook.py", line 22, in auto_init_wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/client_mode_hook.py", line 110, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/worker.py", line 2968, in get
+    values, debugger_breakpoint = worker.get_objects(
+                                  ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/worker.py", line 1050, in get_objects
+    raise value.as_instanceof_cause()
+ray.exceptions.RayTaskError(CalledProcessError): [36mray::run()[39m (pid=1790, ip=10.72.2.73)
+  File "ride-v01-four-r1", line 34, in run
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-u', '-c', '"""Run inside the isolated Ray 2.60 interpreter on each reserved worker."""\nimport json, os, signal, subprocess, sys, time\nfrom pathlib import Path\nimport ray\nfrom ray import serve\nroot=Path("/data/shared_upload/myc-ride-v01-4010838d")\nrun=root/os.environ["RIDE_RUN"]\nrun.mkdir(exist_ok=True)\nassert ray.__version__=="2.60.0"\ndef wait(predicate,seconds):\n    end=time.monotonic()+seconds\n    while not predicate():\n        if time.monotonic()>end: raise TimeoutError("Cluster operation timed out")\n        time.sleep(1)\nif os.environ["RIDE_ROLE"]=="worker":\n    wait(lambda:(run/"head").exists() or (run/"finished").exists(),240)\n    if (run/"finished").exists(): sys.exit()\n    cmd=[sys.executable,"-m","ray.scripts.scripts","start","--block","--address="+(run/"head").read_text(),"--num-cpus=4","--num-gpus=1","--object-store-memory=134217728","--dashboard-agent-grpc-port=18534","--dashboard-agent-listen-port=18535","--metrics-export-port=18536"]\n    process=subprocess.Popen(cmd,start_new_session=True)\n    try:\n        wait(lambda:(run/"finished").exists() or process.poll() is not None,5400)\n        if process.poll() is not None: raise RuntimeError(f"worker exited {process.returncode}")\n    finally:\n        if process.poll() is None:\n            os.killpg(process.pid,signal.SIGTERM)\n            process.wait(timeout=45)\nelse:\n    try:\n        info=ray.init(address="local",num_cpus=4,num_gpus=1,include_dashboard=True,dashboard_host="127.0.0.1",dashboard_port=18675,object_store_memory=134217728,_temp_dir=os.environ["TMPDIR"]+"/r")\n        (run/"head.tmp").write_text(info.address_info["gcs_address"])\n        (run/"head.tmp").replace(run/"head")\n        wait(lambda:ray.cluster_resources().get("GPU")==4,180)\n        print("INNER_FOUR",json.dumps(ray.cluster_resources()),flush=True)\n        serve.start(http_options={"host":"127.0.0.1","port":18671,"request_timeout_s":None})\n        import urllib.request,hashlib\n        from ray.job_submission import JobSubmissionClient\n        api=JobSubmissionClient("http://127.0.0.1:18675")\n        def cfg(model,path,count):\n            return {"model_loading_config":{"model_id":model,"model_source":path},"deployment_config":{"num_replicas":count},"engine_kwargs":{"distributed_executor_backend":"ray","enforce_eager":True,"max_model_len":1024,"num_gpu_blocks_override":96}}\n        a="/models/Qwen2.5-0.5B-Instruct"\n        b="/data/shared_upload/myc-instance-9455-1119-r1-model"\n        for name,configs in [("dual",[cfg("qwen-0.5b",a,1),cfg("qwen-7b",b,1)]),("four",[cfg("qwen-0.5b",a,4)])]:\n            app="ride-v01-"+name\n            url="http://127.0.0.1:18671/"+app\n            path=run/(name+".json")\n            path.write_text(json.dumps({"id":app,"endpoint":url,"args":{"llm_configs":configs}}))\n            import shlex\n            cmd=shlex.join([sys.executable,"-u","-m","ride.serve_model",str(path),hashlib.sha256(path.read_bytes()).hexdigest()])\n            job=api.submit_job(entrypoint=cmd,submission_id=app,entrypoint_num_cpus=0)\n            def live():\n                if api.get_job_status(job).is_terminal():\n                    raise RuntimeError(api.get_job_logs(job)[-1800:])\n                try:\n                    with urllib.request.urlopen(url+"/v1/models",timeout=2) as r: return r.status==200\n                except OSError:return False\n            try:\n                wait(live,900)\n                detail=json.load(urllib.request.urlopen("http://127.0.0.1:18675/api/serve/applications/"))\n                # Omit runtime environments from published receipts.\n                apps=detail["applications"]\n                actual=next(k for k,v in apps.items() if v["route_prefix"]=="/"+app)\n                dep=next(k for k in apps[actual]["deployments"] if k.startswith("LLMServer"))\n                checks=[["chat","--base-url",url,"--model","qwen-0.5b","--model","qwen-7b"]] if name=="dual" else [["replicas","--dashboard","http://127.0.0.1:18675","--application",actual,"--deployment",dep],["sample","--base-url",url,"--model","qwen-0.5b"]]\n                for check in checks:\n                    subprocess.run([sys.executable,str(root/"verify_v01.py"),*check,"--output",str(run/(check[0]+".json"))],check=True)\n            except Exception as e:\n                print("CHECK_ERROR",name,str(e),flush=True)\n            finally:\n                api.stop_job(job)\n                wait(lambda:api.get_job_status(job).is_terminal(),120)\n                remaining=serve.status().applications\n                for own in list(remaining):\n                    if own.startswith(app+"-"):serve.delete(own)\n                print("REMOVAL",name,api.get_job_status(job),list(serve.status().applications),flush=True)\n    finally:\n        (run/"finished").write_text("1")\n        ray.shutdown()\n']' returned non-zero exit status 1.
+[36m(run pid=1790, ip=10.72.2.73)[0m 2026-12-03 17:58:40,234	INFO scripts.py:1234 -- [37mLocal node IP[39m: [1m10.72.2.73[22m
+[36m(run pid=524, ip=10.72.0.168)[0m Traceback (most recent call last):[32m [repeated 3x across cluster][0m
+[36m(run pid=1790, ip=10.72.2.73)[0m   File "<frozen runpy>", line 198, in _run_module_as_main
+[36m(run pid=1790, ip=10.72.2.73)[0m   File "<frozen runpy>", line 88, in _run_code
+[36m(run pid=1790, ip=10.72.2.73)[0m   File "/tmp/ride-rc-fssg3qdq/site/ray/scripts/scripts.py", line 3025, in <module>
+[36m(run pid=1790, ip=10.72.2.73)[0m     main()
+[36m(run pid=1790, ip=10.72.2.73)[0m   File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1490, in main[32m [repeated 2x across cluster][0m
+[36m(run pid=1790, ip=10.72.2.73)[0m     return cli()
+[36m(run pid=1790, ip=10.72.2.73)[0m            ^^^^^
+[36m(run pid=1790, ip=10.72.2.73)[0m   File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 1569, in __call__
+[36m(run pid=1790, ip=10.72.2.73)[0m     return self.main(*args, **kwargs)
+[36m(run pid=1790, ip=10.72.2.73)[0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(run pid=1790, ip=10.72.2.73)[0m     rv = self.invoke(ctx)
+[36m(run pid=1790, ip=10.72.2.73)[0m          ^^^^^^^^^^^^^^^^
+[36m(run pid=1790, ip=10.72.2.73)[0m   File "/usr/local/lib/python3.12/dist-packages/click/core.py", line 907, in invoke[32m [repeated 3x across cluster][0m
+[36m(run pid=1790, ip=10.72.2.73)[0m     return _process_result(sub_ctx.command.invoke(sub_ctx))
+[36m(run pid=1790, ip=10.72.2.73)[0m                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(run pid=1790, ip=10.72.2.73)[0m     return ctx.invoke(self.callback, **ctx.params)
+[36m(run pid=1790, ip=10.72.2.73)[0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(run pid=1790, ip=10.72.2.73)[0m     return callback(*args, **kwargs)
+[36m(run pid=1790, ip=10.72.2.73)[0m            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(run pid=1790, ip=10.72.2.73)[0m   File "/tmp/ride-rc-fssg3qdq/site/ray/autoscaler/_private/cli_logger.py", line 812, in wrapper
+[36m(run pid=1790, ip=10.72.2.73)[0m     return f(*args, **kwargs)
+[36m(run pid=1790, ip=10.72.2.73)[0m            ^^^^^^^^^^^^^^^^^^
+[36m(run pid=1790, ip=10.72.2.73)[0m   File "/tmp/ride-rc-fssg3qdq/site/ray/scripts/scripts.py", line 1239, in start
+[36m(run pid=1790, ip=10.72.2.73)[0m     node = ray._private.node.Node(
+[36m(run pid=1790, ip=10.72.2.73)[0m            ^^^^^^^^^^^^^^^^^^^^^^^
+[36m(run pid=1790, ip=10.72.2.73)[0m   File "/tmp/ride-rc-fssg3qdq/site/ray/_private/node.py", line 192, in __init__
+[36m(run pid=1790, ip=10.72.2.73)[0m     self._init_gcs_client()
+[36m(run pid=1790, ip=10.72.2.73)[0m   File "/tmp/ride-rc-fssg3qdq/site/ray/_private/node.py", line 996, in _init_gcs_client[32m [repeated 2x across cluster][0m
+[36m(run pid=1790, ip=10.72.2.73)[0m     raise RuntimeError(
+[36m(run pid=1790, ip=10.72.2.73)[0m RuntimeError: Failed to connect to GCS. Last connection error: Traceback (most recent call last):
+[36m(run pid=1790, ip=10.72.2.73)[0m     client = GcsClient(
+[36m(run pid=1790, ip=10.72.2.73)[0m              ^^^^^^^^^^
+[36m(run pid=1790, ip=10.72.2.73)[0m   File "python/ray/_raylet.pyx", line 3198, in ray._raylet.GcsClient.__cinit__
+[36m(run pid=1790, ip=10.72.2.73)[0m   File "python/ray/includes/gcs_client.pxi", line 78, in ray._raylet.InnerGcsClient.standalone
+[36m(run pid=1790, ip=10.72.2.73)[0m   File "python/ray/includes/common.pxi", line 146, in ray._raylet.check_status_timeout_as_rpc_error
+[36m(run pid=1790, ip=10.72.2.73)[0m   File "python/ray/includes/common.pxi", line 119, in ray._raylet.check_status
+[36m(run pid=1790, ip=10.72.2.73)[0m ray.exceptions.AuthenticationError: RPC error: InvalidAuthToken: Authentication token is missing or incorrect. Note: RAY_AUTH_MODE is currently 'disabled' (not 'token'). Ensure that the token for the cluster is available in a local file (e.g., ~/.ray/auth_token or via RAY_AUTH_TOKEN_PATH) or as the `RAY_AUTH_TOKEN` environment variable. To generate a token for local development, use `ray get-auth-token --generate` For remote clusters, ensure that the token is propagated to all nodes of the cluster when token authentication is enabled. For more information, see: https://docs.ray.io/en/latest/ray-security/token-auth.html
+[36m(run pid=689, ip=10.72.1.90)[0m [2026-12-03 17:59:01,094 W 806 806] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[36m(run pid=524, ip=10.72.0.168)[0m   File "<string>", line 22, in <module>
+[36m(run pid=524, ip=10.72.0.168)[0m RuntimeError: worker exited 1

@@ -1,42 +1,59 @@
-# RIDE v0.1 工程预览 · 2026-12-04
+# RIDE v0.1 工作区工程预览
 
-本次交付锁定 [验收契约](../../acceptance/contract.yaml) 与[原始规格](../../acceptance/RIDE_v0.1_spec.html)。当前运行结果见[报告](../../acceptance/report.html)；G0 尚未通过。本版本尚无经真实模型验收的 v0.1 部署地址。
+2026-12-04 在 9455 完成真实模型部署、第三方 Mod 状态变更和限流层三组交错实验。门槛、功能、失败记录、逐批耗时和原始请求见[实机验收报告](../../acceptance/report.html)与[机器可读结果](../../acceptance/summary.json)。当前版本可用于复核单工作区控制路径。
 
-## 复用、架构与缺口
+## 工作区、资源与兼容性
 
-| 组件 | 实际入口及职责 | 尚待验收 |
-|---|---|---|
-| RIDE | ride.runtime 接受条件 start/stop，提交 Ray Job。新模型适配器 ride.serve_model 读取固定哈希的配置，经 build_openai_app 绑定模型；服务就绪探测核对完整模型目录。 | 目标集群启动、取消、异常退出后孤儿应用对账、重部署。 |
-| Ray Serve LLM | 应用拥有独立路由；Serve 数据面承载流式 token。双模型与四副本分两个 profile 执行。限流旧 HTTP 网关仍转发 token；该路径不能证明原生 ingress 执行 Admission。 | 原生 Program hook、分配日志和 GPU 镜像相容性。 |
-| RIDE SDK | ride.controllers 注册独立进程，ride.model_services 注册模型服务，ride.serve_applications.v1 注册 Serve 应用。三种入口的入参分别是服务配置、模型配置、应用 options。 | 调度器加载与策略真正改变行为要分别验证。 |
-| 动作执行 | ride.scoped_actions 从操作方固定的 Mod endpoint 拉取 intent；检查写者、目标、参数、超期、对象版本。权威状态端提供原子幂等回执，执行器再独立读回。缺失证据返回 UNKNOWN。 | 全局单写、凭据隔离及 Mod crash 降级需部署验证。目前约束范围是单个受信执行器配置，不覆盖绕过执行器的旧管理入口。 |
-| 第四个 Mod | examples/queue-budget-mod 是独立 wheel，只导入公开 SDK。观察队列并提议启用一台已 Ready 的备用实例；没有写 token。 | 真机状态变化、排队和恢复。 |
-| KV | 现有 kv-controller 包含 native_backend、lmcache 和 tokencake 适配；目标镜像没有本轮可证明的 KV 操作接口，当前配置按 UNSUPPORTED 处理。 | 目标副本上真实预热完成及复用/重算读回；没有执行迁移。 |
-| Elasticity | 复用 instance-controller 和 RIDE 实例状态/生命周期。 | Ray 单写所有权、Ready 变化、停止路由、排空和恢复。未启动任何 autoscaler。 |
+| 项目 | 实际执行环境 |
+|---|---|
+| 平台 | admin/myc-ride-v01-four，模板 nvidia-raycluster，Kubernetes namespace 为 coder。外层 Ray 2.56.1 仅提供作业和资源分配。 |
+| 推理运行时 | 隔离 Ray 2.60.0、vLLM 0.30.1rc1.dev535+gd2125ea68、torch 2.13.0+cu130，Python 3.12。Ray ingress 超时补丁按文件哈希验证。vLLM 0.23.0 未验收。 |
+| 双模型 | Qwen2.5-0.5B-Instruct 和已登记的 7B 模型，每模型一张 A6000。作业内地址为 http://127.0.0.1:18671/ride-v01-dual，RIDE 在本地 18676 端口。 |
+| 限流实验 | tm1、tm2、tm4 各自运行单副本四组对照。授权目标 tm3 未分到该工作区。 |
+| 工件 | [包摘要](../../acceptance/runs/v01-four-9455/wheel-lock.json)、[回读镜像](../../acceptance/runs/v01-four-9455/ride-v01-images-live.log)、[模型文件](../../acceptance/runs/v01-four-9455/ride-v01-models.log)、[冻结契约](../../acceptance/contract.yaml) |
 
-## 部署、验收与卸载
+## 部署、验收、卸载
 
-在已有、归属确认、隔离的标准 RayCluster 内执行。先安装本次三个 wheel；它们与已发布 0.3.4/0.1.5 名称相同，按 [SHA256](../../acceptance/runs/v01-preflight/wheels.sha256) 校验，仅安装在本次隔离环境。管理进程、Ray Job driver 与对应副本均需安装匹配依赖。原生参考栈需 Ray 2.60.0、目标 vLLM、实际模型只读目录及已验证的无限等待语义。官方 Ray 2.60.0 只在本轮通过构造检查；随附最小超时补丁及其回归测试，须在独立镜像验证。旧镜像 digest、模型和 fork 身份见 [BOM](../../DEPLOYMENT_BOM.yaml)。
-
-从 acceptance/v01-target.json 复制本次 plan。填入经平台核实的 workspace、owner、cluster、namespace、template、Ray Jobs URL、RIDE 地址及 management_run_id。现有 RIDE 管理进程需通过带本次模型插件的安装启动；现有 Serve proxy 需由该工作区专用，且已配置并验证无限业务 timeout。为本次运行分配独立名称、路由和端口。examples/serve-dual.json 或 serve-four.json 中替换 HEAD_ADDRESS、模型目录与应用 id；使用各进程均可读取的绝对路径，重新计算配置 SHA256。最终绑定设备和镜像后才将现场 plan 设为 FROZEN。CLI 中管理 URL 必须与经核实的工作区一致。先读回计划、哈希与运行环境。仓库自带的 BLOCKED plan 不能执行线上变更。
-
-从仓库根目录运行，PLAN 指向现场固定的计划，EVIDENCE 指向新的本轮目录。清理复用部署时的目录和同一计划。SDK 写凭据只给可信执行器。
+在仓库根目录执行。需要现有 campus-50032 严格 SSH 配置、同一个 9455 工作区会话、已暂存的锁定工件和两张已授权的可用卡。每次选用唯一的 RUN 并在三个命令中复用。同名已结束的 Ray Job 不可重新提交。服务进程以精确的模型 Job ID 管理独立 Serve 应用。命令会等待并输出对应回执。
 
 ```bash
-PYTHONPATH=src bash scripts/one-click.sh v01-deploy "$PLAN" "$EVIDENCE"
-PYTHONPATH=src bash scripts/one-click.sh v01-accept "$PLAN" "$EVIDENCE"
-PYTHONPATH=src bash scripts/one-click.sh v01-cleanup "$PLAN" "$EVIDENCE"
+R=acceptance/runs/v01-four-9455
+RUN=lifecycle-$(date +%s)
+python3 "$R/workspace_lifecycle.py" deploy "$RUN"
+python3 "$R/workspace_lifecycle.py" accept "$RUN"
+python3 "$R/workspace_lifecycle.py" remove "$RUN"
 ```
 
-部署核对 workspace 并经 RIDE 条件启动模型 Job，检查模型目录。验收向实际 OpenAI API 发请求，保留响应和流结束；本入口覆盖双模型子门槛。对四副本另执行 acceptance/verify_v01.py 的 replicas、sample、distribution，按客户端 ID 连接服务端日志。取消传播还需新增实机断言。清理只停止捕获的精确 Job，确认该 Job 终止、对应应用和路由消失；若 Job 被强杀且遗留应用则清理失败，须人工核对对象身份，无全局 shutdown。dry-run 参数仅用于本地命令/哈希校验。
+当前已经卸载。分别见[部署回执](../../acceptance/runs/v01-four-9455/lifecycle-1204rc01-deploy.json)、[验收回执](../../acceptance/runs/v01-four-9455/lifecycle-1204rc01-accept.json)、[双模型 HTTP/SSE 响应](../../acceptance/runs/v01-four-9455/lifecycle-1204rc01/chat.json)和[卸载回执](../../acceptance/runs/v01-four-9455/lifecycle-1204rc01-remove.json)。旧的通用 v01-target.json 模板仍需独立填充和工作区身份验收。本轮回执来自上述固定工作区入口。
 
-## Microbench 与证据
+## 组件与接口
 
-benchmarks/v01/programs.py trace 生成固定 seed 的开放到达序列；calibrate 读取本地固定 tokenizer、按单调时钟提交真实流式请求、携带真实助手输出和新观察，结束生成后再开始异步 Act。可指定块长度、轮数、到达率、Act、Chat 比例与重写续轮前缀。请求 CSV/日志中的模型、引擎和底层状态应与日志交叉核对；客户端缺少的字段保留 null。正式实验当前关闭：未校准 B、T、SLO、arrival/drain、静态 cap、Ray 调优参数。现有驱动用于流式校准，非流式功能验收在独立探针；正式 MB0 双模式、MB2/3 动作关联、资源占用采样及 MB4 全故障矩阵仍需集成。未运行的性能指标无图、无中位数。
+| 入口 | 实际职责和验证范围 |
+|---|---|
+| ride.runtime.Runtime、ride.serve_model.Adapter | HTTP 管理请求提交条件启停的 Ray Job。模型配置哈希绑定服务 ID 和路由；标准 builder 启动原生双模型，也可指定已安装的 Serve application provider。 |
+| ride.sdk.serve.build_application | 按 ride.serve_applications.v1 的包入口查找 builder。模型 provider 绑定固定单副本 Ray LLMServer。限流 provider 绑定 ThunderAgent Serve 应用并转发给模型。 |
+| ride.scoped_actions、ride.sdk.objects | 绑定 actor、owner UID、目标、操作和版本。被授权执行端执行变更并独立读回。 |
+| examples/queue-budget-mod | 独立 Python wheel。以只读身份观察真实队列、提出 activate，只在权威状态端写入成功后产生动作回执。运行中装载、排队放行、重复动作、单写者配置冲突、Mod 崩溃后仍能生成均有证据。 |
+| 官方 KV 和弹性 Mod | 现有 KV native adapter 缺少 active copy。实例控制器拒绝带路径的模型地址。当前组合缺少 KV 真动作和由单一容量写者执行的扩缩回执。 |
+
+SDK 注册方法见[扩展开发文档](RAY_SERVE_PLUGINS.md)，运行顺序和 Mod 状态读回见[事件原文](../../acceptance/runs/v01-four-9455/g2-r1/effects.jsonl)。
+
+## 复算实机性能
 
 ```bash
-python3 benchmarks/v01/programs.py trace --trace /tmp/ride-v01-calibration.jsonl --seed 42 --count 8 --rate 1 --act 2
-python3 benchmarks/v01/programs.py calibrate --trace /tmp/ride-v01-calibration.jsonl --out "$NEW_RUN" --base-url "$MODEL_APP" --model "$MODEL" --tokenizer "$MODEL_PATH" --arrival "$ARRIVAL_SECONDS" --drain "$DRAIN_SECONDS" --deadline "$PROGRAM_DEADLINE"
+shasum -a 256 -c acceptance/frozen.sha256
+shasum -a 256 -c acceptance/runs/v01-four-9455/study-frozen.sha256
+python3 acceptance/audit_9455.py
+python3 acceptance/report_9455.py
 ```
 
-原始契约的 MB0–MB4 为最终门槛。校准与正式各自保留独立输入和哈希。formal_seeds 使用 120401、120402、120403，配对顺序已写入 workload.json。没有已验证的数据不得换场景作结论。
+报告生成依赖 matplotlib。独立复核只需 Python 标准库。benchmarks/v01/programs.py 生成开放到达 trace，累计真实多轮历史并发起流式请求，Act 等待在模型生成后发生。单请求超时为无限，整体观察窗为 5+180 秒。限流组在 program 终态通过 release API 取回确认。各批次的程序、请求、失败、采样指标、原始分母和 trace 哈希均保留。当前数据覆盖固定 4 / 12 个 program 突发；MB0 至 MB4 的完整发布判据见冻结契约。
+
+### MB0 普通聊天
+
+容量校准在 Ray 默认入口同时提交 24 个 512/128-token 请求，25.712 秒全部完成，估计容量为 0.9334 请求/秒。正式低、高到达率分别为 0.2800 和 0.7467 请求/秒。三组独立交错重复覆盖 native vLLM、Ray 默认和 RIDE 无 Mod；RIDE 通过管理 API / Ray Jobs 部署与 Ray 默认相同的 OpenAI ingress。36 批共 432/432 个请求按时完成。低负载流式与非流式的端到端 P95 配对变化中位数分别为 −7.65% 与 −2.47%，高负载两种模式 goodput 持平。此处仅判定已测性能开销阈值。[逐次原始数据和分位数](../../acceptance/runs/v01-four-9455/mb0-audit.json)
+
+```bash
+shasum -a 256 -c acceptance/runs/v01-four-9455/mb0-frozen.sha256
+python3 acceptance/audit_mb0.py
+```

@@ -1,0 +1,285 @@
+Building wheel...
+running egg_info
+creating src/vllm_hust_thunderagent_controller.egg-info
+writing src/vllm_hust_thunderagent_controller.egg-info/PKG-INFO
+writing dependency_links to src/vllm_hust_thunderagent_controller.egg-info/dependency_links.txt
+writing entry points to src/vllm_hust_thunderagent_controller.egg-info/entry_points.txt
+writing requirements to src/vllm_hust_thunderagent_controller.egg-info/requires.txt
+writing top-level names to src/vllm_hust_thunderagent_controller.egg-info/top_level.txt
+writing manifest file 'src/vllm_hust_thunderagent_controller.egg-info/SOURCES.txt'
+reading manifest file 'src/vllm_hust_thunderagent_controller.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+adding license file 'NOTICE'
+writing manifest file 'src/vllm_hust_thunderagent_controller.egg-info/SOURCES.txt'
+running bdist_wheel
+running build
+running build_py
+creating build/lib/thunderagent_controller_mod
+copying src/thunderagent_controller_mod/controller.py -> build/lib/thunderagent_controller_mod
+copying src/thunderagent_controller_mod/upstream_resume_timeout.py -> build/lib/thunderagent_controller_mod
+copying src/thunderagent_controller_mod/stateless_routing.py -> build/lib/thunderagent_controller_mod
+copying src/thunderagent_controller_mod/workload_api.py -> build/lib/thunderagent_controller_mod
+copying src/thunderagent_controller_mod/ray_serve.py -> build/lib/thunderagent_controller_mod
+copying src/thunderagent_controller_mod/upstream_adapter.py -> build/lib/thunderagent_controller_mod
+copying src/thunderagent_controller_mod/__init__.py -> build/lib/thunderagent_controller_mod
+copying src/thunderagent_controller_mod/legacy_cli.py -> build/lib/thunderagent_controller_mod
+copying src/thunderagent_controller_mod/ride_membership.py -> build/lib/thunderagent_controller_mod
+copying src/thunderagent_controller_mod/ride_managed_original.py -> build/lib/thunderagent_controller_mod
+copying src/thunderagent_controller_mod/ecpa_provider.py -> build/lib/thunderagent_controller_mod
+copying src/thunderagent_controller_mod/upstream_diagnostics.py -> build/lib/thunderagent_controller_mod
+copying src/thunderagent_controller_mod/workload_observer.py -> build/lib/thunderagent_controller_mod
+copying src/thunderagent_controller_mod/router.py -> build/lib/thunderagent_controller_mod
+copying src/thunderagent_controller_mod/upstream_transport.py -> build/lib/thunderagent_controller_mod
+copying src/thunderagent_controller_mod/__main__.py -> build/lib/thunderagent_controller_mod
+creating build/lib/thunderagent_controller_mod/serving
+copying src/thunderagent_controller_mod/serving/token_protocol.py -> build/lib/thunderagent_controller_mod/serving
+copying src/thunderagent_controller_mod/serving/stateless_routing.py -> build/lib/thunderagent_controller_mod/serving
+copying src/thunderagent_controller_mod/serving/__init__.py -> build/lib/thunderagent_controller_mod/serving
+copying src/thunderagent_controller_mod/serving/requests.py -> build/lib/thunderagent_controller_mod/serving
+creating build/lib/thunderagent_controller_mod/legacy
+copying src/thunderagent_controller_mod/legacy/controller.py -> build/lib/thunderagent_controller_mod/legacy
+copying src/thunderagent_controller_mod/legacy/__init__.py -> build/lib/thunderagent_controller_mod/legacy
+copying src/thunderagent_controller_mod/legacy/cli.py -> build/lib/thunderagent_controller_mod/legacy
+copying src/thunderagent_controller_mod/legacy/router.py -> build/lib/thunderagent_controller_mod/legacy
+creating build/lib/thunderagent_controller_mod/observability
+copying src/thunderagent_controller_mod/observability/workload_api.py -> build/lib/thunderagent_controller_mod/observability
+copying src/thunderagent_controller_mod/observability/__init__.py -> build/lib/thunderagent_controller_mod/observability
+copying src/thunderagent_controller_mod/observability/workload_observer.py -> build/lib/thunderagent_controller_mod/observability
+copying src/thunderagent_controller_mod/observability/identity.py -> build/lib/thunderagent_controller_mod/observability
+copying src/thunderagent_controller_mod/observability/delivery_trace.py -> build/lib/thunderagent_controller_mod/observability
+creating build/lib/thunderagent_controller_mod/_runtime
+copying src/thunderagent_controller_mod/_runtime/__init__.py -> build/lib/thunderagent_controller_mod/_runtime
+copying src/thunderagent_controller_mod/_runtime/__main__.py -> build/lib/thunderagent_controller_mod/_runtime
+creating build/lib/thunderagent_controller_mod/manifests
+copying src/thunderagent_controller_mod/manifests/__init__.py -> build/lib/thunderagent_controller_mod/manifests
+creating build/lib/thunderagent_controller_mod/ride_managed
+copying src/thunderagent_controller_mod/ride_managed/__init__.py -> build/lib/thunderagent_controller_mod/ride_managed
+copying src/thunderagent_controller_mod/ride_managed/application.py -> build/lib/thunderagent_controller_mod/ride_managed
+copying src/thunderagent_controller_mod/ride_managed/endpoint.py -> build/lib/thunderagent_controller_mod/ride_managed
+copying src/thunderagent_controller_mod/ride_managed/upstream.py -> build/lib/thunderagent_controller_mod/ride_managed
+copying src/thunderagent_controller_mod/ride_managed/control_api.py -> build/lib/thunderagent_controller_mod/ride_managed
+copying src/thunderagent_controller_mod/ride_managed/membership.py -> build/lib/thunderagent_controller_mod/ride_managed
+copying src/thunderagent_controller_mod/ride_managed/__main__.py -> build/lib/thunderagent_controller_mod/ride_managed
+creating build/lib/thunderagent_controller_mod/upstream
+copying src/thunderagent_controller_mod/upstream/transport.py -> build/lib/thunderagent_controller_mod/upstream
+copying src/thunderagent_controller_mod/upstream/diagnostics.py -> build/lib/thunderagent_controller_mod/upstream
+copying src/thunderagent_controller_mod/upstream/__init__.py -> build/lib/thunderagent_controller_mod/upstream
+copying src/thunderagent_controller_mod/upstream/resume_timeout.py -> build/lib/thunderagent_controller_mod/upstream
+copying src/thunderagent_controller_mod/upstream/application.py -> build/lib/thunderagent_controller_mod/upstream
+creating build/lib/thunderagent_controller_mod/_runtime/metrics
+copying src/thunderagent_controller_mod/_runtime/metrics/prometheus_text_format.py -> build/lib/thunderagent_controller_mod/_runtime/metrics
+copying src/thunderagent_controller_mod/_runtime/metrics/__init__.py -> build/lib/thunderagent_controller_mod/_runtime/metrics
+copying src/thunderagent_controller_mod/_runtime/metrics/metrics_collector.py -> build/lib/thunderagent_controller_mod/_runtime/metrics
+creating build/lib/thunderagent_controller_mod/_runtime/runtime
+copying src/thunderagent_controller_mod/_runtime/runtime/observe_command.py -> build/lib/thunderagent_controller_mod/_runtime/runtime
+copying src/thunderagent_controller_mod/_runtime/runtime/__init__.py -> build/lib/thunderagent_controller_mod/_runtime/runtime
+copying src/thunderagent_controller_mod/_runtime/runtime/router_client.py -> build/lib/thunderagent_controller_mod/_runtime/runtime
+copying src/thunderagent_controller_mod/_runtime/runtime/router_service.py -> build/lib/thunderagent_controller_mod/_runtime/runtime
+copying src/thunderagent_controller_mod/_runtime/runtime/router.py -> build/lib/thunderagent_controller_mod/_runtime/runtime
+creating build/lib/thunderagent_controller_mod/_runtime/state
+copying src/thunderagent_controller_mod/_runtime/state/instance_state.py -> build/lib/thunderagent_controller_mod/_runtime/state
+copying src/thunderagent_controller_mod/_runtime/state/request_state.py -> build/lib/thunderagent_controller_mod/_runtime/state
+copying src/thunderagent_controller_mod/_runtime/state/__init__.py -> build/lib/thunderagent_controller_mod/_runtime/state
+copying src/thunderagent_controller_mod/_runtime/state/decision.py -> build/lib/thunderagent_controller_mod/_runtime/state
+copying src/thunderagent_controller_mod/_runtime/state/program_state.py -> build/lib/thunderagent_controller_mod/_runtime/state
+creating build/lib/thunderagent_controller_mod/_runtime/controller
+copying src/thunderagent_controller_mod/_runtime/controller/routing_policies.py -> build/lib/thunderagent_controller_mod/_runtime/controller
+copying src/thunderagent_controller_mod/_runtime/controller/__init__.py -> build/lib/thunderagent_controller_mod/_runtime/controller
+copying src/thunderagent_controller_mod/_runtime/controller/program_throttling.py -> build/lib/thunderagent_controller_mod/_runtime/controller
+copying src/thunderagent_controller_mod/_runtime/controller/controller_loop.py -> build/lib/thunderagent_controller_mod/_runtime/controller
+copying src/thunderagent_controller_mod/_runtime/controller/program_controller.py -> build/lib/thunderagent_controller_mod/_runtime/controller
+copying src/thunderagent_controller_mod/_runtime/controller/request_controller.py -> build/lib/thunderagent_controller_mod/_runtime/controller
+creating build/lib/thunderagent_controller_mod/_runtime/testing
+copying src/thunderagent_controller_mod/_runtime/testing/__init__.py -> build/lib/thunderagent_controller_mod/_runtime/testing
+copying src/thunderagent_controller_mod/_runtime/testing/mock_vllm_server.py -> build/lib/thunderagent_controller_mod/_runtime/testing
+creating build/lib/thunderagent_controller_mod/_runtime/actuator
+copying src/thunderagent_controller_mod/_runtime/actuator/__init__.py -> build/lib/thunderagent_controller_mod/_runtime/actuator
+copying src/thunderagent_controller_mod/_runtime/actuator/http_transport.py -> build/lib/thunderagent_controller_mod/_runtime/actuator
+copying src/thunderagent_controller_mod/_runtime/actuator/actuator_interface.py -> build/lib/thunderagent_controller_mod/_runtime/actuator
+copying src/thunderagent_controller_mod/_runtime/actuator/vllm_actuator.py -> build/lib/thunderagent_controller_mod/_runtime/actuator
+running egg_info
+writing src/vllm_hust_thunderagent_controller.egg-info/PKG-INFO
+writing dependency_links to src/vllm_hust_thunderagent_controller.egg-info/dependency_links.txt
+writing entry points to src/vllm_hust_thunderagent_controller.egg-info/entry_points.txt
+writing requirements to src/vllm_hust_thunderagent_controller.egg-info/requires.txt
+writing top-level names to src/vllm_hust_thunderagent_controller.egg-info/top_level.txt
+reading manifest file 'src/vllm_hust_thunderagent_controller.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+adding license file 'NOTICE'
+writing manifest file 'src/vllm_hust_thunderagent_controller.egg-info/SOURCES.txt'
+copying src/thunderagent_controller_mod/upstream_manifest.json -> build/lib/thunderagent_controller_mod
+copying src/thunderagent_controller_mod/manifests/vllm-hust-extension-v0.3.json -> build/lib/thunderagent_controller_mod/manifests
+installing to build/bdist.macosx-11.0-arm64/wheel
+running install
+running install_lib
+creating build/bdist.macosx-11.0-arm64/wheel
+creating build/bdist.macosx-11.0-arm64/wheel/thunderagent_controller_mod
+creating build/bdist.macosx-11.0-arm64/wheel/thunderagent_controller_mod/serving
+copying build/lib/thunderagent_controller_mod/serving/token_protocol.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/serving
+copying build/lib/thunderagent_controller_mod/serving/stateless_routing.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/serving
+copying build/lib/thunderagent_controller_mod/serving/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/serving
+copying build/lib/thunderagent_controller_mod/serving/requests.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/serving
+copying build/lib/thunderagent_controller_mod/controller.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod
+copying build/lib/thunderagent_controller_mod/upstream_resume_timeout.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod
+copying build/lib/thunderagent_controller_mod/upstream_manifest.json -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod
+copying build/lib/thunderagent_controller_mod/stateless_routing.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod
+copying build/lib/thunderagent_controller_mod/workload_api.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod
+copying build/lib/thunderagent_controller_mod/ray_serve.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod
+copying build/lib/thunderagent_controller_mod/upstream_adapter.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod
+creating build/bdist.macosx-11.0-arm64/wheel/thunderagent_controller_mod/legacy
+copying build/lib/thunderagent_controller_mod/legacy/controller.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/legacy
+copying build/lib/thunderagent_controller_mod/legacy/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/legacy
+copying build/lib/thunderagent_controller_mod/legacy/cli.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/legacy
+copying build/lib/thunderagent_controller_mod/legacy/router.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/legacy
+copying build/lib/thunderagent_controller_mod/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod
+copying build/lib/thunderagent_controller_mod/legacy_cli.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod
+creating build/bdist.macosx-11.0-arm64/wheel/thunderagent_controller_mod/observability
+copying build/lib/thunderagent_controller_mod/observability/workload_api.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/observability
+copying build/lib/thunderagent_controller_mod/observability/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/observability
+copying build/lib/thunderagent_controller_mod/observability/workload_observer.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/observability
+copying build/lib/thunderagent_controller_mod/observability/identity.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/observability
+copying build/lib/thunderagent_controller_mod/observability/delivery_trace.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/observability
+copying build/lib/thunderagent_controller_mod/ride_membership.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod
+copying build/lib/thunderagent_controller_mod/ride_managed_original.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod
+copying build/lib/thunderagent_controller_mod/ecpa_provider.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod
+copying build/lib/thunderagent_controller_mod/upstream_diagnostics.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod
+creating build/bdist.macosx-11.0-arm64/wheel/thunderagent_controller_mod/_runtime
+creating build/bdist.macosx-11.0-arm64/wheel/thunderagent_controller_mod/_runtime/metrics
+copying build/lib/thunderagent_controller_mod/_runtime/metrics/prometheus_text_format.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime/metrics
+copying build/lib/thunderagent_controller_mod/_runtime/metrics/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime/metrics
+copying build/lib/thunderagent_controller_mod/_runtime/metrics/metrics_collector.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime/metrics
+creating build/bdist.macosx-11.0-arm64/wheel/thunderagent_controller_mod/_runtime/runtime
+copying build/lib/thunderagent_controller_mod/_runtime/runtime/observe_command.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime/runtime
+copying build/lib/thunderagent_controller_mod/_runtime/runtime/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime/runtime
+copying build/lib/thunderagent_controller_mod/_runtime/runtime/router_client.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime/runtime
+copying build/lib/thunderagent_controller_mod/_runtime/runtime/router_service.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime/runtime
+copying build/lib/thunderagent_controller_mod/_runtime/runtime/router.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime/runtime
+copying build/lib/thunderagent_controller_mod/_runtime/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime
+creating build/bdist.macosx-11.0-arm64/wheel/thunderagent_controller_mod/_runtime/state
+copying build/lib/thunderagent_controller_mod/_runtime/state/instance_state.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime/state
+copying build/lib/thunderagent_controller_mod/_runtime/state/request_state.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime/state
+copying build/lib/thunderagent_controller_mod/_runtime/state/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime/state
+copying build/lib/thunderagent_controller_mod/_runtime/state/decision.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime/state
+copying build/lib/thunderagent_controller_mod/_runtime/state/program_state.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime/state
+creating build/bdist.macosx-11.0-arm64/wheel/thunderagent_controller_mod/_runtime/controller
+copying build/lib/thunderagent_controller_mod/_runtime/controller/routing_policies.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime/controller
+copying build/lib/thunderagent_controller_mod/_runtime/controller/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime/controller
+copying build/lib/thunderagent_controller_mod/_runtime/controller/program_throttling.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime/controller
+copying build/lib/thunderagent_controller_mod/_runtime/controller/controller_loop.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime/controller
+copying build/lib/thunderagent_controller_mod/_runtime/controller/program_controller.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime/controller
+copying build/lib/thunderagent_controller_mod/_runtime/controller/request_controller.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime/controller
+creating build/bdist.macosx-11.0-arm64/wheel/thunderagent_controller_mod/_runtime/testing
+copying build/lib/thunderagent_controller_mod/_runtime/testing/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime/testing
+copying build/lib/thunderagent_controller_mod/_runtime/testing/mock_vllm_server.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime/testing
+creating build/bdist.macosx-11.0-arm64/wheel/thunderagent_controller_mod/_runtime/actuator
+copying build/lib/thunderagent_controller_mod/_runtime/actuator/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime/actuator
+copying build/lib/thunderagent_controller_mod/_runtime/actuator/http_transport.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime/actuator
+copying build/lib/thunderagent_controller_mod/_runtime/actuator/actuator_interface.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime/actuator
+copying build/lib/thunderagent_controller_mod/_runtime/actuator/vllm_actuator.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime/actuator
+copying build/lib/thunderagent_controller_mod/_runtime/__main__.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/_runtime
+copying build/lib/thunderagent_controller_mod/workload_observer.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod
+copying build/lib/thunderagent_controller_mod/router.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod
+creating build/bdist.macosx-11.0-arm64/wheel/thunderagent_controller_mod/manifests
+copying build/lib/thunderagent_controller_mod/manifests/vllm-hust-extension-v0.3.json -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/manifests
+copying build/lib/thunderagent_controller_mod/manifests/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/manifests
+creating build/bdist.macosx-11.0-arm64/wheel/thunderagent_controller_mod/ride_managed
+copying build/lib/thunderagent_controller_mod/ride_managed/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/ride_managed
+copying build/lib/thunderagent_controller_mod/ride_managed/application.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/ride_managed
+copying build/lib/thunderagent_controller_mod/ride_managed/endpoint.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/ride_managed
+copying build/lib/thunderagent_controller_mod/ride_managed/upstream.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/ride_managed
+copying build/lib/thunderagent_controller_mod/ride_managed/control_api.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/ride_managed
+copying build/lib/thunderagent_controller_mod/ride_managed/membership.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/ride_managed
+copying build/lib/thunderagent_controller_mod/ride_managed/__main__.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/ride_managed
+copying build/lib/thunderagent_controller_mod/upstream_transport.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod
+copying build/lib/thunderagent_controller_mod/__main__.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod
+creating build/bdist.macosx-11.0-arm64/wheel/thunderagent_controller_mod/upstream
+copying build/lib/thunderagent_controller_mod/upstream/transport.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/upstream
+copying build/lib/thunderagent_controller_mod/upstream/diagnostics.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/upstream
+copying build/lib/thunderagent_controller_mod/upstream/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/upstream
+copying build/lib/thunderagent_controller_mod/upstream/resume_timeout.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/upstream
+copying build/lib/thunderagent_controller_mod/upstream/application.py -> build/bdist.macosx-11.0-arm64/wheel/./thunderagent_controller_mod/upstream
+running install_egg_info
+Copying src/vllm_hust_thunderagent_controller.egg-info to build/bdist.macosx-11.0-arm64/wheel/./vllm_hust_thunderagent_controller-0.1.5+ridev01.1-py3.12.egg-info
+running install_scripts
+creating build/bdist.macosx-11.0-arm64/wheel/vllm_hust_thunderagent_controller-0.1.5+ridev01.1.dist-info/WHEEL
+creating '/tmp/ride-pinned-4010838d/.tmp-8tqcqjs5/vllm_hust_thunderagent_controller-0.1.5+ridev01.1-py3-none-any.whl' and adding 'build/bdist.macosx-11.0-arm64/wheel' to it
+adding 'thunderagent_controller_mod/__init__.py'
+adding 'thunderagent_controller_mod/__main__.py'
+adding 'thunderagent_controller_mod/controller.py'
+adding 'thunderagent_controller_mod/ecpa_provider.py'
+adding 'thunderagent_controller_mod/legacy_cli.py'
+adding 'thunderagent_controller_mod/ray_serve.py'
+adding 'thunderagent_controller_mod/ride_managed_original.py'
+adding 'thunderagent_controller_mod/ride_membership.py'
+adding 'thunderagent_controller_mod/router.py'
+adding 'thunderagent_controller_mod/stateless_routing.py'
+adding 'thunderagent_controller_mod/upstream_adapter.py'
+adding 'thunderagent_controller_mod/upstream_diagnostics.py'
+adding 'thunderagent_controller_mod/upstream_manifest.json'
+adding 'thunderagent_controller_mod/upstream_resume_timeout.py'
+adding 'thunderagent_controller_mod/upstream_transport.py'
+adding 'thunderagent_controller_mod/workload_api.py'
+adding 'thunderagent_controller_mod/workload_observer.py'
+adding 'thunderagent_controller_mod/_runtime/__init__.py'
+adding 'thunderagent_controller_mod/_runtime/__main__.py'
+adding 'thunderagent_controller_mod/_runtime/actuator/__init__.py'
+adding 'thunderagent_controller_mod/_runtime/actuator/actuator_interface.py'
+adding 'thunderagent_controller_mod/_runtime/actuator/http_transport.py'
+adding 'thunderagent_controller_mod/_runtime/actuator/vllm_actuator.py'
+adding 'thunderagent_controller_mod/_runtime/controller/__init__.py'
+adding 'thunderagent_controller_mod/_runtime/controller/controller_loop.py'
+adding 'thunderagent_controller_mod/_runtime/controller/program_controller.py'
+adding 'thunderagent_controller_mod/_runtime/controller/program_throttling.py'
+adding 'thunderagent_controller_mod/_runtime/controller/request_controller.py'
+adding 'thunderagent_controller_mod/_runtime/controller/routing_policies.py'
+adding 'thunderagent_controller_mod/_runtime/metrics/__init__.py'
+adding 'thunderagent_controller_mod/_runtime/metrics/metrics_collector.py'
+adding 'thunderagent_controller_mod/_runtime/metrics/prometheus_text_format.py'
+adding 'thunderagent_controller_mod/_runtime/runtime/__init__.py'
+adding 'thunderagent_controller_mod/_runtime/runtime/observe_command.py'
+adding 'thunderagent_controller_mod/_runtime/runtime/router.py'
+adding 'thunderagent_controller_mod/_runtime/runtime/router_client.py'
+adding 'thunderagent_controller_mod/_runtime/runtime/router_service.py'
+adding 'thunderagent_controller_mod/_runtime/state/__init__.py'
+adding 'thunderagent_controller_mod/_runtime/state/decision.py'
+adding 'thunderagent_controller_mod/_runtime/state/instance_state.py'
+adding 'thunderagent_controller_mod/_runtime/state/program_state.py'
+adding 'thunderagent_controller_mod/_runtime/state/request_state.py'
+adding 'thunderagent_controller_mod/_runtime/testing/__init__.py'
+adding 'thunderagent_controller_mod/_runtime/testing/mock_vllm_server.py'
+adding 'thunderagent_controller_mod/legacy/__init__.py'
+adding 'thunderagent_controller_mod/legacy/cli.py'
+adding 'thunderagent_controller_mod/legacy/controller.py'
+adding 'thunderagent_controller_mod/legacy/router.py'
+adding 'thunderagent_controller_mod/manifests/__init__.py'
+adding 'thunderagent_controller_mod/manifests/vllm-hust-extension-v0.3.json'
+adding 'thunderagent_controller_mod/observability/__init__.py'
+adding 'thunderagent_controller_mod/observability/delivery_trace.py'
+adding 'thunderagent_controller_mod/observability/identity.py'
+adding 'thunderagent_controller_mod/observability/workload_api.py'
+adding 'thunderagent_controller_mod/observability/workload_observer.py'
+adding 'thunderagent_controller_mod/ride_managed/__init__.py'
+adding 'thunderagent_controller_mod/ride_managed/__main__.py'
+adding 'thunderagent_controller_mod/ride_managed/application.py'
+adding 'thunderagent_controller_mod/ride_managed/control_api.py'
+adding 'thunderagent_controller_mod/ride_managed/endpoint.py'
+adding 'thunderagent_controller_mod/ride_managed/membership.py'
+adding 'thunderagent_controller_mod/ride_managed/upstream.py'
+adding 'thunderagent_controller_mod/serving/__init__.py'
+adding 'thunderagent_controller_mod/serving/requests.py'
+adding 'thunderagent_controller_mod/serving/stateless_routing.py'
+adding 'thunderagent_controller_mod/serving/token_protocol.py'
+adding 'thunderagent_controller_mod/upstream/__init__.py'
+adding 'thunderagent_controller_mod/upstream/application.py'
+adding 'thunderagent_controller_mod/upstream/diagnostics.py'
+adding 'thunderagent_controller_mod/upstream/resume_timeout.py'
+adding 'thunderagent_controller_mod/upstream/transport.py'
+adding 'vllm_hust_thunderagent_controller-0.1.5+ridev01.1.dist-info/licenses/LICENSE'
+adding 'vllm_hust_thunderagent_controller-0.1.5+ridev01.1.dist-info/licenses/NOTICE'
+adding 'vllm_hust_thunderagent_controller-0.1.5+ridev01.1.dist-info/METADATA'
+adding 'vllm_hust_thunderagent_controller-0.1.5+ridev01.1.dist-info/WHEEL'
+adding 'vllm_hust_thunderagent_controller-0.1.5+ridev01.1.dist-info/entry_points.txt'
+adding 'vllm_hust_thunderagent_controller-0.1.5+ridev01.1.dist-info/top_level.txt'
+adding 'vllm_hust_thunderagent_controller-0.1.5+ridev01.1.dist-info/RECORD'
+removing build/bdist.macosx-11.0-arm64/wheel
+Successfully built /tmp/ride-pinned-4010838d/vllm_hust_thunderagent_controller-0.1.5+ridev01.1-py3-none-any.whl

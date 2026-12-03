@@ -1,0 +1,17 @@
+{
+  "elasticity_model_endpoint": {
+    "endpoint": "http://127.0.0.1:18671/ride-v01-program-model",
+    "exception": "ValueError",
+    "message": "Explicit HTTP origin required"
+  },
+  "kv_scoped_model_endpoint": {
+    "endpoint": "http://127.0.0.1:18671/ride-v01-program-model",
+    "exception": "ValueError",
+    "message": "Explicit HTTP origin required"
+  },
+  "native": {
+    "copy": false,
+    "reason": "Native vLLM exposes no external token-prefix lookup or active KV copy API in this adapter"
+  },
+  "copy_error": "KV copy unsupported: Native vLLM exposes no external token-prefix lookup or active KV copy API in this adapter"
+}

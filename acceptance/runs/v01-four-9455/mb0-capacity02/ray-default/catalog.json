@@ -1,0 +1,16 @@
+{
+  "data": [
+    {
+      "id": "qwen",
+      "object": "model",
+      "owned_by": "organization-owner",
+      "permission": [],
+      "metadata": {
+        "model_id": "qwen",
+        "input_modality": "text",
+        "max_request_context_length": 1024
+      }
+    }
+  ],
+  "object": "list"
+}

@@ -1,0 +1,8 @@
+{
+  "run": "lifecycle-1204rc01",
+  "action": "remove",
+  "job": "ride-v01-lifecycle-1204rc01",
+  "status": "SUCCEEDED",
+  "log": "\u001b[36m(run pid=19340, ip=10.72.2.73)\u001b[0m REMOVAL dual STOPPED []",
+  "unix": 1796322704.68085
+}
