@@ -70,8 +70,8 @@
   "functional_gates": {
     "G0": {
       "status": "BLOCKED",
-      "reason": "版本、wheel、六台主机已核对；缺可验证 workspace → RayCluster → head 绑定及本次真实部署/卸载。",
-      "evidence": "runs/v01-preflight/9455-keyring-cli.log"
+      "reason": "9455 浏览器已登录。运行中的候选只有一张 GPU 且 Ray 为 2.56.1；缺满足冻结配置的隔离目标。",
+      "evidence": "runs/workspace-9455-browser-20261204.json"
     },
     "G1": {
       "status": "BLOCKED",
@@ -168,8 +168,33 @@
   "calibration_trace_sha256": "45a4c69898cb0e5ff7a329e90248005c48659d38e5fb271e8d95b32db20cffe2",
   "frozen_contract_sha256": "dbcf212510c2289ed24983f0b9fbd5072872eafd61f077ed8e1e59e9a079fd81",
   "limitations": [
-    "未取得可验证的运行环境身份",
+    "已核对运行中工作区；其版本与 GPU 配额不满足冻结配置。",
     "原生限流、KV、弹性及统一权限热路径尚待实机集成",
     "压测驱动目前仅实现流式校准；正式测量、故障矩阵、发布与卸载验收仍待完成"
-  ]
+  ],
+  "latest_workspace_check": {
+    "source": "Authenticated Coder browser and Ray Dashboard API; transcribed observed fields",
+    "workspace": "admin/myc-rl-ray-live-1122-r2",
+    "head_host": "tm2",
+    "ray_version": "2.56.1",
+    "ray_commit": "06729817574615e25afe8f20902b37660c2e6962",
+    "endpoints": {
+      "/api/version": "2.56.1",
+      "/api/v0/nodes?detail=1 (state=ALIVE)": {
+        "num_filtered": 2
+      },
+      "/api/v0/nodes?detail=1 (state=ALIVE, is_head_node=false)": {
+        "num_filtered": 1,
+        "GPU": 1.0,
+        "CPU": 4.0,
+        "accelerator_type": "RTX"
+      },
+      "/api/v0/jobs (status=RUNNING)": {
+        "total": 32,
+        "num_filtered": 0
+      }
+    },
+    "gpu_requests": 0,
+    "remote_environment_changed": false
+  }
 }

@@ -1,0 +1,25 @@
+{
+  "source": "Authenticated Coder browser and Ray Dashboard API; transcribed observed fields",
+  "workspace": "admin/myc-rl-ray-live-1122-r2",
+  "head_host": "tm2",
+  "ray_version": "2.56.1",
+  "ray_commit": "06729817574615e25afe8f20902b37660c2e6962",
+  "endpoints": {
+    "/api/version": "2.56.1",
+    "/api/v0/nodes?detail=1 (state=ALIVE)": {
+      "num_filtered": 2
+    },
+    "/api/v0/nodes?detail=1 (state=ALIVE, is_head_node=false)": {
+      "num_filtered": 1,
+      "GPU": 1.0,
+      "CPU": 4.0,
+      "accelerator_type": "RTX"
+    },
+    "/api/v0/jobs (status=RUNNING)": {
+      "total": 32,
+      "num_filtered": 0
+    }
+  },
+  "gpu_requests": 0,
+  "remote_environment_changed": false
+}
