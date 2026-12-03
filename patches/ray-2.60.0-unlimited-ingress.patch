@@ -1,0 +1,40 @@
+diff --git a/python/ray/llm/_internal/serve/core/ingress/ingress.py b/python/ray/llm/_internal/serve/core/ingress/ingress.py
+index 6745ac6540..9843958bb9 100644
+--- a/python/ray/llm/_internal/serve/core/ingress/ingress.py
++++ b/python/ray/llm/_internal/serve/core/ingress/ingress.py
+@@ -235,7 +235,7 @@ def make_fastapi_ingress(
+ @asynccontextmanager
+ async def router_request_timeout(timeout_duration: float):
+     try:
+-        async with timeout(timeout_duration):
++        async with timeout(None if timeout_duration == -1 else timeout_duration):
+             yield
+     except asyncio.TimeoutError as e:
+         raise OpenAIHTTPException(
+diff --git a/python/ray/llm/tests/serve/cpu/test_ingress_request_timeout.py b/python/ray/llm/tests/serve/cpu/test_ingress_request_timeout.py
+new file mode 100644
+index 0000000000..1791fb6da3
+--- /dev/null
++++ b/python/ray/llm/tests/serve/cpu/test_ingress_request_timeout.py
+@@ -0,0 +1,21 @@
++import asyncio
++
++import pytest
++
++from ray.llm._internal.serve.core.ingress.ingress import (
++    OpenAIHTTPException,
++    router_request_timeout,
++)
++
++
++def test_ingress_request_deadlines():
++    async def check():
++        async with router_request_timeout(-1):
++            await asyncio.sleep(0.01)
++
++        with pytest.raises(OpenAIHTTPException) as error:
++            async with router_request_timeout(0.001):
++                await asyncio.sleep(0.05)
++        assert error.value.status_code == 408
++
++    asyncio.run(check())

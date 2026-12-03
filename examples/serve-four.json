@@ -1,0 +1,23 @@
+{
+  "id": "ride-v01-four",
+  "endpoint": "http://HEAD_ADDRESS:8000/ride-v01-four",
+  "args": {
+    "llm_configs": [
+      {
+        "model_loading_config": {
+          "model_id": "qwen-0.5b",
+          "model_source": "/models/Qwen2.5-0.5B-Instruct"
+        },
+        "engine_kwargs": {
+          "enforce_eager": true,
+          "max_model_len": 1024,
+          "num_gpu_blocks_override": 96,
+          "distributed_executor_backend": "ray"
+        },
+        "deployment_config": {
+          "num_replicas": 4
+        }
+      }
+    ]
+  }
+}

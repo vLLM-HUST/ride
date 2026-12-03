@@ -1,0 +1,33 @@
+{
+  "schema": "ride.v01-target/1",
+  "status": "BLOCKED",
+  "run_id": "v01-20261204",
+  "deployment_identity": {
+    "owner": null,
+    "workspace_id": null,
+    "cluster": null,
+    "namespace": null,
+    "template": null,
+    "coder_url": "https://coder-9455.sage.org.ai"
+  },
+  "ray_address": null,
+  "address": null,
+  "management_run_id": null,
+  "startup_seconds": 900,
+  "model_service": {
+    "type": "ray-serve-llm",
+    "id": "ride-v01-dual",
+    "endpoint": "http://HEAD_ADDRESS:8000/ride-v01-dual",
+    "model": "qwen-0.5b",
+    "configuration": "/Users/myc/workspace/ride-ray-serve-llm-reference/examples/serve-dual.json",
+    "configuration_sha256": "980e1853d82dc703aa7c56a24e35cac52bf58156ae2b07876b05bd8baa9c4dee",
+    "num_gpus": 0,
+    "num_cpus": 0.1,
+    "runtime_env": {
+      "env_vars": {
+        "RAY_SERVE_LLM_ROUTER_HTTP_TIMEOUT": "-1",
+        "RAY_SERVE_LLM_ENABLE_DIRECT_STREAMING": "0"
+      }
+    }
+  }
+}

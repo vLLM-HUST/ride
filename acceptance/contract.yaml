@@ -1,0 +1,57 @@
+schema: ride.acceptance/v0.1
+spec: {file: acceptance/RIDE_v0.1_spec.html, revision: "1.0"}
+sequence: [G0, G1, G2, G3, G4, G5]
+gate_requirements:
+  G0: [verified_source_and_image, verified_model_and_devices, isolated_deploy_and_remove]
+  G1: [dual_model_chat, streaming_and_nonstreaming, unknown_model_404, cancel_propagation, four_ready_replicas_same_model, observed_request_distribution]
+  G2: [register_start_stop, state_event_action_receipt, external_mod_changes_behavior, conflict_rejected, crash_fallback]
+  G3: [admission_wait_and_resume, real_kv_state_action, replica_ready_change_and_safe_drain]
+  G4: [MB0, MB1, MB2, MB3, MB4]
+  G5: [independent_clean_deploy_and_verify, mixed_load_60min, no_unexplained_loss, safe_removal, release_tag]
+business_timeout: -1
+statistic: median of at least three independent interleaved paired repetitions; publish each value, range, failures and denominators
+fairness: match model revision, precision, parallelism, APC, resource budget, output budget, cache initial state and measurement windows
+goodput: successes meeting frozen SLO divided by arrival plus drain window; all arrivals counted, deadline misses reported
+MB0:
+  hypothesis: all-off preserves correctness with bounded overhead
+  arms: [native_vllm_if_comparable, ray_default, ride_all_off]
+  offered_capacity: [0.3, 0.8]
+  max_low_p95_overhead_pct: 5
+  max_high_goodput_loss_pct: 5
+  correctness: all, including cancellation and no unexplained missing requests
+MB1:
+  hypothesis: bounding active programs saves recomputation under KV pressure
+  arms: [ray_default, ray_prefix_if_supported, ride_off, calibrated_static_cap, dynamic_admission]
+  scenarios: [low_pressure, over_capacity, heterogeneous_act, rewritten_prefix_negative_control]
+  working_set_to_measured_capacity: [0.5, 1, '1.5-2']
+  static_cap_calibration: [1, 2, 4, 8, 16, 32]
+  min_A2_goodput_gain_pct: 10
+  require: [three_positive_pairs, observed_recompute_reduction, no_added_timeouts_or_starvation]
+  max_A1_A4_goodput_loss_pct: 5
+MB2:
+  hypothesis: real prewarming reduces cold continuation latency if Act permits
+  scenarios: [cold_fixed_route, act_window_sweep, hot_negative_control, contention_at_0.7_capacity]
+  act_to_measured_prewarm: [0.25, 1, 4]
+  arms: [natural_APC, native_prefix_when_applicable, fixed_prewarm, kv_mod]
+  min_cold_continuation_p95_gain_pct: 10
+  max_program_or_background_goodput_loss_pct: 5
+  require: [observed_target_state_change, fewer_recomputed_tokens, count_prewarm_cost]
+MB3:
+  hypothesis: state-aware scaling improves goodput at matched device-time
+  arms: [fixed_middle, fixed_max, tuned_ray_autoscaling, elasticity_mod]
+  single_capacity_writer: true
+  calibration: at least three startup-to-Ready observations; distinguish warm and cold
+  workload: 'S1 >=4T; S2 peaks 2T, gap 0.5-1T; S3 0.25T; S4 shrink with active Act programs'
+  pass: 'S1 or S2 goodput +10% at <=105% device-time OR >=95% goodput at >=10% device-time savings'
+  remaining_peak_and_S3_max_loss_pct: 5
+  S4: no lost tasks or unbounded drain
+MB4:
+  hypothesis: independent mods compose safely and can protect mixed load
+  arms: [ray_tuned, ride_off, admission_only, kv_only, elasticity_only, supported_combinations]
+  chat_offered_capacity: 0.4
+  max_chat_goodput_loss_pct: 5
+  min_program_goodput_gain_pct: 10
+  synergy_requires: outperform strongest single mod
+  fault_tests: [conflicting_writer, stale_snapshot, action_timeout, mod_crash, cancel_duplicate, isolated_replica_failure]
+release_requires: [G0, G1, G2, G3, G5]
+performance_claim_requires: MB0 and at least one passing official mod

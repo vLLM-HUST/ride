@@ -9,6 +9,8 @@ description = "RIDE inference control plane"
 [project.optional-dependencies]
 test = ["pytest>=8,<9", "build>=1", "wheel", "setuptools>=68"]
 ray = ["ray[default]>=2.48,<3"]
+[project.entry-points."ride.model_services"]
+ray-serve-llm = "ride.serve_model:Adapter"
 [project.scripts]
 ride = "ride.__main__:main"
 [tool.setuptools.packages.find]

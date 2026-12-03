@@ -1,0 +1,10 @@
+{
+  "phase": "precalibration",
+  "calibration_seed": 42, "formal_seeds": [120401, 120402, 120403],
+  "arrival_mode": "open_loop", "rounds": 8,
+  "initial_prompt_tokens": 4096, "growth_tokens": 512, "output_tokens": 128,
+  "act_seconds": [0, 2, 10], "chat_tokens": [512, 128],
+  "pairs": [["baseline","mod"], ["mod","baseline"], ["baseline","mod"]],
+  "formal_enabled": false,
+  "requires_calibration": ["tokenizer_revision", "model_context", "observed_kv_blocks", "actual_recompute", "offered_rates", "arrival_window", "drain_window", "chat_TTFT_TPOT_SLO", "program_deadline", "static_cap", "ray_tuning", "formal_trace_sha256"]
+}

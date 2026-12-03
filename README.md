@@ -1,5 +1,7 @@
 # RIDE
 
+[RIDE v0.1 工程预览、部署方法与验收边界](docs/guides/RIDE_V01.md) · [本轮报告](acceptance/report.html)
+
 RIDE is the inference **Control Plane**. Request Throttling is one Controller type.
 Ray is the process execution substrate: RIDE deploys independent Controller and
 `vllm serve` jobs, observes them, and manages only its persisted owned jobs.

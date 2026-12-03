@@ -1,0 +1,53 @@
+# Replace HEAD_ADDRESS with the head address reachable from the controller.
+# Apply only in a dedicated Serve instance. The block limit is for a queue smoke test.
+proxy_location: HeadOnly
+http_options:
+  host: 0.0.0.0
+  port: 8000
+  request_timeout_s: null
+applications:
+- name: thunder-model-0
+  route_prefix: /thunder-model-0
+  import_path: ride.sdk.serve:build_application
+  args:
+    provider: request-throttling-model
+    options:
+      model_loading_config:
+        model_id: qwen
+        model_source: /models/Qwen2.5-0.5B-Instruct
+      deployment_config:
+        num_replicas: 1
+      engine_kwargs:
+        distributed_executor_backend: ray
+        enable_prefix_caching: true
+        disable_log_stats: false
+        max_model_len: 1024
+        num_gpu_blocks_override: 96
+      log_engine_metrics: false
+- name: thunder-model-1
+  route_prefix: /thunder-model-1
+  import_path: ride.sdk.serve:build_application
+  args:
+    provider: request-throttling-model
+    options:
+      model_loading_config:
+        model_id: qwen
+        model_source: /models/Qwen2.5-0.5B-Instruct
+      deployment_config:
+        num_replicas: 1
+      engine_kwargs:
+        distributed_executor_backend: ray
+        enable_prefix_caching: true
+        disable_log_stats: false
+        max_model_len: 1024
+        num_gpu_blocks_override: 96
+      log_engine_metrics: false
+- name: thunderagent
+  route_prefix: /
+  import_path: ride.sdk.serve:build_application
+  args:
+    provider: request-throttling
+    options:
+      backends:
+      - http://HEAD_ADDRESS:8000/thunder-model-0
+      - http://HEAD_ADDRESS:8000/thunder-model-1

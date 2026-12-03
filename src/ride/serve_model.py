@@ -1,0 +1,97 @@
+"""Manage a single scoped Ray Serve LLM application as a RIDE model Job."""
+import hashlib
+import json
+from pathlib import Path
+import re
+import shlex
+import signal
+import sys
+import threading
+from urllib.parse import urlsplit
+from urllib.request import urlopen
+
+
+def configuration(path, digest):
+    raw = Path(path).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != digest:
+        raise ValueError("Frozen application configuration differs")
+    value = json.loads(raw)
+    name = value["id"]
+    if not re.fullmatch(r"ride-v01-[a-z0-9-]+", name):
+        raise ValueError("Expected an isolated ride-v01-* id")
+    endpoint = urlsplit(value["endpoint"])
+    if endpoint.scheme not in ("http", "https") or not endpoint.hostname or endpoint.username or endpoint.password or endpoint.query or endpoint.fragment or endpoint.path != "/" + name:
+        raise ValueError("Endpoint must include exactly the isolated application route")
+    models = value["args"]["llm_configs"]
+    ids = [model["model_loading_config"]["model_id"] for model in models]
+    if not ids or not all(isinstance(i, str) and i for i in ids) or len(set(ids)) != len(ids):
+        raise ValueError("Expected distinct nonempty model identifiers")
+    return value, ids
+
+
+class Adapter:
+    @staticmethod
+    def load(spec):
+        path, digest = spec["configuration"], spec["configuration_sha256"]
+        if not Path(path).is_absolute():
+            raise ValueError("Absolute worker-visible configuration required")
+        config, ids = configuration(path, digest)
+        if (spec["id"], spec["endpoint"]) != (config["id"], config["endpoint"]) or spec["model"] not in ids:
+            raise ValueError("Model service binding differs")
+        return config, ids
+
+    @classmethod
+    def command(cls, spec):
+        cls.load(spec)
+        return shlex.join(["python", "-m", "ride.serve_model", spec["configuration"], spec["configuration_sha256"]])
+
+    @classmethod
+    def probe(cls, spec):
+        config, ids = cls.load(spec)
+        with urlopen(config["endpoint"]+"/v1/models", timeout=2) as response:
+            actual = sorted(m["id"] for m in json.load(response)["data"])
+        return {"model_ready":actual == sorted(ids), "identity":{"model_ids":actual, "route":config["id"]}}
+
+
+def main():
+    import ray
+    from ray import serve
+    from ray.serve.llm import build_openai_app
+    import os
+    config, _ = configuration(*sys.argv[1:])
+    if ray.__version__ != "2.60.0" or os.environ.get("RAY_SERVE_LLM_ROUTER_HTTP_TIMEOUT") != "-1":
+        raise RuntimeError("Requires verified Ray 2.60.0 unlimited-timeout runtime")
+    import asyncio
+    from ray.llm._internal.serve.core.ingress.ingress import router_request_timeout
+    async def check_timeout():
+        async with router_request_timeout(-1):
+            await asyncio.sleep(0.01)
+    asyncio.run(check_timeout())
+    stop = threading.Event()
+    for sig in (signal.SIGINT, signal.SIGTERM):
+        signal.signal(sig, lambda *_: stop.set())
+    ray.init(address="auto", namespace=config["id"])
+    # Job-specific Serve name prevents deletion or replacement of another Job's application.
+    name = config["id"] + "-" + str(ray.get_runtime_context().get_job_id())
+    prefix = "/" + config["id"]
+    info = serve.status()
+    if not info.proxies or name in info.applications:
+        raise RuntimeError("Expected an existing isolated Serve proxy and a new application")
+    endpoint = config["endpoint"].rsplit("/", 1)[0]
+    # Check actual proxy routes before submission. Concurrent colliding Serve routes are rejected by Ray.
+    with urlopen(endpoint+"/-/routes", timeout=5) as response:
+        routes = json.load(response)
+    if prefix in routes:
+        raise RuntimeError("Application route already occupied")
+    try:
+        serve.run(build_openai_app(config["args"]), name=name, route_prefix=prefix)
+        print(json.dumps({"application":name,"route":prefix,"job":str(ray.get_runtime_context().get_job_id())}),flush=True)
+        stop.wait()
+    finally:
+        if name in serve.status().applications:
+            serve.delete(name)
+        ray.shutdown()
+
+
+if __name__ == "__main__":
+    main()

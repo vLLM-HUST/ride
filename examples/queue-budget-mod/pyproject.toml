@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ride-queue-activation-example"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["ride-control-plane>=0.3.4,<0.4"]
+
+[project.entry-points."ride.controllers"]
+queue-activation = "queue_budget_mod:Adapter"
+
+[tool.setuptools]
+packages = ["queue_budget_mod"]

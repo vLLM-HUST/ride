@@ -1,0 +1,34 @@
+# 9455 two-GPU Chat baseline. Paths refer to models mounted in that workspace.
+http_options:
+  host: 127.0.0.1
+  port: 8000
+  request_timeout_s: null
+applications:
+- name: ride-reference
+  route_prefix: /
+  import_path: ray.serve.llm:build_openai_app
+  runtime_env:
+    env_vars:
+      RAY_SERVE_LLM_ROUTER_HTTP_TIMEOUT: '-1'
+  args:
+    llm_configs:
+    - model_loading_config:
+        model_id: qwen-0.5b
+        model_source: /models/Qwen2.5-0.5B-Instruct
+      engine_kwargs:
+        enforce_eager: true
+        max_model_len: 1024
+        num_gpu_blocks_override: 96
+        distributed_executor_backend: ray
+      deployment_config:
+        num_replicas: 1
+    - model_loading_config:
+        model_id: qwen-7b
+        model_source: /share/myc-instance-9455-1119-r1-model
+      engine_kwargs:
+        enforce_eager: true
+        max_model_len: 1024
+        num_gpu_blocks_override: 96
+        distributed_executor_backend: ray
+      deployment_config:
+        num_replicas: 1
