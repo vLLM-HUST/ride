@@ -218,7 +218,7 @@ class Deployment:
         if generation:
             identifier += '-g' + str(generation)
         return dict(submission_id=identifier,
-                    entrypoint=shlex.join(['python', '-m', 'ride', 'serve', '--config',
+                    entrypoint=shlex.join(['python3', '-m', 'ride', 'serve', '--config',
                                           'ride-deployment.json', '--listen', self.plan['management']['listen']]),
                     runtime_env=environment, entrypoint_num_cpus=0.1, entrypoint_num_gpus=0,
                     entrypoint_resources=self.plan['management']['resources'],

@@ -7,6 +7,7 @@ import shlex
 import signal
 import sys
 import threading
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import urlopen
 
@@ -22,8 +23,15 @@ def configuration(path, digest):
     endpoint = urlsplit(value["endpoint"])
     if endpoint.scheme not in ("http", "https") or not endpoint.hostname or endpoint.username or endpoint.password or endpoint.query or endpoint.fragment or endpoint.path != "/" + name:
         raise ValueError("Endpoint must include exactly the isolated application route")
-    models = value["args"]["llm_configs"]
-    ids = [model["model_loading_config"]["model_id"] for model in models]
+    if "application_provider" in value:
+        if "args" in value:
+            raise ValueError("Choose one application builder")
+        ids = value["model_ids"]
+        if not isinstance(ids, list):
+            raise ValueError("Expected model_ids array")
+    else:
+        models = value["args"]["llm_configs"]
+        ids = [model["model_loading_config"]["model_id"] for model in models]
     if not ids or not all(isinstance(i, str) and i for i in ids) or len(set(ids)) != len(ids):
         raise ValueError("Expected distinct nonempty model identifiers")
     return value, ids
@@ -43,7 +51,7 @@ class Adapter:
     @classmethod
     def command(cls, spec):
         cls.load(spec)
-        return shlex.join(["python", "-m", "ride.serve_model", spec["configuration"], spec["configuration_sha256"]])
+        return shlex.join(["python3", "-m", "ride.serve_model", spec["configuration"], spec["configuration_sha256"]])
 
     @classmethod
     def probe(cls, spec):
@@ -51,6 +59,18 @@ class Adapter:
         with urlopen(config["endpoint"]+"/v1/models", timeout=2) as response:
             actual = sorted(m["id"] for m in json.load(response)["data"])
         return {"model_ready":actual == sorted(ids), "identity":{"model_ids":actual, "route":config["id"]}}
+
+
+def proxy_routes(endpoint, *, empty):
+    try:
+        with urlopen(endpoint + "/-/routes", timeout=5) as response:
+            return json.load(response)
+    except HTTPError as error:
+        # Ray 2.60 returns this exact response until its first route is installed.
+        with error:
+            if error.code == 503 and empty and error.read().strip() == b"Route table is not populated yet.":
+                return {}
+        raise
 
 
 def main():
@@ -79,12 +99,16 @@ def main():
         raise RuntimeError("Expected an existing isolated Serve proxy and a new application")
     endpoint = config["endpoint"].rsplit("/", 1)[0]
     # Check actual proxy routes before submission. Concurrent colliding Serve routes are rejected by Ray.
-    with urlopen(endpoint+"/-/routes", timeout=5) as response:
-        routes = json.load(response)
+    routes = proxy_routes(endpoint, empty=not info.applications)
     if prefix in routes:
         raise RuntimeError("Application route already occupied")
     try:
-        serve.run(build_openai_app(config["args"]), name=name, route_prefix=prefix)
+        if "application_provider" in config:
+            from .sdk.serve import build_application
+            application = build_application(config["application_provider"])
+        else:
+            application = build_openai_app(config["args"])
+        serve.run(application, name=name, route_prefix=prefix)
         print(json.dumps({"application":name,"route":prefix,"job":str(ray.get_runtime_context().get_job_id())}),flush=True)
         stop.wait()
     finally:

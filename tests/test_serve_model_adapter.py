@@ -19,7 +19,7 @@ def sample(tmp_path):
 
 def test_launch_rejects_drift_and_wrong_binding(tmp_path):
     spec=sample(tmp_path)
-    assert shlex.split(Adapter.command(spec)) == ["python","-m","ride.serve_model",spec["configuration"],spec["configuration_sha256"]]
+    assert shlex.split(Adapter.command(spec)) == ["python3","-m","ride.serve_model",spec["configuration"],spec["configuration_sha256"]]
     for change in ({"endpoint":"http://wrong.invalid"},{"id":"another"},{"configuration_sha256":"old"}):
         with pytest.raises(ValueError):
             Adapter.command({**spec,**change})
@@ -32,3 +32,46 @@ def test_ready_requires_exact_catalog(tmp_path):
         response.__enter__.return_value.read.return_value=json.dumps({"data":[{"id":i} for i in ids]}).encode()
         with patch("ride.serve_model.urlopen",return_value=response):
             assert Adapter.probe(spec)["model_ready"] is ready
+
+
+@pytest.mark.parametrize("empty,message,allowed", [
+    (True,b"Route table is not populated yet.",True),
+    (False,b"Route table is not populated yet.",False),
+    (True,b"This proxy is draining.",False),
+])
+def test_bootstrap_proxy_response(empty,message,allowed):
+    from io import BytesIO
+    from urllib.error import HTTPError
+    from ride.serve_model import proxy_routes
+    error=HTTPError("http://head/-/routes",503,"not ready",{},BytesIO(message))
+    with patch("ride.serve_model.urlopen",side_effect=error):
+        if allowed:
+            assert proxy_routes("http://head",empty=empty)=={}
+        else:
+            with pytest.raises(HTTPError):
+                proxy_routes("http://head",empty=empty)
+
+
+def test_installed_application_provider_catalog(tmp_path):
+    from pathlib import Path
+    from ride.serve_model import configuration
+
+    spec = sample(tmp_path)
+    path = Path(spec["configuration"])
+    cfg = json.loads(path.read_bytes())
+    cfg.pop("args")
+    cfg.update(application_provider={"provider": "external", "options": {}}, model_ids=["qwen-7b"])
+
+    def load():
+        raw = json.dumps(cfg).encode()
+        path.write_bytes(raw)
+        return configuration(path, hashlib.sha256(raw).hexdigest())
+
+    assert load() == (cfg, ["qwen-7b"])
+    for invalid in ([], [None], ["qwen-7b", "qwen-7b"], {"qwen-7b": True}):
+        cfg["model_ids"] = invalid
+        with pytest.raises(ValueError):
+            load()
+    cfg.update(args={}, model_ids=["qwen-7b"])
+    with pytest.raises(ValueError, match="builder"):
+        load()

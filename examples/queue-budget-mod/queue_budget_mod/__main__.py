@@ -3,6 +3,7 @@ import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import math
+from pathlib import Path
 import os
 import time
 from urllib.parse import urlsplit
@@ -26,9 +27,13 @@ def main():
     for field in ("id", "model_service", "request_owner", "request_owner_uid", "job_id"):
         if not isinstance(config[field], str) or not config[field]:
             raise ValueError(f"Supply a nonempty {field}")
-    PeerClient(config["model_endpoint"])
+    model = urlsplit(config["model_endpoint"])
+    if model.query or model.fragment:
+        raise ValueError("Invalid observed model endpoint")
+    PeerClient(model._replace(path="").geturl())
     # A scoped reader credential must be provisioned by the operator if required.
-    requests = PeerClient(config["request_endpoint"], token=os.environ.get("RIDE_SAMPLE_READ_TOKEN"), timeout=2)
+    reader = Path(config["reader_token_file"]).read_text().strip() if config.get("reader_token_file") else os.environ.get("RIDE_SAMPLE_READ_TOKEN")
+    requests = PeerClient(config["request_endpoint"], token=reader, timeout=2)
     states = StateClient(requests)
     ride = RideClient(config["ride_endpoint"], timeout=2)
     identity = dict(id=config["id"], role=Adapter.role, configuration_sha256=config["_sha256"],

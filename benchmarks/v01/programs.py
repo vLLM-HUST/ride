@@ -42,6 +42,8 @@ async def replay(args):
     import httpx
     from transformers import AutoTokenizer
     tokenizer = AutoTokenizer.from_pretrained(args.tokenizer, local_files_only=True)
+    if args.frozen_trace_sha256 and hashlib.sha256(args.trace.read_bytes()).hexdigest() != args.frozen_trace_sha256:
+        raise ValueError("Frozen trace SHA-256 mismatch")
     rows = [json.loads(s) for s in args.trace.read_text().splitlines()]
     if not rows or len({r["program_id"] for r in rows}) != len(rows):
         raise ValueError("Nonempty trace with unique programs required")
@@ -60,13 +62,15 @@ async def replay(args):
     metadata = dict(trace_sha256=hashlib.sha256(args.trace.read_bytes()).hexdigest(),
                     model=args.model, arrival_seconds=args.arrival, drain_seconds=args.drain,
                     deadline=args.deadline, scheduled_programs=len(rows), started_unix=time.time(),
-                    streaming=True, business_timeout=-1, mode="calibration", tokenizer=str(args.tokenizer))
+                    release_programs=args.release_programs, streaming=True, business_timeout=-1, mode=("paired-substudy" if args.frozen_trace_sha256 else "calibration"), tokenizer=str(args.tokenizer))
     (args.out/"run.json").write_text(json.dumps(metadata, indent=2))
     with (args.out/"requests.jsonl").open("x") as requests, (args.out/"programs.jsonl").open("x") as programs:
         async with httpx.AsyncClient(timeout=None, limits=httpx.Limits(max_connections=None)) as client:
             async def program(row):
                 pid = row["program_id"]
                 history = []
+                release = None
+                submitted = False
                 completed = 0
                 outcome = "error"
                 error = None
@@ -85,6 +89,7 @@ async def replay(args):
                         chunks = []
                         done = False
                         try:
+                            submitted = True
                             async with client.stream("POST",args.base_url.rstrip("/")+"/v1/chat/completions",
                                     headers={"X-Request-ID":request_id},json=dict(model=args.model,messages=history,
                                     stream=True,stream_options={"include_usage":True},temperature=0,
@@ -129,8 +134,18 @@ async def replay(args):
                 except Exception as exc:
                     error=type(exc).__name__+": "+str(exc)[:240]
                 finally:
+                    if args.release_programs and row["kind"] == "program" and submitted:
+                        try:
+                            reply = await client.post(args.base_url.rstrip("/") + "/programs/release", json={"program_id": pid})
+                            reply.raise_for_status()
+                            release = reply.json()
+                            if release.get("program_id") != pid or release.get("released") is not True:
+                                raise ValueError("Release acknowledgement differs from program")
+                        except Exception as exc:
+                            error = (error or "") + " release: " + str(exc)[:160]
+                            if outcome == "completed": outcome = "error"
                     terminal=elapsed()
-                    write_line(programs,dict(program_id=pid,kind=row.get("kind","program"),arrived_at=row["offset"],admitted_at=None,
+                    write_line(programs,dict(program_id=pid,kind=row.get("kind","program"),release=release,arrived_at=row["offset"],admitted_at=None,
                                              terminal_at=terminal,rounds_expected=row["rounds"],rounds_done=completed,
                                              outcome=outcome,error=error,deadline_met=outcome=="completed" and
                                              terminal-row["offset"]<=args.deadline))
@@ -167,6 +182,8 @@ if __name__=="__main__":
     for key,typ in (("trace",Path),("out",Path),("base-url",str),("model",str),("tokenizer",str),
                     ("arrival",float),("drain",float),("deadline",float)):
         run.add_argument("--"+key,type=typ,required=True)
+    run.add_argument("--frozen-trace-sha256",help="Verify the preregistered trace for a paired measurement")
+    run.add_argument("--release-programs",action="store_true",help="Release completed programs using the ThunderAgent lifecycle API")
     args=parser.parse_args()
     if args.mode=="trace":
         trace(args)

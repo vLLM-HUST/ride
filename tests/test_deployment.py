@@ -112,7 +112,7 @@ class DeploymentTests(unittest.TestCase):
                          [('models', 'model-a'), ('controllers', 'controller-a')])
         self.assertEqual(self.management.calls[0][2]['expected_job_id'], None)
         self.assertEqual(self.management.specifications[('models', 'model-a')]['job_name_prefix'], 'model-a')
-        self.assertIn('python -m ride serve', self.ray.submitted[0]['entrypoint'])
+        self.assertIn('python3 -m ride serve', self.ray.submitted[0]['entrypoint'])
         self.assertEqual(self.ray.submitted[0]['entrypoint_num_gpus'], 0)
 
     def test_changed_plan_rejected_before_any_effect(self):

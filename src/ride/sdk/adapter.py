@@ -34,7 +34,7 @@ class PythonControllerAdapter:
     def command(cls,spec):
         cls.configuration(spec)
         if not cls.module:raise ValueError('Controller process module required')
-        return shlex.join(['python','-m',cls.module,'--configuration',spec['configuration'],'--configuration-sha256',spec['configuration_sha256']])
+        return shlex.join(['python3','-m',cls.module,'--configuration',spec['configuration'],'--configuration-sha256',spec['configuration_sha256']])
     @classmethod
     def probe(cls,spec):
         config=cls.configuration(spec);client=PeerClient(config['endpoint'],timeout=2)
