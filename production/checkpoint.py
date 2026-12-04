@@ -62,6 +62,8 @@ site_inputs = [
     "study/mixed-evidence/metrics4-6-paired.svg", "study/mixed-evidence/metrics6cross-victim-matched.json",
     "control/evidence/recovered-9460/metrics6cross/p7-mixed-inspector.jsonl",
     "study/mixed-evidence/metrics6cross-final-join.json",
+    "recovery/generation3/graph6/stock-calibration-windows.json",
+    "recovery/generation3/graph6/stock-graph-probe/graph-replay.json",
     "release/evidence/maintenance6/release-audit.json",
     "release/compatibility/platform/installed.json","release/compatibility/platform/resolver-current.log",
     "recovery/generation3/metrics6-unbracketed-release.json",
@@ -117,6 +119,7 @@ links="".join(f"<li>{anchor(str(Path(p).relative_to('production')))} <code>{h[:1
 <h2>四卡扩缩</h2><p>1→2→4→1 个 Ready 副本；16/16 条真实流各生成 512 个 token。分流为 5、3、5、3 条，三个待退副本上的 5 条流全部完成。四个设备驱动进程表确认释放。P6 单独测量 1、2、4 副本的可持续吞吐和尾延迟。</p>
 <h2>原生 eager 性能校准</h2><p>最低每秒 0.5 个请求，三种原生配置各自完成 60/60，达到 5 秒 SLO 的均为 0/60。默认、调优、带指标采集的原生配置的端到端 P95 分别为 7.310、7.174、7.053 秒。未取得基准速率，正式原合同对照尚无窗口。</p>
 {embedded_figure("recovery/generation3/metrics6-qualification/eager-calibration.png")}
+<p>独立的图执行候选在每秒 0.5 个请求时 60/60 按时，原生默认路由端到端 P95 由 7.310 秒降至 1.477 秒。原生默认及调优路由的独立校准分别在每秒 4、8 个请求处首次不达标。这些结果量化了引擎执行方式和校准范围，正式四组对照另行计数。</p>
 <h2>9460 逐项判定</h2><table><tr><th>合同项</th><th>完整门槛</th></tr>{site_gates}</table>
 <p>第三方 Mod 已在同一 Runtime 通过重启、动作去重和物理卸载后的真实模型调用。生产依赖仍有冲突。当前候选、已完成的子项和原件见 {anchor('alternatives/9460/report.html')}。实验值按 NPU 秒与物理节点记录，9455 的 A6000 历史结果单列。</p>
 <h2>9455 历史资格快照</h2><p>以下状态对应旧候选及旧硬件。</p>

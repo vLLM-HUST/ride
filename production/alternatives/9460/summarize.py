@@ -137,6 +137,18 @@ def main():
         raise ValueError('Maintenance lifecycle evidence is incomplete')
     gates['P2']['clauses']={f'P2.{n}':dict(status='PASS', source=lifecycle_path) for n in (2,3,4)}
     gates['P2']['clauses']['P2.1']=dict(status='BLOCKED',source=gates['P2']['dependency_evidence'])
+    graph_path='recovery/generation3/graph6/stock-calibration-windows.json'
+    graph=read(HERE/graph_path)
+    if graph['primary_formal_windows'] or graph['stock_formal_windows']:
+        raise ValueError('Expected stock calibration-only checkpoint')
+    stock={}
+    for group in ('calibration-stock-proxy-1','calibration-stock-proxy-0'):
+        ladder=sorted((r for r in graph['windows'] if r['group']==group),key=lambda r:r['offered_rate'])
+        if (len(ladder)<2 or ladder[-1]['sustainable'] or not all(r['sustainable'] for r in ladder[:-1])):
+            raise ValueError('Stock graph calibration failed to bracket')
+        stock[group]=dict(sustainable_rate=ladder[-2]['offered_rate'],overload_rate=ladder[-1]['offered_rate'],
+                          overload_arrivals=ladder[-1]['arrivals'],overload_on_time=ladder[-1]['on_time'])
+    gates['P6']['stock_graph_calibration']=dict(results=stock,source=graph_path)
     out=dict(maintenance_lifecycle=lifecycle_path,eager_calibration=calibration['results'],same_job_closure=joined,current_formal_mixed=current,revised_formal_mixed=revised_mixed,first_formal_mixed=mixed,restored_dual=restored,recovered_hardware=recovery,independent_sdk=sdk,archived_dual_readback=dual, target='9460',contract_sha256=digest,policy='Original gate criteria and numerical thresholds retained',
              release='INCOMPLETE',runtime=runtime['dashboard'],instance=runtime['release']['run'],verified_model=model['repository'],
              physical_hosts=sorted({p['node'] for p in gpu_reads}),latest_serve_state=last,client_inference=inference,gates=gates)
@@ -163,6 +175,7 @@ def main():
 <h2>发布维护窗口</h2><p>基线部署、升级、回滚、默认服务分别部署了双模型，16 次流式和非流式生成均完成。部署命令退出后，授权 Mac 客户端通过 Coder 再完成两次推理。公开停止命令核销四卡，外层 KubeRay 身份保持一致。P2.2–P2.4 通过，P2.1 的干净依赖安装仍阻塞。<a href="release/evidence/maintenance6/release-audit.json">各代身份、模型与独立回执</a> · <a href="release/compatibility/platform/README.md">两个依赖冲突</a></p>
 <h2>四卡扩缩机制</h2><p>Serve 的 Ready 副本数依次为 1、2、4、1。16 条流各生成 512 个 token，四个副本分别收到 5、3、5、3 条。缩容时三个待退出副本上仍有 5 条流，全部收到终止标记；最终四张物理卡驱动进程表均为空。<a href="recovery/generation3/metrics6-p4-observation/independent.json">副本、请求与物理卡核对</a> · <a href="audit/official-mods.json">四项官方 Mod 断言</a> · <a href="audit/adjudication.json">架构、服务与观测断言</a></p>
 <h2>原生单副本校准</h2><img style="max-width:100%" alt="三种原生配置的全部到达与 5 秒期限" src="recovery/generation3/metrics6-qualification/eager-calibration.png"><p>最低档每秒 0.5 个请求，512 个输入 token、128 个输出 token。三条原生路径各完成 60/60，均为 0/60 满足 5 秒。端到端 P95 分别为默认路由 7.310 秒、调优路由 7.174 秒、带指标采集的原生路由 7.053 秒。eager 模式未取得可持续基准速率，正式窗口 0/324、附加窗口 0/162。<a href="recovery/generation3/metrics6-unbracketed-release.json">三组完整分母及核销</a></p>
+<h2>原生图执行校准</h2><p>同一模型 worker 的日志实读图捕获和回放。最低档下默认路由 60/60 在 5 秒内完成，端到端 P95 为 1.477 秒。默认路由每秒 2 个请求时 240/240 按时，每秒 4 个时 475/480，低于 99%。调优路由每秒 4 个时 480/480 按时，每秒 8 个时仅 40/960。两条校准曲线各运行一次，分别由完整原始到达核对，不能用来推断 Mod 收益。<a href="recovery/generation3/graph6/stock-calibration-windows.json">逐窗分母与尾延迟</a> · <a href="recovery/generation3/graph6/stock-graph-probe/graph-replay.json">引擎执行证据</a></p>
 <h2>原合同的完整门槛</h2><table><tr><th>门槛</th><th>完整验收</th><th>第一项断言</th></tr>{rows}</table><p><a href="summary.json">全部逐项断言和实测机器信息</a> · <a href="qualification/README.md">硬件映射及 NPU 成本口径</a> · <a href="../../ACCEPTANCE.yaml">冻结合同</a></p></html>""")
 
 

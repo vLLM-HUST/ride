@@ -322,7 +322,7 @@
     "production/serving/historical.json": "deb8090b33c415c3d2c06ed412478b456727d37609e50ec04f54f8e47127da06",
     "production/serving/mixed-calibration.json": "090012bdb36e28ed1c5d0353c1a7bf23fa7d8d865940918bad50348541fb79b9",
     "production/serving/protocol.json": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
-    "production/alternatives/9460/summary.json": "691ce5c80146893a35155761418ad94da9a8dd3f290d144029cfec51cf282da4",
+    "production/alternatives/9460/summary.json": "90aba5b468aab988a3c71fd8fbc76b066a48ac5bf8f70eaac9b484d0903de6b3",
     "production/alternatives/9460/study/mixed-evidence/first-formal-audit.json": "f4e90f03867601fe8b39000905e314b18e17b06025c135bcac9f4ad9ea0ddf3f",
     "production/alternatives/9460/study/mixed-evidence/metrics4-final-independent.json": "c31133b017cb3311f314fe04a796b313d22bed04281f8d4022730494c1a364bf",
     "production/alternatives/9460/study/mixed-evidence/metrics4-final-turns.json": "d6c0af07934a96479d419cd95978fe8003ce181ce3bd788ca0ea056d389fa546",
@@ -337,6 +337,8 @@
     "production/alternatives/9460/study/mixed-evidence/metrics6cross-victim-matched.json": "bd555312b237f6af7ad0f762c6593446ed8e86a74d4d240c90ba0427f64ac902",
     "production/alternatives/9460/control/evidence/recovered-9460/metrics6cross/p7-mixed-inspector.jsonl": "b63baaa7513f5cb5f79c13f37a54dbcfbb5d12234c269a854bba8e82fa116e1a",
     "production/alternatives/9460/study/mixed-evidence/metrics6cross-final-join.json": "e26b0b5260ccbe85ed7234697f2f0b408d824be64d87b75ebc5c4e9404c132c3",
+    "production/alternatives/9460/recovery/generation3/graph6/stock-calibration-windows.json": "1a2bcd8d69e7d410622210c821c89715ba5e06fcaef45f9adf212eee206e408a",
+    "production/alternatives/9460/recovery/generation3/graph6/stock-graph-probe/graph-replay.json": "2cd92c7fc3495079afc94a4230e1ef2a4d087906a2659c86c4d94bab59420342",
     "production/alternatives/9460/release/evidence/maintenance6/release-audit.json": "d14d36b35afdfd0ea0f4454810e85a989ba8fa917fe8c4bcd37cc8f9f12df055",
     "production/alternatives/9460/release/compatibility/platform/installed.json": "cb8a843941cdfaa42653994b6a658d48b0cc58a07177a03cdb653d156d1a89aa",
     "production/alternatives/9460/release/compatibility/platform/resolver-current.log": "d4eaaec62113bfe5aad5351e79b15bd53f26930281ba8a396e212297589008a4",
@@ -570,7 +572,24 @@
         "assessment_scope": "9460 eager: original calibration found no qualifying base rate",
         "evidence": "recovery/generation3/metrics6-unbracketed-release.json",
         "formal_windows": 0,
-        "stock_windows": 0
+        "stock_windows": 0,
+        "stock_graph_calibration": {
+          "results": {
+            "calibration-stock-proxy-1": {
+              "sustainable_rate": 2,
+              "overload_rate": 4,
+              "overload_arrivals": 480,
+              "overload_on_time": 475
+            },
+            "calibration-stock-proxy-0": {
+              "sustainable_rate": 4,
+              "overload_rate": 8,
+              "overload_arrivals": 960,
+              "overload_on_time": 40
+            }
+          },
+          "source": "recovery/generation3/graph6/stock-calibration-windows.json"
+        }
       },
       "P7": {
         "status": "PASS",

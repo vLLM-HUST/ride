@@ -977,7 +977,24 @@
       "assessment_scope": "9460 eager: original calibration found no qualifying base rate",
       "evidence": "recovery/generation3/metrics6-unbracketed-release.json",
       "formal_windows": 0,
-      "stock_windows": 0
+      "stock_windows": 0,
+      "stock_graph_calibration": {
+        "results": {
+          "calibration-stock-proxy-1": {
+            "sustainable_rate": 2,
+            "overload_rate": 4,
+            "overload_arrivals": 480,
+            "overload_on_time": 475
+          },
+          "calibration-stock-proxy-0": {
+            "sustainable_rate": 4,
+            "overload_rate": 8,
+            "overload_arrivals": 960,
+            "overload_on_time": 40
+          }
+        },
+        "source": "recovery/generation3/graph6/stock-calibration-windows.json"
+      }
     },
     "P7": {
       "status": "PASS",
