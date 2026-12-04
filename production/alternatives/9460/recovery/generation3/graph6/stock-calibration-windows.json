@@ -1,0 +1,205 @@
+{
+  "calibration_windows": 9,
+  "primary_formal_windows": 0,
+  "stock_formal_windows": 0,
+  "windows": [
+    {
+      "group": "calibration-stock-proxy-0",
+      "key": "cal-0",
+      "phase": "calibration",
+      "arm": "ray-default",
+      "seed": 74000,
+      "replicas": 1,
+      "counts": {
+        "nioqhxci": 60
+      },
+      "arrivals": 60,
+      "completed": 60,
+      "failures": 0,
+      "on_time": 60,
+      "sustainable": true,
+      "goodput": 0.36363636363636365,
+      "end_p95": 1.4056277761701494,
+      "ttft_p95": 0.12798377918079495,
+      "tpot_p95": 0.010099824149469574,
+      "tokens": 7680,
+      "offered_rate": 0.5
+    },
+    {
+      "group": "calibration-stock-proxy-0",
+      "key": "cal-1",
+      "phase": "calibration",
+      "arm": "ray-default",
+      "seed": 74000,
+      "replicas": 1,
+      "counts": {
+        "nioqhxci": 120
+      },
+      "arrivals": 120,
+      "completed": 120,
+      "failures": 0,
+      "on_time": 120,
+      "sustainable": true,
+      "goodput": 0.7272727272727273,
+      "end_p95": 1.487240093993023,
+      "ttft_p95": 0.1242961899843067,
+      "tpot_p95": 0.010754291276176145,
+      "tokens": 15360,
+      "offered_rate": 1
+    },
+    {
+      "group": "calibration-stock-proxy-0",
+      "key": "cal-2",
+      "phase": "calibration",
+      "arm": "ray-default",
+      "seed": 74000,
+      "replicas": 1,
+      "counts": {
+        "nioqhxci": 240
+      },
+      "arrivals": 240,
+      "completed": 240,
+      "failures": 0,
+      "on_time": 240,
+      "sustainable": true,
+      "goodput": 1.4545454545454546,
+      "end_p95": 1.5352603299543262,
+      "ttft_p95": 0.12541287997737527,
+      "tpot_p95": 0.011138662307222527,
+      "tokens": 30720,
+      "offered_rate": 2
+    },
+    {
+      "group": "calibration-stock-proxy-0",
+      "key": "cal-3",
+      "phase": "calibration",
+      "arm": "ray-default",
+      "seed": 74000,
+      "replicas": 1,
+      "counts": {
+        "nioqhxci": 480
+      },
+      "arrivals": 480,
+      "completed": 480,
+      "failures": 0,
+      "on_time": 480,
+      "sustainable": true,
+      "goodput": 2.909090909090909,
+      "end_p95": 1.7327005970291793,
+      "ttft_p95": 0.1267936050426215,
+      "tpot_p95": 0.01267543255798812,
+      "tokens": 61440,
+      "offered_rate": 4
+    },
+    {
+      "group": "calibration-stock-proxy-0",
+      "key": "cal-4",
+      "phase": "calibration",
+      "arm": "ray-default",
+      "seed": 74000,
+      "replicas": 1,
+      "counts": {
+        "nioqhxci": 776
+      },
+      "arrivals": 960,
+      "completed": 776,
+      "failures": 184,
+      "on_time": 40,
+      "sustainable": false,
+      "goodput": 0.24242424242424243,
+      "end_p95": 64.96889123204164,
+      "ttft_p95": 63.41774248494767,
+      "tpot_p95": 0.013320649213223594,
+      "tokens": 99328,
+      "offered_rate": 8
+    },
+    {
+      "group": "calibration-stock-proxy-1",
+      "key": "cal-0",
+      "phase": "calibration",
+      "arm": "ray-default",
+      "seed": 74000,
+      "replicas": 1,
+      "counts": {
+        "kqcn7zt5": 60
+      },
+      "arrivals": 60,
+      "completed": 60,
+      "failures": 0,
+      "on_time": 60,
+      "sustainable": true,
+      "goodput": 0.36363636363636365,
+      "end_p95": 1.4772261939942837,
+      "ttft_p95": 0.12867789715528488,
+      "tpot_p95": 0.010654004596863088,
+      "tokens": 7680,
+      "offered_rate": 0.5
+    },
+    {
+      "group": "calibration-stock-proxy-1",
+      "key": "cal-1",
+      "phase": "calibration",
+      "arm": "ray-default",
+      "seed": 74000,
+      "replicas": 1,
+      "counts": {
+        "kqcn7zt5": 120
+      },
+      "arrivals": 120,
+      "completed": 120,
+      "failures": 0,
+      "on_time": 120,
+      "sustainable": true,
+      "goodput": 0.7272727272727273,
+      "end_p95": 1.5286730560474098,
+      "ttft_p95": 0.12261655298061669,
+      "tpot_p95": 0.011083857786995688,
+      "tokens": 15360,
+      "offered_rate": 1
+    },
+    {
+      "group": "calibration-stock-proxy-1",
+      "key": "cal-2",
+      "phase": "calibration",
+      "arm": "ray-default",
+      "seed": 74000,
+      "replicas": 1,
+      "counts": {
+        "kqcn7zt5": 240
+      },
+      "arrivals": 240,
+      "completed": 240,
+      "failures": 0,
+      "on_time": 240,
+      "sustainable": true,
+      "goodput": 1.4545454545454546,
+      "end_p95": 1.6266785338521004,
+      "ttft_p95": 0.12337653897702694,
+      "tpot_p95": 0.0118717960243326,
+      "tokens": 30720,
+      "offered_rate": 2
+    },
+    {
+      "group": "calibration-stock-proxy-1",
+      "key": "cal-3",
+      "phase": "calibration",
+      "arm": "ray-default",
+      "seed": 74000,
+      "replicas": 1,
+      "counts": {
+        "kqcn7zt5": 480
+      },
+      "arrivals": 480,
+      "completed": 480,
+      "failures": 0,
+      "on_time": 475,
+      "sustainable": false,
+      "goodput": 2.878787878787879,
+      "end_p95": 4.289578625001013,
+      "ttft_p95": 2.542121092090383,
+      "tpot_p95": 0.013627835708912316,
+      "tokens": 61440,
+      "offered_rate": 4
+    }
+  ]
+}

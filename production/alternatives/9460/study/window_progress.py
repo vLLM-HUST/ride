@@ -13,9 +13,9 @@ from audit import access_counts
 from measure import records, read, summary
 
 
-def progress(mirror):
+def progress(mirror, journal=None):
     seals = defaultdict(dict)
-    for seal in records(mirror / "transfers.jsonl"):
+    for seal in records(journal or mirror / "transfers.jsonl"):
         group, key, name = (seal[field] for field in ("group", "key", "file"))
         if group not in GROUPS or not WINDOW.fullmatch(key) or name not in FILES:
             raise ValueError("Unexpected entry in mirror journal")
@@ -53,5 +53,6 @@ def progress(mirror):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mirror", type=Path)
+    parser.add_argument("--journal", type=Path, help="Pinned transfer journal for an offline checkpoint")
     args = parser.parse_args()
-    print(json.dumps(progress(args.mirror), indent=2))
+    print(json.dumps(progress(args.mirror, args.journal), indent=2))
