@@ -31,6 +31,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ("generation","runtime","revision","model-7b","out"):
         parser.add_argument("--"+name,required=True)
+    parser.add_argument("--targeted-precheck",action="store_true",help="run only the separately scoped Request correctness precheck")
     parser.add_argument("--candidate-lock",type=Path)
     parser.add_argument("--engine-sampler",action="store_true")
     parser.add_argument("--engine-geometry",action="store_true")
@@ -78,6 +79,19 @@ def main():
     def phase(action,flags=(),required=True):
         return capture(output,"operate_mixed",[action,*common,"--operation",args.revision+"-"+action,*flags],required=required)
     checked=phase("check")
+    if args.targeted_precheck:
+        if not args.candidate_lock:raise ValueError("Explicit candidate lock required for correctness-only qualification")
+        result=phase("precheck",required=False)
+        phase("remove")
+        study=checked["result"]["run"]
+        subprocess.run([sys.executable,str(ROOT/"export_mixed.py"),"--run",args.generation,"--study",study,
+                        "--model-job",job,str(output/"precheck-evidence")],check=True)
+        capture(output,"operate_dual",["stop",*dual])
+        with (output/"released-drivers.json").open("xb") as out:
+            subprocess.run([sys.executable,str(ROOT/"read_devices.py"),"--expected-run",args.generation,
+                            "--target",str(output/"precheck-evidence/mixed-target.json"),"--require-idle"],check=True,stdout=out)
+        print(json.dumps(dict(study=study,model_job=job,service=service,precheck_job_succeeded=bool(result),formal="NOT RUN")))
+        return
     phase("calibrate")
     phase("setup")
     frozen=phase("freeze")
