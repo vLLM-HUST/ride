@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "arms": {
+    "native": {
+      "scheduled": 113,
+      "generated": 113,
+      "transition_indices": [
+        162,
+        164,
+        166,
+        168
+      ],
+      "scheduled_ttft_p95_ms": 233.30747499130666
+    },
+    "request": {
+      "scheduled": 112,
+      "generated": 112,
+      "transition_indices": [
+        163,
+        165,
+        167
+      ],
+      "scheduled_ttft_p95_ms": 303.2716419547796
+    }
+  },
+  "positive_queue_samples": 2,
+  "successful_request_calls_overlapping_queue_before_first_token": [
+    165,
+    167
+  ],
+  "previous_actor": [
+    "69c1e0e9cd5928b9228867160b000000"
+  ],
+  "expanded_actors": [
+    "251e765d2391e50910fd1ca20b000000",
+    "69c1e0e9cd5928b9228867160b000000"
+  ],
+  "final_actor": [
+    "251e765d2391e50910fd1ca20b000000"
+  ],
+  "expanded_hosts": [
+    "host-192-168-0-4",
+    "host-192-168-0-5"
+  ],
+  "scope_observations": 177,
+  "one_fresh_survivor_offsets": [
+    162.90365631086752,
+    164.39545851084404,
+    165.96885062078945,
+    167.3943408569321
+  ],
+  "queue_state_samples": {
+    "READY": 1,
+    "WAITING_FOR_NEW_REPLICA_METRICS": 3
+  },
+  "max_observed_queue": 2,
+  "failed_indices": [],
+  "scope": "prod-663df79269d35a5a"
+}
