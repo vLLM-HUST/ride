@@ -18,9 +18,9 @@ def main():
     head,=[row['metadata']['name'] for row in pods['items'] if row['status']['phase']=='Running' and not row['metadata'].get('deletionTimestamp')]
     cfg=dict(workspace='admin/myc-ride-prod-260',application=args.application,
              management=dict(endpoint='http://127.0.0.1:18676'),dashboard=dict(endpoint='http://127.0.0.1:18675',token_file=BASE+'/management/ray.token'),
-             controllers=args.controller,model_services=[args.service],deployments=args.deployment)
+             controllers=args.controller,model_services=[args.service],deployments=args.deployment,inspect_resources=True)
     if args.request_port:
-        cfg.update(request=dict(endpoint=f'http://127.0.0.1:{args.request_port}'),action_ids=args.action_id)
+        cfg.update(request=dict(endpoint=f'http://127.0.0.1:{args.request_port}'),action_ids=args.action_id,inspect_program_ids=True)
         if args.request_token_file:
             key=args.request_token_file
             if not key.is_relative_to(Path(BASE)/'mixed-study') or '..' in key.parts or key.name!='request-writer':

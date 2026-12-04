@@ -63,11 +63,30 @@ def snapshot(config, now=time.time, peer=PeerClient):
         result["deployments"][dep]=dict(target=target,ready=ready,replicas=replicas)
         if not isinstance(target,int) or target<1 or target!=ready or row.get("status")!="HEALTHY":
             alert("deployment_capacity_unhealthy",dep)
+    if config.get("inspect_resources"):
+        node_ids={r["node_id"] for deployment in result["deployments"].values() for r in deployment["replicas"] if r.get("node_id")}
+        payload=read("ray_node_resources","dashboard","/api/v0/nodes?detail=1")
+        rows=payload.get("data",{}).get("result",{}).get("result",[])
+        bound=[r for r in rows if r.get("node_id") in node_ids and r.get("state")=="ALIVE"]
+        result["resources"]=[dict(node_id=r["node_id"],node_ip=r["node_ip"],
+                                  capacity={k:v for k,v in r["resources_total"].items()
+                                            if k in {"NPU","GPU","TPU","HPU"} or k.startswith("accelerator_type:")})
+                             for r in bound]
+        if {r["node_id"] for r in bound}!=node_ids or any(not r["capacity"] for r in result["resources"]):
+            alert("accelerator_identity_unavailable",name)
     if "request" in config:
         state=read("programs","request","/status")
         result["programs"]=select(state,"active_programs active_requests waiting_requests unknown_requests")
         if len(result["programs"])!=4 or state.get("unknown_requests"):
             alert("program_state_unknown","request")
+        if config.get("inspect_program_ids"):
+            catalog=read("program_catalog","request","/programs")
+            # Upstream can supply prompts and profiles through other fields. Export only identifiers and lifecycle state.
+            if not isinstance(catalog,dict) or any(not isinstance(v,dict) or "status" not in v or "state" not in v
+                                                   for v in catalog.values()):
+                alert("program_catalog_invalid","request")
+            else:
+                result["program_objects"]=[dict(program_id=key,**select(value,"status state step_count")) for key,value in sorted(catalog.items())]
         receipts=[]
         for operation in config.get("action_ids",[]):
             row=read(operation,"request","/control/actions/"+quote(operation,safe=""))
