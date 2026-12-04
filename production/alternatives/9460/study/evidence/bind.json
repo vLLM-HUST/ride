@@ -1,0 +1,171 @@
+{
+  "job": "ride-p6-b41fab4d4cc1-initial-native",
+  "status": "SUCCEEDED",
+  "capsule": "7f04cf07d5da66c73e2519c062d435c86e1d086c10ea2f0b50656c7f5bd31d03",
+  "result": {
+    "action": "bind",
+    "attestation": {
+      "application": "myc-ride-9460-qwen",
+      "rows": [
+        {
+          "device": "davinci0",
+          "host": "host-192-168-0-5",
+          "ip": "10.244.2.26",
+          "namespace": "coder-workspaces",
+          "node": "18113265ee3b35e7745fbafb16b31edd3fe50aaf89b02d7f43f99fbb",
+          "pci": "0000:c1:00.0",
+          "pod": "ray-admin-myc-ride-prod-260-head-vxcw8",
+          "smi_sha256": "a95e03b00fd16c6dd8eda5e0d11786be5036bc1fa0b1c28a197f84ea15f0c78b",
+          "soc": "Ascend910B2",
+          "uid": "8359ddbf-089c-4193-9440-741cc3ef8a32"
+        },
+        {
+          "device": "davinci4",
+          "host": "host-192-168-0-4",
+          "ip": "10.244.0.26",
+          "namespace": "coder-workspaces",
+          "node": "2f83be0a5050773ae9e9d6cff37f432037718c05c3f4a59fa410183b",
+          "pci": "0000:81:00.0",
+          "pod": "ray-admin-myc-ride-prod-260-ride-npu-peer-worker-dgccs",
+          "smi_sha256": "ef0178ab4daec0a2332a382903708741a249435c0e4c778e95bce3d6b1ccd7fc",
+          "soc": "Ascend910B2",
+          "uid": "64e911c0-e6b6-4140-b16a-ce22731fdff1"
+        },
+        {
+          "device": "davinci2",
+          "host": "host-192-168-0-4",
+          "ip": "10.244.0.27",
+          "namespace": "coder-workspaces",
+          "node": "4be48529dddda6582ffd5a94b1fa1a825ffa064a369b8c8d5930734f",
+          "pci": "0000:c2:00.0",
+          "pod": "ray-admin-myc-ride-prod-260-ride-npu-peer-worker-pp8cm",
+          "smi_sha256": "20220d04355c8a471928238fb6f513f121e4667dad30b09f72463d6f39717464",
+          "soc": "Ascend910B2",
+          "uid": "e78ae6c5-0704-4d3b-922e-4e68ff3ea63b"
+        },
+        {
+          "device": "davinci5",
+          "host": "host-192-168-0-5",
+          "ip": "10.244.2.27",
+          "namespace": "coder-workspaces",
+          "node": "6c9257066eac9c07223cab5f52d0b04da4c8da81506a3df27895e820",
+          "pci": "0000:41:00.0",
+          "pod": "ray-admin-myc-ride-prod-260-npu-worker-worker-9sxcs",
+          "smi_sha256": "12742675e2485885b26440032a776976137de81d7d1c16b21cd1192bc0c733a5",
+          "soc": "Ascend910B2",
+          "uid": "bca471e6-3561-4b68-8165-92de124311b3"
+        }
+      ],
+      "run": "prod-05deaaab55d38ebe"
+    },
+    "binding": {
+      "candidate_sha256": "9d3768831aa5410fef45c80d56af0b65086d4ce20af8f57bf1a03ccb2e90fe6e",
+      "configuration_sha256": "a9d6f5cd3165279ef16407544de517adff6534508f95eb764029a7e6c85abd40",
+      "hardware_profile": "9460-ascend",
+      "model": "qwen-0.5b",
+      "model_files": {
+        "config.json": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+        "model.safetensors": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+      },
+      "model_revision_sha256": "7f70e739c410e12c931320a2f44b9c4e6f2e93bd3ffab07dc4f30b47b2461d92",
+      "noop_type": "serve-kv",
+      "npu_devices": [
+        {
+          "host": "host-192-168-0-4",
+          "pci": "0000:81:00.0",
+          "soc": "Ascend910B2"
+        },
+        {
+          "host": "host-192-168-0-4",
+          "pci": "0000:c2:00.0",
+          "soc": "Ascend910B2"
+        },
+        {
+          "host": "host-192-168-0-5",
+          "pci": "0000:41:00.0",
+          "soc": "Ascend910B2"
+        },
+        {
+          "host": "host-192-168-0-5",
+          "pci": "0000:c1:00.0",
+          "soc": "Ascend910B2"
+        }
+      ],
+      "request_type": "request-throttling-managed",
+      "tokenizer_files": {
+        "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "tokenizer_sha256": "9e3c11a4a87d85a72b6f2d1e4b29ab88532f72d03189b6fa2793da735a2d98aa",
+      "workspace": "admin/myc-ride-prod-260"
+    },
+    "binding_sha256": "05a9b72acd5a5ac4adbfbf7085e3c8f866edc3630c553def0f785de4a63aec73",
+    "identity": {
+      "application": "myc-ride-9460-qwen",
+      "binding": "16e5e589f406767354d146ce758569af4fb7f8e877b40124dd9784ebba372f02",
+      "model_endpoint": "http://127.0.0.1:18671/myc-ride-9460-qwen",
+      "model_job": "myc-ride-9460-qwen-7b58ea8773c1",
+      "routing": {
+        "RAY_SERVE_PROXY_PREFER_LOCAL_NODE_ROUTING": "0"
+      },
+      "run": "prod-05deaaab55d38ebe",
+      "shape": "native"
+    },
+    "model": {
+      "args": {
+        "llm_configs": [
+          {
+            "deployment_config": {
+              "num_replicas": 1,
+              "ray_actor_options": {
+                "num_cpus": 1,
+                "resources": {
+                  "NPU": 1
+                }
+              }
+            },
+            "engine_kwargs": {
+              "dtype": "float16",
+              "enforce_eager": true,
+              "gpu_memory_utilization": 0.35,
+              "max_model_len": 2048,
+              "max_num_seqs": 8,
+              "tensor_parallel_size": 1
+            },
+            "log_engine_metrics": false,
+            "model_loading_config": {
+              "model_id": "qwen-0.5b",
+              "model_source": "/data/shared_upload/myc-ride-prod-260-assets/Qwen2.5-0.5B-Instruct"
+            },
+            "placement_group_config": {
+              "bundles": [
+                {
+                  "CPU": 1
+                }
+              ],
+              "strategy": "STRICT_PACK"
+            }
+          }
+        ]
+      }
+    },
+    "native_owner": {
+      "application": "myc-ride-9460-qwen",
+      "driver": "0c000000",
+      "endpoint": "http://127.0.0.1:18671/myc-ride-9460-qwen",
+      "epoch": 1796387118.878611,
+      "external_scaler": false,
+      "job": "myc-ride-9460-qwen-7b58ea8773c1",
+      "manager": "ride-9460-control-8e4d5a2b904515b699ac",
+      "model": "qwen-0.5b",
+      "runtime": "e4664888790141459fd12126b13c8a55",
+      "source_sha256": "7b58ea8773c1b40df1ce22d77a1f6ab0111e0586f096ba6fb310e0cb40ed0fdd"
+    },
+    "private_run": "ride-9460-private-b41fab4d4cc1",
+    "run": "prod-05deaaab55d38ebe",
+    "versions_sha256": "74c5a9ab0a2f81ee20dc0a370bd95e9c6cc87c1b1e9995078da39125cb7d295f",
+    "workspace_path": "/workspace/home/ride-production-260/p6-study/ride-9460-private-b41fab4d4cc1/study"
+  }
+}

@@ -1,0 +1,86 @@
+"""Stage immutable qualification code and call a named, live 9460 study job."""
+import argparse
+import hashlib
+import io
+import json
+from pathlib import Path
+import shlex
+import subprocess
+import sys
+import tarfile
+
+HERE=Path(__file__).resolve().parent
+REPO=HERE.parents[3]
+DEPLOY="/workspace/home/ride-production-260"
+SSH=["ssh","-o","BatchMode=yes","-o","ConnectTimeout=8","npc-tohk-209"]
+K=["kubectl","-n","coder-workspaces"]
+
+
+def call(cmd,**kwargs):
+    return subprocess.run([*SSH,shlex.join(cmd)],check=True,**kwargs)
+
+
+def collect():
+    files={p.name:p.read_bytes() for p in (HERE/"bridge.py",HERE/"submit.py")}
+    for directory in (REPO/"production/serving",REPO/"benchmarks/v01"):
+        for p in directory.iterdir():
+            if p.suffix in (".py",".json") and not p.name.startswith("test") and p.name!="historical.json":
+                files[str(p.relative_to(REPO))]=p.read_bytes()
+    pods=json.loads(call([*K,"get","pods","-l","ray.io/cluster=ray-admin-myc-ride-prod-260","-o","json"],capture_output=True).stdout)
+    slim=[]
+    for p in pods["items"]:
+        if p["metadata"].get("deletionTimestamp"):continue
+        owner,=[r for r in p["metadata"]["ownerReferences"] if r.get("controller")]
+        if owner['uid']!="d78af184-4292-470a-91a7-1b631a1de800" or p["status"]["phase"]!="Running":
+            raise ValueError("wrong workspace pod")
+        slim.append(dict(metadata={k:p["metadata"][k] for k in ("name","uid","namespace")},
+                         spec={"nodeName":p["spec"]["nodeName"],"containers":[{"name":c["name"],"resources":{"limits":c.get("resources",{}).get("limits",{})}} for c in p["spec"]["containers"]]},
+                         status={k:p["status"][k] for k in ("podIP","phase")}))
+    head,=[p["metadata"]["name"] for p in slim if "-head-" in p["metadata"]["name"]]
+    if len(slim)!=4 or len({p["spec"]["nodeName"] for p in slim})!=2:raise ValueError("two-host four-device scope required")
+    files["npu-pods.json"]=json.dumps({"items":sorted(slim,key=lambda p:p["metadata"]["name"])},sort_keys=True).encode()
+    lock={k:hashlib.sha256(v).hexdigest() for k,v in files.items()}
+    files["capsule.json"]=json.dumps(lock,sort_keys=True).encode()
+    digest=hashlib.sha256(files["capsule.json"]).hexdigest()
+    data=io.BytesIO()
+    with tarfile.open(fileobj=data,mode="w:gz") as out:
+        for k,v in files.items():
+            item=tarfile.TarInfo(k);item.mode=0o600;item.size=len(v);out.addfile(item,io.BytesIO(v))
+    return head,digest,data.getvalue()
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("action",choices=("bind","verify","calibrate","freeze"))
+    p.add_argument("--expected-run",required=True)
+    p.add_argument("--operation",required=True)
+    p.add_argument("--expected-binding")
+    a=p.parse_args()
+    head,digest,tar=collect()
+    target=DEPLOY+"/p6-capsules/"+digest
+    installer="""import os,sys,tarfile,io,json,hashlib
+from pathlib import Path
+os.umask(0o077)
+out=Path(sys.argv[1]);out.mkdir(mode=0o700,parents=True,exist_ok=True)
+if out.is_symlink() or out.stat().st_uid!=os.getuid() or out.stat().st_mode&0o077:raise ValueError('unowned capsule')
+with tarfile.open(fileobj=io.BytesIO(sys.stdin.buffer.read()),mode='r:gz') as t:
+    lock=t.extractfile('capsule.json').read()
+    if hashlib.sha256(lock).hexdigest()!=out.name:raise ValueError('capsule mismatch')
+    items=json.loads(lock)
+    for name,sha in items.items():
+        path=Path(name)
+        if path.is_absolute() or '..' in path.parts:raise ValueError('unsafe file')
+        data=t.extractfile(name).read()
+        if hashlib.sha256(data).hexdigest()!=sha:raise ValueError('source mismatch')
+        dest=out/path;dest.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+        try:
+            with dest.open('xb') as f:f.write(data)
+        except FileExistsError:pass
+        if dest.is_symlink() or dest.read_bytes()!=data:raise ValueError('existing capsule changed')
+"""
+    call([*K,"exec","-i",head,"-c","ray-head","--","python3","-c",installer,target],input=tar)
+    cmd=[*K,"exec",head,"-c","ray-head","--",DEPLOY+"/venv/bin/python",target+"/submit.py",a.action,"--expected-run",a.expected_run,"--operation",a.operation]
+    if a.expected_binding:cmd+=["--expected-binding",a.expected_binding]
+    call(cmd)
+
+if __name__=="__main__":main()
