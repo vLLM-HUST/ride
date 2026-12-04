@@ -1,4 +1,92 @@
 {
+  "current_formal_mixed": {
+    "status": "FAIL",
+    "arrivals": 1997,
+    "recorded_tasks": 1997,
+    "complete_denominator": true,
+    "failed_tasks": 1,
+    "task_outcomes": {
+      "chat": {
+        "completed": 999
+      },
+      "program": {
+        "completed": 997,
+        "error": 1
+      }
+    },
+    "request_outcomes": {
+      "ok": 3990,
+      "incomplete": 1
+    },
+    "successful_requests": 3990,
+    "successful_minutes": 60,
+    "all_60_minutes_busy": true,
+    "effects": [
+      {
+        "operation": "request.hold_and_release",
+        "mechanism": "PASS",
+        "overlapped_by_successful_traffic": true,
+        "overlap_count": 2,
+        "first_overlapping_request": "mixed-94319-0-0",
+        "post_count": 3988,
+        "status": "PASS"
+      },
+      {
+        "operation": "capacity.up",
+        "mechanism": "PASS",
+        "overlapped_by_successful_traffic": true,
+        "overlap_count": 223,
+        "first_overlapping_request": "mixed-94319-111-0",
+        "post_count": 3552,
+        "status": "PASS"
+      },
+      {
+        "operation": "kv.reset",
+        "mechanism": "PASS",
+        "overlapped_by_successful_traffic": true,
+        "overlap_count": 18,
+        "first_overlapping_request": "mixed-94319-437-1",
+        "post_count": 3096,
+        "status": "PASS"
+      },
+      {
+        "operation": "mod.restart",
+        "mechanism": "PASS",
+        "overlapped_by_successful_traffic": true,
+        "overlap_count": 10,
+        "first_overlapping_request": "mixed-94319-740-0",
+        "post_count": 2503,
+        "status": "PASS"
+      },
+      {
+        "operation": "replica.replace",
+        "mechanism": "PASS",
+        "overlapped_by_successful_traffic": true,
+        "overlap_count": 232,
+        "first_overlapping_request": "mixed-94319-1078-0",
+        "post_count": 1604,
+        "status": "PASS"
+      },
+      {
+        "operation": "capacity.down",
+        "mechanism": "PASS",
+        "overlapped_by_successful_traffic": true,
+        "overlap_count": 14,
+        "first_overlapping_request": "mixed-94319-1502-0",
+        "post_count": 982,
+        "status": "PASS"
+      }
+    ],
+    "hashes": {
+      "mixed-plan.json": "2bc5740861f9a9e1d5d8dac99d724e0bd212bfa6d3c3982399a1d94f26443bf7",
+      "mixed-target.json": "1969cdfb70ba06f7a7cb9043907e3379cb11df97c44bab9977857e6aff94a07e",
+      "mixed.jsonl": "e964dc2a37d4d0ca2e5a7e2877039e87ce1ee36c2e117157d58d757d395c4106",
+      "mixed-run/traffic/run.json": "4e87105a989cd431c379b3a2f7f4571b3fcafd796e22e7aed981b0cd586d5aa2",
+      "mixed-run/traffic/programs.jsonl": "dce71ae3be259f14c3c17ff29b7a1ad353409476afab6bcc52c60d5068cdcd31",
+      "mixed-run/traffic/requests.jsonl": "3f58907593ef4c49e2502c7c89ca24f13734ec5a6ae8eca99d92beb66b0340d9",
+      "mixed-run/effects.jsonl": "05ea866b0c7a62cc6395ae19c7fbf8e96122a8a36e2deb174e9ccb0eab5ba5de"
+    }
+  },
   "revised_formal_mixed": {
     "status": "FAIL",
     "arrivals": 1997,
@@ -599,11 +687,12 @@
         "separately terminate a Controller and an owned replica during load; record outcomes, convergence, durable state and unaffected model",
         "100 percent of arrivals accounted for including cancellations and injected failures, no duplicate effects or unexplained loss, no release leaks"
       ],
-      "assessment_scope": "Both .1 and .4 full formal trials failed the release gate.",
+      "assessment_scope": "Request .6, complete mixed trial on 9460",
       "evidence": "study/mixed-evidence/first-formal-audit.json",
       "formal_evidence": [
         "study/mixed-evidence/first-formal-audit.json",
-        "study/mixed-evidence/metrics4-final-independent.json"
+        "study/mixed-evidence/metrics4-final-independent.json",
+        "study/mixed-evidence/metrics6cross-final-independent.json"
       ]
     },
     "P6": {
@@ -626,7 +715,8 @@
       "partial_evidence": [
         "qualification/physical-2/npu-pods.json",
         "recovery/inspector-during-outage.json",
-        "recovery/generation3/inspector-dual.json"
+        "recovery/generation3/inspector-dual.json",
+        "control/evidence/recovered-9460/metrics6cross/p7-mixed-inspector.jsonl"
       ]
     },
     "P8": {

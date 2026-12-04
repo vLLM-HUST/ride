@@ -321,7 +321,7 @@
     "production/serving/historical.json": "deb8090b33c415c3d2c06ed412478b456727d37609e50ec04f54f8e47127da06",
     "production/serving/mixed-calibration.json": "090012bdb36e28ed1c5d0353c1a7bf23fa7d8d865940918bad50348541fb79b9",
     "production/serving/protocol.json": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
-    "production/alternatives/9460/summary.json": "e8ec8662d3144fb72bcfb240b82ac3ccedaf58a7187b01b3e6dfc222abda4f6d",
+    "production/alternatives/9460/summary.json": "e8d4f03d0b5d99b96429e0a1fce07dab3b87831645b736d0db22ef609318e1c2",
     "production/alternatives/9460/study/mixed-evidence/first-formal-audit.json": "f4e90f03867601fe8b39000905e314b18e17b06025c135bcac9f4ad9ea0ddf3f",
     "production/alternatives/9460/study/mixed-evidence/metrics4-final-independent.json": "c31133b017cb3311f314fe04a796b313d22bed04281f8d4022730494c1a364bf",
     "production/alternatives/9460/study/mixed-evidence/metrics4-final-turns.json": "d6c0af07934a96479d419cd95978fe8003ce181ce3bd788ca0ea056d389fa546",
@@ -329,7 +329,12 @@
     "production/alternatives/9460/study/mixed-evidence/metrics6cross-independent-handoff.json": "23fd250ffc8d185ebd65f45dd8a98f66665fa3d9771d324bfd9080cd64aeaddc",
     "production/alternatives/9460/control/evidence/recovered-9460/metrics6cross/handoff-ttft.svg": "627a493fbddc0a9e05cab924c66fc2d52b5e3fba16081fcddbcc9ff23c5ba28b",
     "production/alternatives/9460/control/evidence/recovered-9460/p8-uninstalled.json": "6926cbe06e7787ce93e0c81668551555a4e48210f97f5e4fd225fc83afb72d4a",
-    "production/alternatives/9460/release/compatibility/installed.json": "a8c1e586da86cdc00c256c09ff514e57a9215bea484800eb7ea2b5cf41114d1d"
+    "production/alternatives/9460/release/compatibility/installed.json": "a8c1e586da86cdc00c256c09ff514e57a9215bea484800eb7ea2b5cf41114d1d",
+    "production/alternatives/9460/study/mixed-evidence/metrics6cross-final-independent.json": "c63ef7b0b0625d5176f5ec9875fff76217fedd0bfe0d61e1fb3146e815ef9780",
+    "production/alternatives/9460/study/mixed-evidence/metrics4-6-paired.json": "70a4670c13654cbc3dc5e6c48cfa88558d26ee573beb63303717a255111e9826",
+    "production/alternatives/9460/study/mixed-evidence/metrics4-6-paired.svg": "726aad4b580590b5c00b43b3b0857655d3294a29c40b08fd86f7824acfb2f616",
+    "production/alternatives/9460/study/mixed-evidence/metrics6cross-victim-matched.json": "bd555312b237f6af7ad0f762c6593446ed8e86a74d4d240c90ba0427f64ac902",
+    "production/alternatives/9460/control/evidence/recovered-9460/metrics6cross/p7-mixed-inspector.jsonl": "b63baaa7513f5cb5f79c13f37a54dbcfbb5d12234c269a854bba8e82fa116e1a"
   },
   "decisions": {
     "Framework Production Readiness": "BLOCKED",
@@ -441,11 +446,12 @@
           "separately terminate a Controller and an owned replica during load; record outcomes, convergence, durable state and unaffected model",
           "100 percent of arrivals accounted for including cancellations and injected failures, no duplicate effects or unexplained loss, no release leaks"
         ],
-        "assessment_scope": "Both .1 and .4 full formal trials failed the release gate.",
+        "assessment_scope": "Request .6, complete mixed trial on 9460",
         "evidence": "study/mixed-evidence/first-formal-audit.json",
         "formal_evidence": [
           "study/mixed-evidence/first-formal-audit.json",
-          "study/mixed-evidence/metrics4-final-independent.json"
+          "study/mixed-evidence/metrics4-final-independent.json",
+          "study/mixed-evidence/metrics6cross-final-independent.json"
         ]
       },
       "P6": {
@@ -468,7 +474,8 @@
         "partial_evidence": [
           "qualification/physical-2/npu-pods.json",
           "recovery/inspector-during-outage.json",
-          "recovery/generation3/inspector-dual.json"
+          "recovery/generation3/inspector-dual.json",
+          "control/evidence/recovered-9460/metrics6cross/p7-mixed-inspector.jsonl"
         ]
       },
       "P8": {

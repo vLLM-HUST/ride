@@ -87,7 +87,16 @@ def main():
         raise ValueError('Independent .4 review needs reconciliation')
     gates['P5'].update(assessment_scope='Both .1 and .4 full formal trials failed the release gate.',
                        formal_evidence=['study/mixed-evidence/first-formal-audit.json','study/mixed-evidence/metrics4-final-independent.json'])
-    out=dict(revised_formal_mixed=revised_mixed,first_formal_mixed=mixed,restored_dual=restored,recovered_hardware=recovery,independent_sdk=sdk,archived_dual_readback=dual, target='9460',contract_sha256=digest,policy='Original gate criteria and numerical thresholds retained',
+    current_path='study/mixed-evidence/metrics6cross-final-independent.json'
+    current=read(HERE/current_path)
+    if (not current['complete_denominator'] or current['recorded_tasks']!=mixed['arrivals']
+            or sum(current['request_outcomes'].values())<current['successful_requests']
+            or len(current['effects'])!=6):
+        raise ValueError('Cannot reconcile .6 full-window evidence')
+    gates['P5'].update(status=current['status'],assessment_scope='Request .6, complete mixed trial on 9460')
+    gates['P5']['formal_evidence'].append(current_path)
+    gates['P7']['partial_evidence'].append('control/evidence/recovered-9460/metrics6cross/p7-mixed-inspector.jsonl')
+    out=dict(current_formal_mixed=current,revised_formal_mixed=revised_mixed,first_formal_mixed=mixed,restored_dual=restored,recovered_hardware=recovery,independent_sdk=sdk,archived_dual_readback=dual, target='9460',contract_sha256=digest,policy='Original gate criteria and numerical thresholds retained',
              release='INCOMPLETE',runtime=runtime['dashboard'],instance=runtime['release']['run'],verified_model=model['repository'],
              physical_hosts=sorted({p['node'] for p in gpu_reads}),latest_serve_state=last,client_inference=inference,gates=gates)
     (HERE/'summary.json').write_text(json.dumps(out,indent=2,ensure_ascii=False)+'\n')
@@ -107,6 +116,7 @@ def main():
 <h2>.4 的 60 分钟实测</h2>
 <img style="max-width:100%;height:auto" alt="同一时间轴上显示 60 分钟生成、六项动作和 33 个失败" src="study/mixed-evidence/metrics4-reliability.svg">
 <p>全部 1,997 个任务入账。Chat 完成 993/999，Program 完成 971/998；3,990 次模型请求中有 3,982 次完整生成。60/60 分钟有成功生成，六项控制动作都与成功生成重叠。25 个 Program 在三轮生成后释放失败，6 个普通 Chat 返回 500，另有 2 个 Program 在注入故障的窗口内出现流截断。整体仍为 FAIL。<a href="study/mixed-evidence/metrics4-final-independent.json">独立判定</a> · <a href="study/mixed-evidence/metrics4-final-turns.json">逐项核销</a></p>
+<h2>.6 同负载复测</h2><img style="max-width:100%" src="study/mixed-evidence/metrics4-6-paired.svg" alt="按同一 Program 和轮次核对两版限流层的完成情况"><p>Chat 完成 999/999，Program 完成 997/998。3,991 次实际发出的请求有 3,990 次完整生成。一个 Program 在第一轮收到部分 token 后失去副本，余下两轮没有发出。客户端和同一请求的 Serve 日志定位到故障注入杀死的 Actor，限流层漏记了这次截断。六项动作均与成功生成重叠，严格门槛 FAIL。</p><p><a href="study/mixed-evidence/metrics6cross-final-independent.json">独立核查</a> · <a href="study/mixed-evidence/metrics4-6-paired.json">按原 trace 对齐</a> · <a href="study/mixed-evidence/metrics6cross-victim-matched.json">请求和副本追踪</a></p>
 <h2>通过 Coder 入口采集的模型响应</h2><pre>{reply}</pre><p><a href="serve-timeline.jsonl">Serve 副本时间线</a> · <a href="verified-model-pods-two-hosts.json">四 Pod 模型字节读回</a> · <a href="runtime/cross-node/live.json">Ray 身份及设备</a></p>
 <p><a href="serving/smoke-summary.json">流式与非流式请求对应副本日志及 NPU 进程</a> · <a href="control/evidence/audited-cross-node.json">管理 Runtime 独立核查</a> · <a href="serving/real-ingress-ab-with-compat.log">HTTP 400 的版本对照</a></p>
 <h2>原合同的完整门槛</h2><table><tr><th>门槛</th><th>完整验收</th><th>第一项断言</th></tr>{rows}</table><p><a href="summary.json">全部逐项断言和实测机器信息</a> · <a href="qualification/README.md">硬件映射及 NPU 成本口径</a> · <a href="../../ACCEPTANCE.yaml">冻结合同</a></p></html>""")

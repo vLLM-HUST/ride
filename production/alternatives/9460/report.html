@@ -11,6 +11,7 @@
 <h2>.4 的 60 分钟实测</h2>
 <img style="max-width:100%;height:auto" alt="同一时间轴上显示 60 分钟生成、六项动作和 33 个失败" src="study/mixed-evidence/metrics4-reliability.svg">
 <p>全部 1,997 个任务入账。Chat 完成 993/999，Program 完成 971/998；3,990 次模型请求中有 3,982 次完整生成。60/60 分钟有成功生成，六项控制动作都与成功生成重叠。25 个 Program 在三轮生成后释放失败，6 个普通 Chat 返回 500，另有 2 个 Program 在注入故障的窗口内出现流截断。整体仍为 FAIL。<a href="study/mixed-evidence/metrics4-final-independent.json">独立判定</a> · <a href="study/mixed-evidence/metrics4-final-turns.json">逐项核销</a></p>
+<h2>.6 同负载复测</h2><img style="max-width:100%" src="study/mixed-evidence/metrics4-6-paired.svg" alt="按同一 Program 和轮次核对两版限流层的完成情况"><p>Chat 完成 999/999，Program 完成 997/998。3,991 次实际发出的请求有 3,990 次完整生成。一个 Program 在第一轮收到部分 token 后失去副本，余下两轮没有发出。客户端和同一请求的 Serve 日志定位到故障注入杀死的 Actor，限流层漏记了这次截断。六项动作均与成功生成重叠，严格门槛 FAIL。</p><p><a href="study/mixed-evidence/metrics6cross-final-independent.json">独立核查</a> · <a href="study/mixed-evidence/metrics4-6-paired.json">按原 trace 对齐</a> · <a href="study/mixed-evidence/metrics6cross-victim-matched.json">请求和副本追踪</a></p>
 <h2>通过 Coder 入口采集的模型响应</h2><pre>{
   &quot;model&quot;: &quot;qwen-0.5b&quot;,
   &quot;text&quot;: &quot;中国的首都是北京。&quot;,

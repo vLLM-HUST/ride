@@ -58,6 +58,9 @@ site_inputs = [
     "study/mixed-evidence/metrics4-reliability.svg", "study/mixed-evidence/metrics6cross-independent-handoff.json",
     "control/evidence/recovered-9460/metrics6cross/handoff-ttft.svg",
     "control/evidence/recovered-9460/p8-uninstalled.json", "release/compatibility/installed.json",
+    "study/mixed-evidence/metrics6cross-final-independent.json", "study/mixed-evidence/metrics4-6-paired.json",
+    "study/mixed-evidence/metrics4-6-paired.svg", "study/mixed-evidence/metrics6cross-victim-matched.json",
+    "control/evidence/recovered-9460/metrics6cross/p7-mixed-inspector.jsonl",
 ]
 for item in site_inputs:
     path = site/item
@@ -75,7 +78,7 @@ def mixed_row(label, item):
             f'<td>{types["chat"].get("completed",0)}</td><td>{types["program"].get("completed",0)}</td>'
             f'<td>{data["failed_tasks"]}</td><td>{data["successful_minutes"]}/60</td><td>{data["status"]}</td></tr>')
 
-current_rows = "".join(mixed_row(v, p) for v,p in [(".1",site_inputs[1]),(".4",site_inputs[2])])
+current_rows = "".join(mixed_row(v, p) for v,p in [(".1",site_inputs[1]),(".4",site_inputs[2]),(".6","study/mixed-evidence/metrics6cross-final-independent.json")])
 site_gates = "".join(f"<tr><th>{esc(k)}</th><td>{esc(v['status'])}</td></tr>" for k,v in site_state["gates"].items())
 write_json(PROD/"EVIDENCE.json",ledger)
 graph=(ROOT/"acceptance/framework-v01/architecture.svg").read_text()
@@ -99,6 +102,8 @@ links="".join(f"<li>{anchor(str(Path(p).relative_to('production')))} <code>{h[:1
 <p><strong>INCOMPLETE</strong>。四张 Ascend 910B2 分布在两台物理机。实机采用独占的 Ray 2.60.0、0.5B 与 7B 双模型，冻结合同 SHA-256 为 <code>{esc(site_state["contract_sha256"])}</code>。表内 FAIL 保留完整分母；跨主机交接专项与正式性能分开核验。</p>
 <h2>正式混跑</h2><table><tr><th>限流层</th><th>到达</th><th>Chat 完成 / 999</th><th>Program 完成 / 998</th><th>失败</th><th>有成功生成的分钟</th><th>严格门槛</th></tr>{current_rows}</table>
 <p>.4 的 33 个失败包括 25 次三轮生成后的释放冲突、6 次 Chat HTTP 500 和 2 次流截断。另行验证的 .6 副本交接专项中，两入口 225 次实际生成均完成，个别请求等待新副本指标超过三秒。</p>
+<p>.6 在相同 trace 上完成 1,996 个任务。一个正在流式生成的 Program 随故障注入失去副本，剩余两轮未发出。3,991 次实际模型请求中 3,990 次完整生成，限流层漏记了该截断。</p>
+{embedded_figure("study/mixed-evidence/metrics4-6-paired.svg")}
 {embedded_figure(site_inputs[4])}
 {embedded_figure(site_inputs[6])}
 <h2>9460 逐项判定</h2><table><tr><th>合同项</th><th>完整门槛</th></tr>{site_gates}</table>
