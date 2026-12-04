@@ -105,6 +105,7 @@ def main():
 <h2>第一版限流层正式结果</h2>
 <p>3,660 秒的混合负载全部 1,997 项已记录。999 个 Chat 报错，998 个 Program 到窗口结束未完成。六个真实控制动作均无成功业务重叠，P5 判 FAIL。第三方 Mod 的两个 Job 精确停止并移除已安装的文件后，同一 7B 模型实际完成推理，P8 按该 wheel 和 Runtime 判 PASS。<a href="study/mixed-evidence/first-formal-audit.json">逐项审查及分母</a> · <a href="control/evidence/recovered-9460/p8-uninstalled.json">物理卸载期间生成</a></p>
 <h2>.4 的 60 分钟实测</h2>
+<img style="max-width:100%;height:auto" alt="同一时间轴上显示 60 分钟生成、六项动作和 33 个失败" src="study/mixed-evidence/metrics4-reliability.svg">
 <p>全部 1,997 个任务入账。Chat 完成 993/999，Program 完成 971/998；3,990 次模型请求中有 3,982 次完整生成。60/60 分钟有成功生成，六项控制动作都与成功生成重叠。25 个 Program 在三轮生成后释放失败，6 个普通 Chat 返回 500，另有 2 个 Program 在注入故障的窗口内出现流截断。整体仍为 FAIL。<a href="study/mixed-evidence/metrics4-final-independent.json">独立判定</a> · <a href="study/mixed-evidence/metrics4-final-turns.json">逐项核销</a></p>
 <h2>通过 Coder 入口采集的模型响应</h2><pre>{reply}</pre><p><a href="serve-timeline.jsonl">Serve 副本时间线</a> · <a href="verified-model-pods-two-hosts.json">四 Pod 模型字节读回</a> · <a href="runtime/cross-node/live.json">Ray 身份及设备</a></p>
 <p><a href="serving/smoke-summary.json">流式与非流式请求对应副本日志及 NPU 进程</a> · <a href="control/evidence/audited-cross-node.json">管理 Runtime 独立核查</a> · <a href="serving/real-ingress-ab-with-compat.log">HTTP 400 的版本对照</a></p>
