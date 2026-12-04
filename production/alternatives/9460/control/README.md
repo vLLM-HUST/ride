@@ -47,3 +47,5 @@ python3 "$tool" stop --expected-generation "$GEN" --expected-runtime "$RUNTIME"
 ```
 
 status 需要两种模型实际 Ready，各有一个 NPU 模型副本且位于不同 Ray 节点，私有 Dashboard 有该模型 Job、外层查询为 404。核对实际模型目录，并让每个模型完成一条流式和一条非流式请求，输出实际内容、token 用量与副本信息。stop 仅向已记录的模型 Job 发送带 expected_job_id 的停止请求，并等待应用消失且四个 NPU 预留资源重新可见。当前文档中的这些命令仅构成正式资格路径；必须保留它们在实际目标上的回执才能作出双模型判定。
+
+在后续双物理主机代际 `ride-9460-private-b41fab4d4cc1` 上，按新拓扑重新部署并重试，独立核对的 Runtime 为 `e4664888790141459fd12126b13c8a55`。2.60.0 与外层 2.48.0 的直接 HTTP 读回符合预期。此回执仍只对应管理面和只读 Mod；两个模型各自的推理结果必须来自正式模型路径。[跨主机代际启动](evidence/cross-node-start.json) · [独立双 Dashboard](evidence/placement-cross-node.json) · [实际重算结果](evidence/audited-cross-node.json)

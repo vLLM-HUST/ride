@@ -1,0 +1,19 @@
+{
+  "generation": "ride-9460-private-b41fab4d4cc1",
+  "local_runtime": "e4664888790141459fd12126b13c8a55",
+  "owned_jobs": [
+    "ride-9460-control-8e4d5a2b904515b699ac",
+    "ride-controller-admin-myc-ride-prod-260-e4664888790141459fd12126b13c8a55-158e00ab"
+  ],
+  "same_jobs_after_retry": true,
+  "official_kinds": [
+    "instance-scaling",
+    "instance-serve-scaling",
+    "kv-control",
+    "request-throttling-managed",
+    "runtime-observer",
+    "serve-kv"
+  ],
+  "owned_models": [],
+  "ops_evidence": "software and actual private Job management; no inference or resource performance claim"
+}
