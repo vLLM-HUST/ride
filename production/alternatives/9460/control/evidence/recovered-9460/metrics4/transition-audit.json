@@ -1,0 +1,713 @@
+{
+  "arrivals": 1997,
+  "requests": 3990,
+  "program_outcomes": {
+    "completed": 1964,
+    "error": 33
+  },
+  "program_release_409": [
+    "mixed-94319-95",
+    "mixed-94319-115",
+    "mixed-94319-129",
+    "mixed-94319-173",
+    "mixed-94319-215",
+    "mixed-94319-279",
+    "mixed-94319-291",
+    "mixed-94319-413",
+    "mixed-94319-697",
+    "mixed-94319-777",
+    "mixed-94319-849",
+    "mixed-94319-915",
+    "mixed-94319-923",
+    "mixed-94319-957",
+    "mixed-94319-969",
+    "mixed-94319-1151",
+    "mixed-94319-1299",
+    "mixed-94319-1301",
+    "mixed-94319-1313",
+    "mixed-94319-1325",
+    "mixed-94319-1367",
+    "mixed-94319-1429",
+    "mixed-94319-1841",
+    "mixed-94319-1869",
+    "mixed-94319-1921"
+  ],
+  "transitions": [
+    {
+      "operation": "capacity.up",
+      "start": 330.000465631485,
+      "end": 466.5411443710327,
+      "successful_action": true,
+      "samples": 0,
+      "unknown_observations": 0,
+      "unready_samples": [],
+      "chat_failures": [
+        {
+          "program": "mixed-94319-224",
+          "request_id": "mixed-94319-224-0",
+          "arrived": 467.50000000000006,
+          "http_500_at": 467.53432230697945,
+          "before": null,
+          "after": null
+        },
+        {
+          "program": "mixed-94319-226",
+          "request_id": "mixed-94319-226-0",
+          "arrived": 470.00000000000006,
+          "http_500_at": 470.04425253905356,
+          "before": null,
+          "after": null
+        },
+        {
+          "program": "mixed-94319-228",
+          "request_id": "mixed-94319-228-0",
+          "arrived": 472.50000000000006,
+          "http_500_at": 472.58560885093175,
+          "before": null,
+          "after": null
+        }
+      ],
+      "chat_ttft": {
+        "before": {
+          "successful_chat": 13,
+          "ttft_median_ms": 354.2187379207462,
+          "ttft_p95_ms": 407.517712097615
+        },
+        "transition": {
+          "successful_chat": 54,
+          "ttft_median_ms": 321.14241807721555,
+          "ttft_p95_ms": 410.79566278494895
+        },
+        "after": {
+          "successful_chat": 9,
+          "ttft_median_ms": 239.17309497483075,
+          "ttft_p95_ms": 352.65511902980506
+        }
+      }
+    },
+    {
+      "operation": "replica.replace",
+      "start": 2100.000842809677,
+      "end": 2255.3974783420563,
+      "successful_action": true,
+      "samples": 489,
+      "unknown_observations": 25,
+      "unready_samples": [
+        {
+          "offset": 2255.4951677322388,
+          "telemetry_healthy": false,
+          "telemetry_error": "ValueError: Serve replica membership changed during scrape",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "e7vzn7aa",
+              "worker": "8fb37f316277ca86d7b030369d0390369b0efd55f5db8af940b79cfa",
+              "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+              "age": 7.618009328842163,
+              "fresh": true,
+              "running": 6.0
+            },
+            {
+              "replica": "fyttwor1",
+              "worker": "2b46fb63fa0dc614badb29f0bc42f91c06684e7e1768668b755286b9",
+              "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        },
+        {
+          "offset": 2256.014074087143,
+          "telemetry_healthy": false,
+          "telemetry_error": "ValueError: Serve replica membership changed during scrape",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "e7vzn7aa",
+              "worker": "8fb37f316277ca86d7b030369d0390369b0efd55f5db8af940b79cfa",
+              "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+              "age": 8.13895058631897,
+              "fresh": true,
+              "running": 6.0
+            },
+            {
+              "replica": "fyttwor1",
+              "worker": "2b46fb63fa0dc614badb29f0bc42f91c06684e7e1768668b755286b9",
+              "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        },
+        {
+          "offset": 2256.495254278183,
+          "telemetry_healthy": false,
+          "telemetry_error": "ValueError: Serve replica membership changed during scrape",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "e7vzn7aa",
+              "worker": "8fb37f316277ca86d7b030369d0390369b0efd55f5db8af940b79cfa",
+              "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+              "age": 8.653236865997314,
+              "fresh": true,
+              "running": 6.0
+            },
+            {
+              "replica": "fyttwor1",
+              "worker": "2b46fb63fa0dc614badb29f0bc42f91c06684e7e1768668b755286b9",
+              "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        },
+        {
+          "offset": 2257.0141558647156,
+          "telemetry_healthy": false,
+          "telemetry_error": "ValueError: Missing per-worker engine sampling timestamp",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "e7vzn7aa",
+              "worker": "8fb37f316277ca86d7b030369d0390369b0efd55f5db8af940b79cfa",
+              "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+              "age": 9.15233325958252,
+              "fresh": true,
+              "running": 6.0
+            },
+            {
+              "replica": "fyttwor1",
+              "worker": "2b46fb63fa0dc614badb29f0bc42f91c06684e7e1768668b755286b9",
+              "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        },
+        {
+          "offset": 2257.495329141617,
+          "telemetry_healthy": false,
+          "telemetry_error": "ValueError: Missing per-worker engine sampling timestamp",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "e7vzn7aa",
+              "worker": "8fb37f316277ca86d7b030369d0390369b0efd55f5db8af940b79cfa",
+              "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+              "age": 9.62001633644104,
+              "fresh": true,
+              "running": 6.0
+            },
+            {
+              "replica": "fyttwor1",
+              "worker": "2b46fb63fa0dc614badb29f0bc42f91c06684e7e1768668b755286b9",
+              "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        },
+        {
+          "offset": 2258.014237880707,
+          "telemetry_healthy": false,
+          "telemetry_error": "ValueError: Missing per-worker engine sampling timestamp",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "e7vzn7aa",
+              "worker": "8fb37f316277ca86d7b030369d0390369b0efd55f5db8af940b79cfa",
+              "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+              "age": 10.13867998123169,
+              "fresh": true,
+              "running": 6.0
+            },
+            {
+              "replica": "fyttwor1",
+              "worker": "2b46fb63fa0dc614badb29f0bc42f91c06684e7e1768668b755286b9",
+              "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        },
+        {
+          "offset": 2258.4954149723053,
+          "telemetry_healthy": false,
+          "telemetry_error": "ValueError: Missing per-worker engine sampling timestamp",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "e7vzn7aa",
+              "worker": "8fb37f316277ca86d7b030369d0390369b0efd55f5db8af940b79cfa",
+              "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+              "age": 10.622079372406006,
+              "fresh": true,
+              "running": 6.0
+            },
+            {
+              "replica": "fyttwor1",
+              "worker": "2b46fb63fa0dc614badb29f0bc42f91c06684e7e1768668b755286b9",
+              "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        },
+        {
+          "offset": 2259.0143208503723,
+          "telemetry_healthy": false,
+          "telemetry_error": "ValueError: Missing per-worker engine sampling timestamp",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "e7vzn7aa",
+              "worker": "8fb37f316277ca86d7b030369d0390369b0efd55f5db8af940b79cfa",
+              "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+              "age": 11.13777756690979,
+              "fresh": true,
+              "running": 6.0
+            },
+            {
+              "replica": "fyttwor1",
+              "worker": "2b46fb63fa0dc614badb29f0bc42f91c06684e7e1768668b755286b9",
+              "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        },
+        {
+          "offset": 2259.4955039024353,
+          "telemetry_healthy": false,
+          "telemetry_error": "ValueError: Missing per-worker engine sampling timestamp",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "e7vzn7aa",
+              "worker": "8fb37f316277ca86d7b030369d0390369b0efd55f5db8af940b79cfa",
+              "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+              "age": 11.619054079055786,
+              "fresh": true,
+              "running": 6.0
+            },
+            {
+              "replica": "fyttwor1",
+              "worker": "2b46fb63fa0dc614badb29f0bc42f91c06684e7e1768668b755286b9",
+              "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        },
+        {
+          "offset": 2260.014401912689,
+          "telemetry_healthy": false,
+          "telemetry_error": "ValueError: Missing per-worker engine sampling timestamp",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "e7vzn7aa",
+              "worker": "8fb37f316277ca86d7b030369d0390369b0efd55f5db8af940b79cfa",
+              "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+              "age": 12.139866828918457,
+              "fresh": true,
+              "running": 6.0
+            },
+            {
+              "replica": "fyttwor1",
+              "worker": "2b46fb63fa0dc614badb29f0bc42f91c06684e7e1768668b755286b9",
+              "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        },
+        {
+          "offset": 2260.495586872101,
+          "telemetry_healthy": false,
+          "telemetry_error": "ValueError: Missing per-worker engine sampling timestamp",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "e7vzn7aa",
+              "worker": "8fb37f316277ca86d7b030369d0390369b0efd55f5db8af940b79cfa",
+              "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+              "age": 12.621161460876465,
+              "fresh": true,
+              "running": 6.0
+            },
+            {
+              "replica": "fyttwor1",
+              "worker": "2b46fb63fa0dc614badb29f0bc42f91c06684e7e1768668b755286b9",
+              "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        },
+        {
+          "offset": 2261.014485836029,
+          "telemetry_healthy": false,
+          "telemetry_error": "ValueError: Missing per-worker engine sampling timestamp",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "e7vzn7aa",
+              "worker": "8fb37f316277ca86d7b030369d0390369b0efd55f5db8af940b79cfa",
+              "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+              "age": 1.1238327026367188,
+              "fresh": true,
+              "running": 2.0
+            },
+            {
+              "replica": "fyttwor1",
+              "worker": "2b46fb63fa0dc614badb29f0bc42f91c06684e7e1768668b755286b9",
+              "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        },
+        {
+          "offset": 2261.4956686496735,
+          "telemetry_healthy": false,
+          "telemetry_error": "ValueError: Missing per-worker engine sampling timestamp",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "e7vzn7aa",
+              "worker": "8fb37f316277ca86d7b030369d0390369b0efd55f5db8af940b79cfa",
+              "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+              "age": 1.6057496070861816,
+              "fresh": true,
+              "running": 2.0
+            },
+            {
+              "replica": "fyttwor1",
+              "worker": "2b46fb63fa0dc614badb29f0bc42f91c06684e7e1768668b755286b9",
+              "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        },
+        {
+          "offset": 2262.0145699977875,
+          "telemetry_healthy": false,
+          "telemetry_error": "ValueError: Missing per-worker engine sampling timestamp",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "e7vzn7aa",
+              "worker": "8fb37f316277ca86d7b030369d0390369b0efd55f5db8af940b79cfa",
+              "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+              "age": 2.1345574855804443,
+              "fresh": true,
+              "running": 2.0
+            },
+            {
+              "replica": "fyttwor1",
+              "worker": "2b46fb63fa0dc614badb29f0bc42f91c06684e7e1768668b755286b9",
+              "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        },
+        {
+          "offset": 2262.4957518577576,
+          "telemetry_healthy": false,
+          "telemetry_error": "ValueError: Missing per-worker engine sampling timestamp",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "e7vzn7aa",
+              "worker": "8fb37f316277ca86d7b030369d0390369b0efd55f5db8af940b79cfa",
+              "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+              "age": 2.6055352687835693,
+              "fresh": true,
+              "running": 2.0
+            },
+            {
+              "replica": "fyttwor1",
+              "worker": "2b46fb63fa0dc614badb29f0bc42f91c06684e7e1768668b755286b9",
+              "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        },
+        {
+          "offset": 2263.0146539211273,
+          "telemetry_healthy": false,
+          "telemetry_error": "ValueError: Missing per-worker engine sampling timestamp",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "e7vzn7aa",
+              "worker": "8fb37f316277ca86d7b030369d0390369b0efd55f5db8af940b79cfa",
+              "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+              "age": 3.1238367557525635,
+              "fresh": true,
+              "running": 2.0
+            },
+            {
+              "replica": "fyttwor1",
+              "worker": "2b46fb63fa0dc614badb29f0bc42f91c06684e7e1768668b755286b9",
+              "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+              "age": 2.84877610206604,
+              "fresh": true,
+              "running": 1.0
+            }
+          ]
+        }
+      ],
+      "chat_failures": [
+        {
+          "program": "mixed-94319-1204",
+          "request_id": "mixed-94319-1204-0",
+          "arrived": 2257.0833333333267,
+          "http_500_at": 2257.1260762349702,
+          "before": {
+            "offset": 2257.0141558647156,
+            "telemetry_healthy": false,
+            "telemetry_error": "ValueError: Missing per-worker engine sampling timestamp",
+            "member": "active",
+            "sample_error": null,
+            "workers": [
+              {
+                "replica": "e7vzn7aa",
+                "worker": "8fb37f316277ca86d7b030369d0390369b0efd55f5db8af940b79cfa",
+                "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+                "age": 9.15233325958252,
+                "fresh": true,
+                "running": 6.0
+              },
+              {
+                "replica": "fyttwor1",
+                "worker": "2b46fb63fa0dc614badb29f0bc42f91c06684e7e1768668b755286b9",
+                "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+                "age": null,
+                "fresh": false,
+                "running": null
+              }
+            ]
+          },
+          "after": {
+            "offset": 2257.495329141617,
+            "telemetry_healthy": false,
+            "telemetry_error": "ValueError: Missing per-worker engine sampling timestamp",
+            "member": "active",
+            "sample_error": null,
+            "workers": [
+              {
+                "replica": "e7vzn7aa",
+                "worker": "8fb37f316277ca86d7b030369d0390369b0efd55f5db8af940b79cfa",
+                "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+                "age": 9.62001633644104,
+                "fresh": true,
+                "running": 6.0
+              },
+              {
+                "replica": "fyttwor1",
+                "worker": "2b46fb63fa0dc614badb29f0bc42f91c06684e7e1768668b755286b9",
+                "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+                "age": null,
+                "fresh": false,
+                "running": null
+              }
+            ]
+          }
+        },
+        {
+          "program": "mixed-94319-1206",
+          "request_id": "mixed-94319-1206-0",
+          "arrived": 2259.5833333333267,
+          "http_500_at": 2259.617413678905,
+          "before": {
+            "offset": 2259.4955039024353,
+            "telemetry_healthy": false,
+            "telemetry_error": "ValueError: Missing per-worker engine sampling timestamp",
+            "member": "active",
+            "sample_error": null,
+            "workers": [
+              {
+                "replica": "e7vzn7aa",
+                "worker": "8fb37f316277ca86d7b030369d0390369b0efd55f5db8af940b79cfa",
+                "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+                "age": 11.619054079055786,
+                "fresh": true,
+                "running": 6.0
+              },
+              {
+                "replica": "fyttwor1",
+                "worker": "2b46fb63fa0dc614badb29f0bc42f91c06684e7e1768668b755286b9",
+                "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+                "age": null,
+                "fresh": false,
+                "running": null
+              }
+            ]
+          },
+          "after": {
+            "offset": 2260.014401912689,
+            "telemetry_healthy": false,
+            "telemetry_error": "ValueError: Missing per-worker engine sampling timestamp",
+            "member": "active",
+            "sample_error": null,
+            "workers": [
+              {
+                "replica": "e7vzn7aa",
+                "worker": "8fb37f316277ca86d7b030369d0390369b0efd55f5db8af940b79cfa",
+                "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+                "age": 12.139866828918457,
+                "fresh": true,
+                "running": 6.0
+              },
+              {
+                "replica": "fyttwor1",
+                "worker": "2b46fb63fa0dc614badb29f0bc42f91c06684e7e1768668b755286b9",
+                "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+                "age": null,
+                "fresh": false,
+                "running": null
+              }
+            ]
+          }
+        },
+        {
+          "program": "mixed-94319-1208",
+          "request_id": "mixed-94319-1208-0",
+          "arrived": 2262.0833333333267,
+          "http_500_at": 2262.116946042981,
+          "before": {
+            "offset": 2262.0145699977875,
+            "telemetry_healthy": false,
+            "telemetry_error": "ValueError: Missing per-worker engine sampling timestamp",
+            "member": "active",
+            "sample_error": null,
+            "workers": [
+              {
+                "replica": "e7vzn7aa",
+                "worker": "8fb37f316277ca86d7b030369d0390369b0efd55f5db8af940b79cfa",
+                "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+                "age": 2.1345574855804443,
+                "fresh": true,
+                "running": 2.0
+              },
+              {
+                "replica": "fyttwor1",
+                "worker": "2b46fb63fa0dc614badb29f0bc42f91c06684e7e1768668b755286b9",
+                "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+                "age": null,
+                "fresh": false,
+                "running": null
+              }
+            ]
+          },
+          "after": {
+            "offset": 2262.4957518577576,
+            "telemetry_healthy": false,
+            "telemetry_error": "ValueError: Missing per-worker engine sampling timestamp",
+            "member": "active",
+            "sample_error": null,
+            "workers": [
+              {
+                "replica": "e7vzn7aa",
+                "worker": "8fb37f316277ca86d7b030369d0390369b0efd55f5db8af940b79cfa",
+                "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+                "age": 2.6055352687835693,
+                "fresh": true,
+                "running": 2.0
+              },
+              {
+                "replica": "fyttwor1",
+                "worker": "2b46fb63fa0dc614badb29f0bc42f91c06684e7e1768668b755286b9",
+                "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+                "age": null,
+                "fresh": false,
+                "running": null
+              }
+            ]
+          }
+        }
+      ],
+      "chat_ttft": {
+        "before": {
+          "successful_chat": 5,
+          "ttft_median_ms": 237.44565900415182,
+          "ttft_p95_ms": 244.96932816691697
+        },
+        "transition": {
+          "successful_chat": 62,
+          "ttft_median_ms": 241.2416620645672,
+          "ttft_p95_ms": 356.550354976207
+        },
+        "after": {
+          "successful_chat": 9,
+          "ttft_median_ms": 247.4636051338166,
+          "ttft_p95_ms": 301.55535181984305
+        }
+      }
+    },
+    {
+      "operation": "capacity.down",
+      "start": 2820.0005044937134,
+      "end": 2825.3376898765564,
+      "successful_action": true,
+      "samples": 250,
+      "unknown_observations": 0,
+      "unready_samples": [],
+      "chat_failures": [],
+      "chat_ttft": {
+        "before": {
+          "successful_chat": 12,
+          "ttft_median_ms": 239.79113507084548,
+          "ttft_p95_ms": 324.65953286737204
+        },
+        "transition": {
+          "successful_chat": 2,
+          "ttft_median_ms": 235.81536207348108,
+          "ttft_p95_ms": 251.22183398343623
+        },
+        "after": {
+          "successful_chat": 12,
+          "ttft_median_ms": 238.9451100025326,
+          "ttft_p95_ms": 353.00829098559916
+        }
+      }
+    }
+  ]
+}

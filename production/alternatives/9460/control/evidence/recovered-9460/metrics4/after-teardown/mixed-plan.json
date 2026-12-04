@@ -1,0 +1,111 @@
+{
+  "calibration": [
+    {
+      "rate": 0.125,
+      "arrivals": 15,
+      "on_time": 15,
+      "sustainable": true,
+      "evidence": {
+        "before.json": "9f923fec587fd167c7963276b7a18660d4332646c4207eb76232af7a93bcf82b",
+        "after.json": "498413d7640bc8f3a92a38762ac3ac9797c68a7b2546903abba139878675fe28",
+        "trace.jsonl": "f7ef02391678931fee793e6ffc8950ec652f86a042d7ff751c494576292260f0",
+        "traffic/programs.jsonl": "facb76c860af3b4d96f5152c8625b11e9285f68f0884146935b30ed1d8b78850",
+        "traffic/requests.jsonl": "a15e47008aee41a7468a31db23945d4e42216f613b957afaf2cdc1f21b111e62",
+        "traffic/run.json": "52c09b54e645e720c15ea20b73fecf81587d34cad068d2c622bd4ad04a7d9f6f",
+        "mixed-target.json": "e26b0b901a53992aaecedd0741f6b1042427b62bafdab6eeb0f78284e275713f"
+      }
+    },
+    {
+      "rate": 0.25,
+      "arrivals": 30,
+      "on_time": 30,
+      "sustainable": true,
+      "evidence": {
+        "before.json": "187d015cc4d0f9fbaff6072acfdabf24123b2896b402d0d928c9781089c521f6",
+        "after.json": "e0ce59a428142666f43c88beb914503e03c75698538ec18b1c9642c7539955d3",
+        "trace.jsonl": "e707249939075c954f72eb5e8073cdbaa2e775ae6a55b713d209e85a76d2f53b",
+        "traffic/programs.jsonl": "3a2e21ec56e5442f67cffbc23a1eb837b38d1b7af378087aadc9b047830c5178",
+        "traffic/requests.jsonl": "b546b269b767f77c87c6b3909e4db568f873fb47f2382c7c487ff7ccd8cbcbbc",
+        "traffic/run.json": "725f5c45ebcde78bcc0931bfd692899b54cbc7ce5930f8da8ff9685a1117909c",
+        "mixed-target.json": "e26b0b901a53992aaecedd0741f6b1042427b62bafdab6eeb0f78284e275713f"
+      }
+    },
+    {
+      "rate": 0.5,
+      "arrivals": 60,
+      "on_time": 60,
+      "sustainable": true,
+      "evidence": {
+        "before.json": "802ee5dd6283a603365f9952b210bd40a326ecf336e825adf3baada29f8c4802",
+        "after.json": "67713bb48fbc8b1e2b12161056cae20654cfd2aa4f7a07ba1ea983cb721e808a",
+        "trace.jsonl": "75051d4211d0941b6b46db504cfed5428927eadd3776a214c714e3f0eb22a903",
+        "traffic/programs.jsonl": "7afd26a46571fd04576eab63e499d9ebe8c01e72c7204932b82850e726fc30ce",
+        "traffic/requests.jsonl": "92daf4ae84a1bb609511dd9fd8f8a35c193bb9a71b57dfa83002d6cd3be68a35",
+        "traffic/run.json": "9b8a2dfc32bc6172c1a6f2008d54381f1fdc1e4e0f295d4344cd0127ce7de6c3",
+        "mixed-target.json": "e26b0b901a53992aaecedd0741f6b1042427b62bafdab6eeb0f78284e275713f"
+      }
+    },
+    {
+      "rate": 1,
+      "arrivals": 120,
+      "on_time": 120,
+      "sustainable": true,
+      "evidence": {
+        "before.json": "3a83a6915a90b15e9d9bcf77b872ae5a5f7de6547736a1c19936bf2605285e12",
+        "after.json": "1521e568700bb5e4fb11bf94d14d0cd6d7811f5d3f0c8ee9e925f02c1dd2dd81",
+        "trace.jsonl": "fa87cab28c236eea91a713cdaa7f519b5e70c329aabcd616a1406d03f82e8c74",
+        "traffic/programs.jsonl": "d252a85cfde65e6b91d82747e18da950213fefd92cbe7a48a96f446c235e334a",
+        "traffic/requests.jsonl": "4256c6c1d39135afa95f9ba838bd6fe4e77d676d7fd86ed191d52efaa1814cc0",
+        "traffic/run.json": "62a22a25cffccd4f482b3fe2b1431cde9b99528389607d1c970bd644b1d9be51",
+        "mixed-target.json": "e26b0b901a53992aaecedd0741f6b1042427b62bafdab6eeb0f78284e275713f"
+      }
+    },
+    {
+      "rate": 2,
+      "arrivals": 240,
+      "on_time": 102,
+      "sustainable": false,
+      "evidence": {
+        "before.json": "2bb50942b281e8556ec3fad060ec0778ffafe3e21c5a525872ef9e70d53a72c6",
+        "after.json": "3235a335a7ef3a14d50dd12201d8d5a75fdfd9dcb51a48e4b5b1c262cbee3d22",
+        "trace.jsonl": "5159163e5c89b5e7a0dfc176c57a9c3b5a82f2ed29b3d1e7373798139fd90cf6",
+        "traffic/programs.jsonl": "4a8dd80e908b5473bffc5e75653a41f60b6d090e3405d94024080f41aace3ed2",
+        "traffic/requests.jsonl": "13a886c8dbad4549ccc3e4abaed6c2b5b38d89dd7b5fb26aea5e52837e6dbbc6",
+        "traffic/run.json": "8d2ad7ac2042b527f7424d234a52bf42eb2c4c43cb0ff148c693c0bb94c61a2b",
+        "mixed-target.json": "e26b0b901a53992aaecedd0741f6b1042427b62bafdab6eeb0f78284e275713f"
+      }
+    }
+  ],
+  "calibration_contract": "090012bdb36e28ed1c5d0353c1a7bf23fa7d8d865940918bad50348541fb79b9",
+  "trace": "e964dc2a37d4d0ca2e5a7e2877039e87ce1ee36c2e117157d58d757d395c4106",
+  "binding": "dae82ce92d8d69629f3061deb642e3a7070a88429d3d670d87e781ec0cffc63f",
+  "length": 3660,
+  "drain": 60,
+  "deadline": 45,
+  "hooks": [
+    [
+      3,
+      "request.hold_and_release"
+    ],
+    [
+      330,
+      "capacity.up"
+    ],
+    [
+      930,
+      "kv.reset"
+    ],
+    [
+      1470,
+      "mod.restart"
+    ],
+    [
+      2100,
+      "replica.replace"
+    ],
+    [
+      2820,
+      "capacity.down"
+    ]
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "time": 1796400365.4878533,
+  "application": "ride-v01-9460-dual-qualification-metrics4-31000000",
+  "deployment": "LLMServer:qwen-7b",
+  "epoch": 1796399469.3881454,
+  "route": "/ride-v01-9460-dual-qualification-metrics4",
+  "status": "HEALTHY",
+  "target": 1,
+  "replicas": [
+    {
+      "replica_id": "e7vzn7aa",
+      "state": "RUNNING",
+      "node_id": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+      "actor_id": "1e1e6002254c9d9da4ceb0710b000000",
+      "pid": 22755,
+      "node_ip": "10.244.0.32"
+    }
+  ],
+  "npu": {
+    "total": 4,
+    "available": 2.0,
+    "actors": {
+      "1e1e6002254c9d9da4ceb0710b000000": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+      "a25019d38e93f6730769502b0b000000": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da"
+    },
+    "node_hosts": {
+      "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da": "host-192-168-0-5",
+      "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6": "host-192-168-0-4",
+      "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8": "host-192-168-0-5",
+      "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816": "host-192-168-0-4"
+    }
+  }
+}
