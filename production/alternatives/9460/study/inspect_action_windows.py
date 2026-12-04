@@ -20,6 +20,12 @@ def scan(root,seal):
     if [a["operation"] for a in actions]!=expected:raise ValueError("incomplete or reordered controls")
     good=[r for r in requests if r["outcome"]=="ok" and r["output_text"] and
           (r["output_tokens"] or 0)>0 and r["first_token"]<=r["last_token"]]
+    # A truncated response can deliver real tokens before any final usage count.
+    # programs.py timestamps only nonempty content deltas and stores output_text only on success.
+    interrupted = [r for r in requests if r["outcome"] != "ok"
+                   and isinstance(r.get("first_token"), (int, float))
+                   and isinstance(r.get("last_token"), (int, float))
+                   and r["first_token"] <= r["last_token"]]
     def key(r):
         if not r:return None
         return dict(program_id=r["program_id"],round=r["round"],client_request=r["request_id"],
@@ -29,10 +35,12 @@ def scan(root,seal):
         lo,hi=action["start"]-start,action["end"]-start
         inflight=[r for r in good if r["arrival"]<=hi and r["last_token"]>=lo]
         streaming=[r for r in inflight if r["first_token"]<=hi]
+        partials = [key(r) for r in interrupted if r["first_token"] <= hi and r["last_token"] >= lo]
         before=[r for r in good if r["last_token"]<=lo]
         after=[r for r in good if r["arrival"]>=hi]
         out.append(dict(action=action["operation"],elapsed_start=lo,elapsed_end=hi,application_client_lifetimes=len(inflight),
-                        positive_token_streams=len(streaming),first_overlap=key(min(streaming,key=lambda r:r["first_token"],default=None)),
+                        positive_token_streams=len(streaming),interrupted_streams_observed=partials,
+                        first_overlap=key(min(streaming,key=lambda r:r["first_token"],default=None)),
                         previous_completed=key(max(before,key=lambda r:r["last_token"],default=None)),
                         first_subsequent=key(min(after,key=lambda r:r["arrival"],default=None))))
     return dict(manifest_sha256=seal,actions=out)
