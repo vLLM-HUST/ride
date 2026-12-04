@@ -1,0 +1,14 @@
+# 9460 四卡实机资格检查点
+
+私有 Ray 代际 `ride-9460-private-aaf2ac4617c8`，RIDE Runtime `4855e2cb7ec241b782705245643ef335`。原生 Ray 管理四个 NPU slot，位于两台物理主机。正式资格按每个候选的 scope、模型 Job、原始 SHA 分开判定。
+
+| Request Mod 版本 | 已实测结果 | 原件 |
+|---|---|---|
+| .1 | 三个 Controller 同时运行，六个真实动作；1997 个到达全部进入统计，真实请求均未成功。 | [旧轮原件](evidence/recovered-9460/mixed-final-raw/manifest.json) |
+| .2 | 短时能取到容量，Ray exporter 淘汰初始化指标后迟挂载失败；双模型实机取消有 vLLM 回执。 | [取消原件](evidence/recovered-9460/metrics2/completed-qualification/cancel-probe/events.jsonl) |
+| .3 | 仅做软件回归，动态信号仍有同样缺口。 | [版本 wheel](../../../wheels/9460-request-metrics3.json) |
+| .4 | 61 分钟、1997/1997、1964 完成、33 失败、3982/3990 有效推理请求。六个动作机制与成功请求重叠均通过，最终综合资格失败。25 个 release HTTP 409、6 个普通 Chat HTTP 500、2 个流输出截断。P3 成功，四卡回收。 | [正式](evidence/recovered-9460/metrics4/completed-workload/manifest.json) · [独立结果](evidence/recovered-9460/metrics4/independent-workload.json) · [根因](evidence/recovered-9460/metrics4/replica-handoff-diagnosis.md) |
+| .5 | 资格专测真实 Chat/Program、两轮 drain、正确核销自然完成和提前断流、首次 release 5/5 成功。慢上游本地 TCP 的五次 409 反例保留。没有正式 61 分钟结果。四卡已回收。 | [原件](evidence/recovered-9460/metrics5/precheck-evidence/manifest.json) · [物理核销](evidence/recovered-9460/metrics5/released-drivers.json) |
+| .6 | 候选 a4b5b141… 已在专属工作区安装。真实 61 分钟综合资格及同版本四卡容量曲线尚待独立验收。 | [包锁](../../../wheels/9460-request-metrics6.json) · [实机安装](evidence/recovered-9460/metrics4/staged-successor-verified.json) |
+
+.6 先启动双模型，在同一 Application 内验证临时 Controller 和两个实际入口，附加跨物理节点的 1→2→1、流式 TTFT 及每个真实 worker 独立指标。临时 Controller 全部退出后，单独校准并冻结，重新以无状态污染的正式 Controller 执行 3660 秒。最后对同一模型 Job 执行第三方 SDK、物理插件卸载与真实推理、P3 取消、定向卸载及物理核销。四张卡只有在精确回收后交给四卡容量实验。执行入口为 [qualification](run_metrics_qualification.py)、[收尾](finish_qualification.py)。所有转换均保留实际失败；重复执行相同操作会因证据已存在而停止，需要先核对实际所有权。
