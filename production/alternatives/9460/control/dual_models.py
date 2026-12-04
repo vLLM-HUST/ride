@@ -213,6 +213,9 @@ def command(args, locked):
             print(json.dumps(ack));return
         apps=get_apps(http,token)
         neighbor=neighbor_identity(http,token,a,apps,args.preserve_smoke)
+        protected=storage/"preserved-smoke.json"
+        if protected.exists():
+            check(neighbor==read(protected),"protected smoke service or replica changed")
         free_if_ours_absent=4-(neighbor["npu"] if neighbor else 0)
         if args.action=="handoff-check":
             check(neighbor is not None and set(apps["applications"])=={SMOKE} and
@@ -272,9 +275,6 @@ def command(args, locked):
             ack=sdk.models.start(service,spec,expected_job_id=None,operation_id=service+"-start-"+a["run"])
             seal(storage/"owner.json",dict(job=ack["job_id"],runtime=args.expected_runtime,config=spec["configuration_sha256"]))
             print(json.dumps(ack));return
-        protected=storage/"preserved-smoke.json"
-        if protected.exists() and neighbor:
-            check(neighbor==read(protected),"protected smoke replica has changed")
         owned=read(storage/"owner.json");row=sdk.models.describe(service)
         check(owned["runtime"]==args.expected_runtime and row["job_id"]==owned["job"],"unrelated model Job")
         if args.action=="stop":
