@@ -28,3 +28,26 @@ def test_refuse_stale_receipt_or_partial_generation(tmp_path):
     verify_live(actual,actual["job"])
     next(iter(actual["models"].values()))["responses"].pop()
     with pytest.raises(ValueError):verify_live(actual,actual["job"])
+
+
+def test_final_candidate_reinstalls_verified_wheel_without_changing_baseline(tmp_path):
+    from lifecycle import model_flags,read
+    _, versions = artifacts("v6")
+    source = versions["candidate"]
+    candidate = tmp_path/"candidate"
+    materialize(source,candidate)
+    descriptor = read(candidate/source["request_descriptor"])
+    assert read(candidate/CONTROL/"release-request.json") == descriptor
+    assert read(candidate/CONTROL/"packages.json")[descriptor["wheel"]] == descriptor["sha256"]
+    assert not versions["baseline"].get("request_descriptor")
+    seq = steps("run",versions)
+    assert [s[0] for s in seq if s[2]=="request-overlay"] == ["upgrade","service"]
+    for stage in ("upgrade","service"):
+        assert seq.index((stage,"candidate","vacant")) < seq.index((stage,"candidate","request-overlay")) < seq.index((stage,"candidate","manager"))
+    assert "--engine-sampler" in model_flags(source,"deploy")
+    assert descriptor["sha256"] in model_flags(source,"live")
+    assert "--engine-sampler" not in model_flags(source,"defaults")
+    actual=read(HERE.parent/"control/evidence/recovered-9460/metrics6cross/operate_dual-status.json")
+    verify_live(actual,actual["job"],programmable=True)
+    wrong=dict(actual,active_mods=["request"])
+    with pytest.raises(ValueError):verify_live(wrong,actual["job"],programmable=True)

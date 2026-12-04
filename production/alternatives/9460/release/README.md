@@ -24,3 +24,24 @@ python3 "$TOOL" stop --expected-run "$RUN" --campaign "$CAMPAIGN" --state "$STAT
 ## 验收边界
 
 `verify-artifacts` 可在本地完整物化并逐项校验真实 Git 制品。本次软件检查与单测记录在 [evidence](evidence)。维护窗口尚未执行完整链条，本目录不提供实际发布标签。该链条在预置的 9460 私有 Ray 环境上重装 RIDE 管理 capsule；干净系统安装、完整依赖可重建、正式负载和 P1–P9 总判定仍各自需要独立实机回执。Ray 2.60 的依赖元数据要求 FastAPI ≥0.133，当前 Ascend 环境使用经真实 HTTP 验证的 FastAPI 0.123.10/Starlette 0.50.0。平台锁与上游声明冲突仍需解决。[运行时兼容验证](../runtime/README.md)
+
+## 使用本次 .6 候选
+
+在仓库根目录执行。首次执行须选择独立的 campaign 和 0700 的状态目录。同一 campaign 的后续命令须沿用同一份锁。
+
+```sh
+TOOL=production/alternatives/9460/release/lifecycle.py
+python3 "$TOOL" verify-artifacts --artifact-set v6
+RUN=ride-9460-private-aaf2ac4617c8
+CAMPAIGN=release260v6
+STATE="$HOME/.local/state/ride/releases/$CAMPAIGN"
+python3 "$TOOL" run --artifact-set v6 --expected-run "$RUN" --campaign "$CAMPAIGN" --state "$STATE"
+python3 "$TOOL" status --artifact-set v6 --expected-run "$RUN" --campaign "$CAMPAIGN" --state "$STATE"
+python3 "$TOOL" stop --artifact-set v6 --expected-run "$RUN" --campaign "$CAMPAIGN" --state "$STATE"
+```
+
+`verify-artifacts` 只读取本地 Git 对象。`run` 要求指定的私有代际四张 NPU 空闲、没有运行中的 Serve Application 或其他提交的活跃 Ray Job、管理端口空闲。P6 或其他验收仍占用工作区时，先等其完成交接。基线和回滚重建旧的 .1 管理环境。升级与最终持续服务从同一份 .6 wheel 分别安装独立的管理 capsule 及模型端文件，比较所有受锁定 Python 文件和包元数据。两处的 wheel SHA-256 都是 `a4b5b14152689bb6f213516013d2c367a4898efc73e595cb09b636b9cf3a9df0`。每个 candidate 的 manager 回执保留完整软件包清单。7B 权重使用已核验的专属 PVC 路径。工件与路径选择见 [artifacts6.json](artifacts6.json)。
+
+候选的 0.5B 模型保留受权限控制的缓存接口，7B 保留真实引擎指标采样，两模型均从固定一个 Ready 副本起步。Serve 开放外部容量接口，实际执行边界由 Mod 的动作权限和单写者管控。部署会在公开模型入口交付前定向停止只读 observer，核对活跃 Mod 数为零。研究策略需要显式启动。使用 `service.live.json` 记录的授权模型接口。基线和候选的模型路由不同，升级和回滚均有停机窗口。
+
+本地软件检查与资格环境中的两模型实测是独立证据。最终 `run` 的升级、回滚、定向释放及新的持续服务需要在 P6 后的空闲窗口取得新的实际回执。基础平台 FastAPI 元数据冲突仍在支持矩阵中，仓库未签发生产 Release Tag。

@@ -27,8 +27,9 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def artifacts():
-    raw=(HERE/"artifacts.json").read_bytes()
+def artifacts(name="legacy"):
+    locks={"legacy":"artifacts.json","v6":"artifacts6.json"}
+    raw=(HERE/locks[name]).read_bytes()
     versions=json.loads(raw)["versions"]
     require(versions["baseline"]["files"][str(CONTROL/"manage.py")]!=versions["candidate"]["files"][str(CONTROL/"manage.py")],
             "upgrade must use different installed management code")
@@ -42,6 +43,27 @@ def materialize(source,root):
         path=root/name
         path.parent.mkdir(parents=True,exist_ok=True)
         path.write_bytes(raw)
+
+    for target,original in source.get("aliases",{}).items():
+        require(original in source["files"] and target not in source["files"],"unverified release alias")
+        output=root/target
+        output.parent.mkdir(parents=True,exist_ok=True)
+        output.write_bytes((root/original).read_bytes())
+    descriptor=source.get("request_descriptor")
+    if descriptor:
+        expected=read(root/descriptor)
+        require(source["wheels"]==read(root/CONTROL/"packages.json") and
+                source["wheels"][expected["wheel"]]==expected["sha256"] and
+                digest((root/descriptor).with_name(expected["wheel"]).read_bytes())==expected["sha256"],
+                "candidate overlay and installed package set differ")
+
+
+def model_flags(source, phase):
+    geometry=source.get("model_flags") if phase!="defaults" else None
+    flags=list(geometry or ["--profile","dual"])
+    if source.get("model_7b"):
+        flags.extend(["--model-7b",source["model_7b"]])
+    return flags
 
 
 def read(path):
@@ -65,9 +87,13 @@ def vacancy(run):
     return json.loads(data.stdout)
 
 
-def verify_live(row,job):
-    require(row["job"]==job and not row["active_mods"] and row["external_scaler_enabled"] is False
+def verify_live(row,job,programmable=False):
+    require(row["job"]==job and not row["active_mods"] and row["external_scaler_enabled"] is programmable
             and row["allocated_npu"]==row["available_npu"]==2 and set(row["models"])=={"qwen-0.5b","qwen-7b"},"wrong deployment readback")
+    if programmable:
+        require(row["profile"]=="three-mod" and row["kv_counters"]["status"]=="OBSERVED" and
+                row["kv_counters"]["readback"]["queries"]>0 and row["outer_job_http"]==404,
+                "programming hooks or private cluster isolation missing")
     actors=set()
     for model in row["models"].values():
         actors.add(model["replica"]["actor_id"])
@@ -76,10 +102,11 @@ def verify_live(row,job):
     require(len(actors)==2,"model replicas are not independent")
 
 
-def steps(action):
+def steps(action, versions=None):
     out=[]
     for stage,version in [("baseline","baseline"),("upgrade","candidate"),("rollback","baseline"),("service","candidate")]:
-        for phase in ("vacant","manager","defaults","mods-off","preflight","deploy","live"):
+        install=("request-overlay",) if versions and versions[version].get("request_descriptor") else ()
+        for phase in ("vacant",*install,"manager","defaults","mods-off","preflight","deploy","live"):
             out.append((stage,version,phase))
         if stage!="service" or action=="stop":
             out.extend((stage,version,p) for p in ("remove-model","remove-manager","released"))
@@ -89,11 +116,12 @@ def steps(action):
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("action",choices=("verify-artifacts","run","status","stop"))
+    cli.add_argument("--artifact-set",choices=("legacy","v6"),default="legacy")
     cli.add_argument("--state",type=Path)
     cli.add_argument("--expected-run")
     cli.add_argument("--campaign")
     args=cli.parse_args()
-    lock,versions=artifacts()
+    lock,versions=artifacts(args.artifact_set)
     with tempfile.TemporaryDirectory() as tmp:
         roots={name:Path(tmp)/name for name in versions}
         for name,source in versions.items():materialize(source,roots[name])
@@ -111,14 +139,14 @@ def main():
             if args.action=="status":
                 require((state/"service.live.json").exists() and not (state/"service.remove-model.json").exists(),"no verified live service recorded")
                 m=read(state/"service.manager.json")["result"]
-                cmd=[sys.executable,str(roots["candidate"]/CONTROL/"operate_dual.py"),"status","--profile","dual",
+                cmd=[sys.executable,str(roots["candidate"]/CONTROL/"operate_dual.py"),"status",*model_flags(versions["candidate"],"live"),
                      "--expected-runtime",m["runtime"],"--expected-generation",args.expected_run]
                 result=json.loads(subprocess.check_output(cmd))
-                verify_live(result,read(state/"service.deploy.json")["result"]["job_id"])
+                verify_live(result,read(state/"service.deploy.json")["result"]["job_id"],bool(versions["candidate"].get("model_flags")))
                 print(json.dumps(result,indent=2));return
             if args.action=="stop":require((state/"service.live.json").exists(),"verified persistent deployment required for targeted stop")
             else:require(not (state/"service.remove-model.json").exists(),"persistent instance already retired")
-            for stage,version,phase in steps(args.action):
+            for stage,version,phase in steps(args.action,versions):
                 record=state/(stage+"."+phase+".json")
                 if record.exists():continue
                 root=roots[version]/CONTROL
@@ -131,13 +159,16 @@ def main():
                     command=["vacancy.py",args.expected_run]
                     result=vacancy(args.expected_run)
                 else:
-                    if phase=="manager":
+                    if phase=="request-overlay":
+                        descriptor=roots[version]/versions[version]["request_descriptor"]
+                        command=[sys.executable,str(root/"stage_request_metrics.py"),"--candidate-lock",str(descriptor)]
+                    elif phase=="manager":
                         command=mg+["start",*gen,"--release",label]
                     elif phase in ("mods-off","remove-manager"):
                         command=mg+["status" if phase=="mods-off" else "stop",*gen,"--expected-management-job",receipt("manager")["management_job"]]
                     else:
                         manager=receipt("manager")
-                        flags=["--expected-generation",args.expected_run,"--expected-runtime",manager["runtime"],"--profile","dual"]
+                        flags=["--expected-generation",args.expected_run,"--expected-runtime",manager["runtime"],*model_flags(versions[version],phase)]
                         calls={"defaults":["retire-observer","--expected-observer",manager["observer_job"]],"preflight":["preflight"],
                                "deploy":["start"],"live":["status"],"remove-model":["stop"]}
                         command=dual+calls[phase]+flags
@@ -161,10 +192,16 @@ def main():
                         raise RuntimeError(f"{stage}.{phase} failed; check {state/'errors.jsonl'}")
                     result=json.loads(res.stdout)
                     command=[Path(arg).name if arg.startswith(tmp) else arg for arg in command]
+                    if phase=="request-overlay":
+                        expected=read(descriptor)
+                        require(result["wheel"]==expected["sha256"] and
+                                result["module_sha256"]==expected["source_sha256"]["ray_metrics.py"],"wrong physical Request overlay")
                     if phase=="manager":
+                        if versions[version].get("request_descriptor"):
+                            require(result.get("installed_wheels")==versions[version]["wheels"],"management installed different package bytes")
                         require(result["private_generation"]==args.expected_run and not result["managed_models"]
                                 and result["unauthorized_write"]==403,"management identity or clean state differs")
-                    elif phase=="live":verify_live(result,receipt("deploy")["job_id"])
+                    elif phase=="live":verify_live(result,receipt("deploy")["job_id"],bool(versions[version].get("model_flags")))
                     elif phase=="remove-model":
                         require(result["stopped_job"]==receipt("deploy")["job_id"] and result["application_absent"]==receipt("live")["application"]
                                 and result["available_npu"]==4,"owned application or NPU release differs")

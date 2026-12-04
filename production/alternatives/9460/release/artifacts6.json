@@ -1,0 +1,75 @@
+{
+  "profile": "9460-ascend",
+  "scope": "RIDE management capsule and dual-model service",
+  "upstream_metadata_compatible": false,
+  "versions": {
+    "baseline": {
+      "commit": "c23b9d77c2bf9008e1132bb23f591aa46822820f",
+      "files": {
+        "production/alternatives/9460/control/dual-artifacts.json": "c4d853d653136009f35ecbeacb37b0d25e491ff4ee01b62019a299b092290cd0",
+        "production/alternatives/9460/control/dual_models.py": "e2a2c9bb6da4941f3ebcbdc20de120871fbca53d6a7a2a11b51e7a78fe283381",
+        "production/alternatives/9460/control/manage.py": "c59e7c6b503bd5681aad06b311cfae6a7dc1b60886e06005434a2f32d93bbe3a",
+        "production/alternatives/9460/control/mod_lifecycle.py": "991a9842addfb9f62e123e68d32baebb48c4b8ab39204b165e4754f02bba06c9",
+        "production/alternatives/9460/control/operate.py": "ff454f0ac611caa959d45278275f68c7ed25b484b949f3974e15b39d94a3bad8",
+        "production/alternatives/9460/control/operate_dual.py": "6f43c249cbbedda8d830a66b448c33e54913d5fdf32358f36b6c949a683e9528",
+        "production/alternatives/9460/control/packages.json": "56df1145edbda6389b97ff7c89d24718d7480b6cebe27e1a37dede3372ffda56",
+        "production/alternatives/9460/control/retire_control.py": "1ab96cf8137b9b072c5348c325643fa78c310d1a458b254fd01a222b1d48fce1",
+        "production/alternatives/9460/control/wheels/ride_runtime_observer-0.1.0-py3-none-any.whl": "d2c189ad7727396186a4e0f8e2c0235c08fe8b4aea2258f59bfc88c2f3fc241b"
+      },
+      "wheels": {
+        "ride_control_plane-0.3.5rc2-py3-none-any.whl": "8f321afd4c10d2f03d22485b3bb10657e560c7a45e9b70bf1c8630817f299ce5",
+        "ride_instance_controller-0.1.7+serve260.4-py3-none-any.whl": "df824956ef395e3cc37b55e01880623600ba29de2a06aecf42e54c54f726d4e1",
+        "ride_kv_controller-0.1.4-py3-none-any.whl": "e77342c676953e81e51b9f88f958dc7ff39a6449daeca33daf018c5cfb678a06",
+        "ride_runtime_observer-0.1.0-py3-none-any.whl": "d2c189ad7727396186a4e0f8e2c0235c08fe8b4aea2258f59bfc88c2f3fc241b",
+        "ride_serve_kv_mod-0.1.2rc4-py3-none-any.whl": "07bc92f4da675cb2064db0074a9d8d42fd85af0b799fad8b071d8e08f1f36d3e",
+        "vllm_hust_thunderagent_controller-0.1.5+ridev01.1-py3-none-any.whl": "dc17d0b7f5d6ecbd242db6e769d111a6730151997f644eec5b67b06dda1af628"
+      },
+      "model_7b": "/workspace/home/ride-production-260/models/Qwen2.5-7B-Instruct"
+    },
+    "candidate": {
+      "commit": "c8a4869ccb716c2c3b9dc3eabe5014b3533bbadb",
+      "files": {
+        "production/alternatives/9460/control/dual-artifacts.json": "c4d853d653136009f35ecbeacb37b0d25e491ff4ee01b62019a299b092290cd0",
+        "production/alternatives/9460/control/dual_models.py": "da3b03c984351ed370c5c684bc037a0b71f6571c7576b19d197ccc109a16710a",
+        "production/alternatives/9460/control/manage.py": "3706e0b573280230fa1b5725a7cee97fdef549f5902b479809aef4138bef73fa",
+        "production/alternatives/9460/control/mod_lifecycle.py": "991a9842addfb9f62e123e68d32baebb48c4b8ab39204b165e4754f02bba06c9",
+        "production/alternatives/9460/control/operate.py": "d518997bc502b54dbcf8f7f81ceb614b15bf03a0f1cd49e2b5b4b8ddbdff6d06",
+        "production/alternatives/9460/control/operate_dual.py": "6f43c249cbbedda8d830a66b448c33e54913d5fdf32358f36b6c949a683e9528",
+        "production/alternatives/9460/control/retire_control.py": "61ff0f8b17b01688dc970d016eb717722e234c063a56726d9a32dd6e221bcb61",
+        "production/alternatives/9460/control/wheels/ride_runtime_observer-0.1.0-py3-none-any.whl": "d2c189ad7727396186a4e0f8e2c0235c08fe8b4aea2258f59bfc88c2f3fc241b",
+        "production/review/dist/ride_readiness_history_mod-0.1.0-py3-none-any.whl": "246a5ec9873f06a94ea54d9e8744ca2c02e87fc2b2ffcf0387102dfaf5d6d5e3",
+        "production/alternatives/9460/control/candidate.py": "b4d4a78c52f35088a9d26aaee59c2490c84f0d7f321426e55ea71f5c0e536fa6",
+        "production/alternatives/9460/control/stage_request_metrics.py": "88c55352f2ba4225f219ae5b2c6c978ba8f5655e2df06432aac70ea0b9394a5e",
+        "production/wheels/9460-request-metrics6.json": "d6be32e8c6177fa9e41ea1e0df5742dc4f6be9786f9221b1a853d80686376e1a",
+        "production/wheels/vllm_hust_thunderagent_controller-0.1.5+ridev01.6-py3-none-any.whl": "a4b5b14152689bb6f213516013d2c367a4898efc73e595cb09b636b9cf3a9df0",
+        "production/alternatives/9460/release/packages6.json": "c10ddb868cba7c32a9d617db886b417c261336bf63957b37c507f8476d9951e7"
+      },
+      "wheels": {
+        "ride_kv_controller-0.1.4-py3-none-any.whl": "e77342c676953e81e51b9f88f958dc7ff39a6449daeca33daf018c5cfb678a06",
+        "ride_instance_controller-0.1.7+serve260.4-py3-none-any.whl": "df824956ef395e3cc37b55e01880623600ba29de2a06aecf42e54c54f726d4e1",
+        "ride_serve_kv_mod-0.1.2rc4-py3-none-any.whl": "07bc92f4da675cb2064db0074a9d8d42fd85af0b799fad8b071d8e08f1f36d3e",
+        "ride_control_plane-0.3.5rc2-py3-none-any.whl": "8f321afd4c10d2f03d22485b3bb10657e560c7a45e9b70bf1c8630817f299ce5",
+        "ride_runtime_observer-0.1.0-py3-none-any.whl": "d2c189ad7727396186a4e0f8e2c0235c08fe8b4aea2258f59bfc88c2f3fc241b",
+        "ride_readiness_history_mod-0.1.0-py3-none-any.whl": "246a5ec9873f06a94ea54d9e8744ca2c02e87fc2b2ffcf0387102dfaf5d6d5e3",
+        "vllm_hust_thunderagent_controller-0.1.5+ridev01.6-py3-none-any.whl": "a4b5b14152689bb6f213516013d2c367a4898efc73e595cb09b636b9cf3a9df0"
+      },
+      "aliases": {
+        "production/alternatives/9460/control/packages.json": "production/alternatives/9460/release/packages6.json",
+        "production/alternatives/9460/control/release-request.json": "production/wheels/9460-request-metrics6.json"
+      },
+      "request_descriptor": "production/wheels/9460-request-metrics6.json",
+      "model_flags": [
+        "--profile",
+        "three-mod",
+        "--binding-revision",
+        "servicev6",
+        "--request-metrics",
+        "--engine-geometry",
+        "--engine-sampler",
+        "--request-wheel-sha256",
+        "a4b5b14152689bb6f213516013d2c367a4898efc73e595cb09b636b9cf3a9df0"
+      ],
+      "model_7b": "/workspace/home/ride-production-260/models/Qwen2.5-7B-Instruct"
+    }
+  }
+}
