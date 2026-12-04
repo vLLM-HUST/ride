@@ -51,3 +51,11 @@ def test_final_candidate_reinstalls_verified_wheel_without_changing_baseline(tmp
     verify_live(actual,actual["job"],programmable=True)
     wrong=dict(actual,active_mods=["request"])
     with pytest.raises(ValueError):verify_live(wrong,actual["job"],programmable=True)
+
+
+def test_team_endpoint_binds_actual_catalog_application_and_port():
+    from client import endpoint
+    actual=__import__("json").loads((HERE.parent/"control/evidence/recovered-9460/metrics6cross/operate_dual-status.json").read_bytes())
+    assert endpoint(actual,19460)=="http://127.0.0.1:19460/"+actual["endpoint"].split("/")[-1]+"/v1"
+    with pytest.raises(ValueError):endpoint(dict(actual,application="wrong"),19460)
+    with pytest.raises(ValueError):endpoint(dict(actual,endpoint="http://unrelated.invalid:18671/ride-v01-9460-dual"),19460)

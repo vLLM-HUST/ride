@@ -45,3 +45,9 @@ python3 "$TOOL" stop --artifact-set v6 --expected-run "$RUN" --campaign "$CAMPAI
 候选的 0.5B 模型保留受权限控制的缓存接口，7B 保留真实引擎指标采样，两模型均从固定一个 Ready 副本起步。Serve 开放外部容量接口，实际执行边界由 Mod 的动作权限和单写者管控。部署会在公开模型入口交付前定向停止只读 observer，核对活跃 Mod 数为零。研究策略需要显式启动。使用 `service.live.json` 记录的授权模型接口。基线和候选的模型路由不同，升级和回滚均有停机窗口。
 
 本地软件检查与资格环境中的两模型实测是独立证据。最终 `run` 的升级、回滚、定向释放及新的持续服务需要在 P6 后的空闲窗口取得新的实际回执。基础平台 FastAPI 元数据冲突仍在支持矩阵中，仓库未签发生产 Release Tag。
+
+最终持续实例启动后，在已登录 9460 的团队成员电脑执行下面的命令。它会为该次测试打开专属的本地 Coder 端口转发，读取部署回执中的真实应用路径，向两个模型各提交一条中文请求，再关闭本次转发。每次结果使用新目录保存，含两个模型的实际返回、token 数和对应模型 Job。推理请求无限等待，转发生效检查有单独的运维期限。
+
+```sh
+python3 production/alternatives/9460/release/client.py --expected-run "$RUN" --campaign "$CAMPAIGN" --state "$STATE"
+```
