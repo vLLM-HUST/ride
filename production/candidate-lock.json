@@ -1,0 +1,9 @@
+{
+  "schema": "ride.candidate/v1",
+  "version": "0.3.5rc1",
+  "source_commit": "41795479c3e907543940beac422c657c86b16632",
+  "path": "production/wheels/ride_control_plane-0.3.5rc1-py3-none-any.whl",
+  "sha256": "8ab78e8c769e86a88553782c9807a76a67349bb32f69feea6e149b9980e980a6",
+  "baseline": "acceptance/framework-v01/release.json",
+  "status": "candidate"
+}

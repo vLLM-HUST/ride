@@ -1,0 +1,52 @@
+[
+  {
+    "repository": "/Users/myc/workspace/ride-ray-serve-llm-reference",
+    "branch": "feat/ray-serve-llm-reference",
+    "head": "41795479c3e907543940beac422c657c86b16632",
+    "changes": [
+      "?? .DS_Store",
+      "?? acceptance/.DS_Store",
+      "?? production/TASKS.md",
+      "?? production/candidate-lock.json",
+      "?? production/deployment/",
+      "?? production/evidence/",
+      "?? production/review/",
+      "?? production/serving/",
+      "?? production/wheels/"
+    ]
+  },
+  {
+    "repository": "/Users/myc/workspace/instance-controller",
+    "branch": "codex/independent-controller",
+    "head": "407b2355212956753f61fa7b88e13442742f5d8c",
+    "changes": []
+  },
+  {
+    "repository": "/Users/myc/workspace/kv-controller",
+    "branch": "codex/independent-controller",
+    "head": "e26da639d45bcec771c31278ace7793196e4c9f1",
+    "changes": [
+      "M README.md",
+      " M src/kv_controller/backend.py",
+      " M src/kv_controller/controller.py",
+      " M src/kv_controller/service.py",
+      " M tests/test_service.py",
+      "?? docs/",
+      "?? experiments/",
+      "?? src/kv_controller/tokencake.py",
+      "?? tests/test_tokencake_tool_window.py"
+    ]
+  },
+  {
+    "repository": "/Users/myc/workspace/vllm-hust-benchmark-resident80",
+    "branch": "codex/controller-9455-a6000-evidence",
+    "head": "a9af63fe0eacd22be060a4308c045b579c7e8a9c",
+    "changes": []
+  },
+  {
+    "repository": "/Users/myc/.codex/worktrees/ride-v01-model-routes/request-throttling-controller",
+    "branch": "codex/ride-v01-scoped-model-routes",
+    "head": "8475b05783f59ffe85c7faec7511b0b0d900f4af",
+    "changes": []
+  }
+]
