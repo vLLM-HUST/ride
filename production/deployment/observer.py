@@ -45,9 +45,12 @@ def examine(run, profile, action, expected):
         if models or ready["job"]!="ride-native-"+run:raise ValueError("Native baseline model unexpectedly managed by RIDE")
     elif len(models)!=1 or models[0]["job_id"]!=ready["job"] or models[0]["ready"] is not True:
         raise ValueError("RIDE model identity differs")
-    if action=="remove":
+    if action in ("remove","can_remove"):
         active=[c["id"] for c in status["controllers"] if c["job_status"] in ("PENDING","RUNNING")]
         if active:raise ValueError("Stop and drain the active Mods through RIDE before maintenance: "+str(active))
+        pending=[p.stem for p in (root/"checks").glob("*.request") if not p.with_suffix(".json").exists()]
+        if pending:raise ValueError("Qualification operations are still active: "+str(pending))
+        if action=="can_remove":return dict(ready=ready,active_mods=[],pending_checks=[])
         (root/"remove").touch()
         return dict(ready=ready,remove_requested=True)
     endpoint=ready["endpoint"]

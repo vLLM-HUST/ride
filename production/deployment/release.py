@@ -266,7 +266,7 @@ def recover(state,expected_run):
             raise ValueError("Refusing to abandon a live or successful release")
     result=proof(expected_run,release["profile"],"vacant")
     save(state.root/(expected_run+"-failed-cleanup.json"),result)
-    previous=state.row["previous"]
+    previous=state.row["previous"] if op["old"] is not None else None
     if previous is None:
         state.row["pending"]=None
         save(state.path,state.row)
@@ -382,6 +382,11 @@ def main():
             release=candidate(args.candidate_lock,args.shape) if args.action in ("deploy","upgrade","switch") else None
             profile=release["profile"] if release else state.release(state.row["current"])["profile"]
             check_platform(profile)
+            if args.action in ("remove","upgrade","switch","rollback"):
+                active=state.row["current"]
+                if not active or args.expected_run!=active["run"]:raise ValueError("Expected current run ID differs")
+                old=state.release(active)
+                proof(active["run"],old["profile"],"can_remove",active["receipt"]["observed"]["ready"])
             state.reserve(args.action,release,args.expected_run)
         transition(state)
 

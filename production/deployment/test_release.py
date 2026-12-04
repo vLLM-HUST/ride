@@ -116,3 +116,15 @@ def test_external_wheel_record_retirement_and_rejection(tmp_path):
     assert retire_site("prod-test",True,site)["wheel"]==DIGEST
     assert not site.exists() and retire_site("prod-test",True,site)["status"]=="removed"
     assert (core/"unchanged").read_text()=="core"
+
+
+def test_abandoning_failed_initial_deploy_does_not_revive_explicitly_removed_release(tmp_path,monkeypatch):
+    st,p=operator(tmp_path)
+    st.row["previous"]="a"*64
+    st.reserve("deploy",p)
+    run=st.row["pending"]["target"]["run"]
+    monkeypatch.setattr(release,"check_platform",lambda _:None)
+    monkeypatch.setattr(release,"fetch_job",lambda _:None)
+    monkeypatch.setattr(release,"proof",lambda *args:{"observed":{"outer_free_gpus":4}})
+    release.recover(st,run)
+    assert st.row["pending"] is None and st.row["current"] is None
