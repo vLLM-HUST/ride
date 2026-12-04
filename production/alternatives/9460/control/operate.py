@@ -20,7 +20,7 @@ def invoke(args, raw=None):
 
 def main():
     c=argparse.ArgumentParser(description=__doc__)
-    c.add_argument("action",choices=["start","status","stop"])
+    c.add_argument("action",choices=["start","status","stop","stage"])
     c.add_argument("--expected-run",required=True)
     c.add_argument("--release",default="first",help="distinct management installation label")
     c.add_argument("--expected-management-job",help="exact existing management Job for reconciled retirement")
@@ -36,11 +36,16 @@ def main():
         print(result.stdout.decode(),end="")
         return
     files=[ROOT/"manage.py",ROOT/"retire_control.py",ROOT/"packages.json",next((ROOT/"wheels").glob("*.whl"))]
-    manifest={str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest() for f in files}
+    third_party=ROOT.parents[2]/"review"/"dist"/"ride_readiness_history_mod-0.1.0-py3-none-any.whl"
+    registry={str(f.relative_to(ROOT)):f for f in files}
+    registry["wheels/"+third_party.name]=third_party
+    manifest={name:hashlib.sha256(f.read_bytes()).hexdigest() for name,f in registry.items()}
+    pins=json.loads((ROOT/"packages.json").read_bytes())
+    if manifest["wheels/"+third_party.name]!=pins[third_party.name]:raise ValueError("Third-party P8 wheel differs from lock")
     release=BASE+"/control/releases/"+hashlib.sha256(json.dumps(manifest,sort_keys=True).encode()).hexdigest()[:20]
     bundle=io.BytesIO()
     with tarfile.open(fileobj=bundle,mode="w:gz") as tar:
-        for f in files:tar.add(f,arcname=f.relative_to(ROOT))
+        for name,f in registry.items():tar.add(f,arcname=name)
     remote=KUBE+["exec","-i",names[0],"-c","ray-head","--"]
     script="""import fcntl,hashlib,json,os,subprocess,sys,tarfile,tempfile
 from pathlib import Path
@@ -54,14 +59,24 @@ if not root.exists():
             dest=stage/member.name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(archive.extractfile(member).read())
     for n,h in manifest.items():
         if hashlib.sha256((stage/n).read_bytes()).hexdigest()!=h:raise ValueError('capsule mismatch')
-    subprocess.run([sys.executable,'-m','pip','--disable-pip-version-check','install','--no-index','--no-deps','--target',str(stage/'plugins'),str(next((stage/'wheels').glob('*.whl')))],check=True,stdout=sys.stderr)
+    subprocess.run([sys.executable,'-m','pip','--disable-pip-version-check','install','--no-index','--no-deps','--target',str(stage/'plugins'),*map(str,sorted((stage/'wheels').glob('*.whl')))],check=True,stdout=sys.stderr)
     stage.rename(root)
 for n,h in manifest.items():
     if hashlib.sha256((root/n).read_bytes()).hexdigest()!=h:raise ValueError('capsule mismatch')
 """
     try:
-        if args.action=="start":
+        if args.action in ("stage","start"):
             invoke(remote+[BASE+"/venv/bin/python","-c",script,release,json.dumps(manifest)],bundle.getvalue())
+        if args.action=="stage":
+            inspect="""import json,sys
+from pathlib import Path
+release=Path(sys.argv[1]);sys.path.insert(0,str(release))
+import manage
+print(json.dumps({"release":str(release),"installed_entry_points":manage.locked_install()}))
+"""
+            result=invoke(remote+["env","PYTHONPATH="+release+"/plugins",BASE+"/venv/bin/python","-c",inspect,release])
+            print(result.stdout.decode(),end="")
+            return
         result=invoke(remote+["env","PYTHONPATH="+release+"/plugins",BASE+"/venv/bin/python",release+"/manage.py",
                               args.action,"--expected-run",args.expected_run,"--release",args.release])
         print(result.stdout.decode(),end="")

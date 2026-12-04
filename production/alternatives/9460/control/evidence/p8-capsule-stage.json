@@ -1,0 +1,1 @@
+{"release": "/workspace/home/ride-production-260/control/releases/04cbb783279b7a81cb16", "installed_entry_points": ["instance-scaling", "instance-serve-scaling", "kv-control", "readiness-history", "request-throttling-managed", "runtime-observer", "serve-kv"]}

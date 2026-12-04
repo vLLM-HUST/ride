@@ -66,7 +66,7 @@ def locked_install():
     from packaging.utils import parse_wheel_filename
     lock=data(HERE/"packages.json")
     for name, expected in lock.items():
-        wheel=(HERE/"wheels"/name) if name.startswith("ride_runtime_observer-") else BASE/"artifacts"/name
+        wheel=(HERE/"wheels"/name) if name.startswith(("ride_runtime_observer-","ride_readiness_history_mod-")) else BASE/"artifacts"/name
         check(sha(wheel)==expected,"wheel hash mismatch: "+name)
         project,version,_,_=parse_wheel_filename(name)
         install=md.distribution(project)
@@ -76,7 +76,7 @@ def locked_install():
                 if entry.endswith((".py",".dist-info/METADATA",".dist-info/entry_points.txt")):
                     check(Path(install.locate_file(entry)).read_bytes()==z.read(entry),"installed wheel member drift: "+entry)
     kinds={e.name for e in md.entry_points(group="ride.controllers")}
-    check({"serve-kv","instance-serve-scaling","request-throttling-managed","runtime-observer"}<=kinds,"missing official plugin")
+    check({"serve-kv","instance-serve-scaling","request-throttling-managed","runtime-observer","readiness-history"}<=kinds,"missing official plugin")
     return sorted(kinds)
 
 

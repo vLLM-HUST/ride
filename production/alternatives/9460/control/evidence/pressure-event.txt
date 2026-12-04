@@ -1,0 +1,2 @@
+LAST SEEN   TYPE      REASON             OBJECT                                                       MESSAGE
+2m49s       Warning   FailedScheduling   pod/ray-admin-myc-ride-prod-260-ride-npu-peer-worker-9mwg8   0/4 nodes are available: 1 node(s) had untolerated taint {node.kubernetes.io/disk-pressure: }, 3 node(s) didn't match Pod's node affinity/selector. preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling..

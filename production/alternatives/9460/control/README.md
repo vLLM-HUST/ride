@@ -78,3 +78,11 @@ done
 9460 第一次启动双模型时两个引擎导入 acl 失败。单模型在镜像 PYTHONPATH 后保留 CANN，首次双模型配置覆盖了该路径。同一环境的 Python import A/B 记录了实际动态库位置。定向卸载仅清理首次失败的模型 Job，确认回收两份 NPU 容量后，原 0.5B 又生成了 8 token。修订后的实机命令须在以上 args 数组中加入 `--binding-revision acl1`。不可变 RIDE 资源及其路由将附加 `-acl1`。[首次错误](evidence/qualification-model-errors.json) · [Python 导入 A/B](evidence/acl-path-ab.json) · [释放与原服务生成](evidence/qualification-acl-failed-release.json)
 
 修订 acl1 的实际 App 为 `ride-v01-9460-dual-qualification-acl1-22000000`。两个模型各占一块 NPU，使用同一路由完成流式和非流式。0.5B 两次用量均为 33 输入、16 输出，7B 均为 33 输入、6 输出。另一个独立冒烟应用随后生成 8 token。三类官方 Mod 先后启动、返回真实身份并停止。每次停止前后均由同一 7B 模型生成。私有 Dashboard 读取到三个 STOPPED Job，外层 Dashboard 均返回 404。本轮未提交引擎写动作；实际 guarded 0.5B 缺少副本本地缓存命中和查询计数器，返回 UNSUPPORTED。[双模型生成原件](evidence/qualification-acl1-readback.json) · [双 Dashboard、Actor 或 HTTP 身份、6 次请求](evidence/qualification-acl1-independent.json) · [独立核验程序](audit_live_dual.py)
+
+从正式发布审查的 wheel 安装第三方 readiness-history 到管理 Job 的专属插件路径。安装和字节核验不依赖运行中的内层 Ray。
+```sh
+python3 production/alternatives/9460/control/operate.py stage --expected-run "$GEN"
+```
+stage 已在工作区真实返回第三方入口及三个官方 Mod 的入口。[实际分发读回](evidence/p8-capsule-stage.json)
+
+2026-12-04 21:49 CST，首次准备联合维护时，目标 head 的外层 Ray 和 Dashboard 可连接，内层 GCS、Serve、私有 Dashboard 和 RIDE 全部拒绝连接；冒烟删除工具在第一步 Dashboard 查询即失败。两个目标 peer Pod 均 Pending，调度事件指向目标主机 disk-pressure。该次命令没有执行删除。旧成功部署证据保留，服务恢复后须在新 generation 重新验收。[端口读回](evidence/pressure-sockets.json) · [Pod](evidence/pressure-pods.txt) · [调度事件](evidence/pressure-event.txt)

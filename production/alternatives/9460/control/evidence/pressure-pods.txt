@@ -1,0 +1,5 @@
+NAME                                                     READY   STATUS    RESTARTS   AGE     IP            NODE               NOMINATED NODE   READINESS GATES
+ray-admin-myc-ride-prod-260-head-vxcw8                   2/2     Running   0          111m    10.244.2.26   host-192-168-0-5   <none>           <none>
+ray-admin-myc-ride-prod-260-npu-worker-worker-9sxcs      1/1     Running   0          111m    10.244.2.27   host-192-168-0-5   <none>           <none>
+ray-admin-myc-ride-prod-260-ride-npu-peer-worker-9mwg8   0/1     Pending   0          2m49s   <none>        <none>             <none>           <none>
+ray-admin-myc-ride-prod-260-ride-npu-peer-worker-mnbj4   0/1     Pending   0          2m36s   <none>        <none>             <none>           <none>
