@@ -1,0 +1,12 @@
+{
+  "observed": "2026-12-04T15:13:26.069244+00:00",
+  "workspace": "bfd107cf-db6b-486f-a9ba-295fc37c3920",
+  "run": "b5ace098-6a02-46a1-b51c-e17794e1892c",
+  "status": "running",
+  "ttl": {},
+  "deadlines": {
+    "deadline": null,
+    "max_deadline": null
+  },
+  "_source": "coder list --search name:myc-ride-prod-260 --output json"
+}
