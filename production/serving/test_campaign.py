@@ -50,6 +50,50 @@ class DriverTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"identity mismatch"):
                 campaign.switch(self.root,self.root/"journal.json",state,"capacity",None)
 
+    def test_full_driver_resumes_after_lost_measure_receipt(self):
+        jobs = [{"key":f"r{i}-n{n}-m{j}-{arm}","arm":arm}
+                for i in range(3) for n in (1,2,4) for j in range(9)
+                for arm in measure.F["arms"][i:]+measure.F["arms"][:i]]
+        self.assertEqual(len(jobs),324)
+        profiles={}
+        for shape in ("native","capacity"):
+            capsule={"profile":{"shape":shape,"shared":"/dedicated","campaign":"unit"}}
+            key=hashlib.sha256(json.dumps(capsule,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+            measure.write(self.root/(key+".json"),capsule)
+            profiles[shape]=key
+        state={"current":{"run":"initial","capsule":profiles["native"]},"pending":None,"campaign":"unit"}
+        measure.write(self.root/"state.json",state)
+        calls={};interrupted=False
+        def control(_, action, directory, *args):
+            self.assertEqual(action,"switch")
+            self.assertEqual(args[:2],("--expected-run",state["current"]["run"]))
+            old=state["current"]; new=f"run-{len(calls)}"
+            state.update(previous=old["capsule"],current={"run":new,"capsule":profiles[args[-1]]})
+            campaign.save(directory/"state.json",state)
+        def dispatch(directory,run,op,tool,*args):
+            nonlocal interrupted
+            self.assertEqual(run,state["current"]["run"])
+            request=(run,tool,args)
+            self.assertEqual(calls.setdefault((run,op),request),request)
+            if op=="measure-"+jobs[32]["key"] and not interrupted:
+                interrupted=True
+                raise ConnectionError("response lost")
+            return dict(job=run+"-"+op,status="SUCCEEDED")
+        def save_checkpoint(path, row):
+            # This test covers coordinator ordering. Avoid hundreds of fsync calls.
+            path.write_text(json.dumps(row))
+        with patch.object(campaign,"cli",control),patch.object(campaign,"dispatch",dispatch), \
+             patch.object(campaign,"manifest",return_value={"jobs":jobs}),patch.object(campaign,"save",save_checkpoint), \
+             patch("builtins.print"):
+            with self.assertRaisesRegex(ConnectionError,"response lost"):
+                campaign.execute(self.root,"initial","a"*64,None)
+            self.assertEqual(len(measure.read(self.root/"matrix.json")["completed"]),32)
+            campaign.execute(self.root,"initial","a"*64,None)
+        final=measure.read(self.root/"matrix.json")
+        self.assertEqual(final["completed"],[job["key"] for job in jobs])
+        self.assertEqual(len(final["receipts"]),4*324)
+        self.assertEqual(final["audit"]["status"],"SUCCEEDED")
+
     def test_manifest_requires_exact_schedule(self):
         data=json.dumps({"jobs":[],"base_rate":1,"protocol":measure.digest(measure.PROTOCOL)}).encode()
         sha=hashlib.sha256(data).hexdigest()

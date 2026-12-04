@@ -4,11 +4,12 @@ import asyncio
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import random
 import time
 from types import SimpleNamespace
-from measure import P, check, digest, legacy, read, records, scoped, write
+from measure import P, check, digest, legacy, read, records, scoped, snapshot, write
 
 
 MIXED_CAL=Path(__file__).with_name("mixed-calibration.json")
@@ -50,22 +51,54 @@ def mixed_cal_point(root,index):
     check(meta["trace_sha256"]==digest(folder/"trace.jsonl") and meta["model"]==MC["traffic_model"],"wrong mixed calibration manifest")
     check(len(tasks)==len(trace) and {r["program_id"] for r in tasks}=={r["program_id"] for r in trace},"missing calibration arrivals")
     check(meta["deadline"]==MC["deadline_seconds"] and meta["arrival_seconds"]==MC["arrival_seconds"] and meta["drain_seconds"]==MC["drain_seconds"],"calibration windows changed")
+    targets=[read(folder/file) for file in ("before.json","after.json")]
+    check(all(t["deployment"]=="LLMServer:qwen-7b" and t["target"]==1 and len(t["replicas"])==1 and
+              t["replicas"][0]["state"]=="RUNNING" for t in targets),"mixed calibration needs one Ready traffic replica")
+    check(all(targets[0][k]==targets[1][k] for k in ("deployment","application","epoch","route","replicas")),
+          "calibration replica or application changed")
+    requests=records(folder/"traffic/requests.jsonl")
+    counts={}
+    for row in requests:
+        if row["outcome"]=="ok":
+            check(row["output_tokens"]>0 and row["input_tokens"]>0 and row["output_text"],"calibration lacks real generation")
+            counts[row["program_id"]]=counts.get(row["program_id"],0)+1
+    check(all(counts.get(t["program_id"],0)==t["rounds_done"] for t in tasks),"mixed calibration round denominator differs")
     on_time=sum(r["outcome"]=="completed" and r["terminal_at"]-r["arrived_at"]<=MC["deadline_seconds"] for r in tasks)
     return dict(rate=MC["rates"][index],arrivals=len(trace),on_time=on_time,sustainable=on_time/len(trace)>=MC["minimum_deadline_fraction"],
-                evidence={p:digest(folder/p) for p in ("trace.jsonl","traffic/programs.jsonl","traffic/requests.jsonl","traffic/run.json")})
+                evidence={p:digest(folder/p) for p in ("before.json","after.json","trace.jsonl","traffic/programs.jsonl","traffic/requests.jsonl","traffic/run.json")})
 
 
 async def calibrate(root,endpoint,tokenizer):
     check(not (root/"mixed-plan.json").exists(),"mixed protocol already frozen")
     root.mkdir(exist_ok=True,parents=True)
+    from ride.sdk import RideClient
+    import httpx
+    scope=Path(os.environ["RIDE_RUN_DIR"])
+    ready=read(scope/"ready.json")
+    check(os.environ["RIDE_SHAPE"]=="mixed" and scope.name==ready["run"] and endpoint==ready["endpoint"]
+          and os.environ["RIDE_APPLICATION"]==ready["application"],"bind mixed calibration to the actual release")
+    model_cfg=read(scope/"models.json")["args"]["llm_configs"]
+    configs={v["model_loading_config"]["model_id"]:v["model_loading_config"]["model_source"] for v in model_cfg}
+    check(set(configs)=={"qwen-0.5b","qwen-7b"} and configs[MC["traffic_model"]]==tokenizer,"wrong calibration tokenizer or model")
+    runtime=RideClient(ready["management"],token=(scope/"management.token").read_text().strip(),timeout=10)
+    args=SimpleNamespace(dashboard=os.environ["RIDE_DASHBOARD_URL"],application=ready["application"],deployment="LLMServer:qwen-7b")
+    async def target():
+        state=await asyncio.to_thread(runtime.status)
+        check(not any(r["job_status"] in ("PENDING","RUNNING") for r in state["controllers"]) and
+              [r["job_id"] for r in state["model_services"] if r["ready"]]==[ready["job"]],"mixed calibration requires baseline without Mods")
+        auth=os.environ.get("RAY_AUTH_TOKEN")
+        async with httpx.AsyncClient(headers={"Authorization":"Bearer "+auth} if auth else {},trust_env=False) as http:
+            return await snapshot(http,args)
     module=replayer()
     for i,rate in enumerate(MC["rates"]):
         folder=root/f"mixed-cal-{i}";folder.mkdir()
+        write(folder/"before.json",await target())
         path=folder/"trace.jsonl"
         trace_file(path,rate,MC["arrival_seconds"],MC["seed"]+i,False)
         await module.replay(SimpleNamespace(trace=path,frozen_trace_sha256=digest(path),base_url=endpoint,model=MC["traffic_model"],
                           tokenizer=tokenizer,arrival=MC["arrival_seconds"],drain=MC["drain_seconds"],deadline=MC["deadline_seconds"],
                           out=folder/"traffic",release_programs=False))
+        write(folder/"after.json",await target())
         if not mixed_cal_point(root,i)["sustainable"]:break
 
 
