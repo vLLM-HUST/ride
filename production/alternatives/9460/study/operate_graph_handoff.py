@@ -37,7 +37,12 @@ def main():
                  "--expected-run",manager["private_run"],"--expected-runtime",manager["runtime"],
                  "--management-job",manager["management_job"],"--manifest-sha256",seal],capture_output=True)
     row=json.loads(result.stdout)
-    row["evidence"]={n:sha(d/n) for n in ("runtime.json","frozen.json","freeze-receipt.json","stock.tar.gz",
+    proof=d/"post-campaign-state.json"
+    if proof.exists():
+        if proof.is_symlink() or read(proof)!=row:raise ValueError("live vacancy receipt changed")
+    else:
+        with proof.open("x") as fp:json.dump(row,fp,sort_keys=True,indent=2);fp.write("\n")
+    row["evidence"]={n:sha(d/n) for n in ("post-campaign-state.json","runtime.json","frozen.json","freeze-receipt.json","stock.tar.gz",
                          "window-originals/transfers.jsonl","observation/first-window.json","observation/observation.jsonl")}
     path=d/"final-handoff.json"
     with path.open("x") as fp:json.dump(row,fp,sort_keys=True,indent=2);fp.write("\n")
