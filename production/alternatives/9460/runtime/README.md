@@ -38,3 +38,5 @@ torch-npu 2.10.0.post4 的 getenv 调试代码会在 `torch_npu.env` 日志打�
 
 
 跨机重建后的私有 Ray 2.60.0 generation 为 `ride-9460-private-b41fab4d4cc1`。[四 Pod 拓扑](cross-node/topology.json)与[实时成员](cross-node/live.json)分别来自 Kubernetes 和私有 Ray。两台物理节点分别有两个 NPU，四个独立 worker 均读回了镜像 FastAPI 0.123.10。[逐 worker 读回](cross-node/worker-versions.json)。在加载模型前，真实 Dashboard 对原令牌返回 403，对新令牌返回 200；四节点来源日志的预检结果见[轮换审计](cross-node/credential-audit-before-model.json)。
+
+在启动的 head 上，用 `confirm_model.py --expected-run 当前generation` 通过原生 Dashboard 定位实际上线的 Serve Application，核对模型目录并逐模型发出真实 Chat 请求。请求无业务超时。随后用 `audit_credentials.py` 检查新旧令牌能否读同一个 Ray Jobs API，逐节点扫描当前 generation 的真实源日志。工具只返回命中的文件名、读取大小和状态，不导出原日志文字或令牌。

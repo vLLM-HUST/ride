@@ -1,0 +1,101 @@
+{
+  "run": "ride-9460-private-b41fab4d4cc1",
+  "application": "myc-ride-9460-qwen",
+  "base": "http://127.0.0.1:18671/myc-ride-9460-qwen",
+  "catalog": {
+    "data": [
+      {
+        "id": "qwen-0.5b",
+        "object": "model",
+        "owned_by": "organization-owner",
+        "permission": [],
+        "metadata": {
+          "model_id": "qwen-0.5b",
+          "input_modality": "text",
+          "max_request_context_length": 2048
+        }
+      }
+    ],
+    "object": "list"
+  },
+  "time_unix": 1796387279.7906935,
+  "deployments": {
+    "LLMServer:qwen-0_5b": {
+      "status": "HEALTHY",
+      "replicas": [
+        {
+          "id": "mpsfa0q1",
+          "node": "10.244.0.27",
+          "state": "RUNNING"
+        }
+      ]
+    },
+    "OpenAiIngress": {
+      "status": "HEALTHY",
+      "replicas": [
+        {
+          "id": "82ki8a9d",
+          "node": "10.244.0.27",
+          "state": "RUNNING"
+        }
+      ]
+    }
+  },
+  "responses": [
+    {
+      "request_id": "ride-rotation-e4458bf122834387a417fcc6d5f73c20",
+      "body": {
+        "model": "qwen-0.5b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "What is seven plus five? Answer in English."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 24
+      },
+      "http": 200,
+      "seconds": 10.746621683938429,
+      "response": {
+        "id": "chatcmpl-ride-rotation-e4458bf122834387a417fcc6d5f73c20",
+        "object": "chat.completion",
+        "created": 1796387269,
+        "model": "qwen-0.5b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Seven plus five equals twelve.",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.23.0-a9b58b1a",
+        "usage": {
+          "prompt_tokens": 39,
+          "total_tokens": 46,
+          "completion_tokens": 7,
+          "prompt_tokens_details": null,
+          "completion_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "ray": "2.48.0",
+  "node_ips": [
+    "10.244.0.26",
+    "10.244.0.27",
+    "10.244.2.26",
+    "10.244.2.27"
+  ],
+  "npu_total": 4.0,
+  "npu_free": 0,
+  "private_owner_job": "ride-9460-private-b41fab4d4cc1",
+  "job_status": "RUNNING"
+}
