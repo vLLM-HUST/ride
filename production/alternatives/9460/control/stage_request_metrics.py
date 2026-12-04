@@ -8,6 +8,7 @@ import argparse
 parser=argparse.ArgumentParser()
 parser.add_argument("--engine-geometry",action="store_true")
 parser.add_argument("--engine-sampler",action="store_true")
+parser.add_argument("--candidate-lock",type=Path)
 args=parser.parse_args()
 LOCK="a2d95e8a9f7b575c4aa738b0a119646e6569888c3bed4fb996dac13c01b255c2"
 version="0.1.5+ridev01.2"
@@ -18,6 +19,11 @@ if args.engine_sampler:
     LOCK="f6c885d39c6b22dc4223664aac42c4c5c4675544225f51dd41bd6a086b1983bd"
     version="0.1.5+ridev01.4"
 wheel=ROOT.parents[2]/"wheels"/("vllm_hust_thunderagent_controller-"+version+"-py3-none-any.whl")
+if args.candidate_lock:
+    from candidate import load
+    descriptor,wheel=load(args.candidate_lock)
+    LOCK=descriptor["sha256"]
+    version=wheel.name.split("-")[1]
 if hashlib.sha256(wheel.read_bytes()).hexdigest()!=LOCK:raise ValueError("Candidate package hash differs")
 pods=json.loads(invoke(KUBE+["get","pod","-l","ray.io/cluster=ray-admin-myc-ride-prod-260,ray.io/node-type=head","-o","json"]).stdout)
 head,=[p["metadata"]["name"] for p in pods["items"] if p["status"]["phase"]=="Running" and not p["metadata"].get("deletionTimestamp")]

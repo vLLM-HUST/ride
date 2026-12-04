@@ -82,7 +82,7 @@ GEOMETRY_OVERLAY=BASE/"control/request-overlays"/"e34165e3f5a485ad45896c103c690e
 SAMPLER_OVERLAY=BASE/"control/request-overlays"/"f6c885d39c6b22dc4223664aac42c4c5c4675544225f51dd41bd6a086b1983bd"
 
 
-def configuration(paths,profile="dual",credential=None,revision=None,request_metrics=False,geometry=None,engine_sampler=False):
+def configuration(paths,profile="dual",credential=None,revision=None,request_metrics=False,geometry=None,engine_sampler=False,request_wheel_sha256=None):
     # The same validated compatibility hook and Ray 2.60 placement layout as the single-model test.
     env={"PYTHONPATH":runtime_pythonpath(),"HF_HUB_OFFLINE":"1","TRANSFORMERS_OFFLINE":"1",
          "RAY_SERVE_VLLM023_COMPAT":"1","RAY_SERVE_LLM_ENABLE_DIRECT_STREAMING":"0"}
@@ -100,6 +100,9 @@ def configuration(paths,profile="dual",credential=None,revision=None,request_met
         traffic=next(row for row in models if row["model_loading_config"]["model_id"]=="qwen-7b")
         check(not engine_sampler or geometry,"replica registry sampler requires initialized engine geometry")
         overlay=SAMPLER_OVERLAY if engine_sampler else GEOMETRY_OVERLAY
+        if request_wheel_sha256:
+            check(engine_sampler and re.fullmatch("[0-9a-f]{64}",request_wheel_sha256),"invalid Request sampler artifact")
+            overlay=BASE/"control/request-overlays"/request_wheel_sha256
         traffic["log_engine_metrics"]=not engine_sampler
         traffic["engine_kwargs"]["disable_log_stats"]=False
         if geometry is not None:
@@ -249,12 +252,15 @@ def command(args, locked):
     writer=storage/"kv-writer.token"
     check(not args.engine_sampler or args.engine_geometry,"replica registry sampler requires scoped geometry")
     overlay=SAMPLER_OVERLAY if args.engine_sampler else GEOMETRY_OVERLAY
+    if args.request_wheel_sha256:
+        check(args.engine_sampler and re.fullmatch("[0-9a-f]{64}",args.request_wheel_sha256),"invalid model package binding")
+        overlay=BASE/"control/request-overlays"/args.request_wheel_sha256
     geometry=storage/"engine-geometry" if args.engine_geometry else None
     if geometry:
         check(args.request_metrics and args.binding_revision,"durable geometry requires a fresh instrumented qualification binding")
         if args.action in ("start","preflight"):geometry.mkdir(mode=0o700,exist_ok=True)
         check(geometry.is_dir() and not geometry.is_symlink() and not geometry.stat().st_mode&0o077,"missing private geometry directory")
-    config=configuration(paths,args.profile,writer,args.binding_revision,args.request_metrics,geometry,args.engine_sampler)
+    config=configuration(paths,args.profile,writer,args.binding_revision,args.request_metrics,geometry,args.engine_sampler,args.request_wheel_sha256)
 
     cfg_file=storage/"dual.json"
     with requests.Session() as http:
@@ -451,6 +457,7 @@ def main():
     cli.add_argument("action",choices=["mod-lifecycle","handoff-check","preflight","retire-observer","start","status","stop"])
     cli.add_argument("--expected-runtime",required=True);cli.add_argument("--expected-generation",required=True)
     cli.add_argument("--binding-revision",help="new immutable service binding when the deployment configuration changes")
+    cli.add_argument("--request-wheel-sha256")
     cli.add_argument("--engine-sampler",action="store_true",help="read the real per-process vLLM registry and export fresh Ray samples")
     cli.add_argument("--engine-geometry",action="store_true",help="capture initialized engine geometry for each actual replica identity")
     cli.add_argument("--request-metrics",action="store_true",help="export traffic-model vLLM metrics to its native Ray node exporter")

@@ -12,6 +12,7 @@ def main():
     parser.add_argument("--expected-run",required=True)
     parser.add_argument("--service",required=True)
     parser.add_argument("--model-job",required=True)
+    parser.add_argument("--request-wheel-sha256")
     parser.add_argument("--engine-sampler",action="store_true")
     parser.add_argument("--engine-geometry",action="store_true")
     args=parser.parse_args()
@@ -35,6 +36,10 @@ def main():
         if not args.engine_geometry:raise ValueError("missing engine geometry")
         binding["engine_sampler"]="replica-registry"
         overlay=base/"control/request-overlays"/"f6c885d39c6b22dc4223664aac42c4c5c4675544225f51dd41bd6a086b1983bd"
+    if args.request_wheel_sha256:
+        import re
+        if not args.engine_sampler or not re.fullmatch("[a-f0-9]{64}",args.request_wheel_sha256):raise ValueError("invalid bound sampler")
+        overlay=base/"control/request-overlays"/args.request_wheel_sha256
     sys.path.insert(0,str(overlay))
     import requests
     from thunderagent_controller_mod.ride_managed.ray_metrics import RayServeMetricsClient

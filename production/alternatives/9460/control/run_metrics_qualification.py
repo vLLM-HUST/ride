@@ -31,6 +31,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ("generation","runtime","revision","model-7b","out"):
         parser.add_argument("--"+name,required=True)
+    parser.add_argument("--candidate-lock",type=Path)
     parser.add_argument("--engine-sampler",action="store_true")
     parser.add_argument("--engine-geometry",action="store_true")
     args=parser.parse_args()
@@ -40,6 +41,14 @@ def main():
           "--model-7b",args.model_7b,"--profile","three-mod","--binding-revision",args.revision,"--request-metrics"]
     geometry=["--engine-geometry"] if args.engine_geometry else []
     if args.engine_sampler:geometry.append("--engine-sampler")
+    wheel_flags=[]
+    if args.candidate_lock:
+        from candidate import load
+        lock,_=load(args.candidate_lock)
+        if not args.engine_sampler:raise ValueError("Candidate lock requires the registry sampler")
+        wheel_flags=["--request-wheel-sha256",lock["sha256"]]
+        (output/"request-candidate.json").write_bytes(args.candidate_lock.read_bytes())
+    geometry+=wheel_flags
     dual+=geometry
     started=capture(output,"operate_dual",["start",*dual])
     job,service=started["job_id"],started["id"]
@@ -63,6 +72,7 @@ def main():
             if time.monotonic()>=deadline:raise ValueError("Missing engine telemetry before calibration")
             time.sleep(4)
     common=["--expected-run",args.generation,"--expected-runtime",args.runtime,"--expected-model-job",job,"--require-request-metrics"]
+    common+=wheel_flags
     if args.engine_sampler:common.append("--require-engine-sampler")
     if args.engine_geometry:common.append("--require-geometry")
     def phase(action,flags=(),required=True):

@@ -10,12 +10,14 @@ def main():
         parser.add_argument("--"+name,required=True)
     parser.add_argument("--manifest-sha256")
     parser.add_argument("--require-request-metrics",action="store_true")
+    parser.add_argument("--request-wheel-sha256")
     parser.add_argument("--require-engine-sampler",action="store_true")
     parser.add_argument("--require-geometry",action="store_true")
     args=parser.parse_args()
     head,capsule=install({"mixed_bridge.py":HERE/"mixed_bridge.py","mixed-model-lock.json":HERE.parent/"control/dual-artifacts.json"})
     cli=[args.action,"--expected-run",args.expected_run,"--expected-runtime",args.expected_runtime,
          "--expected-model-job",args.expected_model_job,"--operation",args.operation]
+    if args.request_wheel_sha256:cli+=["--request-wheel-sha256",args.request_wheel_sha256]
     if args.require_engine_sampler:cli.append("--require-engine-sampler")
     if args.require_geometry:cli.append("--require-geometry")
     if args.require_request_metrics:cli.append("--require-request-metrics")
