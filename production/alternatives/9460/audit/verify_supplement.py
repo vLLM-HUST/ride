@@ -28,6 +28,12 @@ def check_reports(root):
         require(q["counts"]==dict(active_requests=0,waiting_requests=1,active_programs=0,unknown_requests=0) and
                 not q["received_content"] and r["submitted_unix"]<=q["unix"]<=a["recorded_at"]<=r["first_token_unix"]<=r["completed_unix"],
                 "no unique wait followed by the accepted action")
+        worker,=q["engine"]["workers"]
+        gauges=worker["values"]
+        require(q["engine"]["target"]==1 and worker["worker_id"] and worker["actor_id"] and
+                q["unix"]<=gauges["ray_ride_vllm_sampled_at_seconds"]<=q["observed_unix"]<=a["recorded_at"] and
+                gauges["ray_ride_vllm_num_requests_running"]==gauges["ray_ride_vllm_num_requests_waiting"]==0,
+                "queued request lacks a fresh idle engine sample before commit")
         pid=r["program_id"];require(pid==i["program_id"]==q["program_id"]==release["receipt"]["program_id"] and
                release["receipt"]["released"] and a["object"]["uid"]==target and activation["after"]["state"]["job_id"]==target and
                r["done"] and r["finish_reason"] and r["text"] and min(r["usage"]["completion_tokens"],r["usage"]["prompt_tokens"])>0 and

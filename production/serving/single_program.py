@@ -75,7 +75,22 @@ async def named(operator,snapshot,folder):
             seen=await asyncio.to_thread(wait_until,waiting,30)
             check(not task.done() and not first and counts(seen)==dict(active_requests=0,waiting_requests=1,active_programs=0,unknown_requests=0)
                   and seen["members"][model]["phase"]=="inactive","sole Program was not queued exclusively")
-            write(folder/"queued.json",dict(unix=time.time(),program_id=pid,counts=counts(seen),received_content=False))
+            from replica_handoff import engine_snapshot
+            queued_at=time.time()
+            nodes={n["NodeID"]:(n["NodeManagerAddress"],n["MetricsExportPort"]) for n in operator.ray.nodes() if n["Alive"]}
+            deadline=time.monotonic()+35
+            while True:
+                engine=await engine_snapshot(client,c,nodes)
+                fresh=(engine["target"]==len(engine["workers"])==1 and
+                       engine["workers"][0]["values"].get("ray_ride_vllm_sampled_at_seconds",0)>=queued_at)
+                if fresh:break
+                check(time.monotonic()<deadline,"no fresh engine sample while sole request waited")
+                await asyncio.sleep(.5)
+            values=engine["workers"][0]["values"]
+            check(not task.done() and not first and values["ray_ride_vllm_num_requests_running"]==
+                  values["ray_ride_vllm_num_requests_waiting"]==0,"request reached the engine before activation")
+            write(folder/"queued.json",dict(unix=queued_at,observed_unix=time.time(),program_id=pid,counts=counts(seen),
+                                            received_content=False,engine=engine))
             effect=await asyncio.to_thread(operator.release)
             write(folder/"activate.json",effect)
             result=await task
