@@ -1,0 +1,9 @@
+{
+  "observed_utc": "2026-12-04T12:21:34.464133+00:00",
+  "actual": {
+    "run": "ride-9460-private-f8d1164420b0",
+    "outer_ray_npu": 4.0,
+    "job": "SUCCEEDED"
+  },
+  "raw": "stop.log"
+}
