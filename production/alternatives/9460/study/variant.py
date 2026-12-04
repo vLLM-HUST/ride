@@ -123,7 +123,7 @@ def run(active,token,runtime,home):
                  RIDE_DASHBOARD_URL=active["dashboard"],RIDE_MODEL_URL=ready["endpoint"],RIDE_APPLICATION=ready["application"])
         descriptor=read(CANDIDATE)
         if descriptor.get("server_class"):
-            from late_geometry import delayed,replacement
+            from late_geometry import delayed,replacement,sse_drain_precheck
             original=delayed(active,token,ready,home/"late-attach")
         cli=[sys.executable,str(TOOLS/"capacity_arm.py")]
         arguments=[str(root),"--scope",str(scope),"--key","request-preflight"]
@@ -142,6 +142,8 @@ def run(active,token,runtime,home):
                 with build_opener(ProxyHandler({})).open(req,timeout=None) as reply:second=json.load(reply)
                 check(second["usage"]["completion_tokens"]>0 and second["choices"][0]["message"]["content"],"replacement failed real Chat")
                 keep(home/"replacement-chat.json",second)
+                if descriptor.get("verify_sse_termination"):
+                    sse_drain_precheck(endpoint,selected,scope,home/"sse-drain")
         finally:
             if (root/"setup-request-preflight").is_dir():subprocess.run([*cli,"remove",*arguments],env=env,check=True)
     finally:

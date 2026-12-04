@@ -118,3 +118,41 @@ def replacement(active,token,ready,root,output,previous,model):
           new["samples"][-1]["engine"]["last_observation"]["kv_capacity_tokens"]==capacity(witness),"actual engine capacity differs")
     check(len(a)==len(b)==1 and a[0]["worker_id"]==old["worker_id"] and b[0]["worker_id"]==r["worker_id"] and
           witness["replica"]["actor_id"]==r["actor_id"],"Request telemetry retained stale replica geometry")
+
+
+def sse_drain_precheck(endpoint,model,scope,output):
+    """Close the stream exactly at [DONE], then prove that the same Mod can drain."""
+    import asyncio
+    from ride.sdk import PeerClient,StateClient,make_action
+    sys.path.insert(0,str(TOOLS))
+    from request_precheck import completions
+    from hooks import wait_until
+    output.mkdir(mode=0o700)
+    status=get(endpoint+"/status")
+    check(status["unknown_requests"]==0 and status["active_requests"]==0 and status["active_programs"]==0,
+          "Request operation already has unknown or in-flight work")
+    keep(output/"before.json",status)
+    async def load():
+        return await asyncio.gather(*(completions(endpoint,NAME,"p6-sse-"+scope.name+"-"+str(i),output,"stream-"+str(i)) for i in range(8)))
+    asyncio.run(load())
+    # Let asynchronous finalizers complete, but never convert an unknown outcome into success.
+    def settled():
+        row=get(endpoint+"/status")
+        if row["unknown_requests"]!=0:
+            keep(output/"unknown.json",row)
+            raise ValueError("successful SSE termination was recorded as unknown")
+        return row if row["active_requests"]==row["waiting_requests"]==row["active_programs"]==0 else None
+    keep(output/"settled.json",wait_until(settled,30))
+    credential=(scope/"benchmark-credentials/request-preflight/request-writer").read_text().strip()
+    client=StateClient(PeerClient(endpoint,token=credential,timeout=10))
+    snapshot=client.observe_instance(model["id"])
+    check(snapshot["state"]["job_id"]==model["job_id"] and snapshot["state"]["phase"]=="active","unexpected membership")
+    holder=scope.name+"-benchmark"
+    command=make_action(snapshot,"drain",dict(replica=model["id"],job_id=model["job_id"]),
+                        actor_id=holder,operation_id=scope.name+"-sse-drain")
+    keep(output/"drain-receipt.json",client.apply(command))
+    result=client.observe_instance(model["id"])
+    check(result["state"]["phase"]=="draining" and result["observations"]["drained"] and
+          result["observations"]["unknown_requests"]==result["observations"]["inflight_requests"]==result["observations"]["remaining_programs"]==0,
+          "Request Mod did not drain successful Chat and Program traffic")
+    keep(output/"drain-readback.json",result)
