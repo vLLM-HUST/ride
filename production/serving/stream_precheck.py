@@ -1,0 +1,120 @@
+"""Separate .5 qualification windows for OpenAI termination, conservative cancellation and Program drain."""
+import asyncio
+import json
+from pathlib import Path
+import sqlite3
+
+from hooks import wait_until
+from measure import check,digest,write
+
+WHEEL="dd4f1bc0aab1b70a9d0a557613ddbc054d38fc322321f8555c5055a45d13f2e1"
+HASHES={"requests.py":"d87ce99b8e724b61e2e07f4a099498db5ff61264a70064349c2d7de79064be1b",
+        "sse_terminal.py":"a0fa98e25c33f2989c786d682a07e1621c6a3ace2e1b77d5692f28d7a59cc89b"}
+
+
+def accounting(peer,path,expected):
+    with sqlite3.connect(Path(path).as_uri()+"?mode=ro",uri=True) as db:
+        state,=[v for (data,) in db.execute("select value from metadata") if data.startswith("{")
+                and "unknown_requests" in (v:=json.loads(data))]
+    live=peer.get("/status")
+    if state["inflight"] or live["active_requests"]:return None
+    check(state["unknown_requests"]==live["unknown_requests"]==expected,"stream uncertainty differs in journal or HTTP state")
+    return dict(sqlite_unknown=state["unknown_requests"],live_unknown=live["unknown_requests"],inflight=live["active_requests"])
+
+
+async def turn(client,url,model,messages,*,program=None,last=False,cut=False,first_token=None):
+    args={"program_id":program,"is_last_step":last} if program else {}
+    body=dict(model=model,messages=messages,temperature=0,stream=True,stream_options={"include_usage":True},max_tokens=256,**args)
+    done=False;parts=[];usage=None;request_id=None
+    async with client.stream("POST",url+"/v1/chat/completions",json=body) as res:
+        res.raise_for_status()
+        async for line in res.aiter_lines():
+            if not line.startswith("data:"):continue
+            data=line[5:].strip()
+            if data=="[DONE]":done=True;break
+            frame=json.loads(data)
+            check(frame.get("model")==model,"wrong streamed model")
+            request_id=frame["id"]
+            if frame.get("usage"):usage=frame["usage"]
+            text="".join(choice.get("delta",{}).get("content") or "" for choice in frame.get("choices",[]))
+            if text:
+                parts.append(text)
+                if len(parts)==1 and first_token:await first_token()
+                if cut:break
+    check(request_id and parts and done!=cut,"stream ended at an unexpected boundary")
+    if not cut:check(usage and min(usage["prompt_tokens"],usage["completion_tokens"])>0,"real generation usage missing")
+    return dict(id=request_id,text="".join(parts),terminal_received=done,usage=usage)
+
+
+async def drain_program(c,peer,state,cfg,name):
+    from ride.sdk import make_action
+    import httpx
+    target=cfg["model_resource"];program=name+"-drain";snapshots={}
+    async def begin():
+        before=await asyncio.to_thread(state.observe_instance,target)
+        check(before["state"]["phase"]=="active" and before["observations"]["inflight_requests"]>0 and
+              before["observations"]["remaining_programs"]>0,"first stream no longer in flight")
+        intent=make_action(before,"drain",dict(replica=target,job_id=cfg["model_job"]),operation_id=program,actor_id=cfg["writer"])
+        ack=await asyncio.to_thread(state.apply,intent)
+        during=await asyncio.to_thread(state.observe_instance,target)
+        check(during["state"]["phase"]=="draining" and not during["observations"]["drained"],"Program drain barrier not held")
+        snapshots.update(before=before,drain=ack,during=during)
+    messages=[dict(role="user",content="List numbers one through one hundred, each on its own line.")]
+    async with httpx.AsyncClient(timeout=None,trust_env=False) as client:
+        first=await turn(client,c["endpoint"],cfg["traffic_model"],messages,program=program,first_token=begin)
+        messages.extend([dict(role="assistant",content=first["text"]),dict(role="user",content="Name the first number.")])
+        second=await turn(client,c["endpoint"],cfg["traffic_model"],messages,program=program,last=True)
+        res=await client.post(c["endpoint"]+"/programs/release",json=dict(program_id=program))
+        res.raise_for_status();release=res.json()
+    check(release["released"] is True and release["program_id"]==program,"Program release missing")
+    def drained():
+        snap=state.observe_instance(target)
+        return snap if snap["observations"]["drained"] else None
+    after=await asyncio.to_thread(wait_until,drained,20)
+    journal=await asyncio.to_thread(accounting,peer,c["state_file"],0)
+    check(journal,"normal Program did not clear in-flight state")
+    return dict(program=program,turns=[first,second],release=release,after=after,journal=journal,**snapshots)
+
+
+def early_close(runtime,work,request,spec,cfg,metrics):
+    from ride.sdk import PeerClient,StateClient,make_action
+    from request_precheck import valid_observation
+    import httpx
+    target=cfg["model_resource"];name=cfg["operation_prefix"]+"-precheck-cancel"
+    c=dict(request,id=name,state_file=str(work/(name+".sqlite")))
+    path=work/(name+".json");write(path,c)
+    owned=dict(spec,id=name,configuration=str(path),configuration_sha256=digest(path));op=name+"-start"
+    write(work/"precheck-cancel-intent.json",dict(operation_id=op,spec=owned))
+    job=runtime.controllers.start(name,owned,expected_job_id=None,operation_id=op)["job_id"]
+    write(work/"precheck-cancel-job.json",dict(job_id=job,id=name))
+    try:
+        def live():
+            row=runtime.controllers.describe(name)
+            check(row["job_id"]==job and row["job_status"] not in ("FAILED","STOPPED","SUCCEEDED"),"cancel fixture Job failed")
+            return row.get("ready")
+        wait_until(live,120)
+        peer=PeerClient(c["endpoint"],token=Path(c["control_token_file"]).read_text().strip(),timeout=8)
+        ident=peer.get("/identity")
+        check(ident["id"]==name and ident["configuration_sha256"]==owned["configuration_sha256"] and
+              all(ident["source_sha256"].get(n)==h for n,h in HASHES.items()),"wrong cancellation fixture")
+        state=StateClient(peer);before=state.observe_instance(target)
+        check(before["state"]["phase"]=="inactive" and accounting(peer,c["state_file"],0),"cancellation fixture must have a fresh journal")
+        ack=state.apply(make_action(before,"activate",dict(replica=target,job_id=cfg["model_job"],endpoint=cfg["model_endpoint"]),
+                                   operation_id=name+"-activate",actor_id=cfg["writer"]))
+        wait_until(lambda:valid_observation(peer.get("/status"),target,metrics),90)
+        async def cancel():
+            async with httpx.AsyncClient(timeout=None,trust_env=False) as client:
+                return await turn(client,c["endpoint"],cfg["traffic_model"],
+                                  [dict(role="user",content="Print numbers from one to one hundred, one per line.")],cut=True)
+        result=asyncio.run(asyncio.wait_for(cancel(),180))
+        journal=wait_until(lambda:accounting(peer,c["state_file"],1),20)
+        write(work/"precheck-cancel-result.json",dict(job=job,action=ack,first_chunk=result,journal=journal))
+    finally:
+        runtime.controllers.stop(name,expected_job_id=job)
+        def stopped():
+            row=runtime.controllers.describe(name)
+            check(row["job_id"]==job,"cancel fixture replaced")
+            return row if row["job_status"] in ("FAILED","STOPPED","SUCCEEDED") else None
+        row=wait_until(stopped,120)
+        write(work/"precheck-cancel-removed.json",{k:row[k] for k in ("id","job_id","job_status")})
+        check(row["job_status"]=="STOPPED","cancel fixture did not stop")

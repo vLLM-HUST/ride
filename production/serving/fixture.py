@@ -59,7 +59,7 @@ def setup(scope,root,expected,port):
                          writer=op,kv_action="reset_prefix_cache",guarded_model=True),
                  instance=dict(role="serve-instance",endpoint=dashboard,application=actual,deployment=active,token_file=str(writers["instance"]),
                                writer=op,maximum=2,request_level_drain=True))
-    from request_precheck import binding,qualify
+    from request_precheck import STREAM_HASHES,STREAM_WHEEL,binding,qualify
     traffic_config=next(r for r in config["args"]["llm_configs"] if r["model_loading_config"]["model_id"]==active_model)
     requested=binding(ready,gcs,actual,active,active_model,dashboard,traffic_config)
     if hardware is not None:
@@ -83,7 +83,11 @@ def setup(scope,root,expected,port):
                   configuration_sha256=digest(path),executor="ray",num_cpus=0,resources={"node:__internal_head__":.001})
         if role=="request" and requested:
             spec["runtime_env"]=requested[1]
-            qualify(runtime,work,c,spec,cfg,requested[0],requested[2])
+            verify_stream=ready["request_wheel_sha256"]==STREAM_WHEEL
+            qualify(runtime,work,c,spec,cfg,requested[0],requested[2],verify_stream=verify_stream)
+            if verify_stream:
+                from stream_precheck import early_close
+                early_close(runtime,work,c,spec,cfg,requested[0])
         operation=op+"-register-"+role
         write(work/(role+"-intent.json"),dict(operation_id=operation,spec=spec))
         job=runtime.controllers.start(name,spec,expected_job_id=None,operation_id=operation)["job_id"]
@@ -102,6 +106,9 @@ def setup(scope,root,expected,port):
             check(identity["id"]==name and identity["configuration_sha256"]==digest(path)
                   and identity["source_sha256"]["ray_metrics.py"]==module
                   and peer.get("/status")["members"][model["id"]]["phase"]=="inactive","formal Request Mod identity or initial state differs")
+            if verify_stream:
+                check(all(identity["source_sha256"].get(n)==h for n,h in STREAM_HASHES.items()) and
+                      peer.get("/status")["unknown_requests"]==0,"new formal Request Mod lacks verified stream accounting")
             write(work/"request-initial-state.json",dict(id=name,job_id=job,phase="inactive",module_sha256=module))
         cfg["controller_jobs"][role]=dict(id=name,job_id=job,type=types[role],spec=spec,configuration_sha256=digest(path))
     write(root/"operator.json",cfg)
@@ -115,7 +122,7 @@ def remove(root):
     status=client.status()
     check(status["run_id"]==scope["runtime_id"] and status["workspace"]==scope["workspace"],"Runtime changed before removal")
     check(client.models.describe(scope["model_resource"])["job_id"]==scope["model_job"],"model ownership changed")
-    for role in ("instance","kv","request","precheck"):
+    for role in ("instance","kv","request","precheck","precheck-cancel"):
         intent=work/(role+"-intent.json")
         if not intent.exists() or (work/(role+"-removed.json")).exists():continue
         record=work/(role+"-job.json")

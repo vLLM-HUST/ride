@@ -52,3 +52,16 @@ def test_idle_sampler_needs_fresh_timestamp_and_current_worker():
     assert samples_for_replica(scrape(),dict(identity,worker_id="other"),True) is None
     rows["sampled_at_seconds"]-=60
     assert samples_for_replica(scrape(),identity,True) is None
+
+
+def test_persistent_stream_accounting_must_match_peer(tmp_path):
+    import sqlite3,json
+    from stream_precheck import accounting
+    db=tmp_path/"state.sqlite"
+    with sqlite3.connect(db) as c:
+        c.execute("create table metadata(key text,value text)")
+        c.execute("insert into metadata values('state',?)",(json.dumps(dict(inflight=0,unknown_requests=1)),))
+    class Peer:
+        def get(self,path):return dict(unknown_requests=1,active_requests=0)
+    assert accounting(Peer(),db,1)["sqlite_unknown"]==1
+    with pytest.raises(ValueError,match="journal"):accounting(Peer(),db,0)
