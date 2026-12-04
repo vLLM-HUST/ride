@@ -13,6 +13,7 @@ def main():
     parser=argparse.ArgumentParser()
     for key in ("generation","study","job"):parser.add_argument("--"+key,required=True)
     parser.add_argument("--transitions",nargs="+",choices=["capacity.up","replica.replace","capacity.down"],required=True)
+    parser.add_argument("--snapshot-once",action="store_true")
     args=parser.parse_args()
     base=Path("/workspace/home/ride-production-260")
     active=json.loads((base/"active.json").read_bytes())
@@ -55,6 +56,7 @@ def main():
     for event in args.transitions:
         window=hooks[event]
         duration=120 if event=="capacity.down" else 260
+        if args.snapshot_once:window=time.time()-begin
         while time.time()<begin+window-5:time.sleep(max(0,min(3,begin+window-5-time.time())))
         while time.time()<=begin+window+duration:
             started=time.time();row=dict(unix=started,offset=started-begin,event=event)
@@ -77,6 +79,7 @@ def main():
             except Exception as e:
                 row["observation_error"]=type(e).__name__+": "+str(e)[:180]
             print(json.dumps(row),flush=True)
+            if args.snapshot_once:return
             time.sleep(max(0,started+1-time.time()))
 
 
