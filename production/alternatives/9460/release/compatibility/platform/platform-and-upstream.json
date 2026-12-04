@@ -1,0 +1,86 @@
+{
+  "raycluster": "ray-admin-myc-ride-prod-260",
+  "uid": "d78af184-4292-470a-91a7-1b631a1de800",
+  "outer_ray": "2.48.0",
+  "containers": [
+    {
+      "name": "coder-agent",
+      "image": "sha256:a14c62af58a2812b7a031aa4b1838e66e78ce606b6634592f9a5b12787a5cf18",
+      "imageID": "192.168.0.4:5050/vllm-ascend-rayfull@sha256:6fcc1089cdf359b477edc14e8603b0d60b438cdbf049519ec7952e7678b8a558"
+    },
+    {
+      "name": "ray-head",
+      "image": "sha256:a14c62af58a2812b7a031aa4b1838e66e78ce606b6634592f9a5b12787a5cf18",
+      "imageID": "192.168.0.4:5050/vllm-ascend-rayfull@sha256:6fcc1089cdf359b477edc14e8603b0d60b438cdbf049519ec7952e7678b8a558"
+    }
+  ],
+  "source_sha": "0af98828c2fc9024863224a5bbbe75b4cd10a5ff",
+  "template_checkout_sha256": "acd9ac94f6482f36e33b1cbbbb5be36435f2b23f937d789dde0f7cf9ef743f7e",
+  "committed_template_sha256": "393019944746e509e1b8762cbc33bf43bd12ce0bfa8ad8a15032646243a35abc",
+  "template_worktree_dirty": true,
+  "tracked_dockerfiles": [
+    "images/rdma/Dockerfile"
+  ],
+  "registry_tags": {
+    "vllm-ascend-rayfull": [
+      "npc-9443-1121"
+    ],
+    "npc-tohk-ray": [
+      "2.48.0-cpu"
+    ],
+    "npc-tohk-ray-coder": [
+      "2.48.0-cpu-qualification",
+      "2.48.0-cpu-user-parity-helper"
+    ]
+  },
+  "upstream_sources": {
+    "c399628f2e5d7ff4905aed32d0efce266eb3bf20": {
+      "requirements.txt": {
+        "sha256": "b35502a414bb90280a71358b103f885107164a6df315242c34a90f8df7067c80",
+        "source": "https://raw.githubusercontent.com/vllm-project/vllm-ascend/c399628f2e5d7ff4905aed32d0efce266eb3bf20/requirements.txt",
+        "lines": [
+          "fastapi<0.124.0"
+        ]
+      },
+      "pyproject.toml": {
+        "sha256": "b8e953be61b610c8f13a29dcd722f6be8dc8786d47355446002e248c095be4b8",
+        "source": "https://raw.githubusercontent.com/vllm-project/vllm-ascend/c399628f2e5d7ff4905aed32d0efce266eb3bf20/pyproject.toml",
+        "lines": [
+          "\"fastapi<0.124.0\","
+        ]
+      }
+    },
+    "1cdb8c4db6e50f36f1fb3283b3e3dd618f6821e8": {
+      "requirements.txt": {
+        "sha256": "b35502a414bb90280a71358b103f885107164a6df315242c34a90f8df7067c80",
+        "source": "https://raw.githubusercontent.com/vllm-project/vllm-ascend/1cdb8c4db6e50f36f1fb3283b3e3dd618f6821e8/requirements.txt",
+        "lines": [
+          "fastapi<0.124.0"
+        ]
+      },
+      "pyproject.toml": {
+        "sha256": "b8e953be61b610c8f13a29dcd722f6be8dc8786d47355446002e248c095be4b8",
+        "source": "https://raw.githubusercontent.com/vllm-project/vllm-ascend/1cdb8c4db6e50f36f1fb3283b3e3dd618f6821e8/pyproject.toml",
+        "lines": [
+          "\"fastapi<0.124.0\","
+        ]
+      }
+    },
+    "5cb98caaadeff42b5b62b996e34bb2aaa29d20fd": {
+      "requirements.txt": {
+        "sha256": "a2ecee372ad84b2e2a3e3d23354183caa034e1bb1e178d19da50a15d845adca6",
+        "source": "https://raw.githubusercontent.com/vllm-project/vllm-ascend/5cb98caaadeff42b5b62b996e34bb2aaa29d20fd/requirements.txt",
+        "lines": [
+          "fastapi<0.124.0"
+        ]
+      },
+      "pyproject.toml": {
+        "sha256": "b8e953be61b610c8f13a29dcd722f6be8dc8786d47355446002e248c095be4b8",
+        "source": "https://raw.githubusercontent.com/vllm-project/vllm-ascend/5cb98caaadeff42b5b62b996e34bb2aaa29d20fd/pyproject.toml",
+        "lines": [
+          "\"fastapi<0.124.0\","
+        ]
+      }
+    }
+  }
+}

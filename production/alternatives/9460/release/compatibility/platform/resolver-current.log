@@ -1,0 +1,2 @@
+error: No solution found when resolving dependencies
+  cause: Because you require fastapi>=0.133.0 and fastapi<0.124.0, we can conclude that your requirements are unsatisfiable.

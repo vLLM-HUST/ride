@@ -1,0 +1,34 @@
+{
+  "ray": {
+    "version": "2.60.0",
+    "metadata_sha256": "8e389df6110f741371e6fc390ff2ea1f0499d45592d6cf010e471cf4f6d660fd",
+    "dependencies": [
+      "starlette>=1.0.1; extra == \"serve\"",
+      "fastapi>=0.133.0; extra == \"serve\"",
+      "starlette>=1.0.1; extra == \"llm\"",
+      "vllm[audio]==0.29.0; extra == \"llm\"",
+      "fastapi>=0.133.0; extra == \"llm\""
+    ]
+  },
+  "vllm": {
+    "version": "0.23.0+empty",
+    "metadata_sha256": "14c5cd5860dba230010b3d6696b5652cadfbb292b1e93e6098442cac4f855aec",
+    "dependencies": [
+      "fastapi[standard]<0.137,>=0.115.0"
+    ],
+    "git": "0fc695fc6d1d82e9a5ac6835ac8e4e1c83703665"
+  },
+  "vllm-ascend": {
+    "version": "0.23.0.post1",
+    "metadata_sha256": "849a8244ecd4c6f66ecd107fb5d697cd1ab6f827ef9532ab951baa8d802d4338",
+    "dependencies": [
+      "fastapi<0.124.0"
+    ],
+    "git": "1cdb8c4db6e50f36f1fb3283b3e3dd618f6821e8",
+    "files": {
+      "requirements.txt": "b35502a414bb90280a71358b103f885107164a6df315242c34a90f8df7067c80",
+      "pyproject.toml": "b8e953be61b610c8f13a29dcd722f6be8dc8786d47355446002e248c095be4b8",
+      "Dockerfile.openEuler": "dc8f2dc7e5defe097ea40bcd2179b721e4d670605f86f37302c0b8c000edf115"
+    }
+  }
+}
