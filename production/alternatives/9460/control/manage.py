@@ -82,9 +82,16 @@ def binding():
     check(socket.gethostname().startswith("ray-admin-myc-ride-prod-260-head-") and Path(sys.prefix)==PY.parents[1],
           "target must be the owned head and isolated interpreter")
     a=data(BASE/"active.json")
-    check(a["gcs"]=="10.244.2.26:18379" and a["dashboard"]=="http://127.0.0.1:18675"
+    check(a["dashboard"]=="http://127.0.0.1:18675"
           and Path(a["scope"])==BASE/"runs"/a["run"] and Path(a["token_file"])==BASE/"management/ray.token",
           "wrong private generation")
+    topology=data(Path(a["scope"])/"topology.json")
+    nodes_expected=topology["nodes"]
+    head=topology["head"]
+    check(topology["uid"]=="d78af184-4292-470a-91a7-1b631a1de800" and topology["owner"]=="admin"
+          and topology["raycluster"]=="ray-admin-myc-ride-prod-260" and len(nodes_expected)==4 and
+          head==a["head"] and nodes_expected[head]["pod"]==socket.gethostname() and
+          nodes_expected[head]["role"]=="head" and a["gcs"]==head+":18379","private topology or owner changed")
     auth=token(Path(a["token_file"]))
     os.environ.update(RAY_AUTH_TOKEN=auth,RAY_AUTH_MODE="token")
     os.environ.pop("RAY_ADDRESS",None)
@@ -95,7 +102,7 @@ def binding():
     check(ray.__version__=="2.60.0","requires Ray 2.60.0")
     ray.init(address=a["gcs"],namespace="ride9460-control",ignore_reinit_error=True,logging_level="ERROR")
     nodes=[n for n in ray.nodes() if n["Alive"]]
-    check(len(nodes)==4 and {n["NodeManagerAddress"] for n in nodes}=={"10.244.2.25","10.244.2.26","10.244.2.27","10.244.2.28"}
+    check(len(nodes)==4 and {n["NodeManagerAddress"] for n in nodes}==set(nodes_expected)
           and all(n["Resources"].get("NPU")==n["Resources"].get("ride9460")==1 for n in nodes),
           "four dedicated 9460 members required")
     headers={"Authorization":"Bearer "+auth}
