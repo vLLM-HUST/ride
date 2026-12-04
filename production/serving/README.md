@@ -28,7 +28,7 @@ check() {
 
    ```sh
    check bind binding create "$STUDY"
-   check cal measure calibrate "$STUDY" --deployment 'LLMServer:qwen-0.5b' \
+   check cal measure calibrate "$STUDY" \
      --model qwen-0.5b --tokenizer /models/Qwen2.5-0.5B-Instruct
    check seal measure freeze "$STUDY"
    check read-seal export frozen.json --limit 0
@@ -47,7 +47,7 @@ check() {
    check bind-current binding verify "$STUDY"
    check "prepare-$KEY" capacity_arm prepare "$STUDY" --key "$KEY" --manifest-sha256 "$SEAL"
    check "measure-$KEY" measure run "$STUDY" --key "$KEY" --manifest-sha256 "$SEAL" \
-     --deployment 'LLMServer:qwen-0.5b' --model qwen-0.5b --tokenizer /models/Qwen2.5-0.5B-Instruct
+     --model qwen-0.5b --tokenizer /models/Qwen2.5-0.5B-Instruct
    check "access-$KEY" access_records "$STUDY/$KEY"
    check "remove-$KEY" capacity_arm remove "$STUDY" --key "$KEY"
    ```

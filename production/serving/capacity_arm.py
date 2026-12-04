@@ -42,7 +42,9 @@ def prepare(scope,root,manifest_sha,key):
     dashboard=os.environ.get("RIDE_DASHBOARD_URL","http://127.0.0.1:18675")
     token=os.environ["RAY_AUTH_TOKEN"]
     route=urlsplit(ready["endpoint"]).path
-    actual,dep=ServeCapacity.discover(dashboard,route,token=token)
+    from model_deployments import discover
+    keys=discover(dashboard,token,ready["application"],ready["endpoint"],ready["models"])
+    actual,dep=ServeCapacity.discover(dashboard,route,deployment=keys[next(iter(ready["models"]))],token=token)
     check(actual==ready["application"],"different application")
     cap=ServeCapacity(dashboard,actual,dep,token=token)
     secret_dir=scope/"benchmark-credentials"/key

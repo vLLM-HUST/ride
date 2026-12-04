@@ -29,7 +29,6 @@ class Operator:
         self.cfg=cfg;self.folder=folder;self.ray=ray
         check(cfg["dedicated_fault_injection"] is True and cfg["exclusive_cache_target"] is True,"operator needs an exclusive disposable test allocation")
         check(cfg["traffic_model"]!=cfg["kv_model"] and cfg["traffic_deployment"]!=cfg["kv_deployment"],"traffic and cache targets must be distinct")
-        check(cfg["traffic_deployment"]=="LLMServer:"+cfg["traffic_model"] and cfg["kv_deployment"]=="LLMServer:"+cfg["kv_model"],"model/deployment binding differs")
         self.http=httpx.Client(timeout=None,trust_env=False,follow_redirects=False)
         token=os.environ.get("RAY_AUTH_TOKEN")
         management_token=Path(cfg["management_token_file"]).read_text().strip()
@@ -44,6 +43,9 @@ class Operator:
         self.kjob=cfg["controller_jobs"]["kv"]["job_id"]
         ray.init(address=cfg["ray_address"],ignore_reinit_error=True,logging_level="ERROR")
         check(ray.get_runtime_context().gcs_address==cfg["gcs"] and ray.cluster_resources().get("GPU")==4,"wrong Ray cluster")
+        from model_deployments import discover
+        keys=discover(cfg["dashboard"],token,cfg["application"],cfg["model_endpoint"],[cfg["traffic_model"],cfg["kv_model"]])
+        check(keys=={cfg["traffic_model"]:cfg["traffic_deployment"],cfg["kv_model"]:cfg["kv_deployment"]},"model/deployment binding differs")
         self.capacity=ServeCapacity(cfg["dashboard"],cfg["application"],cfg["traffic_deployment"],token=token)
         self.kv_capacity=ServeCapacity(cfg["dashboard"],cfg["application"],cfg["kv_deployment"],token=token)
         actual,dep=ServeCapacity.discover(cfg["dashboard"],urlsplit(cfg["model_endpoint"]).path,deployment=cfg["traffic_deployment"],token=token)

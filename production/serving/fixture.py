@@ -34,7 +34,9 @@ def setup(scope,root,expected,port):
     auth=os.environ["RAY_AUTH_TOKEN"]
     active_model="qwen-7b";cache_model="qwen-0.5b"
     types={"request":"request-throttling-managed","kv":"serve-kv","instance":"instance-serve-scaling"}
-    active="LLMServer:"+active_model;cache="LLMServer:"+cache_model
+    from model_deployments import discover
+    model_keys=discover(dashboard,auth,ready["application"],ready["endpoint"],[active_model,cache_model])
+    active=model_keys[active_model];cache=model_keys[cache_model]
     actual,dep=ServeCapacity.discover(dashboard,urlsplit(ready["endpoint"]).path,deployment=active,token=auth)
     check(actual==ready["application"] and dep==active,"different model application")
     epoch=ServeCapacity(dashboard,actual,active,token=auth).epoch

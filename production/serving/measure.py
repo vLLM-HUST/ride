@@ -100,9 +100,12 @@ async def snapshot(client, args):
     response = await client.get(args.dashboard.rstrip("/")+"/api/serve/applications/", timeout=8)
     response.raise_for_status()
     app = response.json()["applications"][args.application]
-    dep = app["deployments"][args.deployment]
+    from model_deployments import resolve
+    name=resolve(app["deployments"],[args.model])[args.model]
+    check(args.deployment is None or args.deployment==name,"requested deployment differs from live model binding")
+    dep = app["deployments"][name]
     replicas = [{k:r[k] for k in ("replica_id","state","node_id","actor_id","pid","node_ip")} for r in dep["replicas"]]
-    return dict(time=time.time(),application=args.application,deployment=args.deployment,epoch=app["last_deployed_time_s"],
+    return dict(time=time.time(),application=args.application,deployment=name,epoch=app["last_deployed_time_s"],
                 route=app["route_prefix"],status=dep["status"],target=dep["target_num_replicas"],replicas=replicas)
 
 
@@ -155,6 +158,7 @@ async def measure(args, plan, folder):
             check(args.endpoint.rstrip("/")==expected_endpoint.rstrip("/"),"arm endpoint differs from Runtime")
             write(folder/"runtime.json",{"workspace":state["workspace"],"run_id":state["run_id"],"mods":[{k:r.get(k) for k in ("type","id","job_id","endpoint","ready")} for r in mods],"model_jobs":[r["job_id"] for r in models]})
         observed = await snapshot(control,args)
+        args.deployment=observed["deployment"]
         write(folder/"before.json",observed)
         check(observed["target"] == plan["replicas"] and sum(r["state"]=="RUNNING" for r in observed["replicas"]) == plan["replicas"], "unexpected Ready capacity")
         observed_path=urlsplit(args.endpoint).path.rstrip("/")
@@ -331,7 +335,7 @@ def main():
         frozen=freeze(a.root)
         write(path,frozen)
         print(digest(path));return
-    check(all((a.endpoint,a.dashboard,a.application,a.deployment,a.model,a.tokenizer)),"bind data and management endpoints, deployment, model and tokenizer")
+    check(all((a.endpoint,a.dashboard,a.application,a.model,a.tokenizer)),"bind data and management endpoints, deployment, model and tokenizer")
     if a.command=="calibrate":
         check(not path.exists(),"calibration already frozen")
         for i in range(len(C["rate_grid"])):

@@ -143,7 +143,7 @@ def execute(directory, expected_run, seal, candidate_lock):
                 dispatch(directory, run, "matrix-bind", "binding", "verify", study)
                 state["verified"].append(run)
                 save(path, state)
-            model_args = ["--deployment", "LLMServer:qwen-0.5b", "--model", "qwen-0.5b",
+            model_args = ["--model", "qwen-0.5b",
                           "--tokenizer", "/models/Qwen2.5-0.5B-Instruct"]
             if arm == "ride-request":
                 model_args.extend(["--endpoint", "http://127.0.0.1:18701"])

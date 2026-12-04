@@ -11,6 +11,7 @@ import uuid
 import requests
 
 from measure import check, read
+from model_deployments import at_route
 
 
 def record(output, event, **fields):
@@ -140,11 +141,13 @@ def run(output, seconds):
         headers = {"Authorization": "Bearer " + os.environ["RAY_AUTH_TOKEN"]}
         resp = session.get(ready["dashboard"] + "/api/serve/applications/", headers=headers, timeout=8)
         resp.raise_for_status()
-        dep = resp.json()["applications"][ready["application"]]["deployments"]["LLMServer:" + model]
+        apps = resp.json()["applications"]
+        model_keys = at_route(apps,ready["application"],ready["endpoint"],models)
+        dep = apps[ready["application"]]["deployments"][model_keys[model]]
         replicas = [r for r in dep["replicas"] if r["state"] == "RUNNING"]
         check(replicas and all(r["node_id"] and r["actor_id"] and r["pid"] for r in replicas), "no live replica binding")
         record(output, "binding", run=scope.name, application=ready["application"], model=model,
-               model_job=ready["job"], catalog=models, replicas=[{k:r[k] for k in ("replica_id","actor_id","node_id","pid")} for r in replicas])
+               model_job=ready["job"], catalog=models, deployments=model_keys, replicas=[{k:r[k] for k in ("replica_id","actor_id","node_id","pid")} for r in replicas])
         rid, response_id = probe_generation(session, url, model, True, output, cancel=True)
         for m in models:
             for streaming in (True, False):

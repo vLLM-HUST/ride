@@ -15,9 +15,9 @@ python production/alternatives/9460/qualification/capture_9460.py "$NEW_OBSERVAT
 cp "$NEW_OBSERVATION/npu-pods.json" "$RIDE_RUN_DIR/npu-pods.json"
 export RIDE_HARDWARE_PROFILE=9460-ascend
 python production/serving/binding.py create "$CAMPAIGN"
-python production/serving/measure.py calibrate "$CAMPAIGN" --deployment 'LLMServer:qwen-0.5b' --model qwen-0.5b --tokenizer "$MODEL_PATH" --ray-address "$GCS"
+python production/serving/measure.py calibrate "$CAMPAIGN" --model qwen-0.5b --tokenizer "$MODEL_PATH" --ray-address "$GCS"
 python production/serving/measure.py freeze "$CAMPAIGN"
-python production/serving/measure.py run "$CAMPAIGN" --key "$FROZEN_ARM" --manifest-sha256 "$FROZEN_SHA" --deployment 'LLMServer:qwen-0.5b' --model qwen-0.5b --tokenizer "$MODEL_PATH" --ray-address "$GCS"
+python production/serving/measure.py run "$CAMPAIGN" --key "$FROZEN_ARM" --manifest-sha256 "$FROZEN_SHA" --model qwen-0.5b --tokenizer "$MODEL_PATH" --ray-address "$GCS"
 python production/serving/audit.py "$CAMPAIGN" "$FROZEN_SHA"
 ```
 
