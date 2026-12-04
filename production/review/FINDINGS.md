@@ -43,3 +43,15 @@ Ray 2.60.0 的 LLMServer.chat 经 _run_request 获取 engine.chat 异步生成�
 ## rc4 对 rc3 反例的复核
 
 安装锁定 wheel 0.1.2rc4（SHA256 07bc92f4da675cb2064db0074a9d8d42fd85af0b799fad8b071d8e08f1f36d3e），从同一独立解释器运行 `python production/review/audit_rc4_fence.py`。上版的双取消反例中，底层 fixture 清理仍被打断，active 最终为零，但本次 reset 被拒绝。正常穷尽、主动提前关闭、迭代异常、打开流异常四条路径也分别核验。后三条均保持拒绝 reset，随后健康流依然能正常完成，成功推理后仍不能解除该限制。新建 Guard 对象允许维护。本次核验属于 Python 流边界的软件级安全测试；真实 Serve 替换、GPU 服务持续性和 RPC 排空仍需正式环境读回。[原始逐项读数](evidence/rc4-fence.json) · [rc4 复制回归](evidence/rc4-prefix-tests.log)
+
+## P3 断流验收入口
+
+在目标服务以 dual 形态 Ready 后运行。脚本会核对该运行的模型 URL、Dashboard、GCS、Application、模型 Job 和 Ready 副本。它只使用本次生成的无敏感内容请求，业务调用均为 timeout=None。首次流式请求读到正文、尚未收到 finish_reason 时关闭 HTTP 响应，再让两个模型各完成一次流式和一次非流式请求，并检查不存在的模型 ID 被拒绝。在各个已绑定模型副本的节点读取该副本 PID/ID 对应的日志，给候选引擎中止日志保存源文件、行号、请求 ID 和原始行 SHA256；不会导出共享日志的前后文或凭据。
+
+```sh
+python production/deployment/check.py "$STATE" --expected-run "$RUN" --tool cancel_probe --operation p3-cancel -- --output p3-cancel
+```
+
+原始响应和检查记录保存在本次运行的 results/p3-cancel/events.jsonl。通过需要一个真实报告 Aborted request(s) 的 vLLM 源日志，并与实际 SSE 的请求 ID 精确关联。上游 async_llm.py 的日志点在 await engine_core.abort_requests_async 后，input_processor.py 对外部 ID 的内部转换可附加八位随机后缀。仅记录客户端取消、Ray HTTP disconnect、聚合计数或未匹配请求的日志均无法通过。物理 GPU 工作是否瞬间停止仍需设备侧观测。引擎关闭请求日志、日志轮换或格式不受支持时，保留缺失结果并返回非零。[上游引擎 abort](https://github.com/vllm-project/vllm/blob/d2125ea68/vllm/v1/engine/async_llm.py#L876-L887) · [引擎请求标识](https://github.com/vllm-project/vllm/blob/d2125ea68/vllm/v1/engine/input_processor.py#L330-L337)
+
+本地两个用例验证暴露无秘密的记录选择、近似 ID 拒绝和实际回环 HTTP/SSE 帧处理。回环服务使用人工构造响应，本次未在目标 GPU 运行 P3。[本地结果](evidence/p3-cancel-tests.log) · [实现](../serving/cancel_probe.py)

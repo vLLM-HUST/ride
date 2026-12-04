@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /tmp/ride-review-final-venv.3qv5NlZ8/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/myc/workspace/ride-ray-serve-llm-reference
+configfile: pyproject.toml
+plugins: platformdirs-4.14.9
+collecting ... collected 2 items
+
+production/serving/test_cancel_probe.py::test_only_pinned_logger_exact_id_is_accepted PASSED [ 50%]
+production/serving/test_cancel_probe.py::test_local_stream_nonstream_and_partial_read PASSED [100%]
+
+============================== 2 passed in 0.57s ===============================
