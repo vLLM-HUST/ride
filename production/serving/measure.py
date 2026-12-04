@@ -340,7 +340,26 @@ def main():
         check(not path.exists(),"calibration already frozen")
         for i in range(len(C["rate_grid"])):
             item=calibration_plan(i)
-            result=asyncio.run(measure(a,item,a.root/item["key"]))
+            folder=a.root/item["key"]
+            if folder.exists() and os.environ.get("RIDE_RESUME_CALIBRATION")=="1":
+                # A completed retry must validate actual trace, model, epoch and resource samples.
+                meta=read(folder/"run.json")
+                check(all(meta.get(k)==v for k,v in item.items()) and meta["binding"]==digest(a.root/"binding.json")
+                      and meta["application"]==a.application,"wrong prior calibration release")
+                before,after=(read(folder/n) for n in ("before.json","after.json"))
+                check(before["epoch"]==after["epoch"] and before["target"]==after["target"]==1 and
+                      len(before["replicas"])==len(after["replicas"])==1 and
+                      before["replicas"][0]["state"]==after["replicas"][0]["state"]=="RUNNING" and
+                      before["replicas"][0]["replica_id"]==after["replicas"][0]["replica_id"],"incomplete calibration window")
+                if binding(a.root).get("hardware_profile")=="9460-ascend":
+                    from ascend import verified_batch_hosts
+                    hosts=verified_batch_hosts(folder,meta,binding(a.root))
+                    samples=records(folder/"resources.jsonl")
+                    check(samples and all(s.get("accelerator")=="NPU" and set(s["nodes"])==set(hosts) and
+                          s["total"]==4 and s["available"]==3 for s in samples),"incomplete calibration devices")
+                result=summary(folder)
+            else:
+                result=asyncio.run(measure(a,item,folder))
             if not result["sustainable"]:break
         return
     check(digest(path)==a.manifest_sha256,"frozen manifest digest mismatch")

@@ -68,6 +68,7 @@ def main():
                           RIDE_MANAGEMENT_TOKEN_FILE=str(scope/"management.token"),RIDE_APPLICATION=ready["application"])
         run("binding","verify",root)
         if calibration:
+            os.environ["RIDE_RESUME_CALIBRATION"]="1"
             check(not any(c["job_status"] in ("RUNNING","PENDING") for c in state["controllers"]),"active Mod during native qualification")
             model=read(scope/"models.json")["args"]["llm_configs"][0]["model_loading_config"]
             run("measure",args.action,root,"--model",NAME,"--tokenizer",model["model_source"],"--ray-address",active["gcs"])
