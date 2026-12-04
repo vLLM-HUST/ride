@@ -6,7 +6,7 @@ from operate import HERE, DEPLOY, K, call, install
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action",choices=("check","single-program","calibrate","precheck","handoff","cancel-wait","setup","freeze","run","audit","remove","cancel"))
+    parser.add_argument("action",choices=("check","single-program","native-writer","calibrate","precheck","handoff","cancel-wait","setup","freeze","run","audit","remove","cancel"))
     for name in ("expected-run","expected-runtime","expected-model-job","operation"):
         parser.add_argument("--"+name,required=True)
     parser.add_argument("--manifest-sha256")

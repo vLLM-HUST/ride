@@ -158,6 +158,9 @@ def execute(args,active,token):
                   "supplement requires its own model epoch and candidate")
             os.environ["RIDE_DIAGNOSTIC_DASHBOARD_TOKEN_FILE"]=active["token_file"]
             cli=["single_program.py",str(root/"single-program"),str(run),str(HERE/"inspect_runtime.py")]
+        elif args.action=="native-writer":
+            check(args.require_engine_sampler and args.request_wheel_sha256,"requires the locked maintenance model")
+            cli=["native_conflict.py",str(run),str(root/"native-writer")]
         elif args.action=="cancel":
             cli=["cancel_probe.py","--output",str(run/"results"/"cancel-probe")]
         elif args.action=="cancel-wait":
@@ -183,7 +186,7 @@ def execute(args,active,token):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("action",choices=("check","single-program","calibrate","precheck","handoff","cancel-wait","setup","freeze","run","audit","remove","cancel"));p.add_argument("--submit",action="store_true")
+    p.add_argument("action",choices=("check","single-program","native-writer","calibrate","precheck","handoff","cancel-wait","setup","freeze","run","audit","remove","cancel"));p.add_argument("--submit",action="store_true")
     for k in ("expected-run","expected-runtime","expected-model-job","operation"):p.add_argument("--"+k,required=True)
     p.add_argument("--request-wheel-sha256")
     p.add_argument("--manifest-sha256");p.add_argument("--require-request-metrics",action="store_true");p.add_argument("--require-geometry",action="store_true");p.add_argument("--require-engine-sampler",action="store_true");args=p.parse_args()
