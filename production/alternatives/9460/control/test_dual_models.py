@@ -139,3 +139,23 @@ def test_geometry_observer_is_scoped_to_instrumented_traffic_replica(tmp_path):
     env=traffic["runtime_env"]["env_vars"]
     assert env["RIDE_KV_GEOMETRY_DIR"]==str(directory) and env["PYTHONPATH"].split(":")[0]==str(GEOMETRY_OVERLAY)
     assert "RIDE_KV_GEOMETRY_DIR" not in small["runtime_env"]["env_vars"]
+
+
+def test_study_handoff_must_bind_four_empty_devices_and_exact_candidate(tmp_path):
+    from retire_control import study_receipts
+    scope=tmp_path/"control-state"/"generation"/"manager";scope.mkdir(parents=True)
+    digest="a"*64
+    p4=tmp_path/"p6-candidates"/digest/"generation"/"p4-actual";p4.mkdir(parents=True)
+    def save(name,value):
+        (p4/name).write_text(json.dumps(value))
+    run={"run_id":"runtime","workspace":"owner"}
+    save("owner.json",dict(private_run="generation",runtime="runtime",workspace="owner",candidate_sha256=digest))
+    save("model.json",{"id":"model"});save("model-job.json",{"service":"model","job":"job"})
+    save("instance-job.json",{"id":"model-instance","job":"modjob"})
+    rows=[dict(host="host",pci=str(i),processes=[]) for i in range(4)]
+    save("physical-after.json",rows)
+    assert study_receipts(scope,run)=={"controllers":{("model-instance","modjob")},"model_services":{("model","job")}}
+    rows[0]["processes"]=[123];save("physical-after.json",rows)
+    assert not study_receipts(scope,run)["model_services"]
+    rows[0]["processes"]=[];save("physical-after.json",rows)
+    assert not study_receipts(scope,dict(run,run_id="foreign"))["controllers"]

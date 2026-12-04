@@ -6,7 +6,57 @@ from pathlib import Path
 TERMINAL = {"FAILED", "SUCCEEDED", "STOPPED"}
 
 
+def study_receipts(scope, status):
+    """Index terminal experiment receipts owned by this exact generation and management Runtime."""
+    import hashlib
+    def read(path):
+        return json.loads(path.read_bytes())
+    def released(path):
+        if not path.is_file():return False
+        rows=read(path)
+        return len(rows)==4 and len({(r["host"],r["pci"]) for r in rows})==4 and all(not r["processes"] for r in rows)
+    generation=scope.parent.name
+    base=scope.parents[2]
+    owned={"model_services":set(),"controllers":set()}
+    for candidate in (base/"p6-candidates").glob("*"):
+        if not re.fullmatch("[a-f0-9]{64}",candidate.name) or candidate.is_symlink():continue
+        for stamp in (candidate/generation).glob("p4-*/physical-after.json"):
+            run=stamp.parent;prior=read(run/"owner.json")
+            if (prior["private_run"],prior["runtime"],prior["workspace"],prior["candidate_sha256"])!=(
+                generation,status["run_id"],status["workspace"],candidate.name) or not released(stamp):continue
+            model=read(run/"model-job.json")
+            if model["service"]!=read(run/"model.json")["id"]:continue
+            owned["model_services"].add((model["service"],model["job"]))
+            if (run/"instance-job.json").is_file():
+                c=read(run/"instance-job.json")
+                if c["id"]==model["service"]+"-instance":owned["controllers"].add((c["id"],c["job"]))
+        campaign=candidate/"p6-study"/generation
+        reclaimed_rooms=set()
+        for receipt in campaign.glob("generations/prod-*/job-owner.json"):
+            room=receipt.parent;owner=read(receipt)
+            config=room/"config.json"
+            if (owner["runtime"]!=status["run_id"] or not config.is_file() or
+                hashlib.sha256(config.read_bytes()).hexdigest()!=owner["config"] or not released(room/"physical-after.json")):continue
+            model=read(config)["id"];owned["model_services"].add((model,owner["job"]))
+            reclaimed_rooms.add(room.name)
+        for stage in (campaign/"study").glob("setup-*/owned.jsonl"):
+            for line in stage.read_text().splitlines():
+                row=json.loads(line)
+                room,separator,_=row["id"].partition("-perf-")
+                if separator and room in reclaimed_rooms and row["job_id"].startswith(
+                        "ride-controller-admin-myc-ride-prod-260-"+status["run_id"]+"-"):
+                    owned["controllers"].add((row["id"],row["job_id"]))
+    for f in (base/"mixed-study"/generation).glob("*/study/native-writer/cleanup.json"):
+        done=read(f);intent=read(f.parent/"intent.json");started=read(f.parent/"started.json")
+        if (intent["runtime"]==status["run_id"] and done["retired_job"]==started["job"] and
+                done["neighbor_model_job"]==intent["neighbor_model_job"] and intent["service"]==started["service"]
+                and done["available_npu"]==2 and done["status"] in TERMINAL):
+            owned["model_services"].add((started["service"],started["job"]))
+    return owned
+
+
 def reconciled(scope, status, dashboard_status, applications):
+    additional=study_receipts(scope,status)
     receipts = []
     current = set(applications)
     def load(path):
@@ -14,6 +64,11 @@ def reconciled(scope, status, dashboard_status, applications):
 
     for row in status["model_services"]:
         service = row["id"]
+        if (service,row["job_id"]) in additional["model_services"]:
+            if any(app.get("route_prefix")=="/"+service for app in applications.values()):
+                raise ValueError("Study model still serves its owned route")
+            receipts.append(row)
+            continue
         if not re.fullmatch(r"ride-v01-9460-dual(?:-qualification)?(?:-[a-z][a-z0-9]{0,15})?",service):
             raise ValueError("Unrecognized registered model")
         root = scope/service
@@ -39,12 +94,16 @@ def reconciled(scope, status, dashboard_status, applications):
             if any(e.get("event")=="stop" and e.get("job")==row["job_id"] and e.get("terminal")=="STOPPED" for e in events):
                 identities.append(identity)
         study=scope.parents[2]/"mixed-study"/scope.parent.name
-        for f in study.glob("*/study/fixture/*-removed.json"):
+        removed_paths = (f for layout in ("fixture","handoff/fixture","single-program/fixture")
+                         for f in study.glob("*/study/"+layout+"/*-removed.json"))
+        for f in removed_paths:
             fx=load(f.parent/"scope.json")
             removed=load(f)
             if (fx["runtime_id"]==status["run_id"] and fx["workspace"]==status["workspace"]
                     and removed["job_id"]==row["job_id"]):
                 identities.append(removed["id"])
+        if (row["id"],row["job_id"]) in additional["controllers"]:
+            identities.append(row["id"])
         if identities != [row["id"]]:
             raise ValueError("Controller lacks its exact, scoped terminal receipt")
         receipts.append(row)
