@@ -12,11 +12,12 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--base", default="http://127.0.0.1:19460/myc-ride-9460-qwen/v1")
+    parser.add_argument("--model", default="qwen-0.5b", help="Exact model ID advertised by the application")
     args=parser.parse_args()
     opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
     with opener.open(args.base+"/models",timeout=15) as response:
         catalog=json.load(response)
-    name="qwen-0.5b"
+    name=args.model
     if name not in {m["id"] for m in catalog["data"]}:
         raise ValueError("Expected model missing from catalog")
     rid="ride9460-client-"+uuid.uuid4().hex
