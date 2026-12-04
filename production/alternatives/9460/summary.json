@@ -1,4 +1,5 @@
 {
+  "maintenance_lifecycle": "release/evidence/maintenance6/release-audit.json",
   "eager_calibration": {
     "instrumented": {
       "key": "cal-0",
@@ -846,7 +847,25 @@
         "study/mixed-evidence/metrics6cross-final-join.json"
       ],
       "reason": "Ray Serve and vLLM-Ascend require disjoint FastAPI versions. ray[llm] also pins vLLM 0.29.0.",
-      "dependency_evidence": "release/compatibility/platform/installed.json"
+      "dependency_evidence": "release/compatibility/platform/installed.json",
+      "clauses": {
+        "P2.2": {
+          "status": "PASS",
+          "source": "release/evidence/maintenance6/release-audit.json"
+        },
+        "P2.3": {
+          "status": "PASS",
+          "source": "release/evidence/maintenance6/release-audit.json"
+        },
+        "P2.4": {
+          "status": "PASS",
+          "source": "release/evidence/maintenance6/release-audit.json"
+        },
+        "P2.1": {
+          "status": "BLOCKED",
+          "source": "release/compatibility/platform/installed.json"
+        }
+      }
     },
     "P3": {
       "status": "NOT RUN",

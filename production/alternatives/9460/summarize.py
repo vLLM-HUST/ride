@@ -129,7 +129,15 @@ def main():
         raise ValueError('Frozen eager calibration checkpoint changed')
     gates['P6'].update(status='BLOCKED',assessment_scope='9460 eager: original calibration found no qualifying base rate',
                        evidence=calibration_path,formal_windows=0,stock_windows=0)
-    out=dict(eager_calibration=calibration['results'],same_job_closure=joined,current_formal_mixed=current,revised_formal_mixed=revised_mixed,first_formal_mixed=mixed,restored_dual=restored,recovered_hardware=recovery,independent_sdk=sdk,archived_dual_readback=dual, target='9460',contract_sha256=digest,policy='Original gate criteria and numerical thresholds retained',
+    lifecycle_path='release/evidence/maintenance6/release-audit.json'
+    lifecycle=read(HERE/lifecycle_path)
+    if (len({r['application'] for r in lifecycle['stages'].values()})!=4
+            or set(lifecycle['client'])!={'qwen-0.5b','qwen-7b'}
+            or len(lifecycle['physical_devices'])!=4):
+        raise ValueError('Maintenance lifecycle evidence is incomplete')
+    gates['P2']['clauses']={f'P2.{n}':dict(status='PASS', source=lifecycle_path) for n in (2,3,4)}
+    gates['P2']['clauses']['P2.1']=dict(status='BLOCKED',source=gates['P2']['dependency_evidence'])
+    out=dict(maintenance_lifecycle=lifecycle_path,eager_calibration=calibration['results'],same_job_closure=joined,current_formal_mixed=current,revised_formal_mixed=revised_mixed,first_formal_mixed=mixed,restored_dual=restored,recovered_hardware=recovery,independent_sdk=sdk,archived_dual_readback=dual, target='9460',contract_sha256=digest,policy='Original gate criteria and numerical thresholds retained',
              release='INCOMPLETE',runtime=runtime['dashboard'],instance=runtime['release']['run'],verified_model=model['repository'],
              physical_hosts=sorted({p['node'] for p in gpu_reads}),latest_serve_state=last,client_inference=inference,gates=gates)
     (HERE/'summary.json').write_text(json.dumps(out,indent=2,ensure_ascii=False)+'\n')
@@ -152,6 +160,7 @@ def main():
 <h2>.6 同负载复测</h2><img style="max-width:100%" src="study/mixed-evidence/metrics4-6-paired.svg" alt="按同一 Program 和轮次核对两版限流层的完成情况"><p>Chat 完成 999/999，Program 完成 997/998。3,991 次实际发出的请求有 3,990 次完整生成。一个 Program 在第一轮收到部分 token 后失去副本，余下两轮没有发出。客户端和同一请求的 Serve 日志定位到故障注入杀死的 Actor，限流层漏记了这次截断。六项动作均与成功生成重叠，严格门槛 FAIL。</p><p><a href="study/mixed-evidence/metrics6cross-final-independent.json">独立核查</a> · <a href="study/mixed-evidence/metrics4-6-paired.json">按原 trace 对齐</a> · <a href="study/mixed-evidence/metrics6cross-victim-matched.json">请求和副本追踪</a></p>
 <h2>通过 Coder 入口采集的模型响应</h2><pre>{reply}</pre><p><a href="serve-timeline.jsonl">Serve 副本时间线</a> · <a href="verified-model-pods-two-hosts.json">四 Pod 模型字节读回</a> · <a href="runtime/cross-node/live.json">Ray 身份及设备</a></p>
 <p><a href="serving/smoke-summary.json">流式与非流式请求对应副本日志及 NPU 进程</a> · <a href="control/evidence/audited-cross-node.json">管理 Runtime 独立核查</a> · <a href="serving/real-ingress-ab-with-compat.log">HTTP 400 的版本对照</a></p>
+<h2>发布维护窗口</h2><p>基线部署、升级、回滚、默认服务分别部署了双模型，16 次流式和非流式生成均完成。部署命令退出后，授权 Mac 客户端通过 Coder 再完成两次推理。公开停止命令核销四卡，外层 KubeRay 身份保持一致。P2.2–P2.4 通过，P2.1 的干净依赖安装仍阻塞。<a href="release/evidence/maintenance6/release-audit.json">各代身份、模型与独立回执</a> · <a href="release/compatibility/platform/README.md">两个依赖冲突</a></p>
 <h2>四卡扩缩机制</h2><p>Serve 的 Ready 副本数依次为 1、2、4、1。16 条流各生成 512 个 token，四个副本分别收到 5、3、5、3 条。缩容时三个待退出副本上仍有 5 条流，全部收到终止标记；最终四张物理卡驱动进程表均为空。<a href="recovery/generation3/metrics6-p4-observation/independent.json">副本、请求与物理卡核对</a> · <a href="audit/official-mods.json">四项官方 Mod 断言</a> · <a href="audit/adjudication.json">架构、服务与观测断言</a></p>
 <h2>原生单副本校准</h2><img style="max-width:100%" alt="三种原生配置的全部到达与 5 秒期限" src="recovery/generation3/metrics6-qualification/eager-calibration.png"><p>最低档每秒 0.5 个请求，512 个输入 token、128 个输出 token。三条原生路径各完成 60/60，均为 0/60 满足 5 秒。端到端 P95 分别为默认路由 7.310 秒、调优路由 7.174 秒、带指标采集的原生路由 7.053 秒。eager 模式未取得可持续基准速率，正式窗口 0/324、附加窗口 0/162。<a href="recovery/generation3/metrics6-unbracketed-release.json">三组完整分母及核销</a></p>
 <h2>原合同的完整门槛</h2><table><tr><th>门槛</th><th>完整验收</th><th>第一项断言</th></tr>{rows}</table><p><a href="summary.json">全部逐项断言和实测机器信息</a> · <a href="qualification/README.md">硬件映射及 NPU 成本口径</a> · <a href="../../ACCEPTANCE.yaml">冻结合同</a></p></html>""")

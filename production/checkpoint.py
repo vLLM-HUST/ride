@@ -62,6 +62,7 @@ site_inputs = [
     "study/mixed-evidence/metrics4-6-paired.svg", "study/mixed-evidence/metrics6cross-victim-matched.json",
     "control/evidence/recovered-9460/metrics6cross/p7-mixed-inspector.jsonl",
     "study/mixed-evidence/metrics6cross-final-join.json",
+    "release/evidence/maintenance6/release-audit.json",
     "release/compatibility/platform/installed.json","release/compatibility/platform/resolver-current.log",
     "recovery/generation3/metrics6-unbracketed-release.json",
     "recovery/generation3/metrics6-qualification/eager-calibration.png",
@@ -112,6 +113,7 @@ links="".join(f"<li>{anchor(str(Path(p).relative_to('production')))} <code>{h[:1
 {embedded_figure("study/mixed-evidence/metrics4-6-paired.svg")}
 {embedded_figure(site_inputs[4])}
 {embedded_figure(site_inputs[6])}
+<h2>部署与运维</h2><p>基线、升级、回滚及默认服务四次部署共完成 16 次双模型推理，外部 Coder 用户路径另外通过两次实际调用。定向停止后，四卡均释放，外层 KubeRay 工作区保持运行。P2.2–P2.4 通过，P2.1 的干净安装仍因包依赖冲突阻塞。</p>
 <h2>四卡扩缩</h2><p>1→2→4→1 个 Ready 副本；16/16 条真实流各生成 512 个 token。分流为 5、3、5、3 条，三个待退副本上的 5 条流全部完成。四个设备驱动进程表确认释放。P6 单独测量 1、2、4 副本的可持续吞吐和尾延迟。</p>
 <h2>原生 eager 性能校准</h2><p>最低每秒 0.5 个请求，三种原生配置各自完成 60/60，达到 5 秒 SLO 的均为 0/60。默认、调优、带指标采集的原生配置的端到端 P95 分别为 7.310、7.174、7.053 秒。未取得基准速率，正式原合同对照尚无窗口。</p>
 {embedded_figure("recovery/generation3/metrics6-qualification/eager-calibration.png")}
