@@ -36,6 +36,23 @@ def confirm_artifacts(files,topology,sources,lock):
                   and set(evidence["weights"])=={n for n in lock[model_id] if n.endswith(".safetensors")},"incomplete model file checks")
 
 
+REQUEST_WHEEL="a2d95e8a9f7b575c4aa738b0a119646e6569888c3bed4fb996dac13c01b255c2"
+REQUEST_MODULE="d63323ef4fc59a909c609b5ab172231687ece76e3502eb343a3e0b5f4c1140c7"
+
+
+def request_binding(cfg,active,application,targets):
+    traffic,=[r for r in cfg["args"]["llm_configs"] if r["model_loading_config"]["model_id"]=="qwen-7b"]
+    if traffic.get("log_engine_metrics") is not True:
+        return {}
+    check(traffic["engine_kwargs"].get("disable_log_stats") is False,"traffic engine metrics are disabled")
+    overlay=BASE/"control/request-overlays"/REQUEST_WHEEL
+    module=overlay/"thunderagent_controller_mod/ride_managed/ray_metrics.py"
+    check(module.is_file() and sha(module)==REQUEST_MODULE,"wrong Request metrics overlay")
+    binding=dict(type="ray-serve-vllm",dashboard=active["dashboard"],gcs=active["gcs"],
+                 application=application,deployment=targets["qwen-7b"],model="qwen-7b")
+    return dict(request_metrics=binding,request_overlay=str(overlay),request_wheel_sha256=REQUEST_WHEEL)
+
+
 def bind(args,active,token):
     from ride.sdk import RideClient
     from model_deployments import at_route
@@ -78,7 +95,8 @@ def bind(args,active,token):
     keep(run/"head.json",active["gcs"]);keep(run/"models.json",cfg);keep(run/"npu-pods.json",pods)
     keep(run/"mixed-model-lock.json",lock)
     keep(run/"ready.json",dict(run=generation,private_run=active["run"],job=job,models=list(targets),management=MGMT,dashboard=active["dashboard"],
-                               application=actual,endpoint=endpoint,deployments=targets,epoch=apps[actual]["last_deployed_time_s"]))
+                               application=actual,endpoint=endpoint,deployments=targets,epoch=apps[actual]["last_deployed_time_s"],
+                               **request_binding(cfg,active,actual,targets)))
     capability(scope/"management.token",run/"management.token");capability(storage/"kv-writer.token",run/"kv-writer.token")
     os.environ.update(RIDE_RUN_DIR=str(run),RIDE_CAMPAIGN_DIR=str(campaign),RIDE_HARDWARE_PROFILE="9460-ascend",
                       RIDE_SHAPE="mixed",RIDE_MODEL_URL=endpoint,RIDE_DASHBOARD_URL=active["dashboard"],RIDE_APPLICATION=actual)

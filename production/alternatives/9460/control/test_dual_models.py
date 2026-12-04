@@ -115,3 +115,15 @@ def test_reconcile_external_sdk_retirement_is_bound_to_recorded_terminal_job(tmp
     assert reconciled(scope,status,lambda _: "STOPPED",{})[0]["job"]=="sdk-job"
     with pytest.raises(ValueError):
         reconciled(scope,dict(status,controllers=[dict(row,id="foreign")]),lambda _: "STOPPED",{})
+
+
+def test_request_metrics_emit_only_for_separately_bound_traffic_model(tmp_path):
+    paths={k:tmp_path/v for k,v in MODELS.items()}
+    cfg=configuration(paths,"three-mod",tmp_path/"kv.token","metrics2",True)
+    small,large=cfg["args"]["llm_configs"]
+    assert small["log_engine_metrics"] is False
+    assert small["engine_kwargs"]["enable_log_requests"] is True
+    assert large["log_engine_metrics"] is True
+    assert all(m["engine_kwargs"]["disable_log_stats"] is False for m in (small,large))
+    for profile,revision in (("three-mod",None),("dual","metrics2")):
+        with pytest.raises(ValueError):configuration(paths,profile,tmp_path/"kv.token",revision,True)

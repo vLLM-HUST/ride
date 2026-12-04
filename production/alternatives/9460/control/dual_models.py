@@ -76,7 +76,7 @@ def runtime_pythonpath():
     return os.pathsep.join(dict.fromkeys([str(BASE/"source"),"/vllm-workspace/vllm",*system]))
 
 
-def configuration(paths,profile="dual",credential=None,revision=None):
+def configuration(paths,profile="dual",credential=None,revision=None,request_metrics=False):
     # The same validated compatibility hook and Ray 2.60 placement layout as the single-model test.
     env={"PYTHONPATH":runtime_pythonpath(),"HF_HUB_OFFLINE":"1","TRANSFORMERS_OFFLINE":"1",
          "RAY_SERVE_VLLM023_COMPAT":"1","RAY_SERVE_LLM_ENABLE_DIRECT_STREAMING":"0"}
@@ -89,6 +89,11 @@ def configuration(paths,profile="dual",credential=None,revision=None):
                   deployment_config={**fixed,"ray_actor_options":{"num_cpus":1,"resources":{"NPU":1}}},
                   engine_kwargs={"dtype":"float16","max_model_len":2048,"max_num_seqs":8,"gpu_memory_utilization":0.35,
                                  "enforce_eager":True,"tensor_parallel_size":1},log_engine_metrics=False))
+    if request_metrics:
+        check(profile=="three-mod" and revision,"request telemetry requires a separately named qualification binding")
+        traffic=next(row for row in models if row["model_loading_config"]["model_id"]=="qwen-7b")
+        traffic["log_engine_metrics"]=True
+        traffic["engine_kwargs"]["disable_log_stats"]=False
     if profile=="three-mod":
         check(credential and Path(credential).is_absolute(),"qualification needs an absolute private KV credential file")
         guarded=next(r for r in models if r["model_loading_config"]["model_id"]=="qwen-0.5b")
@@ -96,6 +101,9 @@ def configuration(paths,profile="dual",credential=None,revision=None):
         # Ray 2.60 routes metrics to ray.util.metrics when enabled. The guard reads
         # the native vLLM Prometheus counters inside this exact replica instead.
         guarded["engine_kwargs"]["disable_log_stats"]=False
+        if request_metrics:
+            # vLLM 0.23 logs the engine request ID only after its abort RPC completes.
+            guarded["engine_kwargs"]["enable_log_requests"]=True
         guarded["runtime_env"]={**runtime,"env_vars":{**env,"RIDE_KV_RESET_TOKEN_FILE":str(credential)}}
     service,endpoint=target(profile,revision)
     return dict(id=service,endpoint=endpoint,external_scaler_enabled=profile=="three-mod",
@@ -227,7 +235,7 @@ def command(args, locked):
     storage=scope/service;storage.mkdir(mode=0o700,exist_ok=True)
     attempt=deployment_attempt(storage,args.release,args.previous_job)
     writer=storage/"kv-writer.token"
-    config=configuration(paths,args.profile,writer,args.binding_revision)
+    config=configuration(paths,args.profile,writer,args.binding_revision,args.request_metrics)
 
     cfg_file=storage/"dual.json"
     with requests.Session() as http:
@@ -424,6 +432,7 @@ def main():
     cli.add_argument("action",choices=["mod-lifecycle","handoff-check","preflight","retire-observer","start","status","stop"])
     cli.add_argument("--expected-runtime",required=True);cli.add_argument("--expected-generation",required=True)
     cli.add_argument("--binding-revision",help="new immutable service binding when the deployment configuration changes")
+    cli.add_argument("--request-metrics",action="store_true",help="export traffic-model vLLM metrics to its native Ray node exporter")
     cli.add_argument("--release",default="first",help="immutable deployment operation label")
     cli.add_argument("--previous-job",help="exact predecessor for a subsequent model deployment")
     cli.add_argument("--profile",choices=["dual","three-mod"],default="dual")
