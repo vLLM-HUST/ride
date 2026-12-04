@@ -966,7 +966,7 @@
       }
     },
     "P6": {
-      "status": "BLOCKED",
+      "status": "NOT RUN",
       "assertions": [
         "independent calibration split and source/config/trace hashes signed off before formal runs",
         "same-input same-hardware native Ray, all-off, no-op and actual Mod comparisons with >=3 interleaved repetitions",
@@ -974,10 +974,8 @@
         "all-off low-load median E2E P95 overhead <=5 percent and high-load median deadline goodput loss <=5 percent; separately report high-load streaming P95; no-op bound frozen before formal execution",
         "no claim of positive policy performance without a passing preregistered per-policy threshold and mechanism evidence"
       ],
-      "assessment_scope": "9460 eager: original calibration found no qualifying base rate",
+      "assessment_scope": "Full graph matrix pending independent final audit",
       "evidence": "recovery/generation3/metrics6-unbracketed-release.json",
-      "formal_windows": 0,
-      "stock_windows": 0,
       "stock_graph_calibration": {
         "results": {
           "calibration-stock-proxy-1": {
@@ -994,7 +992,15 @@
           }
         },
         "source": "recovery/generation3/graph6/stock-calibration-windows.json"
-      }
+      },
+      "eager_formal_windows": 0,
+      "eager_stock_windows": 0,
+      "graph_seal": {
+        "sha256": "72f009123a3b0de3e4ca71c282d6d0f6e4d5ccd21477d2024ef344702791e405",
+        "base_rate": 4,
+        "windows": 324
+      },
+      "first_graph_window": "recovery/generation3/graph6/observation/first-window.json"
     },
     "P7": {
       "status": "PASS",
