@@ -1,0 +1,41 @@
+{
+  "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-109e8afe",
+  "action": {
+    "schema": "ride.action-result/v1",
+    "operation_id": "prod-326c51004fd79990-mixed-precheck-cancel-activate",
+    "actor_id": "prod-326c51004fd79990-mixed",
+    "owner_id": "prod-326c51004fd79990-mixed-precheck-cancel",
+    "owner_uid": "e5591dfe06ad45c3b73490d5dbcb374a",
+    "action": "activate",
+    "target": {
+      "kind": "Instance",
+      "name": "ride-v01-9460-dual-qualification-metrics5",
+      "uid": null
+    },
+    "object": {
+      "kind": "Instance",
+      "name": "ride-v01-9460-dual-qualification-metrics5",
+      "uid": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-84941531"
+    },
+    "resource_version": "e5591dfe06ad45c3b73490d5dbcb374a:1",
+    "recorded_at": 1796404544.5234945,
+    "before_resource_version": "e5591dfe06ad45c3b73490d5dbcb374a:0",
+    "request_sha256": "2b269548164e31e3f9d89ff6cecf3d96351a67eeb4b4cc645823e6546f1bbb13",
+    "result": {
+      "replica": "ride-v01-9460-dual-qualification-metrics5",
+      "job_id": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-84941531",
+      "activated": true
+    }
+  },
+  "first_chunk": {
+    "id": "chatcmpl-e62b498f-3178-4654-b8ab-ae537324486c",
+    "text": "Certainly",
+    "terminal_received": false,
+    "usage": null
+  },
+  "journal": {
+    "sqlite_unknown": 1,
+    "live_unknown": 1,
+    "inflight": 0
+  }
+}

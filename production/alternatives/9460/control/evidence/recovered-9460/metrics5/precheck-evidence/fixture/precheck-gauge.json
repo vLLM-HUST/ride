@@ -1,0 +1,39 @@
+{
+  "utc_unix": 1796404510.1292577,
+  "replicas": {
+    "c970xmrq": {
+      "worker": "5729085c18b89a26988c361605ec5d37138a80a50c4eb9c715f5f930",
+      "node": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+      "exporter_sha256": "a22ddde695f4bfcd7aa20ab73215affc704afdd3e712c8024b1c5c56bde54925",
+      "dynamic": {
+        "ray_ride_vllm_sampled_at_seconds": 1796404509.5885215,
+        "ray_ride_vllm_kv_cache_usage_perc": 0.0,
+        "ray_ride_vllm_num_requests_running": 0.0,
+        "ray_ride_vllm_num_requests_waiting": 0.0
+      },
+      "static_gauge_present": false
+    }
+  },
+  "previous_sample_timestamps": {
+    "c970xmrq": 1796404497.5383167
+  },
+  "engine_records": {
+    "c970xmrq": {
+      "sha256": "2704c58ad60ea9d1724d329c3e392bda426a85907ddf4d7b78e010300df066e1",
+      "capacity": 127104,
+      "record": {
+        "actor_id": "22a845c856c0dc81fbad47070b000000",
+        "application": "ride-v01-9460-dual-qualification-metrics5-45000000",
+        "block_size": 128,
+        "deployment": "LLMServer:qwen-7b",
+        "model": "qwen-7b",
+        "node_id": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+        "num_gpu_blocks": 993,
+        "pid": 37632,
+        "replica_id": "c970xmrq",
+        "schema": "ride.engine-kv-geometry/v1",
+        "worker_id": "5729085c18b89a26988c361605ec5d37138a80a50c4eb9c715f5f930"
+      }
+    }
+  }
+}
