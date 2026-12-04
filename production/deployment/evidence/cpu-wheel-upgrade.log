@@ -1,0 +1,41 @@
+2026-12-04 18:26:12,829	INFO worker.py:2029 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:60091 [39m[22m
+{
+  "scope": "CPU Ray Jobs management transport only",
+  "ray": "2.60.0",
+  "devices": 0,
+  "staged_job": "ride-prod-683a7becd860cc15",
+  "staged_bytes": 80000,
+  "stage_sha256": "e42f985058bf4b4ab75b062ebccd1a5ef3613c30933d049a4e14d085ad71361a",
+  "observations": [
+    {
+      "job": "prod-check-cb5c34d09a-0",
+      "wheel_sha256": "8ab78e8c769e86a88553782c9807a76a67349bb32f69feea6e149b9980e980a6",
+      "output": "VERSION 0.3.5rc1",
+      "replay": "prod-check-cb5c34d09a-0",
+      "conflict_rejected": true,
+      "terminal": "STOPPED",
+      "unrelated_job": "prod-check-cb5c34d09a-sentinel",
+      "unrelated_status": "RUNNING"
+    },
+    {
+      "job": "prod-check-cb5c34d09a-1",
+      "wheel_sha256": "8f321afd4c10d2f03d22485b3bb10657e560c7a45e9b70bf1c8630817f299ce5",
+      "output": "VERSION 0.3.5rc2",
+      "replay": "prod-check-cb5c34d09a-1",
+      "conflict_rejected": true,
+      "terminal": "STOPPED",
+      "unrelated_job": "prod-check-cb5c34d09a-sentinel",
+      "unrelated_status": "RUNNING"
+    },
+    {
+      "job": "prod-check-cb5c34d09a-2",
+      "wheel_sha256": "8ab78e8c769e86a88553782c9807a76a67349bb32f69feea6e149b9980e980a6",
+      "output": "VERSION 0.3.5rc1",
+      "replay": "prod-check-cb5c34d09a-2",
+      "conflict_rejected": true,
+      "terminal": "STOPPED",
+      "unrelated_job": "prod-check-cb5c34d09a-sentinel",
+      "unrelated_status": "RUNNING"
+    }
+  ]
+}

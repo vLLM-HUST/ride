@@ -9,7 +9,7 @@ import time
 import urllib.error
 import urllib.request
 
-from release import access, owned_job, fetch_job, stage, code_for
+from release import ROOT, access, owned_job, fetch_job, stage, code_for
 
 
 def available_port():
@@ -69,9 +69,23 @@ def main():
             wait(name,"SUCCEEDED")
             if "STAGED "+digest not in jobs.get_job_logs(name).splitlines():raise ValueError("Staged capsule digest mismatch")
             records=[]
-            for version in ("a","b","a"):
+            versions=("0.3.5rc1","0.3.5rc2","0.3.5rc1")
+            for version in versions:
                 name=prefix+"-"+str(len(records))
-                source="import time;print("+repr("VERSION "+version)+",flush=True);time.sleep(600)"
+                artifact=ROOT/"production/wheels"/("ride_control_plane-"+version+"-py3-none-any.whl")
+                wheel_sha=sha256(artifact.read_bytes()).hexdigest()
+                source=f"""import hashlib,sys,time
+from pathlib import Path
+wheel=Path({str(artifact)!r})
+if hashlib.sha256(wheel.read_bytes()).hexdigest()!={wheel_sha!r}:raise ValueError("Wheel hash differs")
+sys.path.insert(0,str(wheel))
+import importlib.metadata as md
+import ride.sdk
+version=md.version("ride-control-plane")
+if version!={version!r} or not ride.sdk.__file__.startswith(str(wheel)+"/"):raise ValueError("Unexpected SDK import origin")
+print("VERSION "+version,flush=True)
+time.sleep(600)
+"""
                 owned_job(name,source,True)
                 row=wait(name,"RUNNING")
                 deadline=time.monotonic()+30
@@ -86,7 +100,7 @@ def main():
                 jobs.stop_job(name)
                 wait(name,"STOPPED")
                 if wait(sentinel,"RUNNING")["submission_id"]!=sentinel:raise ValueError("Sentinel lost")
-                records.append(dict(job=name,output="VERSION "+version,replay=again["submission_id"],conflict_rejected=rejected,
+                records.append(dict(job=name,wheel_sha256=wheel_sha,output="VERSION "+version,replay=again["submission_id"],conflict_rejected=rejected,
                                     terminal="STOPPED",unrelated_job=sentinel,unrelated_status="RUNNING"))
             print(json.dumps(dict(scope="CPU Ray Jobs management transport only",ray=ray.__version__,devices=0,staged_job="ride-"+run,staged_bytes=len(payload),stage_sha256=digest,observations=records),indent=2))
         finally:

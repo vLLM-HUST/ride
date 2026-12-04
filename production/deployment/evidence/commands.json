@@ -31,6 +31,11 @@
       "command": "RIDE_PYTHON=python3.12 scripts/one-click.sh production-identify <private-state>; production-deploy <private-state>",
       "raw": "deploy-attempt.log",
       "boundary": "observed SSH handshake before outer Ray API; no release created"
+    },
+    {
+      "command": "/tmp/ride-review-final2-venv.B8e97Yvz/bin/python production/deployment/cpu_jobs_check.py",
+      "raw": "cpu-wheel-upgrade.log",
+      "boundary": "Real local token-authenticated Ray Jobs load actual SHA-pinned Core rc1, rc2, rc1 wheels and verify the SDK origin and original unrelated Job; zero devices"
     }
   ],
   "gates": {

@@ -62,14 +62,22 @@ scripts/one-click.sh production-remove "$state" --expected-run "$run"
 - [首次 venv 创建失败](evidence/clean-install-venv-copy-failure.log)记录可重定位 CPython 被复制时无法定位标准库的问题。安装器改用原解释器的符号链接后通过。
 - [验收合同](contract.json)和 [总合同](../ACCEPTANCE.yaml)规定发布门槛。候选未取得 GPU 部署回执、P2/P9 仍受阻，暂未创建发布标签。
 
-计算节点的 OCI 镜像 digest 尚待工作区恢复后实读。现有证据覆盖候选 wheel 身份和已记录的历史 vLLM 版本。完整镜像锁、GPU 本轮 Ready 与长期可用性仍属于发布门槛。[真实 CPU Ray Jobs 的完整 capsule 分段提交执行](evidence/cpu-jobs-staging.log)还验证了 80,000 字节载荷经过不可变片段传输后的 SHA256。
+计算节点的 OCI 镜像 digest 尚待工作区恢复后实读。现有证据覆盖候选 wheel 身份和已记录的历史 vLLM 版本。完整镜像锁、GPU 本轮 Ready 与长期可用性仍属于发布门槛。[真实 CPU Ray Jobs 的完整 capsule 分段提交执行](evidence/cpu-jobs-staging.log)还验证了 80,000 字节载荷经过不可变片段传输后的 SHA256。[真实 Core wheel 的 CPU 切换回执](evidence/cpu-wheel-upgrade.log)记录了各 Job 加载 rc1、rc2、rc1 时的 wheel SHA、SDK 来源校验、定向停止和独立同群 Job 存活。
 
 
 ### 独立插件与取消请求的实机复核
 
-在 mixed generation 上先运行 `--tool developer`，指定 `--output` 为该 generation 的 `results/developer`，`--dashboard-token-file` 为该 generation 的 `qualification-dashboard.token`，`--manager-token-file` 为其 `management.token`。模型身份和网络入口取自当前 Ready 回执。将插件安装、启动和两次定向停止的事件保存在同一目录。随后运行
+在 mixed generation 上先运行 `--tool developer`，指定 `--output` 为该 generation 的 `results/developer`，`--dashboard-token-file` 为该 generation 的 `qualification-dashboard.token`，`--manager-token-file` 为其 `management.token`。模型身份和网络入口取自当前 Ready 回执。将插件安装、启动和两次定向停止的事件保存在同一目录。将以下命令的 run 绑定到已确认 Ready 的 mixed generation，并确认专用 18709 端口空闲。
 
 ```bash
+shared=$("$operator/bin/python" -c 'import json; print(json.load(open("production/deployment/profile.json"))["shared"])')
+scope="$shared/production/$run"
+"$operator/bin/python" production/deployment/check.py "$state" --expected-run "$run" \
+  --tool developer --operation independent-developer -- \
+  --id "review-$run" --management http://127.0.0.1:18676 --dashboard http://127.0.0.1:18675 \
+  --endpoint http://127.0.0.1:18709 --model-service ride-v01-production --model-id qwen-7b \
+  --manager-token-file "$scope/management.token" --dashboard-token-file "$scope/qualification-dashboard.token" \
+  --output developer
 "$operator/bin/python" production/deployment/check.py "$state" --expected-run "$run" \
   --tool retire_addon --operation retire-readiness -- developer --expected-run "$run"
 "$operator/bin/python" production/deployment/check.py "$state" --expected-run "$run" \
