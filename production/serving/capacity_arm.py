@@ -4,21 +4,92 @@ import json
 import os
 from pathlib import Path
 import secrets
+import sys
+import time
 from urllib.parse import urlsplit
 
 from hooks import wait_until
 from measure import check, digest, read, scoped, write
 
 
-def prepare(scope,root,manifest_sha,key):
+def valid_sample(row, now):
+    cache=row.get("cache_config") or {}
+    metric=row.get("metrics") or {}
+    try:
+        return (row["healthy"] is True and row["monitoring"] is True and
+                cache["block_size"]>0 and cache["num_gpu_blocks"]>0 and
+                cache["total_tokens_capacity"]==cache["block_size"]*cache["num_gpu_blocks"] and
+                metric["num_requests_running"]>=0 and metric["num_requests_waiting"]>=0 and
+                0<=metric["kv_cache_usage_perc"]<=1 and 0<=now-metric["last_updated"]<=15)
+    except (KeyError,TypeError):
+        return False
+
+
+def attest_request(endpoint, backend, model, state_dir, binding, count, candidate):
+    import httpx
+    with httpx.Client(trust_env=False,timeout=5) as client:
+        def read_json(path):
+            response=client.get(endpoint+path)
+            response.raise_for_status()
+            return response.json()
+        identity=read_json("/identity")
+        member=read_json("/status")["members"][model["id"]]
+        check(member["job_id"]==model["job_id"] and member["phase"]=="active","wrong Request membership")
+        sampling=[]
+        latest={}
+        def poll():
+            nonlocal latest
+            latest=read_json("/metrics")["backends"].get(backend,{})
+            if binding:
+                engine=read_json("/status")["engine_metrics"].get(model["id"],{})
+                sample=engine.get("last_observation") or {}
+                if not (engine.get("source")=="ray-serve-vllm" and engine.get("healthy") and
+                        all(sample.get(k)==binding[k] for k in ("application","deployment","model")) and
+                        latest.get("healthy") and latest.get("monitoring") and sample.get("kv_capacity_tokens",0)>0 and
+                        0<=sample.get("kv_usage_fraction",-1)<=1 and sample.get("running_requests",-1)>=0 and
+                        sample.get("waiting_requests",-1)>=0 and 0<=time.time()-sample.get("sampled_at",0)<=15):
+                    return False
+                header={"Authorization":"Bearer "+os.environ["RAY_AUTH_TOKEN"]}
+                result=client.get(binding["dashboard"]+"/api/serve/applications/",headers=header)
+                result.raise_for_status()
+                app=result.json()["applications"][binding["application"]]
+                actual=app["deployments"][binding["deployment"]]["replicas"]
+                fields=("replica_id","worker_id","node_id")
+                ids=lambda rows:{tuple(r[k] for k in fields) for r in rows}
+                if not (len(actual)==count and all(r["state"]=="RUNNING" for r in actual) and
+                        app["last_deployed_time_s"]==sample["deployed_at"] and ids(actual)==ids(sample["replicas"])):
+                    return False
+                latest=dict(engine=engine,replicas=sample["replicas"],timestamp=sample["sampled_at"])
+            else:
+                if not valid_sample(latest,time.time()):return False
+                latest=dict(latest,timestamp=latest["metrics"]["last_updated"])
+            if not sampling or latest["timestamp"]>sampling[-1]["timestamp"]:
+                sampling.append(latest)
+            return len(sampling)>=2
+        try:
+            wait_until(poll,75)
+        finally:
+            write(state_dir/"request-health.json",dict(member=member,identity=identity,backend=backend,
+                  observed=time.time(),samples=sampling,last_sample=latest))
+        if candidate:
+            check(identity["source_sha256"].get("ray_metrics.py")==candidate["metrics_source_sha256"],
+                  "live Request source code differs")
+        return identity
+
+
+def prepare(scope,root,manifest_sha,key,preflight=False):
     import ray
     from instance_controller.serve_actor import writer_name
     from ride.sdk import RideClient,PeerClient,StateClient,make_action
     from ride.sdk.serve_capacity import ServeCapacity
 
-    frozen=read(root/"frozen.json")
-    check(digest(root/"frozen.json")==manifest_sha and frozen["binding"]==digest(root/"binding.json"),"frozen workload mismatch")
-    item,=[v for v in frozen["jobs"] if v["key"]==key]
+    if preflight:
+        check(key=="request-preflight" and digest(root/"binding.json")==manifest_sha,"preflight binding mismatch")
+        item={"arm":"ride-request","replicas":1}
+    else:
+        frozen=read(root/"frozen.json")
+        check(digest(root/"frozen.json")==manifest_sha and frozen["binding"]==digest(root/"binding.json"),"frozen workload mismatch")
+        item,=[v for v in frozen["jobs"] if v["key"]==key]
     arm=item["arm"];n=item["replicas"]
     check(os.getenv("RIDE_SHAPE")==("native" if arm=="ray-default" else "capacity"),"wrong live release profile for frozen arm")
     ready=read(scope/"ready.json")
@@ -65,6 +136,12 @@ def prepare(scope,root,manifest_sha,key):
         write(path,config)
         spec=dict(id=name,type=kind,endpoint=config["endpoint"],configuration=str(path),configuration_sha256=digest(path),
                   executor="ray",num_cpus=0,resources={"node:__internal_head__":.001})
+        candidate=ready.get("versions",{}).get("request_mod")
+        if kind=="request-throttling-managed" and candidate:
+            overlay=Path(candidate["overlay"])
+            check(overlay.is_dir(),"missing immutable Request package overlay")
+            spec["runtime_env"]={"env_vars":{"PYTHONPATH":str(overlay)+os.pathsep+os.environ.get("PYTHONPATH",""),
+                                              "PATH":str(Path(sys.executable).parent)+os.pathsep+os.environ["PATH"]}}
         operation=key+"-"+name
         write(state_dir/(role+"-intent.json"),dict(id=name,operation_id=operation))
         result=runtime.controllers.start(name,spec,expected_job_id=history.get(name),operation_id=operation)
@@ -103,14 +180,21 @@ def prepare(scope,root,manifest_sha,key):
     elif arm=="ride-request":
         check(read(root/"binding.json")["request_type"]=="request-throttling-managed","request arm identity differs")
         endpoint="http://127.0.0.1:18701"
+        service={"endpoint":ready["endpoint"]}
+        candidate=ready.get("versions",{}).get("request_mod")
+        if candidate:
+            service["metrics"]=dict(type=candidate["metrics_type"],gcs=gcs,dashboard=dashboard,application=actual,
+                                    deployment=dep,model=next(iter(ready["models"])))
         start("request","request-throttling-managed",dict(role="requests",endpoint=endpoint,ride_endpoint=ready["management"],
                   control_token_file=str(request_token),observer_token_file=str(observer),scheduler_interval_seconds=1,
-                  metrics_interval_seconds=1,model_services={model["id"]:{"endpoint":ready["endpoint"]}}))
+                  metrics_interval_seconds=1,model_services={model["id"]:service}))
         peer=StateClient(PeerClient(endpoint,token=request_token.read_text(),timeout=10))
         snap=peer.observe_instance(model["id"])
         action=make_action(snap,"activate",dict(replica=model["id"],job_id=model["job_id"],endpoint=ready["endpoint"]),
                            operation_id=key+"-activate",actor_id=holder)
         write(state_dir/"activate.json",peer.apply(action))
+        identity=attest_request(endpoint,ready["endpoint"],model,state_dir,service.get("metrics"),n,candidate)
+        if candidate:check(identity["version"]==candidate["version"].split("+")[0],"wrong live Request implementation")
     write(state_dir/"arm.json",dict(endpoint=endpoint,application=actual,deployment=dep,model=next(iter(ready["models"])),
                                    arm=arm,replicas=n,workspace=state["workspace"],runtime=ready["management"],
                                    runtime_id=state["run_id"],model_job=ready["job"]))
@@ -146,10 +230,10 @@ def cleanup(scope,root,key):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
-    p.add_argument("action",choices=["prepare","remove"]);p.add_argument("root",type=Path)
+    p.add_argument("action",choices=["prepare","remove","preflight"]);p.add_argument("root",type=Path)
     p.add_argument("--scope",type=Path,default=os.getenv("RIDE_RUN_DIR"));p.add_argument("--key",required=True)
     p.add_argument("--manifest-sha256")
     a=p.parse_args()
     check(a.scope and all(c.isalnum() or c in ".-_" for c in a.key),"exact scope and workload key required")
-    if a.action=="prepare":print(prepare(scoped(a.scope),scoped(a.root),a.manifest_sha256,a.key))
+    if a.action in ("prepare","preflight"):print(prepare(scoped(a.scope),scoped(a.root),a.manifest_sha256,a.key,preflight=a.action=="preflight"))
     else:cleanup(scoped(a.scope),scoped(a.root),a.key)

@@ -1,0 +1,8 @@
+
+Authorized users only. All activities may be monitored and reported.
+
+Authorized users only. All activities may be monitored and reported.
+Processing ./home/ride-production-260/p6-capsules/279b9c0296066067f7901309e9c9719b3b91b4dafe0fd7536cea41bb73f3b774/vllm_hust_thunderagent_controller-0.1.5+ridev01.2-py3-none-any.whl
+Installing collected packages: vllm-hust-thunderagent-controller
+Successfully installed vllm-hust-thunderagent-controller-0.1.5+ridev01.2
+{"wheel": "vllm_hust_thunderagent_controller-0.1.5+ridev01.2-py3-none-any.whl", "sha256": "a2d95e8a9f7b575c4aa738b0a119646e6569888c3bed4fb996dac13c01b255c2", "version": "0.1.5+ridev01.2", "metrics_type": "ray-serve-vllm", "metrics_source_sha256": "d63323ef4fc59a909c609b5ab172231687ece76e3502eb343a3e0b5f4c1140c7", "source_commit": "af94078159b1fca6dcf8b5e6008e1e53105a8a72", "log_engine_metrics": true, "disable_log_stats": false, "overlay": "/workspace/home/ride-production-260/p6-candidates/e2022b81476ca0c00d8367b17ebcd79d24f63e09c41fed3b96c7ae14d86f48b7/packages", "descriptor_sha256": "e2022b81476ca0c00d8367b17ebcd79d24f63e09c41fed3b96c7ae14d86f48b7"}

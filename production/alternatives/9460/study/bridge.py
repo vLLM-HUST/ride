@@ -14,10 +14,14 @@ from urllib.request import ProxyHandler,Request,build_opener
 BASE=Path("/workspace/home/ride-production-260")
 HERE=Path(__file__).resolve().parent
 TOOLS=HERE/"production/serving"
-APP="myc-ride-9460-qwen"
+CANDIDATE=HERE/"p6-candidate.json"
+VARIANT=hashlib.sha256(CANDIDATE.read_bytes()).hexdigest() if CANDIDATE.is_file() else None
+ARTIFACT=BASE/"p6-candidates"/VARIANT if VARIANT else BASE
+NATIVE_SOURCE=ARTIFACT/"native" if VARIANT else BASE/"serving"
+APP="myc-ride-9460-p6-"+VARIANT[:12] if VARIANT else "myc-ride-9460-qwen"
 MGMT="http://127.0.0.1:18676"
 NAME="qwen-0.5b"
-STUDY=BASE/"p6-study"
+STUDY=ARTIFACT/"p6-study"
 
 
 def check(ok,why):
@@ -66,9 +70,9 @@ def current(expected):
 def native_receipt(active,token):
     dash=active["dashboard"]
     jobs=get(dash+"/api/jobs/",token)
-    source=BASE/"serving/serve_qwen.py"
+    source=NATIVE_SOURCE/"serve_qwen.py"
     digest=sha(source)
-    owner=read(BASE/"serving"/("owner-"+active["run"]+".json"))
+    owner=read(NATIVE_SOURCE/("owner-"+active["run"]+".json"))
     job=APP+"-"+digest[:12]
     actual,=[j for j in jobs if j.get("submission_id")==job]
     expected=shlex.join([str(BASE/"venv/bin/python"),"-u",str(source),"deploy","--gcs",active["gcs"]])
@@ -85,6 +89,9 @@ def native_receipt(active,token):
     configs=[json.loads(l[len("RIDE_9460_CONFIG "):]) for l in messages.splitlines() if l.startswith("RIDE_9460_CONFIG ")]
     config,=configs
     check(config["model_loading_config"]["model_id"]==NAME and config["deployment_config"]["num_replicas"]==1,"initial native configuration differs")
+    if VARIANT:
+        check(config["log_engine_metrics"] is True and config["engine_kwargs"]["disable_log_stats"] is False,
+              "native and managed arms require engine telemetry")
     management,=[j for j in jobs if (j.get("submission_id") or "").startswith("ride-9460-control-") and j["status"]=="RUNNING"]
     manager=BASE/"control-state"/active["run"]/management["submission_id"]
     key=manager/"management.token"
@@ -107,7 +114,22 @@ def release_versions():
     for name,digest in lock.items():check(sha(BASE/"artifacts"/name)==digest,"wheel changed: "+name)
     packages={d.metadata["Name"]:md.version(d.metadata["Name"]) for d in md.distributions() if d.metadata.get("Name")}
     toolkit=BASE/"source"
-    return dict(wheels=lock,versions=packages,actual_http=[fastapi,starlette],
+    candidate={}
+    if VARIANT:
+        desc=read(CANDIDATE)
+        overlay=ARTIFACT/"packages"
+        wheel=HERE/desc["wheel"]
+        check(sha(wheel)==desc["sha256"],"candidate Request wheel differs")
+        installed,=[dist for dist in md.distributions(path=[str(overlay)]) if
+                    dist.metadata["Name"].lower().replace("_","-")=="vllm-hust-thunderagent-controller"]
+        check(installed.version==desc["version"],"candidate Request metadata differs")
+        import zipfile
+        with zipfile.ZipFile(wheel) as z:
+            for entry in z.namelist():
+                if entry.endswith(".py"):
+                    check(hashlib.sha256(z.read(entry)).hexdigest()==sha(overlay/entry),"installed candidate source differs")
+        candidate.update(request_mod=dict(**desc,overlay=str(overlay),descriptor_sha256=VARIANT))
+    return dict(**candidate,wheels=lock,versions=packages,actual_http=[fastapi,starlette],
         hardware_image=sorted({p["image"] for p in read(Path(read(BASE/"active.json")["scope"])/"topology.json")["nodes"].values()}),
         compat_source={p.name:sha(p) for p in [toolkit/"ray_serve_compat023.py",toolkit/"sitecustomize.py"]},
         ray_abi=read(BASE/"artifacts/sources.json")["wheel_sha256"],

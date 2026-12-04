@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import shlex
 import subprocess
@@ -22,6 +23,17 @@ def call(cmd,**kwargs):
 
 def collect(extra=None):
     files={p.name:p.read_bytes() for p in (HERE/"bridge.py",HERE/"submit.py")}
+    if os.getenv("RIDE_P6_CANDIDATE_LOCK"):
+        candidate=Path(os.environ["RIDE_P6_CANDIDATE_LOCK"]).resolve()
+        raw=candidate.read_bytes()
+        descriptor=json.loads(raw)
+        wheel=descriptor["wheel"]
+        if Path(wheel).name!=wheel or not wheel.startswith("vllm_hust_thunderagent_controller-") or not wheel.endswith(".whl"):
+            raise ValueError("unexpected Request Mod wheel identity")
+        data=(candidate.parent/wheel).read_bytes()
+        if hashlib.sha256(data).hexdigest()!=descriptor["sha256"] or descriptor["metrics_type"]!="ray-serve-vllm":
+            raise ValueError("Request Mod wheel or telemetry ABI differs")
+        files.update({"p6-candidate.json":raw,wheel:data})
     for name,path in (extra or {}).items():
         if Path(name).name!=name or name in files:raise ValueError("invalid extra capsule item")
         files[name]=path.read_bytes()

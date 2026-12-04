@@ -1,0 +1,153 @@
+"""Bind a distinct Request telemetry candidate and run the unchanged four-card study after handoff."""
+import argparse
+import fcntl
+import json
+import os
+from pathlib import Path
+import shlex
+import subprocess
+import sys
+import tempfile
+import time
+
+from bridge import (APP,ARTIFACT,BASE,CANDIDATE,HERE,MGMT,NATIVE_SOURCE,STUDY,TOOLS,VARIANT,
+                    check,current,get,keep,private,read,release_versions,sha)
+from shape import manager
+from supervisor import invoke
+
+
+def stage():
+    descriptor=read(CANDIDATE)
+    wheel=HERE/descriptor["wheel"]
+    check(sha(wheel)==descriptor["sha256"],"candidate wheel changed")
+    private(ARTIFACT)
+    with (ARTIFACT/"stage.lock").open("a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        overlay=ARTIFACT/"packages"
+        if not overlay.exists():
+            with tempfile.TemporaryDirectory(dir=ARTIFACT) as temp:
+                dest=Path(temp)/"target"
+                subprocess.run([sys.executable,"-m","pip","install","--no-index","--no-deps","--no-compile",
+                                "--disable-pip-version-check","--target",str(dest),str(wheel)],check=True)
+                os.rename(dest,overlay)
+        private(NATIVE_SOURCE)
+        for name in ("p6-candidate.json","serve_qwen.py","job.py"):
+            dest=NATIVE_SOURCE/name
+            if not dest.exists():dest.write_bytes((HERE/name).read_bytes())
+            check(not dest.is_symlink() and sha(dest)==sha(HERE/name),"native candidate source changed")
+    return release_versions()["request_mod"]
+
+
+def idle(active,token,runtime):
+    _,state,_=manager(active,token)
+    check(state["run_id"]==runtime,"different RIDE Runtime")
+    check(not get(active["dashboard"]+"/api/serve/applications/",token)["applications"],"another Serve application still owns the workspace")
+    check(not any(x.get("job_status") in ("RUNNING","PENDING") for k in ("controllers","model_services")
+                  for x in state[k]),"active Mod or model Job still owns the workspace")
+    import ray
+    ray.init(address=active["gcs"],ignore_reinit_error=True,logging_level="ERROR")
+    check(ray.available_resources().get("NPU")==4,"four NPUs not available")
+
+
+def wait(fn,seconds=900):
+    deadline=time.monotonic()+seconds
+    while True:
+        try:return fn()
+        except (KeyError,ValueError,RuntimeError,FileNotFoundError) as exc:
+            if time.monotonic()>=deadline:raise RuntimeError("readback failed before operational deadline") from exc
+            time.sleep(5)
+
+
+def run(active,token,runtime,home):
+    from urllib.request import Request,build_opener,ProxyHandler
+    handoff=home/"handoff.json"
+    while not handoff.exists():time.sleep(5)
+    check(read(handoff)==dict(run=active["run"],runtime=runtime,variant=VARIANT),"wrong handoff")
+    stage()
+    idle(active,token,runtime)
+    native=[sys.executable,str(NATIVE_SOURCE/"job.py")]
+    def smoke(action):
+        subprocess.run([*native,action,"--gcs",active["gcs"]],check=True)
+    smoke("submit")
+    def ready():
+        owner=read(NATIVE_SOURCE/("owner-"+active["run"]+".json"))
+        check(owner["app"]==APP,"foreign model")
+        job=APP+"-"+owner["sha256"][:12]
+        logs=get(active["dashboard"]+"/api/jobs/"+job+"/logs",token)["logs"]
+        check(any(line.startswith("RIDE_9460_READY ") for line in logs.splitlines()),"native stream and chat have not completed")
+        return owner
+    wait(ready)
+    raw=invoke("bridge","bind","--expected-run",active["run"])
+    bound=json.loads(next(l[len("RIDE_STUDY "):] for l in raw.splitlines() if l.startswith("RIDE_STUDY ")))
+    seal=bound["binding_sha256"]
+    invoke("bridge","verify","--expected-run",active["run"],"--expected-binding",seal)
+    keep(home/"binding-receipt.json",bound)
+    smoke("remove")
+    wait(lambda:idle(active,token,runtime),180)
+    common=["--expected-run",active["run"],"--expected-runtime",runtime,"--expected-binding",seal]
+    args=[*common,"--calibration-scope",bound["run"]]
+    shape=[*args,"--mode","capacity","--operation","request-preflight"]
+    invoke("shape","start",*shape)
+    try:
+        actual=wait(lambda:json.loads(invoke("shape","status",*shape).splitlines()[-1]))
+        campaign=STUDY/active["run"]
+        scope=campaign/"generations"/actual["scope"]
+        root=campaign/"study"
+        ready=read(scope/"ready.json")
+        env=dict(os.environ,RIDE_RUN_DIR=str(scope),RIDE_CAMPAIGN_DIR=str(campaign),RIDE_SHAPE="capacity",
+                 RIDE_DASHBOARD_URL=active["dashboard"],RIDE_MODEL_URL=ready["endpoint"],RIDE_APPLICATION=ready["application"])
+        cli=[sys.executable,str(TOOLS/"capacity_arm.py")]
+        arguments=[str(root),"--scope",str(scope),"--key","request-preflight"]
+        try:
+            subprocess.run([*cli,"preflight",*arguments,"--manifest-sha256",seal],env=env,check=True)
+            endpoint=read(root/"setup-request-preflight/arm.json")["endpoint"]
+            body=dict(model="qwen-0.5b",messages=[dict(role="user",content="Name the capital of France.")],max_tokens=12,temperature=0)
+            req=Request(endpoint+"/v1/chat/completions",data=json.dumps(body).encode(),headers={"Content-Type":"application/json"})
+            with build_opener(ProxyHandler({})).open(req,timeout=None) as reply:chat=json.load(reply)
+            check(chat["usage"]["completion_tokens"]>0 and chat["choices"][0]["message"]["content"],"Request preflight failed")
+            keep(home/"request-chat.json",chat)
+        finally:
+            if (root/"setup-request-preflight").is_dir():subprocess.run([*cli,"remove",*arguments],env=env,check=True)
+    finally:
+        invoke("shape","stop",*shape)
+    wait(lambda:idle(active,token,runtime),180)
+    matrix=[*args,"--attempt","metrics-"+VARIANT[:10]]
+    print(invoke("supervisor","submit",*matrix),flush=True)
+    print(invoke("supervisor","handoff",*matrix),flush=True)
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("action",choices=("stage","submit","status","handoff","run"))
+    p.add_argument("--expected-run",required=True)
+    p.add_argument("--expected-runtime",required=True)
+    args=p.parse_args()
+    check(VARIANT,"immutable candidate descriptor required")
+    active,token=current(args.expected_run)
+    _,state,_=manager(active,token)
+    check(state["run_id"]==args.expected_runtime,"different RIDE Runtime")
+    home=private(ARTIFACT/active["run"])
+    if args.action=="run":
+        run(active,token,args.expected_runtime,home);return
+    if args.action=="stage":
+        print(json.dumps(stage()));return
+    if args.action=="handoff":
+        idle(active,token,args.expected_runtime)
+        keep(home/"handoff.json",dict(run=active["run"],runtime=args.expected_runtime,variant=VARIANT));return
+    from ray.job_submission import JobSubmissionClient
+    os.environ.pop("RAY_ADDRESS",None)
+    jobs=JobSubmissionClient(active["dashboard"],headers={"Authorization":"Bearer "+token})
+    name="ride-p6-bootstrap-"+active["run"].split("-")[-1]+"-"+VARIANT[:12]
+    entry=shlex.join([sys.executable,"-u",str(HERE/"variant.py"),"run","--expected-run",args.expected_run,
+                      "--expected-runtime",args.expected_runtime])
+    matches=[j for j in jobs.list_jobs() if j.submission_id==name]
+    if args.action=="submit":
+        if matches:check(matches[0].entrypoint==entry,"an earlier capsule already owns this candidate bootstrap")
+        else:jobs.submit_job(submission_id=name,entrypoint=entry,entrypoint_num_cpus=0,entrypoint_resources={"node:__internal_head__":.001})
+    print(json.dumps(dict(status=jobs.get_job_status(name).value,job=name,variant=VARIANT,capsule=HERE.name,
+                          handoff=(home/"handoff.json").exists(),bound=(home/"binding-receipt.json").exists())))
+
+
+if __name__=="__main__":
+    os.umask(0o077)
+    main()
