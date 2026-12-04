@@ -61,6 +61,10 @@ def setup(scope,root,expected,port):
                                writer=op,maximum=2,request_level_drain=True))
     from request_precheck import binding,qualify
     requested=binding(ready,gcs,actual,active,active_model,dashboard)
+    if hardware is not None:
+        traffic_config=next(r for r in config["args"]["llm_configs"] if r["model_loading_config"]["model_id"]==active_model)
+        check((requested is not None)==(traffic_config.get("log_engine_metrics") is True),
+              "Request metrics qualification and Ray engine metrics setting disagree")
     if requested:configs["request"]["model_services"][model["id"]]["metrics"]=requested[0]
     cfg=dict(dedicated_fault_injection=True,exclusive_cache_target=True,workspace=state["workspace"],runtime_id=state["run_id"],
              runtime=ready["management"],management_token_file=str(scope/"management.token"),writer_token_files={role:str(file) for role,file in writers.items()},writer=op,
