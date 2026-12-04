@@ -20,9 +20,9 @@
       "sha256": "df824956ef395e3cc37b55e01880623600ba29de2a06aecf42e54c54f726d4e1",
       "source_commit": "a897f0a0e9d155560596978bace10bff466580f9"
     },
-    "ride_serve_kv_mod-0.1.2rc3-py3-none-any.whl": {
-      "path": "production/wheels/ride_serve_kv_mod-0.1.2rc3-py3-none-any.whl",
-      "sha256": "ef322b189ebcce930b06a3e50b5d793911379bc9e166428a8963625f0e250d55"
+    "ride_serve_kv_mod-0.1.2rc4-py3-none-any.whl": {
+      "path": "production/wheels/ride_serve_kv_mod-0.1.2rc4-py3-none-any.whl",
+      "sha256": "07bc92f4da675cb2064db0074a9d8d42fd85af0b799fad8b071d8e08f1f36d3e"
     }
   }
 }

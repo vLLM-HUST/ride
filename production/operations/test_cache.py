@@ -84,5 +84,7 @@ async def test_stream_cancel_retains_lease_until_engine_cleanup():
     release.set()
     for _ in range(3):
         await asyncio.sleep(0)
-    async with gate.reset():
-        assert gate.active == 0
+    assert gate.active == 0
+    with pytest.raises(RuntimeError, match="replace this replica"):
+        async with gate.reset():
+            pytest.fail("an interrupted engine stream lacked a confirmed abort")
