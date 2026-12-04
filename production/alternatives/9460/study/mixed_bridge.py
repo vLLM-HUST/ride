@@ -67,6 +67,11 @@ def request_binding(cfg,active,application,targets,required=False,geometry_requi
         check(geometry and traffic["engine_kwargs"].get("disable_log_stats") is False,"replica registry sampler needs live engine stats")
         wheel=expected_sampler
         module_hash="4d89072e442218839e64dc648858530bdde84422d4a6dd1186f49c8dd2451c13"
+        if request_wheel_sha256:
+            descriptor=read(HERE/"mixed-request-lock.json")
+            check(descriptor["sha256"]==wheel and descriptor["engine_sampler"]=="replica-registry"
+                  and descriptor["geometry_source"]=="engine-init-record","unexpected Request source descriptor")
+            module_hash=descriptor["source_sha256"]["ray_metrics.py"]
     overlay=BASE/"control/request-overlays"/wheel
     module=overlay/"thunderagent_controller_mod/ride_managed/ray_metrics.py"
     check(module.is_file() and sha(module)==module_hash,"wrong Request metrics overlay")

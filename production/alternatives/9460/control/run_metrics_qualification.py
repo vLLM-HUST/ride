@@ -70,6 +70,8 @@ def main():
                             (ROOT/"read_request_metrics.py").read_bytes())
             row=json.loads(response.stdout.decode().splitlines()[-1])
             samples.write(json.dumps(row)+"\n");samples.flush()
+            if args.candidate_lock and row["source_sha256"]!=lock["source_sha256"]["ray_metrics.py"]:
+                raise ValueError("Remote telemetry source differs from the frozen package")
             if row["healthy"]:break
             if time.monotonic()>=deadline:raise ValueError("Missing engine telemetry before calibration")
             time.sleep(4)
