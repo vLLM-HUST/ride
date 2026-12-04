@@ -40,11 +40,17 @@ def progress(mirror, journal=None):
                 or ready.keys() != {r["replica_id"] for r in after["replicas"] if r["state"] == "RUNNING"}):
             raise ValueError("Deployment changed during the window")
         requests = {r["request"] for r in records(folder / "requests.jsonl") if r["outcome"] == "ok"}
-        counts = access_counts(read(folder / "replica-access.json")["servers"], meta["application"],
-                               meta["deployment"], requests, ready)
+        routing_error = None
+        try:
+            counts = access_counts(read(folder / "replica-access.json")["servers"], meta["application"],
+                                   meta["deployment"], requests, ready)
+        except ValueError as error:
+            routing_error = str(error)
+            counts = None
         windows.append(dict(group=group, key=key, phase=meta["phase"], arm=meta["arm"], seed=meta["seed"],
-                            replicas=meta["replicas"], counts=counts, **metrics))
-    return dict(calibration_windows=sum(w["phase"]=="calibration" for w in windows),
+                            replicas=meta["replicas"], counts=counts, routing_error=routing_error, **metrics))
+    return dict(routing_failures=sum(w["routing_error"] is not None for w in windows),
+                calibration_windows=sum(w["phase"]=="calibration" for w in windows),
                 primary_formal_windows=sum(w["group"]=="primary" and w["phase"]=="formal" for w in windows),
                 stock_formal_windows=sum(w["group"] in ("stock-proxy-0","stock-proxy-1") for w in windows),
                 windows=windows)
@@ -55,4 +61,6 @@ if __name__ == "__main__":
     parser.add_argument("mirror", type=Path)
     parser.add_argument("--journal", type=Path, help="Pinned transfer journal for an offline checkpoint")
     args = parser.parse_args()
-    print(json.dumps(progress(args.mirror, args.journal), indent=2))
+    result = progress(args.mirror, args.journal)
+    print(json.dumps(result, indent=2))
+    raise SystemExit(2 if result["routing_failures"] else 0)
