@@ -1,0 +1,285 @@
+{
+  "contract_sha256": "c17ec4ef3163af4364de49aa24ec92bfe9c6cbdfe94d597d719a1469c7a595d3",
+  "artifact": "9460 registered .6",
+  "application": "ride-v01-9460-dual-qualification-metrics6cross-5a000000",
+  "model_job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-ca94231d",
+  "runtime": "4855e2cb7ec241b782705245643ef335",
+  "scope": "prod-663df79269d35a5a",
+  "checks": {
+    "P1.1": {
+      "contract": "three installed Mod kinds are discovered from package metadata and managed as Ray Jobs under one Runtime",
+      "status": "PASS",
+      "label": "plugin discovery and Ray submissions",
+      "observed": [
+        {
+          "role": "instance",
+          "controller_id": "prod-663df79269d35a5a-mixed-instance",
+          "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-15dddc61",
+          "job_status": "STOPPED",
+          "entry_group": "ride.controllers",
+          "kind": "instance-serve-scaling",
+          "construction": "instance_controller.serve_adapter:Adapter",
+          "distribution": "ride-instance-controller",
+          "distribution_version": "0.1.7+serve260.4",
+          "entry_metadata_sha256": "97c519b3343452c1eacd1d0d353d3c51427e39e7387e5cde56b1f14c34d275c8",
+          "configuration_sha256": "182b8e3a967f807d0bc7f733c4534e0c11c84b250d20fd0f5192fcf19ba848ae"
+        },
+        {
+          "role": "kv",
+          "controller_id": "prod-663df79269d35a5a-mixed-kv",
+          "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-1476cf64",
+          "job_status": "FAILED",
+          "entry_group": "ride.controllers",
+          "kind": "serve-kv",
+          "construction": "ride_serve_kv:Adapter",
+          "distribution": "ride-serve-kv-mod",
+          "distribution_version": "0.1.2rc4",
+          "entry_metadata_sha256": "6b194b12c416a63f91dc5268ab98a4edd57d09324fa31c68dfe4ae7b86771170",
+          "configuration_sha256": "a661562b1f3d4ede6476d2e40eb1d307607244c45c79148be26f4b6a0ac6c82a"
+        },
+        {
+          "role": "request",
+          "controller_id": "prod-663df79269d35a5a-mixed-request",
+          "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-31dd8eeb",
+          "job_status": "STOPPED",
+          "entry_group": "ride.controllers",
+          "kind": "request-throttling-managed",
+          "construction": "thunderagent_controller_mod.ride_managed:Adapter",
+          "distribution": "vllm-hust-thunderagent-controller",
+          "distribution_version": "0.1.5+ridev01.6",
+          "entry_metadata_sha256": "6e562b7202b8bde17a1fb2d3c733e55201f3fac7f48d3312dd453f61c39d9fe9",
+          "configuration_sha256": "eb9ca591e222aa7705ca2b58148c218b9d14dacccf731ca3d700648dec618741"
+        }
+      ],
+      "missing": []
+    },
+    "P1.2": {
+      "contract": "actual object identity and owner version verified; unauthorized, stale and conflicting operations produce zero side effects",
+      "status": "NOT RUN",
+      "label": "owner/version and denied write",
+      "observed": {
+        "denied": 403,
+        "before": "11ce02c61fb049a1ad9f83c1cc7ff12a:0",
+        "after_denied": "11ce02c61fb049a1ad9f83c1cc7ff12a:0",
+        "owners": {
+          "request.hold_and_release": "prod-663df79269d35a5a-mixed-request",
+          "capacity.up": "prod-663df79269d35a5a-mixed-instance",
+          "kv.reset": "prod-663df79269d35a5a-mixed-kv",
+          "capacity.down": "prod-663df79269d35a5a-mixed-instance"
+        }
+      },
+      "missing": [
+        "A stale object-version write and a conflicting write each need unchanged independent state on this candidate."
+      ]
+    },
+    "P1.3": {
+      "contract": "duplicate operation across restart produces one effect; uncertain completion never blindly retries",
+      "status": "NOT RUN",
+      "label": "committed recovery and uncertain external effects",
+      "observed": {
+        "kv_operation": "prod-663df79269d35a5a-mixed-cache-reset",
+        "before": "1",
+        "after": "1"
+      },
+      "missing": [
+        "This restart followed a committed action. A controller crash between external effect and commit has not been tested here."
+      ]
+    },
+    "P1.4": {
+      "contract": "native autoscaling conflicts refused; exact Job precondition enforced for stop; independent model survives Controller failure",
+      "status": "NOT RUN",
+      "label": "stop precondition and controller failure isolation",
+      "observed": {
+        "rejected_job_ids": [
+          "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-30c8a1b4",
+          "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-5688ea8d"
+        ],
+        "kv_failed": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-1476cf64",
+        "model_job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-ca94231d"
+      },
+      "missing": [
+        "A deliberately conflicting native autoscaling configuration requires a rejected action and unchanged Serve configuration."
+      ]
+    },
+    "P3.1": {
+      "contract": "two models correctly serve streaming and non-streaming at one URL; unknown model rejected",
+      "status": "PASS",
+      "label": "dual-model HTTP",
+      "observed": {
+        "endpoint": "http://127.0.0.1:18671/ride-v01-9460-dual-qualification-metrics6cross",
+        "positive_responses": {
+          "qwen-0.5b": 2,
+          "qwen-7b": 2
+        },
+        "unknown": {
+          "event": "unknown_model",
+          "unix": 1796410610.2876828,
+          "status": 404,
+          "model": "ride-absent-043eb5493fae4e14bfe074089c9bb773",
+          "error": "Got request for model \"ride-absent-043eb5493fae4e14bfe074089c9bb773\". Could not find base model with ID \"ride-absent-043eb5493fae4e14bfe074089c9bb773\"."
+        }
+      },
+      "missing": []
+    },
+    "P3.2": {
+      "contract": "one client ingress reaches all ready replicas at 1/2/4, joined by request IDs; offered-rate calibration measures sustained capacity at every width",
+      "status": "NOT RUN",
+      "label": "single ingress, request IDs and calibrated widths",
+      "observed": {
+        "mixed_ready_widths": [
+          1,
+          2
+        ]
+      },
+      "missing": [
+        "Join 1, 2 and 4 Ready replicas with routed request IDs and saturation at each width using the dedicated P4/P6 studies."
+      ]
+    },
+    "P3.3": {
+      "contract": "cancelled stream stops model generation; next request completes; all three business waits unlimited",
+      "status": "PASS",
+      "label": "real cancel, recovery, effective waits",
+      "observed": {
+        "engine_abort_hashes": [
+          "bb78417018134f2411c7a9548941ce5403eb6a726e0fb84b50d97576656b0698"
+        ],
+        "post_cancel_generations": 4,
+        "client_seconds": -1,
+        "resume_seconds": -1.0,
+        "outbound_http": {
+          "connect": null,
+          "read": null,
+          "write": null,
+          "pool": null
+        },
+        "verification": "Recorded live client, real queue cancellation and source identity; isolated construction of the same installed Request transport."
+      },
+      "missing": []
+    },
+    "P3.4": {
+      "contract": "two and four replicas each increase sustainable goodput over the preceding width under calibrated saturating demand",
+      "status": "NOT RUN",
+      "label": "sustained goodput by capacity",
+      "observed": {},
+      "missing": [
+        "P6 needs saturated replicated 1/2/4-window goodput comparisons."
+      ]
+    },
+    "P7.1": {
+      "contract": "read-only inspector obtains real model, deployment, replica, Controller, Program and resource identities plus last actions",
+      "status": "NOT RUN",
+      "label": "inspector identity fields",
+      "observed": {
+        "snapshot_count": 8,
+        "application": "ride-v01-9460-dual-qualification-metrics6cross-5a000000",
+        "controllers": [
+          "instance-serve-scaling",
+          "request-throttling-managed",
+          "serve-kv"
+        ],
+        "actions": [
+          "prod-663df79269d35a5a-mixed-activate"
+        ],
+        "program_fields": [
+          "active_programs",
+          "active_requests",
+          "unknown_requests",
+          "waiting_requests"
+        ],
+        "physical_device_keys": [
+          "host",
+          "pci"
+        ],
+        "separate_resource_manifest": [
+          {
+            "host": "host-192-168-0-4",
+            "pci": "0000:01:00.0",
+            "soc": "Ascend910B2"
+          },
+          {
+            "host": "host-192-168-0-4",
+            "pci": "0000:c2:00.0",
+            "soc": "Ascend910B2"
+          },
+          {
+            "host": "host-192-168-0-5",
+            "pci": "0000:41:00.0",
+            "soc": "Ascend910B2"
+          },
+          {
+            "host": "host-192-168-0-5",
+            "pci": "0000:c1:00.0",
+            "soc": "Ascend910B2"
+          }
+        ]
+      },
+      "missing": [
+        "Inspector sampled Program counts, not Program IDs. Physical device identities are in the signed target manifest, not per-snapshot observations."
+      ]
+    },
+    "P7.2": {
+      "contract": "system surfaces failed/stale controllers, unavailable telemetry and capacity divergence; alert clearance after recovery independently observed",
+      "status": "NOT RUN",
+      "label": "scoped alerts and clearance",
+      "observed": {
+        "cleared": [
+          {
+            "alert": "deployment_capacity_unhealthy",
+            "resource": "LLMServer:qwen-7b",
+            "raised": 1796407060.0040658,
+            "clear": 1796407660.0159206
+          },
+          {
+            "alert": "application_unavailable",
+            "resource": "ride-v01-9460-dual-qualification-metrics6cross-5a000000",
+            "raised": 1796408829.9135113,
+            "clear": 1796409549.8907993
+          },
+          {
+            "alert": "deployment_capacity_unhealthy",
+            "resource": "LLMServer:qwen-7b",
+            "raised": 1796408829.9135113,
+            "clear": 1796409549.8907993
+          },
+          {
+            "alert": "job_unready",
+            "resource": "ride-v01-9460-dual-qualification-metrics6cross",
+            "raised": 1796408829.9135113,
+            "clear": 1796409549.8907993
+          }
+        ]
+      },
+      "missing": [
+        "No failed or stale Controller was sampled and subsequently cleared within this candidate's 8 inspector snapshots.",
+        "No transition from unavailable to recovered telemetry was sampled within this candidate."
+      ]
+    },
+    "P7.3": {
+      "contract": "logs can join request/Program IDs, action IDs and replica IDs without credentials being exported",
+      "status": "NOT RUN",
+      "label": "request, Program, action and replica provenance",
+      "observed": {
+        "returned_http_id": "89ad2c3b-46d3-4263-88cb-e15af48e547f",
+        "replica": "h0p5khfj",
+        "join_source": "actual Serve exception log",
+        "available_action_ids": [
+          "prod-663df79269d35a5a-mixed-activate"
+        ]
+      },
+      "missing": [
+        "No request-scoped log explicitly binds the affected Program or request to an action_id. A shared time window is insufficient."
+      ]
+    }
+  },
+  "inputs_sha256": {
+    "completed-workload/mixed-target.json": "1969cdfb70ba06f7a7cb9043907e3379cb11df97c44bab9977857e6aff94a07e",
+    "operate_dual-status.json": "c722cdc09e53b52675e092a2e5712c761657fb872a75a93ea5568a1119392d15",
+    "operate_mixed-freeze.json": "c509cc3b1b6f16e27d830ab3c8665cb110f8b86e3354c59b59987bfb962ffe78",
+    "completed-workload/mixed-run/traffic/run.json": "4e87105a989cd431c379b3a2f7f4571b3fcafd796e22e7aed981b0cd586d5aa2",
+    "p7-mixed-inspector.jsonl": "b63baaa7513f5cb5f79c13f37a54dbcfbb5d12234c269a854bba8e82fa116e1a",
+    "completed-workload/mixed-run/effects.jsonl": "05ea866b0c7a62cc6395ae19c7fbf8e96122a8a36e2deb174e9ccb0eab5ba5de",
+    "after-teardown/cancel-probe/events.jsonl": "4e94d99576a40ed0f60504f75b9413df27241a20bbe66969693dbab43dd07757",
+    "p8.json": "2feae8a17117602e7e28baecdf2dde5172c73a9fe8ad8e88ce16eee2bcef5de2",
+    "completed-workload/fixture/precheck-generations.json": "ef54a5f509fdde1573bca4f70a7a9b6ad28a3b5f476cef9fa9be46da69c2b356"
+  }
+}

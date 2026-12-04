@@ -1,0 +1,71 @@
+{
+  "study": "prod-663df79269d35a5a",
+  "generation": "ride-9460-private-aaf2ac4617c8",
+  "runtime": "4855e2cb7ec241b782705245643ef335",
+  "model_job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-ca94231d",
+  "application": "ride-v01-9460-dual-qualification-metrics6cross-5a000000",
+  "manifest_sha256": "2bc5740861f9a9e1d5d8dac99d724e0bd212bfa6d3c3982399a1d94f26443bf7",
+  "submissions": [
+    {
+      "role": "instance",
+      "controller_id": "prod-663df79269d35a5a-mixed-instance",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-15dddc61",
+      "job_status": "STOPPED",
+      "entry_group": "ride.controllers",
+      "kind": "instance-serve-scaling",
+      "construction": "instance_controller.serve_adapter:Adapter",
+      "distribution": "ride-instance-controller",
+      "distribution_version": "0.1.7+serve260.4",
+      "entry_metadata_sha256": "97c519b3343452c1eacd1d0d353d3c51427e39e7387e5cde56b1f14c34d275c8",
+      "configuration_sha256": "182b8e3a967f807d0bc7f733c4534e0c11c84b250d20fd0f5192fcf19ba848ae"
+    },
+    {
+      "role": "kv",
+      "controller_id": "prod-663df79269d35a5a-mixed-kv",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-1476cf64",
+      "job_status": "FAILED",
+      "entry_group": "ride.controllers",
+      "kind": "serve-kv",
+      "construction": "ride_serve_kv:Adapter",
+      "distribution": "ride-serve-kv-mod",
+      "distribution_version": "0.1.2rc4",
+      "entry_metadata_sha256": "6b194b12c416a63f91dc5268ab98a4edd57d09324fa31c68dfe4ae7b86771170",
+      "configuration_sha256": "a661562b1f3d4ede6476d2e40eb1d307607244c45c79148be26f4b6a0ac6c82a"
+    },
+    {
+      "role": "request",
+      "controller_id": "prod-663df79269d35a5a-mixed-request",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-31dd8eeb",
+      "job_status": "STOPPED",
+      "entry_group": "ride.controllers",
+      "kind": "request-throttling-managed",
+      "construction": "thunderagent_controller_mod.ride_managed:Adapter",
+      "distribution": "vllm-hust-thunderagent-controller",
+      "distribution_version": "0.1.5+ridev01.6",
+      "entry_metadata_sha256": "6e562b7202b8bde17a1fb2d3c733e55201f3fac7f48d3312dd453f61c39d9fe9",
+      "configuration_sha256": "eb9ca591e222aa7705ca2b58148c218b9d14dacccf731ca3d700648dec618741"
+    }
+  ],
+  "constructed_transport": {
+    "diagnostic": "private process; same installed construction, no lifespan or traffic",
+    "source_sha256": "ff4aeb3e8438d64507aeb6f3966aee3323af2b5214693b1d3bf16a968bbf7a6e",
+    "queue_resume_seconds": -1.0,
+    "model_http_timeouts": {
+      "connect": null,
+      "read": null,
+      "write": null,
+      "pool": null
+    },
+    "identity_transport": {
+      "timeout_seconds": -1,
+      "request_retries": 0,
+      "max_keepalive_connections": 0
+    },
+    "queue_identity": {
+      "variant": "upstream-resume-timeout-parameter-only",
+      "timeout_seconds": -1.0,
+      "ordering_changed": false,
+      "timeout_action": "disabled; no timeout-driven forced resume"
+    }
+  }
+}

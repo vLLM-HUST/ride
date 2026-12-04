@@ -1,0 +1,125 @@
+"""Recompute P1, P3 and P7 subclauses from one locked 9460 qualification's raw outputs."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+
+def load(path):
+    return json.loads(path.read_bytes())
+
+
+def lines(path):
+    return [json.loads(line) for line in path.read_bytes().splitlines()]
+
+
+def require(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def review(folder, audit_dir):
+    production = audit_dir.parents[2]
+    contract = load(production/"ACCEPTANCE.yaml")
+    files = {}
+    def get(relative, *, stream=False):
+        p = folder/relative
+        files[relative] = hashlib.sha256(p.read_bytes()).hexdigest()
+        return lines(p) if stream else load(p)
+    installed = load(audit_dir/"mixed-jobs.json")
+    target = get("completed-workload/mixed-target.json")
+    live = get("operate_dual-status.json")
+    frozen = get("operate_mixed-freeze.json")["result"]
+    run = get("completed-workload/mixed-run/traffic/run.json")
+    require((installed["application"], installed["model_job"], installed["manifest_sha256"]) ==
+            (target["application"],target["model_job"],frozen["seal"]) and live["job"] == target["model_job"],
+            "qualification identity differs")
+    snapshots = [r["snapshot"] for r in get("p7-mixed-inspector.jsonl",stream=True)]
+    require(all(x["application"] == target["application"] and x["run_id"] == installed["runtime"] for x in snapshots),
+            "inspector scope differs")
+    effects = {r["operation"]:r["effect"] for r in get("completed-workload/mixed-run/effects.jsonl",stream=True)}
+    cancel = get("after-teardown/cancel-probe/events.jsonl",stream=True)
+    bind, = [e for e in cancel if e["event"]=="binding"]
+    require((bind["application"], bind["model_job"], bind["run"]) ==
+            (target["application"],target["model_job"],target["scope"]), "cancel target differs")
+    p8=get("p8.json")
+    require((p8["model_job"],p8["runtime"]) == (live["job"],installed["runtime"]), "SDK owner differs")
+    ack, = [r for r in p8["events"] if r["event"]=="acknowledge"]
+    jobs={r["type"]:r["job_id"] for r in snapshots[0]["jobs"] if r["kind"]=="controllers" and r["ready"]}
+    out={}
+    def entry(number, label, observed, missing=(), *, negative=False):
+        group,index=number.split(".")
+        out[number]=dict(contract=contract["checks"][group]["assertions"][int(index)-1],
+                         status="FAIL" if negative else "NOT RUN" if missing else "PASS",
+                         label=label,observed=observed,missing=list(missing))
+
+    require(len(jobs)==3 and {r["kind"]:r["job"] for r in installed["submissions"]}==jobs and
+            all(r["entry_group"]=="ride.controllers" for r in installed["submissions"]), "plugin discovery or Job join failed")
+    entry("P1.1","plugin discovery and Ray submissions",installed["submissions"])
+    require(ack["unauthorized_status"]==403 and ack["before"]["resource_version"]==ack["denied_readback"]["resource_version"] and
+            ack["receipt"]["owner_uid"]==ack["before"]["owner_uid"],"SDK authentication/readback mismatch")
+    entry("P1.2","owner/version and denied write",dict(denied=403,before=ack["before"]["resource_version"],after_denied=ack["denied_readback"]["resource_version"],
+          owners={k:e["receipt"]["owner_id"] for k,e in effects.items() if "receipt" in e}),
+          ["A stale object-version write and a conflicting write each need unchanged independent state on this candidate."])
+    reset=effects["kv.reset"]["receipt"];restart=effects["mod.restart"]
+    require(reset==restart["replayed"] and restart["before"]["resource_version"]==restart["after"]["resource_version"] and
+            restart["exited"]["job_status"]=="FAILED","KV restart did not replay the same effect")
+    entry("P1.3","committed recovery and uncertain external effects",dict(kv_operation=reset["operation_id"],before=restart["before"]["resource_version"],after=restart["after"]["resource_version"]),
+          ["This restart followed a committed action. A controller crash between external effect and commit has not been tested here."])
+    rejects=[r for r in p8["events"] if r["event"]=="reject"]
+    require(len(rejects)==2 and all(r["status"]==409 and r["after"]=="RUNNING" for r in rejects),"incorrect Job stop was not refused")
+    entry("P1.4","stop precondition and controller failure isolation",dict(rejected_job_ids=[r["job"] for r in rejects],kv_failed=restart["exited"]["job_id"],model_job=live["job"]),
+          ["A deliberately conflicting native autoscaling configuration requires a rejected action and unchanged Serve configuration."])
+    catalog=set(live["models"])
+    require(catalog=={"qwen-0.5b","qwen-7b"} and all({r["stream"] for r in m["responses"]}=={True,False} and
+            all(r["text"] and r["usage"]["completion_tokens"]>0 for r in m["responses"]) for m in live["models"].values()),"model generation mismatch")
+    unknown,=[r for r in cancel if r["event"]=="unknown_model"]
+    require(unknown["status"]==404 and unknown["model"] not in catalog and unknown["model"] in unknown["error"],"missing unknown model rejection")
+    entry("P3.1","dual-model HTTP",dict(endpoint=live["endpoint"],positive_responses={m:len(v["responses"]) for m,v in live["models"].items()},unknown=unknown))
+    widths=sorted({d["ready"] for x in snapshots for dep,d in x["deployments"].items() if dep=="LLMServer:qwen-7b"})
+    entry("P3.2","single ingress, request IDs and calibrated widths",dict(mixed_ready_widths=widths),
+          ["Join 1, 2 and 4 Ready replicas with routed request IDs and saturation at each width using the dedicated P4/P6 studies."])
+    close,=[r for r in cancel if r["event"]=="client_closed"]
+    saved,=[r for r in cancel if r["event"]=="engine_log_readback" and r["request_id"]==close["request_id"]]
+    aborts=[m["raw_sha256"] for node in saved["rows"] for m in node["matches"] if m["engine_request_id"].startswith(close["response_id"])
+            and "Aborted request" in m["message"] and m["engine_request_id"] in m["message"]]
+    t=installed["constructed_transport"]; identity=get("completed-workload/fixture/precheck-generations.json")["identity"]
+    require(aborts and t["source_sha256"]==identity["ride_managed_original.py"] and run["business_timeout"]==-1 and
+            t["queue_resume_seconds"]==-1 and set(t["model_http_timeouts"].values())=={None}, "queue/transport or abort evidence missing")
+    after=[r for r in cancel if r["unix"]>close["unix"] and r["event"] in ("done","response") and
+           (r.get("usage") or r["body"]["usage"])["completion_tokens"]>0]
+    require(len(after)==4,"expected four real completions after cancellation")
+    entry("P3.3","real cancel, recovery, effective waits",dict(engine_abort_hashes=aborts,post_cancel_generations=len(after),
+          client_seconds=run["business_timeout"],resume_seconds=t["queue_resume_seconds"],outbound_http=t["model_http_timeouts"],
+          verification="Recorded live client, real queue cancellation and source identity; isolated construction of the same installed Request transport."))
+    entry("P3.4","sustained goodput by capacity",{},["P6 needs saturated replicated 1/2/4-window goodput comparisons."])
+    actions={r["operation_id"] for x in snapshots for r in x["request_actions"] if "operation_id" in r}
+    require(actions,"no observed action identity")
+    entry("P7.1","inspector identity fields",dict(snapshot_count=len(snapshots),application=live["application"],controllers=sorted(jobs),actions=sorted(actions),
+          program_fields=sorted(snapshots[0]["programs"]),physical_device_keys=["host","pci"],separate_resource_manifest=target["physical_devices"]),
+          ["Inspector sampled Program counts, not Program IDs. Physical device identities are in the signed target manifest, not per-snapshot observations."])
+    def alertset(row):
+        return {(r["alert"],r["resource"]) for r in row["alerts"]}
+    recovered=[]
+    for i,snapshot in enumerate(snapshots[:-1]):
+        for alarm,resource in sorted(alertset(snapshot)-alertset(snapshots[i+1])):
+            recovered.append(dict(alert=alarm,resource=resource,raised=snapshot["sampled_at"],clear=snapshots[i+1]["sampled_at"]))
+    require(any(r["alert"]=="deployment_capacity_unhealthy" for r in recovered),"capacity alarm recovery missing")
+    entry("P7.2","scoped alerts and clearance",dict(cleared=recovered),
+          ["No failed or stale Controller was sampled and subsequently cleared within this candidate's 8 inspector snapshots.",
+           "No transition from unavailable to recovered telemetry was sampled within this candidate."])
+    victim=load(audit_dir.parent/"study/mixed-evidence/metrics6cross-victim-matched.json")
+    require(victim["model_job"]==live["job"] and victim["class_actor_error_same_entry"] and victim["messages"],"missing fault trace")
+    entry("P7.3","request, Program, action and replica provenance",dict(returned_http_id=victim["messages"][0]["matched_ids"][0],
+          replica=victim["victim"]["replica_id"],join_source="actual Serve exception log",available_action_ids=sorted(actions)),
+          ["No request-scoped log explicitly binds the affected Program or request to an action_id. A shared time window is insufficient."])
+    return dict(contract_sha256=hashlib.sha256((production/"ACCEPTANCE.yaml").read_bytes()).hexdigest(),artifact="9460 registered .6",
+                application=live["application"],model_job=live["job"],runtime=p8["runtime"],scope=target["scope"],checks=out,
+                inputs_sha256=files)
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("qualification",type=Path);a=p.parse_args()
+    result=review(a.qualification,Path(__file__).resolve().parent)
+    print(json.dumps(result,indent=2))
+    raise SystemExit(0 if all(c["status"]=="PASS" for c in result["checks"].values()) else 2)
