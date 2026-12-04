@@ -1,0 +1,7 @@
+# Runtime ownership and interfaces
+
+Clients use an OpenAI-compatible Serve HTTP ingress. Ordinary Chat reaches the model directly by default. A Program configured for the Request Mod enters its queue and is forwarded on release. Serve selects a ready LLMServer replica; vLLM-HUST executes the model. A client must never select a replica in a single-ingress capacity test.
+
+The separate RIDE management endpoint owns Runtime state and submits model and Mod Jobs through Ray Jobs. An entry point in the ride.controllers group constructs the adapter. A Mod may run its service in its driver or own a named Ray Actor. Resource snapshots bind kind, name, UID, owner and resource version. Typed action receipts distinguish accepted external intent from observed engine effect. The Instance Mod submits desired capacity to the Serve management endpoint, then observes deployment state. The KV Mod controls an engine method through a deployment handle. Neither constructs model replicas.
+
+Source entry points: src/ride/runtime.py, src/ride/registry.py, src/ride/sdk/external_actions.py, src/ride/sdk/serve_capacity.py, mods/serve-kv/ride_serve_kv. The Request Mod and Instance Mod are independent packages pinned in acceptance/framework-v01/release.json. See ../acceptance/framework-v01/architecture.svg for the four-GPU topology. Production trust is bounded by the workspace. A Ray administrator can act outside the SDK.
