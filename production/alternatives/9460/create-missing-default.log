@@ -1,0 +1,6 @@
+No preset applied.
+工作区持久空间 (GiB)
+  新建隔离工作区默认 20 GiB，/workspace/home、/root 和 Ray 会话目录合计使用本工作区的容量额度。此模板的容器普通目录没有 10 GiB 写层限制。共享模型挂载保持原样。停止保留持久卷，删除工作区会删除卷；家目录双副本。已有工作区不自动迁移。
+
+> Enter a value (default: "20"): Encountered an error running "coder create", see "coder create --help" for more information
+error: prepare build: EOF

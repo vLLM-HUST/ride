@@ -1,0 +1,49 @@
+{
+  "time": "2026-12-04T10:34:33.211970+00:00",
+  "nodes": {
+    "host-192-168-0-2": {
+      "arch": "arm64",
+      "ready": "True",
+      "allocatable": {
+        "huawei.com/Ascend910": "8"
+      },
+      "requested": {
+        "huawei.com/Ascend910": 8
+      },
+      "taints": []
+    },
+    "host-192-168-0-3": {
+      "arch": "arm64",
+      "ready": "True",
+      "allocatable": {
+        "huawei.com/Ascend910": "8"
+      },
+      "requested": {
+        "huawei.com/Ascend910": 8
+      },
+      "taints": []
+    },
+    "host-192-168-0-4": {
+      "arch": "arm64",
+      "ready": "True",
+      "allocatable": {
+        "huawei.com/Ascend910": "8"
+      },
+      "requested": {
+        "huawei.com/Ascend910": 0
+      },
+      "taints": []
+    },
+    "host-192-168-0-5": {
+      "arch": "arm64",
+      "ready": "True",
+      "allocatable": {
+        "huawei.com/Ascend910": "8"
+      },
+      "requested": {
+        "huawei.com/Ascend910": 0
+      },
+      "taints": []
+    }
+  }
+}

@@ -1,0 +1,9 @@
+
+Authorized users only. All activities may be monitored and reported.
+tar: ._fetch_model.py: Cannot change ownership to uid 501, gid 20: Operation not permitted
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: fetch_model.py: Cannot change ownership to uid 501, gid 20: Operation not permitted
+tar: ._model-05-manifest.json: Cannot change ownership to uid 501, gid 20: Operation not permitted
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: model-05-manifest.json: Cannot change ownership to uid 501, gid 20: Operation not permitted
+tar: Exiting with failure status due to previous errors

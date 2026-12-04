@@ -1,0 +1,20 @@
+{
+  "url": "https://coder-9460.sage.org.ai",
+  "active_template": "ed2fb49a-283a-4efb-bc60-f83f8cce4d18",
+  "template_name": "ascend-raycluster",
+  "template_ray_version": "2.48.0",
+  "defaults": {
+    "compute_mode": "npu",
+    "image": "192.168.0.4:5050/vllm-ascend-rayfull@sha256:6fcc1089cdf359b477edc14e8603b0d60b438cdbf049519ec7952e7678b8a558",
+    "node": "auto",
+    "workers": "3"
+  },
+  "owned_workspaces": {
+    "admin/myc-concur-1202": "stopped",
+    "admin/myc-concur-pair-172": "stopped",
+    "admin/myc-https-devbox-1122": "stopped",
+    "admin/myc-https-ray-1122": "stopped",
+    "admin/myc-panel-accept-1122": "stopped",
+    "admin/myc-ride-hybrid-1203": "stopped"
+  }
+}
