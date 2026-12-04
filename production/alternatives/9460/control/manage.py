@@ -153,7 +153,7 @@ def service(a, jobs, scope):
 
 
 def management_job(a):
-    identity=hashlib.sha256((a["run"]+sha(Path(__file__))+sha(HERE/"packages.json")+
+    identity=hashlib.sha256((a["run"]+sha(Path(__file__))+sha(HERE/"packages.json")+sha(HERE/"retire_control.py")+
                              ("" if RELEASE=="first" else ":"+RELEASE)).encode()).hexdigest()
     return "ride-9460-control-"+identity[:20]
 

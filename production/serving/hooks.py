@@ -226,11 +226,11 @@ class Operator:
         return dict(before=old,killed_actor_id=replica["actor_id"],after=after)
 
     def apply(self,operation):
-        self.assert_binding()
         actions={"request.hold_and_release":self.release,"capacity.up":lambda:self.scale(True),"capacity.down":lambda:self.scale(False),
                  "kv.reset":self.reset,"mod.restart":self.restart,"replica.replace":self.replace}
         start=time.time()
         try:
+            self.assert_binding()
             target=self.cfg.get("mixed_target")
             if target:
                 from mixed_target import capacity_readback,check_capacity_effect

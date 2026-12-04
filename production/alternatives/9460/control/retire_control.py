@@ -28,10 +28,25 @@ def reconciled(scope, status, dashboard_status, applications):
     for row in status["controllers"]:
         if row["id"] == "system-observer":
             continue
-        matches = [load(f) for f in scope.glob("ride-v01-9460-dual*/mods/*/stopped.json")
-                   if load(f).get("job_id") == row["job_id"]]
-        if len(matches) != 1 or row["id"] != "qualification-"+matches[0]["role"]:
-            raise ValueError("Controller lacks its scoped stop receipt")
+        identities = []
+        for f in scope.glob("ride-v01-9460-dual*/mods/*/stopped.json"):
+            r=load(f)
+            if r["job_id"]==row["job_id"]:
+                identities.append("qualification-"+r["role"])
+        for f in scope.glob("p8/*/events.jsonl"):
+            identity=load(f.parent/"spec.json")["id"]
+            events=[json.loads(line) for line in f.read_text().splitlines()]
+            if any(e.get("event")=="stop" and e.get("job")==row["job_id"] and e.get("terminal")=="STOPPED" for e in events):
+                identities.append(identity)
+        study=scope.parents[2]/"mixed-study"/scope.parent.name
+        for f in study.glob("*/study/fixture/*-removed.json"):
+            fx=load(f.parent/"scope.json")
+            removed=load(f)
+            if (fx["runtime_id"]==status["run_id"] and fx["workspace"]==status["workspace"]
+                    and removed["job_id"]==row["job_id"]):
+                identities.append(removed["id"])
+        if identities != [row["id"]]:
+            raise ValueError("Controller lacks its exact, scoped terminal receipt")
         receipts.append(row)
 
     for row in receipts:

@@ -175,10 +175,17 @@ async def run(root,manifest,output):
             if workload.done():await workload;raise ValueError("traffic stopped before starting")
             await asyncio.sleep(0.25)
         unix=read(meta)["started_unix"]
+        failed=[]
         for offset,action in plan["hooks"]:
             await asyncio.sleep(max(0,unix+offset-time.time()))
             check(not workload.done(),"load has terminated")
-            await asyncio.to_thread(operator.apply,action)
+            try:
+                await asyncio.to_thread(operator.apply,action)
+            except Exception:
+                # Each hook verifies ownership before touching its target and journals the original failure.
+                failed.append(action)
+        if failed:
+            raise RuntimeError("Control actions failed: "+", ".join(failed))
     try:
         outcomes=await asyncio.gather(workload,inject(),return_exceptions=True)
         for result in outcomes:

@@ -102,3 +102,16 @@ def test_preserve_platform_pythonpath_and_immutable_application_revision(monkeyp
     assert runtime_pythonpath().split(":")==["/workspace/home/ride-production-260/source","/vllm-workspace/vllm",path]
     assert target("three-mod","acl1")[0].endswith("-qualification-acl1")
     with pytest.raises(ValueError):target("three-mod","../")
+
+
+def test_reconcile_external_sdk_retirement_is_bound_to_recorded_terminal_job(tmp_path):
+    from retire_control import reconciled
+    scope=tmp_path/"control-state"/"run"/"mgr"
+    work=scope/"p8"/"round1";work.mkdir(parents=True)
+    (work/"spec.json").write_text(json.dumps({"id":"review-demo"}))
+    (work/"events.jsonl").write_text(json.dumps({"event":"stop","job":"sdk-job","terminal":"STOPPED"})+"\n")
+    row=dict(id="review-demo",job_id="sdk-job",job_status="STOPPED")
+    status=dict(run_id="runtime",workspace="admin/demo",model_services=[],controllers=[row])
+    assert reconciled(scope,status,lambda _: "STOPPED",{})[0]["job"]=="sdk-job"
+    with pytest.raises(ValueError):
+        reconciled(scope,dict(status,controllers=[dict(row,id="foreign")]),lambda _: "STOPPED",{})
