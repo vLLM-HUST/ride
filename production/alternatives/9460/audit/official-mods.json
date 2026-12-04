@@ -1,0 +1,308 @@
+{
+  "artifact": "9460 Request .6",
+  "scope": "prod-663df79269d35a5a",
+  "runtime": "4855e2cb7ec241b782705245643ef335",
+  "integrated_application": "ride-v01-9460-dual-qualification-metrics6cross-5a000000",
+  "mechanism_only_application": "ride-v01-9460-p4-metrics6-78000000",
+  "checks": {
+    "P4.1": {
+      "assertion": "real queued Program released only after accepted action",
+      "status": "BLOCKED",
+      "observed_programs": [
+        {
+          "program": "mixed-94319-1",
+          "request": "mixed-94319-1-0",
+          "arrival": 3.335792399942875,
+          "first_token": 5.441490099066868,
+          "output_tokens": 64,
+          "released": true
+        }
+      ],
+      "accepted_activate_s": 5.21258807182312,
+      "wait_gate": "positive controller waiting_requests required by hooks.release",
+      "limitation": "Overlapping Chat also awaited activation. Per-Program queue identity/dispatch was not saved. A single named Program in an otherwise idle inactive scope resolves this."
+    },
+    "P4.2": {
+      "assertion": "real KV action with independent engine counters and measured elapsed and cold refill cost; unsafe live reset rejected or isolated",
+      "status": "PASS",
+      "guarded_target": "LLMServer:qwen-0_5b",
+      "traffic_model": "qwen-7b",
+      "replica": "w06gbygt",
+      "action_s": 1.7664744853973389,
+      "guarded_engine_s": 1.6850108539219946,
+      "warm_cold_rewarm": [
+        {
+          "hit_tokens": 256.0,
+          "queried_tokens": 379.0,
+          "output_tokens": 4,
+          "seconds": 0.23763132095336914
+        },
+        {
+          "hit_tokens": 0.0,
+          "queried_tokens": 379.0,
+          "output_tokens": 4,
+          "seconds": 0.22537851333618164
+        },
+        {
+          "hit_tokens": 256.0,
+          "queried_tokens": 379.0,
+          "output_tokens": 4,
+          "seconds": 0.2241675853729248
+        }
+      ],
+      "cold_minus_rewarm_s": 0.001210927963256836,
+      "scope": "One measured cold refill (379 input tokens); no repeat-based speedup claim."
+    },
+    "P4.3": {
+      "assertion": "Serve external capacity 1\u21922\u21924\u21921 with ready IDs, stream completion, drain, UUID and release",
+      "status": "PASS",
+      "application": "ride-v01-9460-p4-metrics6-78000000",
+      "deployment": "LLMServer:qwen-0_5b",
+      "ready": [
+        1,
+        2,
+        4,
+        1
+      ],
+      "stream_routes_by_replica": {
+        "mgdz7i8b": 5,
+        "6gagiab6": 3,
+        "eb114hhd": 5,
+        "qt21ux56": 3
+      },
+      "streams_on_retired_during_down": 5,
+      "physical_devices": [
+        {
+          "host": "host-192-168-0-4",
+          "pci": "0000:01:00.0",
+          "uid": "954ff73c-2403-4cad-8456-79be1a8091c2",
+          "processes": []
+        },
+        {
+          "host": "host-192-168-0-4",
+          "pci": "0000:c2:00.0",
+          "uid": "12253675-09b7-4c79-85de-df86ab364ecf",
+          "processes": []
+        },
+        {
+          "host": "host-192-168-0-5",
+          "pci": "0000:41:00.0",
+          "uid": "bca471e6-3561-4b68-8165-92de124311b3",
+          "processes": []
+        },
+        {
+          "host": "host-192-168-0-5",
+          "pci": "0000:c1:00.0",
+          "uid": "8359ddbf-089c-4193-9440-741cc3ef8a32",
+          "processes": []
+        }
+      ],
+      "identity_scope": "Authorized Ascend physical host + PCI identity; uid here is Kubernetes Pod UID, not NVIDIA GPU UUID."
+    },
+    "P4.4": {
+      "assertion": "third-party wheel independently registered, run, stopped and uninstalled without Core changes",
+      "status": "PASS",
+      "third_party": "readiness-history",
+      "stopped_jobs": [
+        "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-30c8a1b4",
+        "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-5688ea8d"
+      ],
+      "uninstalled": [
+        "readiness_history",
+        "ride_readiness_history_mod-0.1.0.dist-info"
+      ],
+      "surviving_model_tokens": 16,
+      "qualification_install_restored": "0.1.0"
+    },
+    "P5.1": {
+      "assertion": "at least 3600 seconds of continuous mixed Chat and asynchronous three-turn Program traffic; retain all arrivals",
+      "status": "PASS",
+      "duration_s": 3660,
+      "busy_minutes": 60,
+      "scheduled": 1997,
+      "terminal": 1997,
+      "task_outcomes": {
+        "chat": {
+          "completed": 999
+        },
+        "program": {
+          "completed": 997,
+          "error": 1
+        }
+      },
+      "request_outcomes": {
+        "ok": 3990,
+        "incomplete": 1
+      }
+    },
+    "P5.2": {
+      "assertion": "admission, KV and expansion/contraction occur during live traffic; destructive KV must use demonstrably isolated/quiesced target while other traffic remains active",
+      "status": "PASS",
+      "operations": [
+        {
+          "name": "request.hold_and_release",
+          "overlapping_client_lifetimes": 2,
+          "overlapping_output_streams": 0
+        },
+        {
+          "name": "capacity.up",
+          "overlapping_client_lifetimes": 223,
+          "overlapping_output_streams": 222
+        },
+        {
+          "name": "kv.reset",
+          "overlapping_client_lifetimes": 18,
+          "overlapping_output_streams": 18
+        },
+        {
+          "name": "mod.restart",
+          "overlapping_client_lifetimes": 10,
+          "overlapping_output_streams": 9
+        },
+        {
+          "name": "replica.replace",
+          "overlapping_client_lifetimes": 232,
+          "overlapping_output_streams": 232
+        },
+        {
+          "name": "capacity.down",
+          "overlapping_client_lifetimes": 14,
+          "overlapping_output_streams": 14
+        }
+      ],
+      "scope": "Admission held before first tokens; other control windows contain successful generation, including qwen-7b throughout isolated qwen-0.5b KV reset."
+    },
+    "P5.3": {
+      "assertion": "separately terminate a Controller and an owned replica during load; record outcomes, convergence, durable state and unaffected model",
+      "status": "PASS",
+      "controller_exit": "FAILED",
+      "replay_revision": {
+        "revision": 1
+      },
+      "victim_actor": "251e765d2391e50910fd1ca20b000000",
+      "replica_recovered": 2,
+      "unaffected_replica_samples": [
+        {
+          "time_s": 10.329994916915894,
+          "ready": 1,
+          "actor": "10afdeacfdac08590b6bcdf90b000000"
+        },
+        {
+          "time_s": 16.468961000442505,
+          "ready": 1,
+          "actor": "10afdeacfdac08590b6bcdf90b000000"
+        },
+        {
+          "time_s": 343.3662300109863,
+          "ready": 1,
+          "actor": "10afdeacfdac08590b6bcdf90b000000"
+        },
+        {
+          "time_s": 943.5035600662231,
+          "ready": 1,
+          "actor": "10afdeacfdac08590b6bcdf90b000000"
+        },
+        {
+          "time_s": 1483.4443061351776,
+          "ready": 1,
+          "actor": "10afdeacfdac08590b6bcdf90b000000"
+        },
+        {
+          "time_s": 2113.4780609607697,
+          "ready": 1,
+          "actor": "10afdeacfdac08590b6bcdf90b000000"
+        },
+        {
+          "time_s": 2833.4148111343384,
+          "ready": 1,
+          "actor": "10afdeacfdac08590b6bcdf90b000000"
+        },
+        {
+          "time_s": 3653.3952610492706,
+          "ready": 1,
+          "actor": "10afdeacfdac08590b6bcdf90b000000"
+        }
+      ],
+      "post_teardown_generation": [
+        "qwen-0.5b",
+        "qwen-7b"
+      ],
+      "limit": "Second model Ready and actor identity observed during faults; dual-model inference independently observed afterwards."
+    },
+    "P5.4": {
+      "assertion": "100 percent of arrivals accounted for including cancellations and injected failures, no duplicate effects or unexplained loss, no release leaks",
+      "status": "FAIL",
+      "complete_denominator": 1997,
+      "release_confirmed": 998,
+      "active_requests": 0,
+      "active_programs": 0,
+      "waiting_requests": 0,
+      "reported_unknown": 0,
+      "truncated_request": "mixed-94319-1079-0",
+      "http_request": "89ad2c3b-46d3-4263-88cb-e15af48e547f",
+      "victim": {
+        "replica_id": "h0p5khfj",
+        "state": "RUNNING",
+        "node_id": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+        "node_ip": "10.244.2.26",
+        "actor_id": "251e765d2391e50910fd1ca20b000000",
+        "pid": 186048
+      },
+      "scope": "Single injected loss directly attributed; released Programs and action effects reconciled. Candidate miscounted interrupted SSE as known. Frozen final review also requires zero failures."
+    },
+    "P3.2": {
+      "assertion": "one client ingress reaches all ready replicas at 1/2/4, joined by request IDs; offered-rate calibration measures sustained capacity at every width",
+      "status": "NOT RUN",
+      "as_of": 1796411358.2582421,
+      "capacity_scope": "prod-a865d5bf5c5d1c88",
+      "observed_ready": [
+        1,
+        2,
+        4,
+        1
+      ],
+      "four_replica_request_joins": 16,
+      "observed_routing_evidence": "P4 width-four named streams and mixed width-two scale-to-request joins are complete.",
+      "remaining": "P6 source: same single-ingress 1/2/4 NPU offered-load levels, per-ID replica joins at each width and sustained capacity calculation. P4 targeted streams alone do not determine any sustainable capacity."
+    }
+  },
+  "inputs_sha256": {
+    "ACCEPTANCE.yaml": "c17ec4ef3163af4364de49aa24ec92bfe9c6cbdfe94d597d719a1469c7a595d3",
+    "alternatives/9460/control/evidence/recovered-9460/metrics6cross/completed-workload/mixed-target.json": "1969cdfb70ba06f7a7cb9043907e3379cb11df97c44bab9977857e6aff94a07e",
+    "alternatives/9460/control/evidence/recovered-9460/metrics6cross/completed-workload/mixed.jsonl": "e964dc2a37d4d0ca2e5a7e2877039e87ce1ee36c2e117157d58d757d395c4106",
+    "alternatives/9460/control/evidence/recovered-9460/metrics6cross/completed-workload/mixed-run/traffic/programs.jsonl": "dce71ae3be259f14c3c17ff29b7a1ad353409476afab6bcc52c60d5068cdcd31",
+    "alternatives/9460/control/evidence/recovered-9460/metrics6cross/completed-workload/mixed-run/traffic/requests.jsonl": "3f58907593ef4c49e2502c7c89ca24f13734ec5a6ae8eca99d92beb66b0340d9",
+    "alternatives/9460/control/evidence/recovered-9460/metrics6cross/completed-workload/mixed-run/traffic/run.json": "4e87105a989cd431c379b3a2f7f4571b3fcafd796e22e7aed981b0cd586d5aa2",
+    "alternatives/9460/control/evidence/recovered-9460/metrics6cross/completed-workload/mixed-plan.json": "2bc5740861f9a9e1d5d8dac99d724e0bd212bfa6d3c3982399a1d94f26443bf7",
+    "alternatives/9460/control/evidence/recovered-9460/metrics6cross/operate_mixed-freeze.json": "c509cc3b1b6f16e27d830ab3c8665cb110f8b86e3354c59b59987bfb962ffe78",
+    "alternatives/9460/control/evidence/recovered-9460/metrics6cross/completed-workload/mixed-run/effects.jsonl": "05ea866b0c7a62cc6395ae19c7fbf8e96122a8a36e2deb174e9ccb0eab5ba5de",
+    "alternatives/9460/study/mixed-evidence/metrics6cross-action-windows.json": "0d2e4f591bdca84c0949eab1da909e28a4184315289837cb4c9c1f88abef202a",
+    "alternatives/9460/recovery/generation3/metrics6-p4-observation/original.json": "c2ac7180fa274eb67f27182808df52507e1ebadb9e2350c3d8d90d874f8096e9",
+    "alternatives/9460/recovery/generation3/metrics6-p4-observation/action-1.json": "43a4fa67300f38096c57ef847c92b552cb6357b34d0474421dee40bfdc819f8a",
+    "alternatives/9460/recovery/generation3/metrics6-p4-observation/action-2.json": "0aa49c17a1bf6eb3f1c688724ae2df91eeaaf50af420fea845c32323743a09cb",
+    "alternatives/9460/recovery/generation3/metrics6-p4-observation/action-4.json": "ddaa6b97734bb50a82e8e38567cb261b7e45f90eeb777a9bab82c0d80db0dbf9",
+    "alternatives/9460/recovery/generation3/metrics6-p4-observation/audit.json": "c8c3b56cee15ed93f2b807aff006c3f0eb8167fba6c9330bea4fe4a5ce7e1ccd",
+    "alternatives/9460/recovery/generation3/metrics6-p4-observation/drain-states.json": "b36585e056614cf18e29f2f9bb3957ca69428b56fef9358df63f185310dfe311",
+    "alternatives/9460/recovery/generation3/metrics6-p4-observation/instance-job.json": "eb93d67f40598949472dfd12de79a9150282ed2cff353f8bc67dd9ef14635b09",
+    "alternatives/9460/recovery/generation3/metrics6-p4-observation/model-job.json": "0024019e824a662f9e2b70a3b9e398357d7a5f4cf69755716c5cf4bd4d03dec9",
+    "alternatives/9460/recovery/generation3/metrics6-p4-observation/model.json": "6a1ef43898488309a811eaff14e7c037f98d4ae38e5770ac8e2a5adab28e7eee",
+    "alternatives/9460/recovery/generation3/metrics6-p4-observation/owner.json": "6393e932bd3b4e57fecb881560f058700fcbf5294067f3a8d928546706ae5739",
+    "alternatives/9460/recovery/generation3/metrics6-p4-observation/physical-after.json": "b1b134ee5ab3110303c8ab2b33d698b11a838b2c75666a5ed5801d0d07882813",
+    "alternatives/9460/recovery/generation3/metrics6-p4-observation/physical-before.json": "eb24d169b39dac4ec498be225a16f02190dbe2f641a8a4f62fc169a6ff3d4c54",
+    "alternatives/9460/recovery/generation3/metrics6-p4-observation/point-0.json": "ed21c064f10078f6344dea0b1e14e062f088304ab04fb7061ec1d8c2241ec1f3",
+    "alternatives/9460/recovery/generation3/metrics6-p4-observation/point-1.json": "19e942f443d2ffaf4f74177b8ef6160431e94081e779f04208ac3c089f9fe82c",
+    "alternatives/9460/recovery/generation3/metrics6-p4-observation/point-2.json": "dac185117e08cced0af4f33c9423a1b614ae55a72a8a48d7bc92d328f4dfb474",
+    "alternatives/9460/recovery/generation3/metrics6-p4-observation/point-3.json": "1da443743de87676bb2e761f68777070bcebe6eb3531ac745839f0dfcb42fffe",
+    "alternatives/9460/recovery/generation3/metrics6-p4-observation/replica-access.json": "49a0d586d7f83301f8b50d34ee203ce35222b399f96a1a4bae3ac14daaf86468",
+    "alternatives/9460/recovery/generation3/metrics6-p4-observation/versions.json": "7ddc8c74027016a28f2e8415eac7bc061e6288119b1993f5f4ea8a6e994b8314",
+    "alternatives/9460/recovery/generation3/metrics6-p4-observation/workload.json": "4edc01c41e7e62f1106cfb9ae6acf258f74a01ada1ee6daff416e73a89469321",
+    "alternatives/9460/control/evidence/recovered-9460/metrics6cross/p8.json": "2feae8a17117602e7e28baecdf2dde5172c73a9fe8ad8e88ce16eee2bcef5de2",
+    "alternatives/9460/control/evidence/recovered-9460/metrics6cross/p8-independent.json": "b44c9a8c6db8402e5499460cb714473a1a7a7420c56aab54e46bc86cdd6b28ce",
+    "alternatives/9460/control/evidence/recovered-9460/metrics6cross/p8-uninstalled.json": "5579e1a451e78b23fd69da7544bd8473e45147391afc3becfc71843e5497495a",
+    "alternatives/9460/control/evidence/recovered-9460/metrics6cross/p7-mixed-inspector.jsonl": "b63baaa7513f5cb5f79c13f37a54dbcfbb5d12234c269a854bba8e82fa116e1a",
+    "alternatives/9460/control/evidence/recovered-9460/metrics6cross/after-teardown/cancel-probe/events.jsonl": "4e94d99576a40ed0f60504f75b9413df27241a20bbe66969693dbab43dd07757",
+    "alternatives/9460/study/mixed-evidence/metrics6cross-victim-matched.json": "bd555312b237f6af7ad0f762c6593446ed8e86a74d4d240c90ba0427f64ac902",
+    "alternatives/9460/control/evidence/recovered-9460/metrics6cross/request-state-after-workload.json": "3b5601cf536d626d2dda04060499e477a340d5666f68b996cf4195199cf5dad5",
+    "alternatives/9460/audit/official-mods-capacity-checkpoint.json": "c85fc36b3c1c73193f80e0316dccc0c4edbd3c0aea5e9edbc1433be82643321c"
+  }
+}
