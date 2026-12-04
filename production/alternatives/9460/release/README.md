@@ -1,0 +1,26 @@
+# 9460 持续服务与发布回归
+
+本入口针对团队专属的四 NPU Ray 2.60 集群，在维护窗口内升级 RIDE 管理程序并回滚，维护期间模型入口有停机时间。启动的模型为 Qwen2.5-0.5B 与 7B，通过相同 OpenAI 入口提供服务，三个策略 Mod 全部关闭。发布工具复用两个特定 Git 提交的管理 capsule、SDK 和模型配置。基线与候选的实际管理程序、插件包清单不同，Core 版本均为 0.3.5rc2。两者每个输入的 SHA-256 均在 [artifacts.json](artifacts.json)。
+
+## 运行
+
+先按[私有运行时文档](../runtime/README.md)部署已有的专属环境，确认没有在线应用或其他已提交的活跃 Job，四个 NPU 都空闲。以下命令在仓库根目录执行。填写本次实际私有 Ray generation，选择全新的 campaign，操作记录放在权限为 0700 的本地目录。命令会拒绝代际漂移、制品不符和已有工作负载。
+
+```sh
+TOOL=production/alternatives/9460/release/lifecycle.py
+python3 "$TOOL" verify-artifacts
+: "${RUN:?填写预期的专属 Ray generation}"
+: "${CAMPAIGN:?填写本次唯一小写字母数字 campaign，例如 release260a}"
+STATE="$HOME/.local/state/ride/releases/$CAMPAIGN"
+python3 "$TOOL" run --expected-run "$RUN" --campaign "$CAMPAIGN" --state "$STATE"
+python3 "$TOOL" status --expected-run "$RUN" --campaign "$CAMPAIGN" --state "$STATE"
+python3 "$TOOL" stop --expected-run "$RUN" --campaign "$CAMPAIGN" --state "$STATE"
+```
+
+`run` 串行完成空集群核验、管理服务启动、关闭启动时的只读 observer、双模型文件检查、模型部署、Ready 与流式/非流式实测，然后按精确应用和 Job 卸载。它先跑基线、再跑候选、再回滚到原始基线管理程序。每次卸载核对四张 NPU 及空路由表。最后建立全新的 candidate 持续实例。命令退出后由 Ray Jobs 持续管理服务，实际模型地址写入 `service.live.json`。从可访问该 head 的授权工作区使用其 `result.endpoint` 加 `/v1/chat/completions`。独立 `status` 会重新生成，`stop` 仅接受同一状态目录、campaign 与 generation。
+
+运行中断后用原命令及原状态目录继续。每步记录 UTC、执行命令、不可变版本和真实响应；终端上下文中的鉴权内容不作为日志导出。若远端已有 Job 但本地回执缺失，重复调用依赖原 SDK 的确定性 operation ID 与后端不可变 owner 文件。若部署无法 Ready，保留错误和 Job，请使用该阶段的 `*.manager.json` 与 `*.deploy.json`，按[双模型管理命令](../control/README.md)检查该 Job 后定向卸载。释放后的状态目录不能重用来创建新 run。
+
+## 验收边界
+
+`verify-artifacts` 可在本地完整物化并逐项校验真实 Git 制品。本次软件检查与单测记录在 [evidence](evidence)。维护窗口尚未执行完整链条，本目录不提供实际发布标签。该链条在预置的 9460 私有 Ray 环境上重装 RIDE 管理 capsule；干净系统安装、完整依赖可重建、正式负载和 P1–P9 总判定仍各自需要独立实机回执。Ray 2.60 的依赖元数据要求 FastAPI ≥0.133，当前 Ascend 环境使用经真实 HTTP 验证的 FastAPI 0.123.10/Starlette 0.50.0。平台锁与上游声明冲突仍需解决。[运行时兼容验证](../runtime/README.md)
