@@ -75,3 +75,24 @@ def test_installed_application_provider_catalog(tmp_path):
     cfg.update(args={}, model_ids=["qwen-7b"])
     with pytest.raises(ValueError, match="builder"):
         load()
+
+
+def test_external_writer_requires_fixed_ingress_and_models(tmp_path):
+    from pathlib import Path
+    from ride.serve_model import configuration
+    path=Path(sample(tmp_path)["configuration"])
+    cfg=json.loads(path.read_bytes())
+    cfg["external_scaler_enabled"]=True
+    def load():
+        raw=json.dumps(cfg).encode()
+        path.write_bytes(raw)
+        return configuration(path,hashlib.sha256(raw).hexdigest())
+    with pytest.raises(ValueError,match="fixed initial capacity"):
+        load()
+    cfg["args"]["ingress_deployment_config"]={"num_replicas":1}
+    for model in cfg["args"]["llm_configs"]:
+        model["deployment_config"]={"num_replicas":1}
+    assert load()[0]["external_scaler_enabled"]
+    cfg["autoscaling_policy"]={"policy_function":"module.scale"}
+    with pytest.raises(ValueError,match="conflicts"):
+        load()

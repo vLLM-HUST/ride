@@ -23,6 +23,10 @@ def configuration(path, digest):
     endpoint = urlsplit(value["endpoint"])
     if endpoint.scheme not in ("http", "https") or not endpoint.hostname or endpoint.username or endpoint.password or endpoint.query or endpoint.fragment or endpoint.path != "/" + name:
         raise ValueError("Endpoint must include exactly the isolated application route")
+    if "external_scaler_enabled" in value and type(value["external_scaler_enabled"]) is not bool:
+        raise ValueError("Expected a boolean external_scaler_enabled")
+    if value.get("external_scaler_enabled") and value.get("autoscaling_policy"):
+        raise ValueError("Application autoscaling policy conflicts with an external writer")
     if "application_provider" in value:
         if "args" in value:
             raise ValueError("Choose one application builder")
@@ -31,6 +35,12 @@ def configuration(path, digest):
             raise ValueError("Expected model_ids array")
     else:
         models = value["args"]["llm_configs"]
+        if value.get("external_scaler_enabled"):
+            fixed = [value["args"].get("ingress_deployment_config", {})]
+            fixed.extend(m.get("deployment_config", {}) for m in models)
+            if any(type(c.get("num_replicas")) is not int or c["num_replicas"] < 1
+                   or c.get("autoscaling_config") is not None for c in fixed):
+                raise ValueError("External writer requires fixed initial capacity for ingress and models")
         ids = [model["model_loading_config"]["model_id"] for model in models]
     if not ids or not all(isinstance(i, str) and i for i in ids) or len(set(ids)) != len(ids):
         raise ValueError("Expected distinct nonempty model identifiers")
@@ -108,7 +118,8 @@ def main():
             application = build_application(config["application_provider"])
         else:
             application = build_openai_app(config["args"])
-        serve.run(application, name=name, route_prefix=prefix)
+        serve.run(application, name=name, route_prefix=prefix,
+                  external_scaler_enabled=config.get("external_scaler_enabled", False))
         print(json.dumps({"application":name,"route":prefix,"job":str(ray.get_runtime_context().get_job_id())}),flush=True)
         stop.wait()
     finally:
