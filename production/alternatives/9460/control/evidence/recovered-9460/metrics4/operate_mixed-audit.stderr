@@ -1,0 +1,25 @@
+
+Authorized users only. All activities may be monitored and reported.
+
+Authorized users only. All activities may be monitored and reported.
+Traceback (most recent call last):
+  File "/workspace/home/ride-production-260/p6-capsules/d2a67f864695d6a3204b7d4bc5995dc7b4508021908f584047f86320e34e950c/mixed_bridge.py", line 205, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/workspace/home/ride-production-260/p6-capsules/d2a67f864695d6a3204b7d4bc5995dc7b4508021908f584047f86320e34e950c/mixed_bridge.py", line 200, in main
+    if row["status"]!="SUCCEEDED":raise RuntimeError(job+" "+row["status"]+"; inspect its private scoped evidence")
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: ride-mixed-aaf2ac4617c8-metrics4-audit FAILED; inspect its private scoped evidence
+command terminated with exit code 1
+Traceback (most recent call last):
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/alternatives/9460/study/operate_mixed.py", line 35, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/alternatives/9460/study/operate_mixed.py", line 32, in main
+    call([*K,"exec",head,"-c","ray-head","--",DEPLOY+"/venv/bin/python",capsule+"/mixed_bridge.py","--submit",*cli])
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/alternatives/9460/study/operate.py", line 21, in call
+    return subprocess.run([*SSH,shlex.join(cmd)],check=True,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=8', 'npc-tohk-209', 'kubectl -n coder-workspaces exec ray-admin-myc-ride-prod-260-head-vxcw8 -c ray-head -- /workspace/home/ride-production-260/venv/bin/python /workspace/home/ride-production-260/p6-capsules/d2a67f864695d6a3204b7d4bc5995dc7b4508021908f584047f86320e34e950c/mixed_bridge.py --submit audit --expected-run ride-9460-private-aaf2ac4617c8 --expected-runtime 4855e2cb7ec241b782705245643ef335 --expected-model-job ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-ea84466a --operation metrics4-audit --require-engine-sampler --require-geometry --require-request-metrics --manifest-sha256 3bda08594437d72e70bd16bc40ba8546e294aa62a3b5f49d8b82c8d18afc0f4e']' returned non-zero exit status 1.

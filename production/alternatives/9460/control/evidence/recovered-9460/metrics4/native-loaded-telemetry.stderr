@@ -1,0 +1,5 @@
+
+Authorized users only. All activities may be monitored and reported.
+INFO:httpx:HTTP Request: GET http://127.0.0.1:18675/api/serve/applications/ "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://10.244.0.32:18386/metrics "HTTP/1.0 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:18675/api/serve/applications/ "HTTP/1.1 200 OK"

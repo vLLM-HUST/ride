@@ -1,0 +1,53 @@
+
+Authorized users only. All activities may be monitored and reported.
+[2026-12-04 16:18:55,316 W 137850 137850] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 16:18:56,324 W 137850 137850] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 16:18:57,330 W 137850 137850] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 16:18:58,336 W 137850 137850] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 16:18:59,342 W 137850 137850] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 16:19:00,347 W 137850 137850] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 16:19:01,352 W 137850 137850] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 16:19:02,358 W 137850 137850] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 16:19:03,364 W 137850 137850] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 16:19:04,370 W 137850 137850] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 16:19:05,375 W 137850 137850] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 16:19:06,381 W 137850 137850] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 16:19:07,387 W 137850 137850] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 16:19:08,392 W 137850 137850] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 16:19:09,398 W 137850 137850] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 16:19:10,404 W 137850 137850] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 16:19:11,409 W 137850 137850] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 16:19:12,415 W 137850 137850] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 16:19:13,421 W 137850 137850] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 16:19:14,427 W 137850 137850] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+Traceback (most recent call last):
+  File "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ray/_private/worker.py", line 1992, in init
+    _global_node = ray._private.node.Node(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ray/_private/node.py", line 192, in __init__
+    self._init_gcs_client()
+  File "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ray/_private/node.py", line 1033, in _init_gcs_client
+    raise RuntimeError(
+RuntimeError: Failed to connect to GCS. Last connection error: Traceback (most recent call last):
+  File "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ray/_private/node.py", line 996, in _init_gcs_client
+    client = GcsClient(
+             ^^^^^^^^^^
+  File "python/ray/_raylet.pyx", line 3198, in ray._raylet.GcsClient.__cinit__
+  File "python/ray/includes/gcs_client.pxi", line 78, in ray._raylet.InnerGcsClient.standalone
+  File "python/ray/includes/common.pxi", line 146, in ray._raylet.check_status_timeout_as_rpc_error
+  File "python/ray/includes/common.pxi", line 119, in ray._raylet.check_status
+ray.exceptions.AuthenticationError: RPC error: InvalidAuthToken: Authentication token is missing or incorrect. Note: RAY_AUTH_MODE is currently 'disabled' (not 'token'). Ensure that the token for the cluster is available in a local file (e.g., ~/.ray/auth_token or via RAY_AUTH_TOKEN_PATH) or as the `RAY_AUTH_TOKEN` environment variable. To generate a token for local development, use `ray get-auth-token --generate` For remote clusters, ensure that the token is propagated to all nodes of the cluster when token authentication is enabled. For more information, see: https://docs.ray.io/en/latest/ray-security/token-auth.html
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<stdin>", line 81, in <module>
+  File "<stdin>", line 37, in main
+  File "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ray/_private/client_mode_hook.py", line 134, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ray/_private/worker.py", line 2008, in init
+    raise ConnectionError(
+ConnectionError: Failed to connect to Ray cluster at 10.244.2.26:18379
+command terminated with exit code 1
