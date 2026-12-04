@@ -1,0 +1,89 @@
+{
+  "status": "FAIL",
+  "arrivals": 1997,
+  "recorded_tasks": 1997,
+  "complete_denominator": true,
+  "failed_tasks": 33,
+  "task_outcomes": {
+    "chat": {
+      "completed": 993,
+      "error": 6
+    },
+    "program": {
+      "completed": 971,
+      "error": 27
+    }
+  },
+  "request_outcomes": {
+    "ok": 3982,
+    "incomplete": 8
+  },
+  "successful_requests": 3982,
+  "successful_minutes": 60,
+  "all_60_minutes_busy": true,
+  "effects": [
+    {
+      "operation": "request.hold_and_release",
+      "mechanism": "PASS",
+      "overlapped_by_successful_traffic": true,
+      "overlap_count": 2,
+      "first_overlapping_request": "mixed-94319-0-0",
+      "post_count": 3980,
+      "status": "PASS"
+    },
+    {
+      "operation": "capacity.up",
+      "mechanism": "PASS",
+      "overlapped_by_successful_traffic": true,
+      "overlap_count": 227,
+      "first_overlapping_request": "mixed-94319-111-0",
+      "post_count": 3540,
+      "status": "PASS"
+    },
+    {
+      "operation": "kv.reset",
+      "mechanism": "PASS",
+      "overlapped_by_successful_traffic": true,
+      "overlap_count": 16,
+      "first_overlapping_request": "mixed-94319-437-1",
+      "post_count": 3093,
+      "status": "PASS"
+    },
+    {
+      "operation": "mod.restart",
+      "mechanism": "PASS",
+      "overlapped_by_successful_traffic": true,
+      "overlap_count": 10,
+      "first_overlapping_request": "mixed-94319-740-0",
+      "post_count": 2498,
+      "status": "PASS"
+    },
+    {
+      "operation": "replica.replace",
+      "mechanism": "PASS",
+      "overlapped_by_successful_traffic": true,
+      "overlap_count": 240,
+      "first_overlapping_request": "mixed-94319-1075-2",
+      "post_count": 1592,
+      "status": "PASS"
+    },
+    {
+      "operation": "capacity.down",
+      "mechanism": "PASS",
+      "overlapped_by_successful_traffic": true,
+      "overlap_count": 14,
+      "first_overlapping_request": "mixed-94319-1502-0",
+      "post_count": 982,
+      "status": "PASS"
+    }
+  ],
+  "hashes": {
+    "mixed-plan.json": "3bda08594437d72e70bd16bc40ba8546e294aa62a3b5f49d8b82c8d18afc0f4e",
+    "mixed-target.json": "e26b0b901a53992aaecedd0741f6b1042427b62bafdab6eeb0f78284e275713f",
+    "mixed.jsonl": "e964dc2a37d4d0ca2e5a7e2877039e87ce1ee36c2e117157d58d757d395c4106",
+    "mixed-run/traffic/run.json": "39c0a4c30ed640c5035640073cd99486ce40d88dd496484b08372ec234351049",
+    "mixed-run/traffic/programs.jsonl": "14994d480eb2ba1db2149bd3e0ae0988b593063f12a67b049ddcfe62ff528438",
+    "mixed-run/traffic/requests.jsonl": "961d3c88a8a861bcb170f5928f0e8a24a1e13a7c34ad54f3cc98ddf770863e80",
+    "mixed-run/effects.jsonl": "27af9729fd109719cc35156a5e3b7ca37f12f1107ac19057e01416242bee9103"
+  }
+}

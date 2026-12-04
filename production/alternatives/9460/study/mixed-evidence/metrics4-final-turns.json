@@ -1,0 +1,404 @@
+{
+  "manifest_sha256": "3bda08594437d72e70bd16bc40ba8546e294aa62a3b5f49d8b82c8d18afc0f4e",
+  "total_scheduled": 1997,
+  "terminal_tasks": 1997,
+  "request_records": 3990,
+  "terminal_denominator_complete": true,
+  "groups": {
+    "chat": {
+      "terminal_tasks": 999,
+      "verified_generations": 993,
+      "request_records": 999,
+      "completed_all_generations": 993,
+      "complete_tasks": 993,
+      "failed_tasks": 6
+    },
+    "program": {
+      "terminal_tasks": 998,
+      "verified_generations": 2989,
+      "request_records": 2991,
+      "completed_all_generations": 996,
+      "confirmed_program_releases": 973,
+      "complete_tasks": 971,
+      "failed_tasks": 27
+    }
+  },
+  "failures": [
+    {
+      "program_id": "mixed-94319-95",
+      "kind": "program",
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "outcome": "error",
+      "successful_generations": 3,
+      "expected": 3,
+      "release": null,
+      "failed_requests": []
+    },
+    {
+      "program_id": "mixed-94319-115",
+      "kind": "program",
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "outcome": "error",
+      "successful_generations": 3,
+      "expected": 3,
+      "release": null,
+      "failed_requests": []
+    },
+    {
+      "program_id": "mixed-94319-129",
+      "kind": "program",
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "outcome": "error",
+      "successful_generations": 3,
+      "expected": 3,
+      "release": null,
+      "failed_requests": []
+    },
+    {
+      "program_id": "mixed-94319-173",
+      "kind": "program",
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "outcome": "error",
+      "successful_generations": 3,
+      "expected": 3,
+      "release": null,
+      "failed_requests": []
+    },
+    {
+      "program_id": "mixed-94319-224",
+      "kind": "chat",
+      "error": "HTTPStatusError: Server error '500 Internal Server Error' for url 'http://127.0.0.1:18701/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500",
+      "outcome": "error",
+      "successful_generations": 0,
+      "expected": 1,
+      "release": null,
+      "failed_requests": [
+        {
+          "id": "mixed-94319-224-0",
+          "outcome": "incomplete"
+        }
+      ]
+    },
+    {
+      "program_id": "mixed-94319-226",
+      "kind": "chat",
+      "error": "HTTPStatusError: Server error '500 Internal Server Error' for url 'http://127.0.0.1:18701/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500",
+      "outcome": "error",
+      "successful_generations": 0,
+      "expected": 1,
+      "release": null,
+      "failed_requests": [
+        {
+          "id": "mixed-94319-226-0",
+          "outcome": "incomplete"
+        }
+      ]
+    },
+    {
+      "program_id": "mixed-94319-215",
+      "kind": "program",
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "outcome": "error",
+      "successful_generations": 3,
+      "expected": 3,
+      "release": null,
+      "failed_requests": []
+    },
+    {
+      "program_id": "mixed-94319-228",
+      "kind": "chat",
+      "error": "HTTPStatusError: Server error '500 Internal Server Error' for url 'http://127.0.0.1:18701/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500",
+      "outcome": "error",
+      "successful_generations": 0,
+      "expected": 1,
+      "release": null,
+      "failed_requests": [
+        {
+          "id": "mixed-94319-228-0",
+          "outcome": "incomplete"
+        }
+      ]
+    },
+    {
+      "program_id": "mixed-94319-279",
+      "kind": "program",
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "outcome": "error",
+      "successful_generations": 3,
+      "expected": 3,
+      "release": null,
+      "failed_requests": []
+    },
+    {
+      "program_id": "mixed-94319-291",
+      "kind": "program",
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "outcome": "error",
+      "successful_generations": 3,
+      "expected": 3,
+      "release": null,
+      "failed_requests": []
+    },
+    {
+      "program_id": "mixed-94319-413",
+      "kind": "program",
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "outcome": "error",
+      "successful_generations": 3,
+      "expected": 3,
+      "release": null,
+      "failed_requests": []
+    },
+    {
+      "program_id": "mixed-94319-697",
+      "kind": "program",
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "outcome": "error",
+      "successful_generations": 3,
+      "expected": 3,
+      "release": null,
+      "failed_requests": []
+    },
+    {
+      "program_id": "mixed-94319-777",
+      "kind": "program",
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "outcome": "error",
+      "successful_generations": 3,
+      "expected": 3,
+      "release": null,
+      "failed_requests": []
+    },
+    {
+      "program_id": "mixed-94319-849",
+      "kind": "program",
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "outcome": "error",
+      "successful_generations": 3,
+      "expected": 3,
+      "release": null,
+      "failed_requests": []
+    },
+    {
+      "program_id": "mixed-94319-915",
+      "kind": "program",
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "outcome": "error",
+      "successful_generations": 3,
+      "expected": 3,
+      "release": null,
+      "failed_requests": []
+    },
+    {
+      "program_id": "mixed-94319-923",
+      "kind": "program",
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "outcome": "error",
+      "successful_generations": 3,
+      "expected": 3,
+      "release": null,
+      "failed_requests": []
+    },
+    {
+      "program_id": "mixed-94319-957",
+      "kind": "program",
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "outcome": "error",
+      "successful_generations": 3,
+      "expected": 3,
+      "release": null,
+      "failed_requests": []
+    },
+    {
+      "program_id": "mixed-94319-969",
+      "kind": "program",
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "outcome": "error",
+      "successful_generations": 3,
+      "expected": 3,
+      "release": null,
+      "failed_requests": []
+    },
+    {
+      "program_id": "mixed-94319-1079",
+      "kind": "program",
+      "error": "ValueError: Missing output, usage or stream terminator",
+      "outcome": "error",
+      "successful_generations": 0,
+      "expected": 3,
+      "release": {
+        "program_id": "mixed-94319-1079",
+        "released": true
+      },
+      "failed_requests": [
+        {
+          "id": "mixed-94319-1079-0",
+          "outcome": "incomplete"
+        }
+      ]
+    },
+    {
+      "program_id": "mixed-94319-1077",
+      "kind": "program",
+      "error": "ValueError: Missing output, usage or stream terminator",
+      "outcome": "error",
+      "successful_generations": 1,
+      "expected": 3,
+      "release": {
+        "program_id": "mixed-94319-1077",
+        "released": true
+      },
+      "failed_requests": [
+        {
+          "id": "mixed-94319-1077-1",
+          "outcome": "incomplete"
+        }
+      ]
+    },
+    {
+      "program_id": "mixed-94319-1151",
+      "kind": "program",
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "outcome": "error",
+      "successful_generations": 3,
+      "expected": 3,
+      "release": null,
+      "failed_requests": []
+    },
+    {
+      "program_id": "mixed-94319-1204",
+      "kind": "chat",
+      "error": "HTTPStatusError: Server error '500 Internal Server Error' for url 'http://127.0.0.1:18701/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500",
+      "outcome": "error",
+      "successful_generations": 0,
+      "expected": 1,
+      "release": null,
+      "failed_requests": [
+        {
+          "id": "mixed-94319-1204-0",
+          "outcome": "incomplete"
+        }
+      ]
+    },
+    {
+      "program_id": "mixed-94319-1206",
+      "kind": "chat",
+      "error": "HTTPStatusError: Server error '500 Internal Server Error' for url 'http://127.0.0.1:18701/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500",
+      "outcome": "error",
+      "successful_generations": 0,
+      "expected": 1,
+      "release": null,
+      "failed_requests": [
+        {
+          "id": "mixed-94319-1206-0",
+          "outcome": "incomplete"
+        }
+      ]
+    },
+    {
+      "program_id": "mixed-94319-1208",
+      "kind": "chat",
+      "error": "HTTPStatusError: Server error '500 Internal Server Error' for url 'http://127.0.0.1:18701/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500",
+      "outcome": "error",
+      "successful_generations": 0,
+      "expected": 1,
+      "release": null,
+      "failed_requests": [
+        {
+          "id": "mixed-94319-1208-0",
+          "outcome": "incomplete"
+        }
+      ]
+    },
+    {
+      "program_id": "mixed-94319-1299",
+      "kind": "program",
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "outcome": "error",
+      "successful_generations": 3,
+      "expected": 3,
+      "release": null,
+      "failed_requests": []
+    },
+    {
+      "program_id": "mixed-94319-1301",
+      "kind": "program",
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "outcome": "error",
+      "successful_generations": 3,
+      "expected": 3,
+      "release": null,
+      "failed_requests": []
+    },
+    {
+      "program_id": "mixed-94319-1313",
+      "kind": "program",
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "outcome": "error",
+      "successful_generations": 3,
+      "expected": 3,
+      "release": null,
+      "failed_requests": []
+    },
+    {
+      "program_id": "mixed-94319-1325",
+      "kind": "program",
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "outcome": "error",
+      "successful_generations": 3,
+      "expected": 3,
+      "release": null,
+      "failed_requests": []
+    },
+    {
+      "program_id": "mixed-94319-1367",
+      "kind": "program",
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "outcome": "error",
+      "successful_generations": 3,
+      "expected": 3,
+      "release": null,
+      "failed_requests": []
+    },
+    {
+      "program_id": "mixed-94319-1429",
+      "kind": "program",
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "outcome": "error",
+      "successful_generations": 3,
+      "expected": 3,
+      "release": null,
+      "failed_requests": []
+    },
+    {
+      "program_id": "mixed-94319-1841",
+      "kind": "program",
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "outcome": "error",
+      "successful_generations": 3,
+      "expected": 3,
+      "release": null,
+      "failed_requests": []
+    },
+    {
+      "program_id": "mixed-94319-1869",
+      "kind": "program",
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "outcome": "error",
+      "successful_generations": 3,
+      "expected": 3,
+      "release": null,
+      "failed_requests": []
+    },
+    {
+      "program_id": "mixed-94319-1921",
+      "kind": "program",
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "outcome": "error",
+      "successful_generations": 3,
+      "expected": 3,
+      "release": null,
+      "failed_requests": []
+    }
+  ]
+}
