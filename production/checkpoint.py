@@ -46,6 +46,37 @@ ledger=dict(contract_sha256=digest(PROD/"ACCEPTANCE.yaml"),gates=gates,release="
                 dict(check="second_cancel_rc4",status="PASS",scope="CPU synthetic stream on installed wheel",evidence="production/review/evidence/rc4-fence.json"),
                 dict(check="prefix_copy_source_retention_and_target_lookup",status="PASS",scope="original KV backend with wire fixture",evidence="production/review/evidence/rc4-prefix-tests.log"),
                 dict(check="candidate_target_deploy",status="BLOCKED",scope="target 9455",evidence="production/deployment/evidence/deploy-attempt.log")])
+site = PROD/"alternatives/9460"
+site_state = read(site/"summary.json")
+if site_state["contract_sha256"] != ledger["contract_sha256"]:
+    raise ValueError("9460 evidence uses another contract")
+ledger["current_target"] = {"site": "9460", "contract_sha256": site_state["contract_sha256"],
+                            "gates": site_state["gates"], "summary": "production/alternatives/9460/summary.json"}
+site_inputs = [
+    "summary.json", "study/mixed-evidence/first-formal-audit.json",
+    "study/mixed-evidence/metrics4-final-independent.json", "study/mixed-evidence/metrics4-final-turns.json",
+    "study/mixed-evidence/metrics4-reliability.svg", "study/mixed-evidence/metrics6cross-independent-handoff.json",
+    "control/evidence/recovered-9460/metrics6cross/handoff-ttft.svg",
+    "control/evidence/recovered-9460/p8-uninstalled.json", "release/compatibility/installed.json",
+]
+for item in site_inputs:
+    path = site/item
+    files[str(path.relative_to(ROOT))] = digest(path)
+
+def embedded_figure(filename):
+    import base64
+    content = base64.b64encode((site/filename).read_bytes()).decode("ascii")
+    return f'<img style="width:100%;height:auto" alt="9460 实机时间线" src="data:image/svg+xml;base64,{content}">'
+
+def mixed_row(label, item):
+    data = read(site/item)
+    types = data["task_outcomes"]
+    return (f'<tr><th>{label}</th><td>{data["recorded_tasks"]}</td>'
+            f'<td>{types["chat"].get("completed",0)}</td><td>{types["program"].get("completed",0)}</td>'
+            f'<td>{data["failed_tasks"]}</td><td>{data["successful_minutes"]}/60</td><td>{data["status"]}</td></tr>')
+
+current_rows = "".join(mixed_row(v, p) for v,p in [(".1",site_inputs[1]),(".4",site_inputs[2])])
+site_gates = "".join(f"<tr><th>{esc(k)}</th><td>{esc(v['status'])}</td></tr>" for k,v in site_state["gates"].items())
 write_json(PROD/"EVIDENCE.json",ledger)
 graph=(ROOT/"acceptance/framework-v01/architecture.svg").read_text()
 graph=graph[graph.index("<svg"):]
@@ -64,7 +95,15 @@ sections="".join(f"<details><summary>{k} · {v['status']} {notes[k]}</summary>
 links="".join(f"<li>{anchor(str(Path(p).relative_to('production')))} <code>{h[:16]}</code></li>" for p,h in files.items())
 (PROD/"report.html").write_text(f"""<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RIDE 生产验收</title>
 <style>body{{max-width:1100px;margin:3rem auto;padding:0 1.2rem;font:16px/1.65 system-ui;color:#182838}}h1,h2{{line-height:1.25}}table{{border-collapse:collapse}}th,td{{padding:.35em 1em;border-bottom:1px solid #bac6ce;text-align:left}}details{{padding:.5em 0}}summary{{cursor:pointer}}a{{color:#075b8b}}svg{{max-width:100%;height:auto}}pre{{overflow:auto;background:#f1f4f5;padding:1em}}code{{overflow-wrap:anywhere}}</style>
-<h1>RIDE 内部生产发布验收</h1><p>当前实机目标已由用户从 9455 切换至 9460。原 P1–P9 和性能门槛保留。<a href="alternatives/9460/report.html">9460 实机启动及验收证据</a>。下文保留 9455 候选快照。</p><p><strong>INCOMPLETE · 2026-12-04</strong>　当前候选没有经过最终四卡干净部署，没有发布生产标签或取得在线服务地址。</p>
+<h1>RIDE 内部生产发布验收 · 9460</h1>
+<p><strong>INCOMPLETE</strong>。四张 Ascend 910B2 分布在两台物理机。实机采用独占的 Ray 2.60.0、0.5B 与 7B 双模型，冻结合同 SHA-256 为 <code>{esc(site_state["contract_sha256"])}</code>。表内 FAIL 保留完整分母；跨主机交接专项与正式性能分开核验。</p>
+<h2>正式混跑</h2><table><tr><th>限流层</th><th>到达</th><th>Chat 完成 / 999</th><th>Program 完成 / 998</th><th>失败</th><th>有成功生成的分钟</th><th>严格门槛</th></tr>{current_rows}</table>
+<p>.4 的 33 个失败包括 25 次三轮生成后的释放冲突、6 次 Chat HTTP 500 和 2 次流截断。另行验证的 .6 副本交接专项中，两入口 225 次实际生成均完成，个别请求等待新副本指标超过三秒。</p>
+{embedded_figure(site_inputs[4])}
+{embedded_figure(site_inputs[6])}
+<h2>9460 逐项判定</h2><table><tr><th>合同项</th><th>完整门槛</th></tr>{site_gates}</table>
+<p>第三方 Mod 已在同一 Runtime 通过重启、动作去重和物理卸载后的真实模型调用。生产依赖仍有冲突。当前候选、已完成的子项和原件见 {anchor('alternatives/9460/report.html')}。实验值按 NPU 秒与物理节点记录，9455 的 A6000 历史结果单列。</p>
+<h2>9455 历史资格快照</h2><p>以下状态对应旧候选及旧硬件。</p>
 <h2>发布判定</h2><ul>{''.join(f'<li>{esc(k)} — {esc(v)}</li>' for k,v in ledger['decisions'].items())}</ul>
 <h2>系统和支持边界</h2><p>原四卡部署的组件与数据流如下。候选复用这一结构，增加了经过鉴权的管理写入口和可选的 KV 清空互斥。Ray Jobs 管理 Controller，Actor 保存运行态，SDK 检查动作权限与版本，Ray Serve 管理 LLMServer 副本，vLLM-HUST 执行生成。普通 Chat 默认关闭实验策略。</p>
 {graph}<p>目标为 Linux x86_64、9455 四张 RTX A6000、独立 Ray 2.60.0、Qwen2.5 0.5B 与 7B。源与目标前缀复制需要显式绑定、可返回真实状态的 LMCache 后端。指定缩容受害副本、Program 状态安全迁移、跨租户隔离没有获得本次资格。</p>

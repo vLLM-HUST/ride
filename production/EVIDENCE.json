@@ -302,6 +302,8 @@
     "production/review/evidence/rc4-prefix-tests.log": "a4ce3c4d2d126cf54794b588fe0568dcf174b80e68913316f73e0da7b9f1c64b",
     "production/deployment/evidence/access-01.json": "7d57990116725040e8166e16111700cf1897bf248fb7b0efe237e0bacb57eeb4",
     "production/deployment/evidence/access-02.json": "485539f15787209f25440386bd220f6b6074224e0c908ea04ebe3427bbb982a4",
+    "production/deployment/evidence/access-20261205-0008.json": "276d897fb9eec07ce58a8d6ca17b0fccfc61d127f62e78aadf2de62e8b585e34",
+    "production/deployment/evidence/access-after-9460.json": "7f7e5b2fc3fe732bc2ec35886159b40ad6910666e4ebdc50d7be42dab066dd7b",
     "production/deployment/evidence/alternate-access.json": "433de425569e9e9189033a00f474b8b9f8b3ce58464e7da4420944f3e64da226",
     "production/deployment/evidence/capacity-plan.json": "45f539854fba26a5344f987b96d166e26994a19c760ad24d34a998cd89e09d54",
     "production/deployment/evidence/clean-install-venv-copy-failure.log": "ebcf51a64660108bbffac7c999ba1ca08a4fee3c681ff590ebf414c65bc95c2a",
@@ -318,7 +320,16 @@
     "production/deployment/evidence/operator-tests.log": "27f4ee1e72c8be17c180457c51cb92df9b529232ab9561076fd4de2e51b84886",
     "production/serving/historical.json": "deb8090b33c415c3d2c06ed412478b456727d37609e50ec04f54f8e47127da06",
     "production/serving/mixed-calibration.json": "090012bdb36e28ed1c5d0353c1a7bf23fa7d8d865940918bad50348541fb79b9",
-    "production/serving/protocol.json": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12"
+    "production/serving/protocol.json": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+    "production/alternatives/9460/summary.json": "e8ec8662d3144fb72bcfb240b82ac3ccedaf58a7187b01b3e6dfc222abda4f6d",
+    "production/alternatives/9460/study/mixed-evidence/first-formal-audit.json": "f4e90f03867601fe8b39000905e314b18e17b06025c135bcac9f4ad9ea0ddf3f",
+    "production/alternatives/9460/study/mixed-evidence/metrics4-final-independent.json": "c31133b017cb3311f314fe04a796b313d22bed04281f8d4022730494c1a364bf",
+    "production/alternatives/9460/study/mixed-evidence/metrics4-final-turns.json": "d6c0af07934a96479d419cd95978fe8003ce181ce3bd788ca0ea056d389fa546",
+    "production/alternatives/9460/study/mixed-evidence/metrics4-reliability.svg": "7a22dc10fe15f9b05f71bfd6e85306a39df67995f5b732e99fc9328c82add8f6",
+    "production/alternatives/9460/study/mixed-evidence/metrics6cross-independent-handoff.json": "23fd250ffc8d185ebd65f45dd8a98f66665fa3d9771d324bfd9080cd64aeaddc",
+    "production/alternatives/9460/control/evidence/recovered-9460/metrics6cross/handoff-ttft.svg": "627a493fbddc0a9e05cab924c66fc2d52b5e3fba16081fcddbcc9ff23c5ba28b",
+    "production/alternatives/9460/control/evidence/recovered-9460/p8-uninstalled.json": "6926cbe06e7787ce93e0c81668551555a4e48210f97f5e4fd225fc83afb72d4a",
+    "production/alternatives/9460/release/compatibility/installed.json": "a8c1e586da86cdc00c256c09ff514e57a9215bea484800eb7ea2b5cf41114d1d"
   },
   "decisions": {
     "Framework Production Readiness": "BLOCKED",
@@ -364,5 +375,130 @@
       "scope": "target 9455",
       "evidence": "production/deployment/evidence/deploy-attempt.log"
     }
-  ]
+  ],
+  "current_target": {
+    "site": "9460",
+    "contract_sha256": "c17ec4ef3163af4364de49aa24ec92bfe9c6cbdfe94d597d719a1469c7a595d3",
+    "gates": {
+      "P1": {
+        "status": "NOT RUN",
+        "assertions": [
+          "three installed Mod kinds are discovered from package metadata and managed as Ray Jobs under one Runtime",
+          "actual object identity and owner version verified; unauthorized, stale and conflicting operations produce zero side effects",
+          "duplicate operation across restart produces one effect; uncertain completion never blindly retries",
+          "native autoscaling conflicts refused; exact Job precondition enforced for stop; independent model survives Controller failure"
+        ],
+        "partial_evidence": [
+          "control/evidence/audited-cross-node.json",
+          "control/evidence/qualification-acl1-independent.json"
+        ]
+      },
+      "P2": {
+        "status": "BLOCKED",
+        "assertions": [
+          "clean installation verifies all wheel and dependency hashes",
+          "one documented command deploys persistent service with all research optimizations disabled; normal client receives generated tokens",
+          "upgrade and rollback use owned IDs and verified artifacts and each serves a real request",
+          "scoped removal leaves unrelated workloads and workspace intact and accounts for all reserved GPU slots"
+        ],
+        "partial_evidence": [
+          "runtime/cross-node/live.json"
+        ],
+        "reason": "Released Ray Serve and vLLM-Ascend wheels require disjoint FastAPI versions",
+        "dependency_evidence": "release/compatibility/installed.json"
+      },
+      "P3": {
+        "status": "NOT RUN",
+        "assertions": [
+          "two models correctly serve streaming and non-streaming at one URL; unknown model rejected",
+          "one client ingress reaches all ready replicas at 1/2/4, joined by request IDs; offered-rate calibration measures sustained capacity at every width",
+          "cancelled stream stops model generation; next request completes; all three business waits unlimited",
+          "two and four replicas each increase sustainable goodput over the preceding width under calibrated saturating demand"
+        ],
+        "partial_evidence": [
+          "serving/smoke-summary.json",
+          "client-from-mac.json",
+          "control/evidence/qualification-acl1-readback.json"
+        ]
+      },
+      "P4": {
+        "status": "NOT RUN",
+        "assertions": [
+          "real queued Program released only after accepted action",
+          "real KV action with independent engine counters and measured elapsed and cold refill cost; unsafe live reset rejected or isolated",
+          "Serve external capacity 1→2→4→1 with ready IDs, stream completion, drain, UUID and release",
+          "third-party wheel independently registered, run, stopped and uninstalled without Core changes"
+        ],
+        "partial_evidence": [
+          "control/evidence/qualification-acl1-readback.json"
+        ]
+      },
+      "P5": {
+        "status": "FAIL",
+        "assertions": [
+          "at least 3600 seconds of continuous mixed Chat and asynchronous three-turn Program traffic; retain all arrivals",
+          "admission, KV and expansion/contraction occur during live traffic; destructive KV must use demonstrably isolated/quiesced target while other traffic remains active",
+          "separately terminate a Controller and an owned replica during load; record outcomes, convergence, durable state and unaffected model",
+          "100 percent of arrivals accounted for including cancellations and injected failures, no duplicate effects or unexplained loss, no release leaks"
+        ],
+        "assessment_scope": "Both .1 and .4 full formal trials failed the release gate.",
+        "evidence": "study/mixed-evidence/first-formal-audit.json",
+        "formal_evidence": [
+          "study/mixed-evidence/first-formal-audit.json",
+          "study/mixed-evidence/metrics4-final-independent.json"
+        ]
+      },
+      "P6": {
+        "status": "NOT RUN",
+        "assertions": [
+          "independent calibration split and source/config/trace hashes signed off before formal runs",
+          "same-input same-hardware native Ray, all-off, no-op and actual Mod comparisons with >=3 interleaved repetitions",
+          "TTFT TPOT E2E P95 deadline goodput sustained throughput and GPU seconds reported including non-success denominators",
+          "all-off low-load median E2E P95 overhead <=5 percent and high-load median deadline goodput loss <=5 percent; separately report high-load streaming P95; no-op bound frozen before formal execution",
+          "no claim of positive policy performance without a passing preregistered per-policy threshold and mechanism evidence"
+        ]
+      },
+      "P7": {
+        "status": "NOT RUN",
+        "assertions": [
+          "read-only inspector obtains real model, deployment, replica, Controller, Program and resource identities plus last actions",
+          "system surfaces failed/stale controllers, unavailable telemetry and capacity divergence; alert clearance after recovery independently observed",
+          "logs can join request/Program IDs, action IDs and replica IDs without credentials being exported"
+        ],
+        "partial_evidence": [
+          "qualification/physical-2/npu-pods.json",
+          "recovery/inspector-during-outage.json",
+          "recovery/generation3/inspector-dual.json"
+        ]
+      },
+      "P8": {
+        "status": "PASS",
+        "assertions": [
+          "independent implementer builds an external wheel from public SDK and docs only",
+          "clean environment installs wheel, discovers plugin, accepts authorized action, rejects unauthorized action, reads resulting state, uninstalls without Core edits",
+          "on the same real candidate cluster the new Mod changes observable behavior; model remains usable after removing Mod"
+        ],
+        "partial_evidence": [
+          "control/evidence/recovered-9460/p8-independent.json"
+        ],
+        "assessment_scope": "specified third-party wheel and RIDE Runtime on generation 3",
+        "evidence": [
+          "../../review/CRITERIA.md",
+          "control/evidence/recovered-9460/p8-independent.json",
+          "control/evidence/recovered-9460/p8-uninstalled.json"
+        ]
+      },
+      "P9": {
+        "status": "BLOCKED",
+        "assertions": [
+          "signed-off support matrix, exact locked versions, deploy/upgrade/rollback/remove commands, SDK and independent review",
+          "one final clean real release run joins P1–P8 by artifact and deployment identity in prescribed order",
+          "release tag points to audited tree; after teardown a newly deployed authorized service is independently reachable and has a tested stop command"
+        ],
+        "reason": "Released Ray Serve and vLLM-Ascend wheels require disjoint FastAPI versions",
+        "dependency_evidence": "release/compatibility/installed.json"
+      }
+    },
+    "summary": "production/alternatives/9460/summary.json"
+  }
 }
