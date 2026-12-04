@@ -82,9 +82,64 @@ async def engine_snapshot(client, cfg, nodes):
     return {"target":deployment["target_num_replicas"],"workers":await asyncio.gather(*(worker(r) for r in rows))}
 
 
+class CrossHostPlacement:
+    """Reserve only an idle same-host slot during the scoped qualification scale-up."""
+    def __init__(self, operator, out):
+        self.operator=operator
+        self.out=out
+        self.group=None
+
+    def acquire(self):
+        from ray.util.placement_group import placement_group, placement_group_table
+        ray=self.operator.ray
+        hosts=self.operator.cfg["mixed_target"]["node_hosts"]
+        traffic,cache=self.operator.capacity.observe(),self.operator.kv_capacity.observe()
+        check(traffic["target"]==traffic["ready"]==cache["ready"]==cache["target"]==1,"need two actual initial model replicas")
+        base,=traffic["replicas"]
+        other,=cache["replicas"]
+        live={n["NodeID"]:n for n in ray.nodes() if n["Alive"] and n["Resources"].get("NPU")==1}
+        check(len(live)==4 and set(live)==set(hosts) and ray.available_resources().get("NPU")==2,"requires two idle NPU slots")
+        blocked=[node for node in live if hosts[node]==hosts[base["node_id"]] and node not in (base["node_id"],other["node_id"])]
+        check(len(blocked)<=1,"incompatible 2+2 physical placement")
+        record=dict(event="before",traffic=base["node_id"],kv=other["node_id"],blocked=blocked,
+                    node_hosts=hosts,available_npu=2)
+        append(self.out/"placement.jsonl",record)
+        if blocked:
+            node=blocked[0]
+            ip=live[node]["NodeManagerAddress"]
+            resource="node:"+ip
+            check(live[node]["Resources"].get(resource,0)>=.001,"target node has no advertised address resource")
+            self.group=placement_group([{"NPU":1,resource:.001}],strategy="STRICT_PACK",
+                                       name=self.operator.cfg["operation_prefix"]+"-same-host")
+            ray.get(self.group.ready(),timeout=30)
+            state=placement_group_table(self.group)
+            assigned=set(state["bundles_to_node_id"].values())
+            check(state["state"]=="CREATED" and assigned=={node},"unexpected reservation node")
+            append(self.out/"placement.jsonl",dict(event="acquired",id=self.group.id.hex(),node=node,ip=ip,
+                                                   available_npu=ray.available_resources().get("NPU",0)))
+
+    def release(self):
+        if self.group is None:return
+        from ray.util.placement_group import remove_placement_group,placement_group_table
+        ray=self.operator.ray
+        group=self.group
+        remove_placement_group(group)
+        from hooks import wait_until
+        state=wait_until(lambda:placement_group_table(group).get("state")=="REMOVED",20)
+        append(self.out/"placement.jsonl",dict(event="released",id=group.id.hex(),removed=state,
+                                              available_npu=ray.available_resources().get("NPU",0)))
+        self.group=None
+
+
 async def exercise(cfg, out):
     operator = Operator(cfg, out)
     nodes={n["NodeID"]:(n["NodeManagerAddress"],n["MetricsExportPort"]) for n in operator.ray.nodes() if n["Alive"]}
+    placement=CrossHostPlacement(operator,out)
+    try:
+        await asyncio.to_thread(placement.acquire)
+    except BaseException:
+        await asyncio.to_thread(placement.release)
+        raise
     start = time.monotonic()
     pending = []
     stop = asyncio.Event()
@@ -131,10 +186,12 @@ async def exercise(cfg, out):
                     node_hosts=cfg["mixed_target"]["node_hosts"]
                     hosts={node_hosts[r["node_id"]] for r in value["after"]["replicas"] if r["state"]=="RUNNING"}
                     check(len(hosts)==2,"both 7B replicas must reach Ready on different physical hosts")
+                    await asyncio.to_thread(placement.release)
                 windows[operation] = (at, reached+30)
                 await asyncio.sleep(30)
         finally:
             stop.set()
+            await asyncio.to_thread(placement.release)
             await asyncio.gather(generator, observer)
             if pending:
                 _, outstanding = await asyncio.wait(pending,timeout=60)
