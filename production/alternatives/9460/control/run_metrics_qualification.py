@@ -32,6 +32,7 @@ def main():
     for name in ("generation","runtime","revision","model-7b","out"):
         parser.add_argument("--"+name,required=True)
     parser.add_argument("--targeted-precheck",action="store_true",help="run only the separately scoped Request correctness precheck")
+    parser.add_argument("--handoff-precheck",action="store_true",help="use separate controller IDs to qualify replica handoff before formal setup")
     parser.add_argument("--candidate-lock",type=Path)
     parser.add_argument("--engine-sampler",action="store_true")
     parser.add_argument("--engine-geometry",action="store_true")
@@ -92,6 +93,10 @@ def main():
                             "--target",str(output/"precheck-evidence/mixed-target.json"),"--require-idle"],check=True,stdout=out)
         print(json.dumps(dict(study=study,model_job=job,service=service,precheck_job_succeeded=bool(result),formal="NOT RUN")))
         return
+    if args.handoff_precheck:
+        if not args.candidate_lock or not args.engine_sampler:
+            raise ValueError("Replica handoff requires an exact engine-sampler candidate lock")
+        phase("handoff")
     phase("calibrate")
     phase("setup")
     frozen=phase("freeze")
