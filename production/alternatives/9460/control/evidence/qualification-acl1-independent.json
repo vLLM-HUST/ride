@@ -1,0 +1,118 @@
+{
+  "private_generation": "ride-9460-private-b41fab4d4cc1",
+  "managed_model": {
+    "submission_id": "ride-model-admin-myc-ride-prod-260-e4664888790141459fd12126b13c8a55-82ed75ec",
+    "ray_job": "22000000",
+    "private_code": 200,
+    "outer_code": 404,
+    "status": "RUNNING"
+  },
+  "roles": {
+    "request": {
+      "binding": {
+        "config_sha256": "185737a4720d2c41ab2dadc8e5c14b153397865f8da542a282252b71e24013dd",
+        "job_id": "ride-controller-admin-myc-ride-prod-260-e4664888790141459fd12126b13c8a55-b8bb14c0",
+        "name": "qualification-request"
+      },
+      "healthy_observation": {
+        "healthy": true,
+        "job_id": "ride-controller-admin-myc-ride-prod-260-e4664888790141459fd12126b13c8a55-b8bb14c0",
+        "model_job": "ride-model-admin-myc-ride-prod-260-e4664888790141459fd12126b13c8a55-82ed75ec",
+        "placement": {
+          "job_id": null,
+          "outer_http": 404,
+          "private_http": 200
+        },
+        "snapshot": {
+          "configuration_sha256": "185737a4720d2c41ab2dadc8e5c14b153397865f8da542a282252b71e24013dd",
+          "id": "qualification-request",
+          "protocol_version": "1",
+          "role": "requests"
+        }
+      },
+      "after": {
+        "submission_id": "ride-controller-admin-myc-ride-prod-260-e4664888790141459fd12126b13c8a55-b8bb14c0",
+        "ray_job": null,
+        "private_code": 200,
+        "outer_code": 404,
+        "status": "STOPPED"
+      },
+      "before_stop_request": "chatcmpl-6ad817eb-633b-4164-b10c-ddb9745736ac",
+      "after_stop_request": "chatcmpl-e897e5c2-a039-4a6a-a650-ed4210faa50a"
+    },
+    "kv": {
+      "binding": {
+        "config_sha256": "160cf6c99684b524fd52d80a4594dc36b27c12227aa92f230305278ad7c189a4",
+        "job_id": "ride-controller-admin-myc-ride-prod-260-e4664888790141459fd12126b13c8a55-51f29e08",
+        "name": "qualification-kv"
+      },
+      "healthy_observation": {
+        "healthy": true,
+        "job_id": "ride-controller-admin-myc-ride-prod-260-e4664888790141459fd12126b13c8a55-51f29e08",
+        "model_job": "ride-model-admin-myc-ride-prod-260-e4664888790141459fd12126b13c8a55-82ed75ec",
+        "placement": {
+          "job_id": "26000000",
+          "outer_http": 404,
+          "private_http": 200
+        },
+        "snapshot": {
+          "object": {
+            "kind": "KVState",
+            "name": "LLMServer:qwen-0_5b",
+            "uid": "1796388792.8304996"
+          },
+          "owner_uid": "160cf6c99684b524fd52d80a4594dc36b27c12227aa92f230305278ad7c189a4",
+          "resource_version": "0"
+        }
+      },
+      "after": {
+        "submission_id": "ride-controller-admin-myc-ride-prod-260-e4664888790141459fd12126b13c8a55-51f29e08",
+        "ray_job": "26000000",
+        "private_code": 200,
+        "outer_code": 404,
+        "status": "STOPPED"
+      },
+      "before_stop_request": "chatcmpl-3033a6ff-0bc5-4c5a-a75c-55606a992d72",
+      "after_stop_request": "chatcmpl-dc54de29-74d6-4ea5-a44c-64f7b77710cf"
+    },
+    "instance": {
+      "binding": {
+        "config_sha256": "4c9a1b1485c6666e702a4bc6fd8c489db619ff375ea66a9ea26964b1f2ff3c59",
+        "job_id": "ride-controller-admin-myc-ride-prod-260-e4664888790141459fd12126b13c8a55-5cc8aa4c",
+        "name": "qualification-instance"
+      },
+      "healthy_observation": {
+        "healthy": true,
+        "job_id": "ride-controller-admin-myc-ride-prod-260-e4664888790141459fd12126b13c8a55-5cc8aa4c",
+        "model_job": "ride-model-admin-myc-ride-prod-260-e4664888790141459fd12126b13c8a55-82ed75ec",
+        "placement": {
+          "job_id": "28000000",
+          "outer_http": 404,
+          "private_http": 200
+        },
+        "snapshot": {
+          "object": {
+            "kind": "InstancePool",
+            "name": "LLMServer:qwen-7b",
+            "uid": "1796388792.8304996"
+          },
+          "owner_uid": "4c9a1b1485c6666e702a4bc6fd8c489db619ff375ea66a9ea26964b1f2ff3c59",
+          "resource_version": "0"
+        }
+      },
+      "after": {
+        "submission_id": "ride-controller-admin-myc-ride-prod-260-e4664888790141459fd12126b13c8a55-5cc8aa4c",
+        "ray_job": "28000000",
+        "private_code": 200,
+        "outer_code": 404,
+        "status": "STOPPED"
+      },
+      "before_stop_request": "chatcmpl-f15f5d2e-5495-4b9c-9e6f-caa20d716490",
+      "after_stop_request": "chatcmpl-9b5db708-3cb3-469b-985c-685b79420e84"
+    }
+  },
+  "applications": {
+    "myc-ride-9460-qwen": "RUNNING",
+    "ride-v01-9460-dual-qualification-acl1-22000000": "RUNNING"
+  }
+}
