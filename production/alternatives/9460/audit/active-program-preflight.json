@@ -1,0 +1,141 @@
+{
+  "phase": "observed",
+  "sample": {
+    "schema": "ride.operations/v1",
+    "application": "ride-v01-9460-p6-8c000000",
+    "workspace": "admin/myc-ride-prod-260",
+    "run_id": "4855e2cb7ec241b782705245643ef335",
+    "jobs": [
+      {
+        "kind": "controllers",
+        "id": "prod-10be848429fad5a4-perf-request",
+        "job_id": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-c35b0ed6",
+        "job_status": "RUNNING",
+        "type": "request-throttling-managed",
+        "ready": true
+      },
+      {
+        "kind": "model_services",
+        "id": "ride-v01-9460-p6",
+        "job_id": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-5e735bf8",
+        "job_status": "RUNNING",
+        "type": "ray-serve-llm",
+        "ready": true
+      }
+    ],
+    "operations": [
+      {
+        "at": "2026-12-04T19:21:34.075781+00:00",
+        "action": "start-intent",
+        "target": "model-service/ride-v01-9460-p6"
+      },
+      {
+        "at": "2026-12-04T19:21:34.110547+00:00",
+        "action": "start",
+        "target": "model-service/ride-v01-9460-p6"
+      },
+      {
+        "at": "2026-12-04T19:26:17.604667+00:00",
+        "action": "start-intent",
+        "target": "prod-10be848429fad5a4-perf-request"
+      },
+      {
+        "at": "2026-12-04T19:26:17.639223+00:00",
+        "action": "start",
+        "target": "prod-10be848429fad5a4-perf-request"
+      }
+    ],
+    "deployments": {
+      "LLMServer:qwen-0_5b": {
+        "target": 1,
+        "ready": 1,
+        "replicas": [
+          {
+            "replica_id": "tp75qal0",
+            "state": "RUNNING",
+            "node_id": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+            "node_ip": "10.244.2.26",
+            "actor_id": "1c90c6a6fcaabf5b12e6d4f97a000000",
+            "pid": 275957
+          }
+        ]
+      }
+    },
+    "resources": [
+      {
+        "node_id": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+        "node_ip": "10.244.2.26",
+        "capacity": {
+          "NPU": 1.0,
+          "accelerator_type:Ascend910B2": 1.0
+        }
+      }
+    ],
+    "programs": {
+      "active_programs": 7,
+      "active_requests": 7,
+      "waiting_requests": 0,
+      "unknown_requests": 0
+    },
+    "program_objects": [
+      {
+        "program_id": "p6-sse-prod-10be848429fad5a4-1",
+        "status": "reasoning",
+        "state": "active",
+        "step_count": 1
+      },
+      {
+        "program_id": "p6-sse-prod-10be848429fad5a4-2",
+        "status": "reasoning",
+        "state": "active",
+        "step_count": 1
+      },
+      {
+        "program_id": "p6-sse-prod-10be848429fad5a4-3",
+        "status": "reasoning",
+        "state": "active",
+        "step_count": 1
+      },
+      {
+        "program_id": "p6-sse-prod-10be848429fad5a4-4",
+        "status": "reasoning",
+        "state": "active",
+        "step_count": 1
+      },
+      {
+        "program_id": "p6-sse-prod-10be848429fad5a4-5",
+        "status": "reasoning",
+        "state": "active",
+        "step_count": 1
+      },
+      {
+        "program_id": "p6-sse-prod-10be848429fad5a4-6",
+        "status": "reasoning",
+        "state": "active",
+        "step_count": 1
+      },
+      {
+        "program_id": "p6-sse-prod-10be848429fad5a4-7",
+        "status": "reasoning",
+        "state": "active",
+        "step_count": 1
+      }
+    ],
+    "request_actions": [
+      {
+        "operation_id": "request-preflight-activate",
+        "actor_id": "prod-10be848429fad5a4-benchmark",
+        "owner_id": "prod-10be848429fad5a4-perf-request",
+        "resource_version": "b541053a2b3b458d93a246eb8c5d8c54:1",
+        "action": "activate",
+        "recorded_at": 1796412383.3785741
+      }
+    ],
+    "sampled_at": 1796412643.7077184,
+    "alerts": []
+  },
+  "generation": "ride-9460-private-aaf2ac4617c8",
+  "variant": "f8313715227845cca2e650e9e2613aee3de040ed0fb946b53c9b7f92ec1e3ed6",
+  "model_job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-5e735bf8",
+  "controller_job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-c35b0ed6"
+}
