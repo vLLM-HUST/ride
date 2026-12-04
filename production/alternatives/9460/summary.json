@@ -1,4 +1,84 @@
 {
+  "same_job_closure": {
+    "model_job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-ca94231d",
+    "application": "ride-v01-9460-dual-qualification-metrics6cross-5a000000",
+    "generation": "ride-9460-private-aaf2ac4617c8",
+    "runtime": "4855e2cb7ec241b782705245643ef335",
+    "study": "prod-663df79269d35a5a",
+    "request_wheel": "a4b5b14152689bb6f213516013d2c367a4898efc73e595cb09b636b9cf3a9df0",
+    "manifest_sha256": "2bc5740861f9a9e1d5d8dac99d724e0bd212bfa6d3c3982399a1d94f26443bf7",
+    "trace_sha256": "e964dc2a37d4d0ca2e5a7e2877039e87ce1ee36c2e117157d58d757d395c4106",
+    "gates": {
+      "exported_evidence": {
+        "status": "PASS",
+        "verified_file_hashes": 178
+      },
+      "three_mods_stopped": {
+        "status": "PASS",
+        "started": {
+          "request": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-31dd8eeb",
+          "kv": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-1476cf64",
+          "instance": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-15dddc61"
+        },
+        "stopped": {
+          "request": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-31dd8eeb",
+          "kv": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-6626a4d4",
+          "instance": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-15dddc61"
+        }
+      },
+      "engine_cancel": {
+        "status": "PASS",
+        "aborted_request": "ride-p3-5a6d3cfbe8c04db5a14192ef3715fca4",
+        "engine_log_lines": [
+          "bb78417018134f2411c7a9548941ce5403eb6a726e0fb84b50d97576656b0698"
+        ],
+        "subsequent_generations": 4
+      },
+      "queued_cancel": {
+        "status": "PASS",
+        "request_id": "prod-663df79269d35a5a-mixed-queue-cancel",
+        "telemetry": "WAITING_FOR_NEW_REPLICA_METRICS",
+        "unknown": 0,
+        "subsequent_usage": {
+          "prompt_tokens": 39,
+          "total_tokens": 71,
+          "completion_tokens": 32
+        },
+        "final_ready": 1
+      },
+      "third_party_sdk": {
+        "status": "PASS",
+        "runtime": "4855e2cb7ec241b782705245643ef335",
+        "stopped_jobs": [
+          "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-30c8a1b4",
+          "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-5688ea8d"
+        ],
+        "post_uninstall_response": "chatcmpl-c1272bf3-b912-4c63-9c2d-71b68deb697d"
+      },
+      "application_removed_four_devices_idle": {
+        "status": "PASS",
+        "devices": [
+          [
+            "host-192-168-0-4",
+            "0000:01:00.0"
+          ],
+          [
+            "host-192-168-0-4",
+            "0000:c2:00.0"
+          ],
+          [
+            "host-192-168-0-5",
+            "0000:41:00.0"
+          ],
+          [
+            "host-192-168-0-5",
+            "0000:c1:00.0"
+          ]
+        ],
+        "application_absent": "ride-v01-9460-dual-qualification-metrics6cross-5a000000"
+      }
+    }
+  },
   "current_formal_mixed": {
     "status": "FAIL",
     "arrivals": 1997,
@@ -636,7 +716,8 @@
       ],
       "partial_evidence": [
         "control/evidence/audited-cross-node.json",
-        "control/evidence/qualification-acl1-independent.json"
+        "control/evidence/qualification-acl1-independent.json",
+        "study/mixed-evidence/metrics6cross-final-join.json"
       ]
     },
     "P2": {
@@ -648,7 +729,8 @@
         "scoped removal leaves unrelated workloads and workspace intact and accounts for all reserved GPU slots"
       ],
       "partial_evidence": [
-        "runtime/cross-node/live.json"
+        "runtime/cross-node/live.json",
+        "study/mixed-evidence/metrics6cross-final-join.json"
       ],
       "reason": "Released Ray Serve and vLLM-Ascend wheels require disjoint FastAPI versions",
       "dependency_evidence": "release/compatibility/installed.json"
@@ -664,7 +746,8 @@
       "partial_evidence": [
         "serving/smoke-summary.json",
         "client-from-mac.json",
-        "control/evidence/qualification-acl1-readback.json"
+        "control/evidence/qualification-acl1-readback.json",
+        "study/mixed-evidence/metrics6cross-final-join.json"
       ]
     },
     "P4": {
@@ -676,7 +759,8 @@
         "third-party wheel independently registered, run, stopped and uninstalled without Core changes"
       ],
       "partial_evidence": [
-        "control/evidence/qualification-acl1-readback.json"
+        "control/evidence/qualification-acl1-readback.json",
+        "study/mixed-evidence/metrics6cross-final-join.json"
       ]
     },
     "P5": {
@@ -729,11 +813,12 @@
       "partial_evidence": [
         "control/evidence/recovered-9460/p8-independent.json"
       ],
-      "assessment_scope": "specified third-party wheel and RIDE Runtime on generation 3",
+      "assessment_scope": "Third-party wheel, including physical uninstall, on the .6 mixed model Job",
       "evidence": [
         "../../review/CRITERIA.md",
         "control/evidence/recovered-9460/p8-independent.json",
-        "control/evidence/recovered-9460/p8-uninstalled.json"
+        "control/evidence/recovered-9460/p8-uninstalled.json",
+        "study/mixed-evidence/metrics6cross-final-join.json"
       ]
     },
     "P9": {

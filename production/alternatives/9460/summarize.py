@@ -96,7 +96,16 @@ def main():
     gates['P5'].update(status=current['status'],assessment_scope='Request .6, complete mixed trial on 9460')
     gates['P5']['formal_evidence'].append(current_path)
     gates['P7']['partial_evidence'].append('control/evidence/recovered-9460/metrics6cross/p7-mixed-inspector.jsonl')
-    out=dict(current_formal_mixed=current,revised_formal_mixed=revised_mixed,first_formal_mixed=mixed,restored_dual=restored,recovered_hardware=recovery,independent_sdk=sdk,archived_dual_readback=dual, target='9460',contract_sha256=digest,policy='Original gate criteria and numerical thresholds retained',
+    joined_path='study/mixed-evidence/metrics6cross-final-join.json'
+    joined=read(HERE/joined_path)
+    if (joined['runtime']!=sdk['runtime'] or joined['gates']['third_party_sdk']['status']!='PASS'
+            or joined['gates']['application_removed_four_devices_idle']['status']!='PASS'):
+        raise ValueError('Same-deployment teardown or SDK evidence does not reconcile')
+    gates['P8']['evidence'].append(joined_path)
+    gates['P8']['assessment_scope']='Third-party wheel, including physical uninstall, on the .6 mixed model Job'
+    for key in ('P1','P2','P3','P4'):
+        gates[key]['partial_evidence'].append(joined_path)
+    out=dict(same_job_closure=joined,current_formal_mixed=current,revised_formal_mixed=revised_mixed,first_formal_mixed=mixed,restored_dual=restored,recovered_hardware=recovery,independent_sdk=sdk,archived_dual_readback=dual, target='9460',contract_sha256=digest,policy='Original gate criteria and numerical thresholds retained',
              release='INCOMPLETE',runtime=runtime['dashboard'],instance=runtime['release']['run'],verified_model=model['repository'],
              physical_hosts=sorted({p['node'] for p in gpu_reads}),latest_serve_state=last,client_inference=inference,gates=gates)
     (HERE/'summary.json').write_text(json.dumps(out,indent=2,ensure_ascii=False)+'\n')

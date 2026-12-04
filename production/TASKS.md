@@ -31,3 +31,5 @@
 当前核验目标为 9460。每个工作区代际独立取证。第二代双模型通过后，两台 worker 因 host-4 根盘压力被驱逐。第三代已重新核对四张物理 NPU 和两个真实模型。限流、KV、扩缩容的动作与性能仍需按原门槛判定。[最新实机报告](alternatives/9460/report.html)
 
 故障后的恢复顺序为专属四卡重新绑定、双模型、公开 SDK、无 Mod 混合校准、三 Mod 联合混跑及故障注入、定向释放、P6 四卡校准与 324 窗口、独立审计及最终干净发布。协调器通过工作区持久状态防止同时占用四卡。依赖可解性单列，Ray Serve 和 vLLM-Ascend 的现有 FastAPI 声明没有交集。完整门槛、适用模型与证据身份见[硬件变更记录](alternatives/9460/qualification/amendment.json)和[兼容性记录](alternatives/9460/release/compatibility/README.md)。
+
+第三代 .6 的双模型与三 Mod 联合阶段已收尾。同一轨迹 1,997/1,997 项入账，1,996 项完成，故障注入截断 1 个 Program 首轮，后两轮未发。P5 FAIL。原模型 Job 上另行实测排队取消、引擎取消、第三方 Mod 物理卸载后继续生成，并定向卸载 Serve 应用，四张 NPU 驱动均无运行进程。四卡随后交接给独立的 P4 和 P6 Job；当前窗口进度从各 Job 的持久回执恢复。[同一 Job 的核验](alternatives/9460/study/mixed-evidence/metrics6cross-final-join.json) · [四卡运行入口](alternatives/9460/study/P6_HANDOFF.md)

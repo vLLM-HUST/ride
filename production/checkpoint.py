@@ -61,6 +61,7 @@ site_inputs = [
     "study/mixed-evidence/metrics6cross-final-independent.json", "study/mixed-evidence/metrics4-6-paired.json",
     "study/mixed-evidence/metrics4-6-paired.svg", "study/mixed-evidence/metrics6cross-victim-matched.json",
     "control/evidence/recovered-9460/metrics6cross/p7-mixed-inspector.jsonl",
+    "study/mixed-evidence/metrics6cross-final-join.json",
 ]
 for item in site_inputs:
     path = site/item
