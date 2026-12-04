@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 550" role="img" aria-labelledby="title desc">
+<title id="title">RIDE 可编程控制面</title><desc id="desc">RIDE Runtime 通过 Ray Jobs 管理模型和三个 Mod，所有动作绑定同一 Serve 应用；请求经限流层进入模型，KV 缓存重置与副本目标由不同的具名 Actor 提交。</desc>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#a4bccd"/></marker></defs>
+<style>text{font:16px system-ui,sans-serif;fill:#e0edf4}.h{font-weight:700;fill:#8fe5da}.s{font-size:13px;fill:#b7c9d9}.g{fill:#0d3135;stroke:#4bc9b8}.m{fill:#162d44;stroke:#67b7df}.r{fill:none;stroke:#647d8b;stroke-dasharray:6 5}.l{stroke:#a4bccd;stroke-width:2;fill:none;marker-end:url(#a)}</style>
+<rect width="1060" height="550" rx="12" fill="#0b1621"/><text x="30" y="35" class="h">单个 Ray Cluster · 同一个 RIDE Runtime</text>
+<rect x="30" y="62" width="1000" height="147" rx="10" class="r"/><rect x="30" y="232" width="1000" height="281" rx="10" class="r"/>
+<path class="l" d="M231 120H303"/><path class="l" d="M513 120H589"/><path class="l" d="M370 154V227H178V266"/><path class="l" d="M410 154V266"/><path class="l" d="M457 154V220H725V266"/>
+<g class="g"><rect x="52" y="87" width="179" height="68" rx="7"/><rect x="306" y="87" width="207" height="68" rx="7"/><rect x="593" y="87" width="389" height="68" rx="7"/>
+<rect x="53" y="269" width="240" height="74" rx="7"/><rect x="325" y="269" width="201" height="74" rx="7"/><rect x="588" y="269" width="280" height="74" rx="7"/></g>
+<g text-anchor="middle"><text x="142" y="115">RIDE SDK</text><text x="142" y="139" class="s">配置摘要 · 启停前置条件</text><text x="409" y="115">Runtime → Ray Jobs</text><text x="409" y="139" class="s">登记、探测、日志、按 Job ID 停止</text><text x="788" y="115">模型 Job → serve.run</text><text x="788" y="139" class="s">拥有一个 Serve Application；Serve 托管实际副本</text>
+<text x="173" y="299">Request Controller Job</text><text x="173" y="325" class="s">Instance · 排队 / 放行 Program</text>
+<text x="426" y="299">KV Mod Job → Actor</text><text x="426" y="325" class="s">KVState · reset_prefix_cache</text>
+<text x="728" y="299">Instance Mod Job → Actor</text><text x="728" y="325" class="s">InstancePool · set_capacity</text></g>
+<text x="51" y="185" class="s">三个插件使用 ride.controllers 注册。SDK 对象、动作与回执关联 owner、UID、版本和 operation_id。</text>
+<path class="l" d="M174 346V386H257V427"/><path class="l" d="M425 345V384H516V427"/><path class="l" d="M725 346V427"/><path class="l" d="M662 457H609"/>
+<rect x="95" y="429" width="513" height="60" rx="7" class="m"/><rect x="664" y="429" width="279" height="60" rx="7" class="m"/>
+<text x="351" y="455" text-anchor="middle">Serve HTTP 入口 → LLMServer → vLLM / A6000</text><text x="351" y="477" text-anchor="middle" class="s">真实生成、prefix cache 计数、逐副本访问日志</text>
+<text x="804" y="455" text-anchor="middle">Serve Dashboard → Serve Controller</text><text x="804" y="477" text-anchor="middle" class="s">设置目标、启动、请求排空、释放</text>
+<text x="71" y="370" class="s">推理 HTTP</text><text x="441" y="370" class="s">DeploymentHandle</text><text x="744" y="370" class="s">External Scaling API</text>
+<text x="36" y="536" class="s">跨节点分流使用同一应用的普通 HTTP 入口，由 Serve 选择副本。KV 重置限定独占、静止、单副本目标。</text></svg>

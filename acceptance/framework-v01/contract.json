@@ -1,0 +1,38 @@
+{
+  "release": "RIDE v0.1",
+  "model": "Qwen2.5-0.5B-Instruct",
+  "single_cluster_runtime_application": true,
+  "programs": {
+    "rounds": 3,
+    "act_seconds": 1,
+    "business_timeout": -1
+  },
+  "kv": {
+    "operation": "reset_prefix_cache",
+    "scope": "exclusively owned, quiescent single-ready-replica target",
+    "required": "identical token prefix shows engine hit before reset, cold read after reset, warm read afterwards; independent of Mod receipt"
+  },
+  "capacity": {
+    "require": [
+      1,
+      2,
+      1
+    ],
+    "optional_if_available": 4
+  },
+  "soak": {
+    "minimum_seconds": 3600,
+    "maximum_probe_interval_seconds": 90,
+    "all_three_mods_ready": true,
+    "real_generations_required": true
+  },
+  "mb0": "retain original observations; classify cold readiness and steady-state separately; compare frozen chat workload with equal readiness on each arm",
+  "policy": "preserve MB1 and MB3 negative results; no new optimization claims",
+  "routing": {
+    "head_client_requests": 32,
+    "per_node_clients": 4,
+    "requests_per_node": 4,
+    "criterion": "join request IDs to all four running replica IDs; report head-client and distributed-client results separately",
+    "rationale": "pilot single head proxy selected local replica for all 32; application ingress available at each node"
+  }
+}

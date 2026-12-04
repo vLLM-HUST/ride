@@ -55,6 +55,11 @@ for count in (4,12):
         perf[f"{count}/{arm}"]=item
 summary=dict(classification="admission-only engineering preview",release=False,workload="open-loop three-turn bursts",source_commit="8eb363ba67559d3f672b64872931eb55a9d50de5",provider_commit="8475b05783f59ffe85c7faec7511b0b0d900f4af",workspace="admin/myc-ride-v01-four",application_url_during_run="http://127.0.0.1:18671/ride-v01-dual",application_state="removed",functional_gates=gates,performance_gates=mb,substudy=perf,ordinary_chat=mb0,**result)
 summary.update(classification="Ray-native control plane engineering preview",instance_controller=dict(implementation_sha="8373135b4776d0f410c470c4041fa420692031ee",plugin_sha="696f6659683f7e0ad2a5e1a100a7f340aafbb918",wheel_fault_isolation=json.loads((e0/"actorsmoke05/audit.json").read_text()),mechanism=elasticity,performance=elastic_study,architecture="mb3-e0/architecture.svg",evidence="mb3-e0/e0scale02/effects.jsonl"))
+framework_summary = A / "framework-v01/summary.json"
+if framework_summary.exists():
+    framework = json.loads(framework_summary.read_text())
+    summary["programmable_control_plane"] = {key: framework[key] for key in ("framework_acceptance","policy_performance_acceptance","gates")}
+    summary["programmable_control_plane"]["report"] = "framework-v01/report.html"
 (A/"summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n")
 fig,axes=plt.subplots(1,2,figsize=(8.7,3.4),layout="constrained")
 for ax,field,ylabel in zip(axes,("makespan","ttft_p95"),("Batch makespan (s)","Time to first token, P95 (s)")):
@@ -74,6 +79,8 @@ def table(headers,rows):
     return "<table><tr>"+"".join("<th>"+h+"</th>" for h in headers)+"</tr>"+"".join("<tr>"+"".join("<td>"+str(t)+"</td>" for t in row)+"</tr>" for row in rows)+"</table>"
 def section(title,body):return "<h2>"+title+"</h2>"+body
 page=['<!DOCTYPE html><html lang="zh"><meta charset="utf-8"><title>9455 · RIDE v0.1 实机验收</title><style>body{font:16px/1.55 system-ui;color:#182830;max-width:1120px;margin:40px auto;padding:0 16px}h2{margin-top:2em}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;border-bottom:1px solid #ccd6dc;padding:6px}a{color:#145a86}img{max-width:100%}</style><h1>RIDE v0.1 实机验收 · 9455</h1><p>独立 Mod 能改变真实请求的放行行为。12 个 program 的子实验中，限流层三次均提高缓存命中并延长整批耗时。当前交付为工程预览。</p>']
+if framework_summary.exists():
+    page.append(section("Programmable Control Plane 四卡统一验收", "<p>限流层、KV 和 Instance 三个 Mod 接入同一 Runtime 和同一 Serve Application。工程判定 "+framework["framework_acceptance"]+"，策略收益判定 "+framework["policy_performance_acceptance"]+"。</p><a href='framework-v01/report.html'>统一时间线、四副本分流、长稳和 MB0 修复复测</a> · <a href='framework-v01/README.md'>复部署与 SDK</a>"))
 page.append(section("Ray-native Instance Controller", "<img src='mb3-e0/architecture.svg' alt='控制面与推理数据流'><p>真实 Qwen 副本从 1 到 2 再回到 1。8 条流式请求分到两个副本，各生成 512 token。释放的 GPU 从 42,040 MiB 回到 1 MiB。两种 Ray 自定义策略分别通过 CPU 机制验证。</p><a href='mb3-e0/report.html'>两卡实验、性能图、故障隔离与原始记录</a> · <a href='mb3-e0/README.md'>SDK 与复部署</a>"))
 page.append(section("实际运行路径", "<p>管理端 → RIDE Runtime → Ray Jobs → 模型应用与独立 Mod。双模型应用经 Ray Serve OpenAI ingress 调用两个 LLMServer。第三方 Mod 读取队列并提议 activate，执行器校验权限，限流层写入状态并返回回执。模型权重由 vLLM 加载。性能实验单独通过 Serve 应用 builder 构造四条对照路径。</p>"+link("wheel-lock.json","运行包 SHA256")+" · "+link("ride-v01-images-live.log","镜像摘要")+" · "+link("ride-v01-models.log","模型清单")+" · "+link("ride-v01-gpu-ids.log","GPU UUID")))
 page.append(section("功能与性能门槛",table(["阶段","判定","证据与剩余项"],[(k,v[0],v[1]+" "+link(v[2],"原始记录")) for k,v in gates.items()])+table(["性能门槛","执行范围"],mb.items())))

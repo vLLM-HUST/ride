@@ -123,3 +123,7 @@ and [historical workspace acceptance](docs/archive/WORKSPACE_E2E_ACCEPTANCE_2026
 Standardized acceptance is built in: `ride verify --controller <instance> --model-service <instance> --output evidence.json`. Add `--lifecycle` to explicitly test stop/restore, `--model <served-name>` for a real inference, and `--baseline <before-restart.json>` to verify management restart adoption. See [acceptance contract](docs/reference/ACCEPTANCE_CONTRACT.md). PASS only covers executed checks; NOT_RUN and performance scope remain explicit.
 
 Coding agents and reviewers: follow [mandatory acceptance procedure](docs/reference/ACCEPTANCE_PROCEDURE.md), using the plan and action templates in acceptance/.
+
+## RIDE v0.1 Programmable Control Plane
+
+[四卡部署、三个官方 Mod 与 SDK](acceptance/framework-v01/README.md) · [统一验收与原始数据](acceptance/framework-v01/report.html)

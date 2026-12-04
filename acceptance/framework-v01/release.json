@@ -1,0 +1,35 @@
+{
+  "release": "RIDE v0.1 / Programmable Control Plane RC1",
+  "runtime": "Ray 2.60.0",
+  "engine": "vLLM 0.30.1rc1.dev535+gd2125ea68",
+  "model": "/models/Qwen2.5-0.5B-Instruct",
+  "workspace": "admin/myc-ride-v01-four",
+  "hardware": "4 x RTX A6000",
+  "instance_source": "407b2355212956753f61fa7b88e13442742f5d8c",
+  "core_source": "aeb61074412607139de6425001bcd6e123cbb3e5",
+  "wheels": {
+    "ride_serve_kv_mod-0.1.1-py3-none-any.whl": {
+      "path": "acceptance/framework-v01/wheels/ride_serve_kv_mod-0.1.1-py3-none-any.whl",
+      "sha256": "3df2f4ee5a0b4e18d265144933fea276d46477865b8d4908910ee4a1a798d912",
+      "entry_points": "[ride.controllers]\nserve-kv = ride_serve_kv:Adapter\n"
+    },
+    "ride_control_plane-0.3.4+ridev01.7-py3-none-any.whl": {
+      "path": "acceptance/framework-v01/wheels/ride_control_plane-0.3.4+ridev01.7-py3-none-any.whl",
+      "sha256": "d8fbe7c2fa8fbc03f8d78fdfcc9c1696697cb477e3c9036e16a463f5de88cfd2",
+      "entry_points": "[console_scripts]\nride = ride.__main__:main\n\n[ride.model_services]\nray-serve-llm = ride.serve_model:Adapter\n"
+    },
+    "ride_instance_controller-0.1.7+serve260.3-py3-none-any.whl": {
+      "path": "acceptance/framework-v01/wheels/ride_instance_controller-0.1.7+serve260.3-py3-none-any.whl",
+      "sha256": "4c6e68ed55b053494cd5228e97ac372366026d51900deb90c222bc4815a9f861",
+      "entry_points": "[console_scripts]\ninstance-controller = instance_controller.__main__:main\nride-serve-instance = instance_controller.serve_actor:main\n\n[ride.controllers]\ninstance-scaling = instance_controller.adapter:Adapter\ninstance-serve-scaling = instance_controller.serve_adapter:Adapter\n"
+    },
+    "vllm_hust_thunderagent_controller-0.1.5+ridev01.1-py3-none-any.whl": {
+      "path": "acceptance/runs/v01-four-9455/wheels/vllm_hust_thunderagent_controller-0.1.5+ridev01.1-py3-none-any.whl",
+      "sha256": "dc17d0b7f5d6ecbd242db6e769d111a6730151997f644eec5b67b06dda1af628",
+      "entry_points": "[console_scripts]\nrequest-throttling-controller = thunderagent_controller_mod.__main__:main\nthunderagent-controller = thunderagent_controller_mod.__main__:main\nthunderagent-controller-legacy = thunderagent_controller_mod.legacy_cli:main\n\n[ride.controllers]\nrequest-throttling-managed = thunderagent_controller_mod.ride_managed:Adapter\n\n[ride.serve_applications.v1]\nrequest-throttling = thunderagent_controller_mod.ray_serve:build_controller\nrequest-throttling-model = thunderagent_controller_mod.ray_serve:build_model\n\n[vllm_hust.extension_bundles]\norg.vllm-hust.request-throttling-controller = thunderagent_controller_mod.manifests\n\n[vllm_hust_ext.providers]\nrequest-throttling-controller = thunderagent_controller_mod.ecpa_provider:RequestThrottlingControllerProvider\n"
+    }
+  },
+  "previous_dependency_lock": "acceptance/runs/v01-four-9455/wheel-lock.json",
+  "contract_sha256": "3867f9d38303a8d60b5223e2512a98be14db7c625236f7eeef8bfcae81a0225a",
+  "request_plugin": "vllm-hust-thunderagent-controller 0.1.5+ridev01.1"
+}
