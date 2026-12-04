@@ -1,0 +1,4 @@
+host-192-168-0-2 {'huawei.com/Ascend910': '8'} {'huawei.com/Ascend910': 8} []
+host-192-168-0-3 {'huawei.com/Ascend910': '8'} {'huawei.com/Ascend910': 8} []
+host-192-168-0-4 {'huawei.com/Ascend910': '8'} {'huawei.com/Ascend910': 0} [{'effect': 'NoSchedule', 'key': 'node.kubernetes.io/disk-pressure', 'timeAdded': '2026-12-04T13:41:27Z'}]
+host-192-168-0-5 {'huawei.com/Ascend910': '8'} {'huawei.com/Ascend910': 2} []

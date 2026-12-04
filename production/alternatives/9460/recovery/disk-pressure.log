@@ -1,0 +1,16 @@
+Filesystem                                  Size  Used Avail Use% Mounted on
+devtmpfs                                    4.0M  8.0K  4.0M   1% /dev
+/dev/sda2                                   439G  331G   90G  79% /
+/dev/sda1                                  1022M  6.4M 1016M   1% /boot/efi
+/dev/nvme0n1                                3.5T  3.0T  331G  91% /data
+192.168.0.4:/var/lib/npc-tohk/nfs/models    439G  331G   90G  79% /data/npc-shared/models
+192.168.0.4:/var/lib/npc-tohk/nfs/datasets  439G  331G   90G  79% /data/npc-shared/datasets
+192.168.0.4:/var/lib/npc-tohk/nfs/upload    439G  331G   90G  79% /data/npc-shared/upload
+/dev/nvme1n1                                3.5T  291G  3.0T   9% /srv/npc-storage/maintenance-nvme
+15G	/var/lib/npc-tohk/nfs/upload/myc-ride-prod-260-assets/Qwen2.5-7B-Instruct
+954M	/var/lib/npc-tohk/nfs/upload/myc-ride-prod-260-assets/Qwen2.5-0.5B-Instruct
+16G	/var/lib/npc-tohk/nfs/upload/myc-ride-prod-260-assets
+16m         Warning   Evicted   pod/ray-admin-myc-ride-prod-260-ride-npu-peer-worker-pp8cm   The node was low on resource: ephemeral-storage. Threshold quantity: 70605217730, available: 68946964Ki. Container ray-worker was using 24600Ki, request is 0, has larger consumption of ephemeral-storage.
+15m         Warning   Evicted   pod/ray-admin-myc-ride-prod-260-ride-npu-peer-worker-dgccs   The node was low on resource: ephemeral-storage. Threshold quantity: 70605217730, available: 68903956Ki. Container ray-worker was using 23412Ki, request is 0, has larger consumption of ephemeral-storage.
+2m31s       Warning   Evicted   pod/ray-admin-myc-ride-prod-260-ride-npu-peer-worker-44jz8   The node was low on resource: ephemeral-storage. Threshold quantity: 70605217730, available: 68902756Ki. Container ray-worker was using 100Ki, request is 0, has larger consumption of ephemeral-storage.
+2m18s       Warning   Evicted   pod/ray-admin-myc-ride-prod-260-ride-npu-peer-worker-pbz8w   The node was low on resource: ephemeral-storage. Threshold quantity: 70605217730, available: 68888704Ki. Container ray-worker was using 100Ki, request is 0, has larger consumption of ephemeral-storage.
