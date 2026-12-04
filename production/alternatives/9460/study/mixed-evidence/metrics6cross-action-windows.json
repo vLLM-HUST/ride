@@ -1,0 +1,192 @@
+{
+  "manifest_sha256": "2bc5740861f9a9e1d5d8dac99d724e0bd212bfa6d3c3982399a1d94f26443bf7",
+  "actions": [
+    {
+      "action": "request.hold_and_release",
+      "elapsed_start": 3.013925075531006,
+      "elapsed_end": 5.290287733078003,
+      "application_client_lifetimes": 2,
+      "positive_token_streams": 0,
+      "interrupted_streams_observed": [],
+      "first_overlap": null,
+      "previous_completed": null,
+      "first_subsequent": {
+        "program_id": "mixed-94319-2",
+        "round": 0,
+        "client_request": "mixed-94319-2-0",
+        "response_sse_id": "chatcmpl-302557b8-4241-4c3e-94fa-955c0304319c",
+        "first_token": 6.909236473031342,
+        "last_token": 10.739053287077695
+      }
+    },
+    {
+      "action": "capacity.up",
+      "elapsed_start": 330.00050234794617,
+      "elapsed_end": 465.79075741767883,
+      "application_client_lifetimes": 223,
+      "positive_token_streams": 222,
+      "interrupted_streams_observed": [],
+      "first_overlap": {
+        "program_id": "mixed-94319-111",
+        "round": 0,
+        "client_request": "mixed-94319-111-0",
+        "response_sse_id": "chatcmpl-38055507-42cd-4f7e-b300-425d441c3fb0",
+        "first_token": 326.4926081970334,
+        "last_token": 330.3385859141126
+      },
+      "previous_completed": {
+        "program_id": "mixed-94319-101",
+        "round": 2,
+        "client_request": "mixed-94319-101-2",
+        "response_sse_id": "chatcmpl-b29b6fc3-4ad1-40b0-8188-db97d6263dbe",
+        "first_token": 325.7475396019872,
+        "last_token": 329.60435197595507
+      },
+      "first_subsequent": {
+        "program_id": "mixed-94319-217",
+        "round": 1,
+        "client_request": "mixed-94319-217-1",
+        "response_sse_id": "chatcmpl-5b231506-a02c-4925-b7cc-78e51cbcc9a6",
+        "first_token": 466.27663797698915,
+        "last_token": 470.1971611699555
+      }
+    },
+    {
+      "action": "kv.reset",
+      "elapsed_start": 930.0007336139679,
+      "elapsed_end": 937.2541749477386,
+      "application_client_lifetimes": 18,
+      "positive_token_streams": 18,
+      "interrupted_streams_observed": [],
+      "first_overlap": {
+        "program_id": "mixed-94319-441",
+        "round": 0,
+        "client_request": "mixed-94319-441-0",
+        "response_sse_id": "chatcmpl-0a373991-8d23-4934-949b-334279384a99",
+        "first_token": 926.4862967100926,
+        "last_token": 930.3617837841157
+      },
+      "previous_completed": {
+        "program_id": "mixed-94319-431",
+        "round": 2,
+        "client_request": "mixed-94319-431-2",
+        "response_sse_id": "chatcmpl-db0a2aaf-cb62-46b9-83a9-3cb7a3df95fe",
+        "first_token": 926.0152945821173,
+        "last_token": 929.9298572370317
+      },
+      "first_subsequent": {
+        "program_id": "mixed-94319-450",
+        "round": 0,
+        "client_request": "mixed-94319-450-0",
+        "response_sse_id": "chatcmpl-92bc7dde-b022-4e69-bf02-ad1217e92cab",
+        "first_token": 937.7437726501375,
+        "last_token": 941.6033978150226
+      }
+    },
+    {
+      "action": "mod.restart",
+      "elapsed_start": 1470.0029685497284,
+      "elapsed_end": 1481.0542902946472,
+      "application_client_lifetimes": 10,
+      "positive_token_streams": 9,
+      "interrupted_streams_observed": [],
+      "first_overlap": {
+        "program_id": "mixed-94319-740",
+        "round": 0,
+        "client_request": "mixed-94319-740-0",
+        "response_sse_id": "chatcmpl-c2cd2298-efa1-4f13-a380-c8aedf3f82f1",
+        "first_token": 1466.872031106148,
+        "last_token": 1470.9152183011174
+      },
+      "previous_completed": {
+        "program_id": "mixed-94319-739",
+        "round": 0,
+        "client_request": "mixed-94319-739-0",
+        "response_sse_id": "chatcmpl-79592fd4-1960-40cb-958a-6261f9e60361",
+        "first_token": 1463.5510890949517,
+        "last_token": 1467.0794961659703
+      },
+      "first_subsequent": {
+        "program_id": "mixed-94319-741",
+        "round": 2,
+        "client_request": "mixed-94319-741-2",
+        "response_sse_id": "chatcmpl-78c23491-4d2b-44ab-ad6f-06c6f289469f",
+        "first_token": 1482.1188410699833,
+        "last_token": 1486.1824888701085
+      }
+    },
+    {
+      "action": "replica.replace",
+      "elapsed_start": 2100.001039981842,
+      "elapsed_end": 2249.455153465271,
+      "application_client_lifetimes": 232,
+      "positive_token_streams": 232,
+      "interrupted_streams_observed": [
+        {
+          "program_id": "mixed-94319-1079",
+          "round": 0,
+          "client_request": "mixed-94319-1079-0",
+          "response_sse_id": "chatcmpl-89ad2c3b-46d3-4263-88cb-e15af48e547f",
+          "first_token": 2101.024520767154,
+          "last_token": 2102.2294516190886
+        }
+      ],
+      "first_overlap": {
+        "program_id": "mixed-94319-1078",
+        "round": 0,
+        "client_request": "mixed-94319-1078-0",
+        "response_sse_id": "chatcmpl-ee02908b-81b4-43b0-b751-3a7130297526",
+        "first_token": 2097.6868360710796,
+        "last_token": 2101.393854936119
+      },
+      "previous_completed": {
+        "program_id": "mixed-94319-1075",
+        "round": 2,
+        "client_request": "mixed-94319-1075-2",
+        "response_sse_id": "chatcmpl-2850409c-8811-4173-94e8-fad4e6d1c65e",
+        "first_token": 2096.1454125230666,
+        "last_token": 2099.9276724371593
+      },
+      "first_subsequent": {
+        "program_id": "mixed-94319-1198",
+        "round": 0,
+        "client_request": "mixed-94319-1198-0",
+        "response_sse_id": "chatcmpl-91d95ecf-cd9d-4d83-9bf1-fe7c426f1452",
+        "first_token": 2249.975376724964,
+        "last_token": 2253.499545188155
+      }
+    },
+    {
+      "action": "capacity.down",
+      "elapsed_start": 2820.000628232956,
+      "elapsed_end": 2824.8255472183228,
+      "application_client_lifetimes": 14,
+      "positive_token_streams": 14,
+      "interrupted_streams_observed": [],
+      "first_overlap": {
+        "program_id": "mixed-94319-1502",
+        "round": 0,
+        "client_request": "mixed-94319-1502-0",
+        "response_sse_id": "chatcmpl-fd5a6252-7abe-43b2-81d2-a538ef1b1bb7",
+        "first_token": 2817.3224979541264,
+        "last_token": 2820.904844304081
+      },
+      "previous_completed": {
+        "program_id": "mixed-94319-1501",
+        "round": 0,
+        "client_request": "mixed-94319-1501-0",
+        "response_sse_id": "chatcmpl-1a118f17-dfc6-4b39-95a7-d6ecbe35036d",
+        "first_token": 2816.0751979760826,
+        "last_token": 2819.6532686280552
+      },
+      "first_subsequent": {
+        "program_id": "mixed-94319-1501",
+        "round": 2,
+        "client_request": "mixed-94319-1501-2",
+        "response_sse_id": "chatcmpl-29dfb509-e068-4bde-8f7a-9f7b7174de02",
+        "first_token": 2825.3846673411317,
+        "last_token": 2828.9772400381044
+      }
+    }
+  ]
+}

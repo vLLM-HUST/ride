@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "request_records": 3991,
+  "http_status": {
+    "200": 3991
+  },
+  "finish_reasons": {
+    "length": 3970,
+    "stop": 20,
+    "None": 1
+  },
+  "mapped_http_sse": 3991,
+  "fully_verified_generations": 3990,
+  "duplicate_ids": {
+    "client": 0,
+    "HTTP": 0,
+    "SSE": 0
+  },
+  "unverifiable_reported_successes": [],
+  "unmapped_observed_streams": [],
+  "incomplete_streams": [
+    {
+      "request_id": "mixed-94319-1079-0",
+      "program_id": "mixed-94319-1079",
+      "round": 0,
+      "arrival": 2100.8343736031093,
+      "first_token": 2101.024520767154,
+      "last_token": 2102.2294516190886,
+      "http_status": 200,
+      "response_request_id": "89ad2c3b-46d3-4263-88cb-e15af48e547f",
+      "response_id": "chatcmpl-89ad2c3b-46d3-4263-88cb-e15af48e547f",
+      "response_id_changed": false,
+      "finish_reason": null,
+      "saw_done": false,
+      "saw_usage": false,
+      "outcome": "incomplete",
+      "task_error": "ValueError: Missing output, usage or stream terminator",
+      "mapped": true
+    }
+  ],
+  "requests_sha256": "3f58907593ef4c49e2502c7c89ca24f13734ec5a6ae8eca99d92beb66b0340d9",
+  "manifest_sha256": "2bc5740861f9a9e1d5d8dac99d724e0bd212bfa6d3c3982399a1d94f26443bf7"
+}

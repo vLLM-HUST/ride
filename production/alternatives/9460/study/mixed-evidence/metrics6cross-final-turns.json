@@ -1,0 +1,45 @@
+{
+  "manifest_sha256": "2bc5740861f9a9e1d5d8dac99d724e0bd212bfa6d3c3982399a1d94f26443bf7",
+  "total_scheduled": 1997,
+  "terminal_tasks": 1997,
+  "request_records": 3991,
+  "terminal_denominator_complete": true,
+  "groups": {
+    "chat": {
+      "terminal_tasks": 999,
+      "verified_generations": 999,
+      "request_records": 999,
+      "completed_all_generations": 999,
+      "complete_tasks": 999
+    },
+    "program": {
+      "terminal_tasks": 998,
+      "verified_generations": 2991,
+      "request_records": 2992,
+      "completed_all_generations": 997,
+      "confirmed_program_releases": 998,
+      "complete_tasks": 997,
+      "failed_tasks": 1
+    }
+  },
+  "failures": [
+    {
+      "program_id": "mixed-94319-1079",
+      "kind": "program",
+      "error": "ValueError: Missing output, usage or stream terminator",
+      "outcome": "error",
+      "successful_generations": 0,
+      "expected": 3,
+      "release": {
+        "program_id": "mixed-94319-1079",
+        "released": true
+      },
+      "failed_requests": [
+        {
+          "id": "mixed-94319-1079-0",
+          "outcome": "incomplete"
+        }
+      ]
+    }
+  ]
+}

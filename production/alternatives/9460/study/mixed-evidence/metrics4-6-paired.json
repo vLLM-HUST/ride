@@ -1,0 +1,163 @@
+{
+  "pairing": "frozen program_id for tasks; (program_id, zero-based round) for turns",
+  "task_outcome_transitions": [
+    {
+      "previous": "completed",
+      "candidate": "completed",
+      "count": 1964
+    },
+    {
+      "previous": "error",
+      "candidate": "completed",
+      "count": 32
+    },
+    {
+      "previous": "error",
+      "candidate": "error",
+      "count": 1
+    }
+  ],
+  "turn_outcome_transitions": [
+    {
+      "previous": "incomplete",
+      "candidate": "incomplete",
+      "count": 1
+    },
+    {
+      "previous": "incomplete",
+      "candidate": "ok",
+      "count": 7
+    },
+    {
+      "previous": "not_observed",
+      "candidate": "not_observed",
+      "count": 2
+    },
+    {
+      "previous": "not_observed",
+      "candidate": "ok",
+      "count": 1
+    },
+    {
+      "previous": "ok",
+      "candidate": "ok",
+      "count": 3982
+    }
+  ],
+  "scope": "single reliability window per version, descriptive",
+  "trace": "e964dc2a37d4d0ca2e5a7e2877039e87ce1ee36c2e117157d58d757d395c4106",
+  "duration_seconds": 3660,
+  "previous": {
+    "study": "prod-5db72cb3b1243119",
+    "results": {
+      "chat": {
+        "arrivals": 999,
+        "finished": 993,
+        "met_deadline": 993,
+        "observed_requests": 999,
+        "valid_generations": 993,
+        "task_outcomes": {
+          "completed": 993,
+          "error": 6
+        },
+        "arrival_to_first_token_seconds": {
+          "count": 993,
+          "p50": 0.2402,
+          "p95": 0.3403,
+          "p99": 0.4075
+        },
+        "completion_seconds": {
+          "count": 993,
+          "p50": 4.0394,
+          "p95": 4.2057,
+          "p99": 4.4123
+        },
+        "valid_output_tokens": 63496
+      },
+      "program": {
+        "arrivals": 998,
+        "finished": 971,
+        "met_deadline": 971,
+        "observed_requests": 2991,
+        "valid_generations": 2989,
+        "task_outcomes": {
+          "completed": 971,
+          "error": 27
+        },
+        "arrival_to_first_token_seconds": {
+          "count": 2989,
+          "p50": 0.2353,
+          "p95": 0.3423,
+          "p99": 0.5351
+        },
+        "completion_seconds": {
+          "count": 971,
+          "p50": 15.2474,
+          "p95": 18.1701,
+          "p99": 18.557
+        },
+        "valid_output_tokens": 191270
+      }
+    }
+  },
+  "candidate": {
+    "study": "prod-663df79269d35a5a",
+    "results": {
+      "chat": {
+        "arrivals": 999,
+        "finished": 999,
+        "met_deadline": 999,
+        "observed_requests": 999,
+        "valid_generations": 999,
+        "task_outcomes": {
+          "completed": 999
+        },
+        "arrival_to_first_token_seconds": {
+          "count": 999,
+          "p50": 0.2384,
+          "p95": 0.306,
+          "p99": 0.3928
+        },
+        "completion_seconds": {
+          "count": 999,
+          "p50": 3.9714,
+          "p95": 4.1885,
+          "p99": 4.3174
+        },
+        "valid_output_tokens": 63887
+      },
+      "program": {
+        "arrivals": 998,
+        "finished": 997,
+        "met_deadline": 997,
+        "observed_requests": 2992,
+        "valid_generations": 2991,
+        "task_outcomes": {
+          "completed": 997,
+          "error": 1
+        },
+        "arrival_to_first_token_seconds": {
+          "count": 2991,
+          "p50": 0.2341,
+          "p95": 0.3071,
+          "p99": 0.4007
+        },
+        "completion_seconds": {
+          "count": 997,
+          "p50": 15.1036,
+          "p95": 18.0416,
+          "p99": 18.3878
+        },
+        "valid_output_tokens": 191404
+      }
+    }
+  },
+  "common_successful_request_delta_TTFT_seconds": {
+    "count": 3982,
+    "p50": -0.002,
+    "p95": 0.0859,
+    "p99": 0.1396
+  },
+  "previous_only_successful_requests": 0,
+  "candidate_only_successful_requests": 8
+}
