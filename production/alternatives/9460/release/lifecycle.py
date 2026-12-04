@@ -38,7 +38,10 @@ def artifacts(name="legacy"):
 
 def materialize(source,root):
     for name,expected in source["files"].items():
-        raw=subprocess.check_output(["git","-C",str(REPO),"show",source["commit"]+":"+name])
+        if (REPO/".git").exists():
+            raw=subprocess.check_output(["git","-C",str(REPO),"show",source["commit"]+":"+name])
+        else:
+            raw=(HERE/"locked-objects"/expected).read_bytes()
         require(digest(raw)==expected,"frozen file changed: "+name)
         path=root/name
         path.parent.mkdir(parents=True,exist_ok=True)
