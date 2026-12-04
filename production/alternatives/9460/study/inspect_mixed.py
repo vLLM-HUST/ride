@@ -1,4 +1,5 @@
 """Independent, read-only audit of raw hooks, traffic and the frozen mixed plan."""
+from collections import Counter
 import argparse
 import hashlib
 import json
@@ -93,7 +94,7 @@ def audit(root, seal):
     evaluated=[]
     for name in ACTIONS:
         records=[e for e in effects if e["operation"]==name]
-        row=dict(operation=name)
+        row=dict(operation=name,mechanism="FAIL",overlapped_by_successful_traffic=False)
         try:
             condition(len(records)==1,"missing or duplicated action")
             action=records[0]
@@ -102,9 +103,11 @@ def audit(root, seal):
             overlap=[r["request_id"] for r in good if r["arrival"]<=end and r["last_token"]>=start]
             post=[r["request_id"] for r in good if r["arrival"]>=end]
             row.update(overlap_count=len(overlap),first_overlapping_request=next(iter(overlap),None),post_count=len(post))
-            condition(bool(overlap and post),"successful live traffic or subsequent requests missing")
+            row["overlapped_by_successful_traffic"]=bool(overlap and post)
             proof(name,action["effect"])
             hardware(name,action["effect"],target["node_hosts"])
+            row["mechanism"]="PASS"
+            condition(row["overlapped_by_successful_traffic"],"successful live traffic or subsequent requests missing")
             row["status"]="PASS"
         except (KeyError,TypeError,ValueError,IndexError) as exc:
             row.update(status="FAIL",reason=str(exc))
@@ -114,7 +117,8 @@ def audit(root, seal):
     chronological=tuple(e["operation"] for e in effects)==ACTIONS and all(e["start"]<=e["end"] for e in effects)
     passed=chronological and all(r["status"]=="PASS" for r in evaluated) and complete and not failures and busy and len(effects)==6
     return dict(status="PASS" if passed else "FAIL",arrivals=len(trace),recorded_tasks=len(tasks),complete_denominator=complete,
-                failed_tasks=failures,successful_requests=len(good),all_60_minutes_busy=busy,effects=evaluated,hashes=hashes)
+                failed_tasks=failures,task_outcomes={kind:dict(Counter(t["outcome"] for t in tasks if t["kind"]==kind)) for kind in ("chat","program")},
+                request_outcomes=dict(Counter(r["outcome"] for r in traffic)),successful_requests=len(good),successful_minutes=len(minutes&set(range(60))),all_60_minutes_busy=busy,effects=evaluated,hashes=hashes)
 
 
 if __name__=="__main__":
