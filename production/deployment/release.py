@@ -57,7 +57,7 @@ def candidate(lock_path=CANDIDATE,shape="dual"):
     roots=[ROOT/"production/serving",ROOT/"production/operations",ROOT/"benchmarks/v01"]
     files={str(p.relative_to(ROOT)):p.read_text() for directory in roots for p in directory.iterdir()
            if p.suffix in (".py",".json") and not p.name.startswith("test") and p.name!="historical.json"}
-    for p in [HERE/"check_bridge.py",HERE/"native.py",HERE/"retire_addon.py",ROOT/"production/review/developer_accept.py",ROOT/"production/review/uninstall_check.py"]:
+    for p in [HERE/"check_bridge.py",HERE/"native.py",HERE/"retire_addon.py",HERE/"generation_export.py",ROOT/"production/review/developer_accept.py",ROOT/"production/review/uninstall_check.py"]:
         files[str(p.relative_to(ROOT))]=p.read_text()
     profile["check_files"]={k:sha(v.encode()) for k,v in files.items()}
     return dict(checks=files,profile=profile,member=(HERE/"member.py").read_text(),

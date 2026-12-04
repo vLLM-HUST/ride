@@ -85,3 +85,11 @@ scope="$shared/production/$run"
 ```
 
 卸载工具先取得当前管理进程的写入隔离，核对两次停止的实际 Job ID 和 Ray 状态，在四节点独立校验第三方 wheel SHA、每个 RECORD 项与安装字节。随后以原子更名撤销独立包目录并逐个删除其文件。其他模块和 Core 位于不同目录。最终从同一 RIDE 管理服务检查 `AdapterNotInstalled`，并对原模型 Job 再生成一条回复。资格回执分别写入 `results/developer/uninstall-readback.json` 和 `results/p3-cancel/events.jsonl`。可在获授权的同一工作区读取这两个明确文件。保留身份绑定和受限结果导出，具体文件不能通过任意路径读接口获取。
+
+
+可在操作员机器上按名称提取这两份原始记录，选项为 `p3-cancel` 或 `third-party-uninstall`。每页返回原始字节的 base64 和完整文件 SHA256。命令如下。
+
+```bash
+"$operator/bin/python" production/deployment/check.py "$state" --expected-run "$run" \
+  --tool generation_export --operation read-addon-result -- third-party-uninstall --expected-run "$run"
+```

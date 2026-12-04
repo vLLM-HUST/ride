@@ -128,3 +128,14 @@ def test_abandoning_failed_initial_deploy_does_not_revive_explicitly_removed_rel
     monkeypatch.setattr(release,"proof",lambda *args:{"observed":{"outer_free_gpus":4}})
     release.recover(st,run)
     assert st.row["pending"] is None and st.row["current"] is None
+
+
+def test_generation_export_has_two_named_receipts(tmp_path):
+    from generation_export import read_page
+    run=tmp_path/"prod-test";run.mkdir(mode=0o700)
+    target=run/"results/p3-cancel/events.jsonl";target.parent.mkdir(parents=True)
+    target.write_bytes(b"{}\n")
+    assert read_page(run,run.name,"p3-cancel",0,3)["size"]==3
+    with pytest.raises(KeyError):read_page(run,run.name,"../../management.token",0,3)
+    target.unlink();target.symlink_to(tmp_path/"other")
+    with pytest.raises(ValueError):read_page(run,run.name,"p3-cancel",0,3)

@@ -7,7 +7,7 @@ import re
 import shlex
 import sys
 
-TOOLS={"retire_addon":"production/deployment/retire_addon.py","cancel_probe":"production/serving/cancel_probe.py","export":"production/serving/export.py","capacity_arm":"production/serving/capacity_arm.py","binding":"production/serving/binding.py","audit":"production/serving/audit.py","access_records":"production/serving/access_records.py","fixture":"production/serving/fixture.py","mixed":"production/serving/mixed.py",
+TOOLS={"generation_export":"production/deployment/generation_export.py","retire_addon":"production/deployment/retire_addon.py","cancel_probe":"production/serving/cancel_probe.py","export":"production/serving/export.py","capacity_arm":"production/serving/capacity_arm.py","binding":"production/serving/binding.py","audit":"production/serving/audit.py","access_records":"production/serving/access_records.py","fixture":"production/serving/fixture.py","mixed":"production/serving/mixed.py",
        "measure":"production/serving/measure.py","developer":"production/review/developer_accept.py",
        "inspect":"production/operations/inspect_runtime.py"}
 
@@ -57,7 +57,7 @@ def reconcile_checks(scope, profile, jobs, application, write):
         if seen.entrypoint!=cmd:raise ValueError("Inner qualification Job identity differs")
         if seen.status.is_terminal():
             row=dict(job=inner,status=seen.status.value,source=rel,source_sha256=profile["check_files"][rel])
-            if tool=="export" and seen.status.value=="SUCCEEDED":
+            if tool in ("export","generation_export") and seen.status.value=="SUCCEEDED":
                 lines=[line[12:] for line in jobs.get_job_logs(inner).splitlines() if line.startswith("RIDE_EXPORT ")]
                 if len(lines)!=1 or len(lines[0].encode())>2*1024*1024:
                     raise ValueError("Export requires a single bounded, allowlisted evidence page")
