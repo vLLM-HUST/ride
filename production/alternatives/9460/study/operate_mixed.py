@@ -1,0 +1,20 @@
+"""Dispatch the frozen 9460 P4/P5 study within its existing private Ray cluster."""
+import argparse
+from operate import HERE, DEPLOY, K, call, install
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action",choices=("check","calibrate","setup","freeze","run","audit","remove"))
+    for name in ("expected-run","expected-runtime","expected-model-job","operation"):
+        parser.add_argument("--"+name,required=True)
+    parser.add_argument("--manifest-sha256")
+    args=parser.parse_args()
+    head,capsule=install({"mixed_bridge.py":HERE/"mixed_bridge.py","mixed-model-lock.json":HERE.parent/"control/dual-artifacts.json"})
+    cli=[args.action,"--expected-run",args.expected_run,"--expected-runtime",args.expected_runtime,
+         "--expected-model-job",args.expected_model_job,"--operation",args.operation]
+    if args.manifest_sha256:cli+=["--manifest-sha256",args.manifest_sha256]
+    call([*K,"exec",head,"-c","ray-head","--",DEPLOY+"/venv/bin/python",capsule+"/mixed_bridge.py","--submit",*cli])
+
+
+if __name__=="__main__":main()

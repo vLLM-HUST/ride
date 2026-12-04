@@ -42,7 +42,9 @@ class Operator:
         check(set(cfg["controller_jobs"])=={"request","instance","kv"},"all three official Mods required")
         self.kjob=cfg["controller_jobs"]["kv"]["job_id"]
         ray.init(address=cfg["ray_address"],ignore_reinit_error=True,logging_level="ERROR")
-        check(ray.get_runtime_context().gcs_address==cfg["gcs"] and ray.cluster_resources().get("GPU")==4,"wrong Ray cluster")
+        from mixed_target import assert_profile,live_ray
+        assert_profile(cfg.get("mixed_target"))
+        live_ray(ray,cfg["gcs"],cfg.get("mixed_target"))
         from model_deployments import discover
         keys=discover(cfg["dashboard"],token,cfg["application"],cfg["model_endpoint"],[cfg["traffic_model"],cfg["kv_model"]])
         check(keys=={cfg["traffic_model"]:cfg["traffic_deployment"],cfg["kv_model"]:cfg["kv_deployment"]},"model/deployment binding differs")
@@ -75,7 +77,8 @@ class Operator:
             check(actual["job_id"]==expected and actual["ready"] and actual["type"]==spec["type"],"Controller job changed")
             if role=="request":check(actual["endpoint"]==c["request_endpoint"],"wrong request endpoint")
         check(self.capacity.observe()["deployed_at"]==c["epoch"]==self.kv_capacity.observe()["deployed_at"],"application redeployed")
-        check(self.ray.get_runtime_context().gcs_address==c["gcs"],"GCS changed")
+        from mixed_target import live_ray
+        live_ray(self.ray,c["gcs"],c.get("mixed_target"))
 
     def actor_action(self,actor,action,params,key):
         from ride.sdk import make_action
@@ -228,7 +231,20 @@ class Operator:
                  "kv.reset":self.reset,"mod.restart":self.restart,"replica.replace":self.replace}
         start=time.time()
         try:
-            record=dict(operation=operation,start=start,effect=actions[operation](),end=time.time())
+            target=self.cfg.get("mixed_target")
+            if target:
+                from mixed_target import capacity_readback,check_capacity_effect
+                def resources():
+                    return capacity_readback(self.ray,target,self.capacity.observe(),self.kv_capacity.observe())
+                before=resources()
+            effect=actions[operation]()
+            if target:
+                def settled():
+                    try:return resources()
+                    except ValueError:return None
+                effect.update(npu_before=before,npu_after=wait_until(settled,60))
+                check_capacity_effect(operation,effect,target)
+            record=dict(operation=operation,start=start,effect=effect,end=time.time())
         except Exception as error:
             record=dict(operation=operation,start=start,end=time.time(),error=type(error).__name__+": "+str(error)[:200])
             raise

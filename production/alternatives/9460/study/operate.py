@@ -20,8 +20,11 @@ def call(cmd,**kwargs):
     return subprocess.run([*SSH,shlex.join(cmd)],check=True,**kwargs)
 
 
-def collect():
+def collect(extra=None):
     files={p.name:p.read_bytes() for p in (HERE/"bridge.py",HERE/"submit.py")}
+    for name,path in (extra or {}).items():
+        if Path(name).name!=name or name in files:raise ValueError("invalid extra capsule item")
+        files[name]=path.read_bytes()
     for directory in (REPO/"production/serving",REPO/"benchmarks/v01"):
         for p in directory.iterdir():
             if p.suffix in (".py",".json") and not p.name.startswith("test") and p.name!="historical.json":
@@ -49,14 +52,8 @@ def collect():
     return head,digest,data.getvalue()
 
 
-def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action",choices=("bind","verify","calibrate","freeze"))
-    p.add_argument("--expected-run",required=True)
-    p.add_argument("--operation",required=True)
-    p.add_argument("--expected-binding")
-    a=p.parse_args()
-    head,digest,tar=collect()
+def install(extra=None):
+    head,digest,tar=collect(extra)
     target=DEPLOY+"/p6-capsules/"+digest
     installer="""import os,sys,tarfile,io,json,hashlib
 from pathlib import Path
@@ -79,6 +76,17 @@ with tarfile.open(fileobj=io.BytesIO(sys.stdin.buffer.read()),mode='r:gz') as t:
         if dest.is_symlink() or dest.read_bytes()!=data:raise ValueError('existing capsule changed')
 """
     call([*K,"exec","-i",head,"-c","ray-head","--","python3","-c",installer,target],input=tar)
+    return head,target
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("action",choices=("bind","verify","calibrate","freeze"))
+    p.add_argument("--expected-run",required=True)
+    p.add_argument("--operation",required=True)
+    p.add_argument("--expected-binding")
+    a=p.parse_args()
+    head,target=install()
     cmd=[*K,"exec",head,"-c","ray-head","--",DEPLOY+"/venv/bin/python",target+"/submit.py",a.action,"--expected-run",a.expected_run,"--operation",a.operation]
     if a.expected_binding:cmd+=["--expected-binding",a.expected_binding]
     call(cmd)

@@ -64,8 +64,16 @@ def mixed_cal_point(root,index):
             counts[row["program_id"]]=counts.get(row["program_id"],0)+1
     check(all(counts.get(t["program_id"],0)==t["rounds_done"] for t in tasks),"mixed calibration round denominator differs")
     on_time=sum(r["outcome"]=="completed" and r["terminal_at"]-r["arrived_at"]<=MC["deadline_seconds"] for r in tasks)
+    paths=["before.json","after.json","trace.jsonl","traffic/programs.jsonl","traffic/requests.jsonl","traffic/run.json"]
+    if (root/"mixed-target.json").exists() or (folder/"mixed-target.json").exists():
+        check(read(root/"mixed-target.json")==read(folder/"mixed-target.json"),"calibration NPU target changed")
+        from mixed_target import check_capacity_effect
+        bound=read(root/"mixed-target.json")
+        check_capacity_effect("calibration",dict(npu_before=targets[0]["npu"],npu_after=targets[1]["npu"]),bound)
+        check(targets[0]["npu"]==targets[1]["npu"] and targets[0]["npu"]["available"]==2,"contaminated mixed calibration allocation")
+        paths.append("mixed-target.json")
     return dict(rate=MC["rates"][index],arrivals=len(trace),on_time=on_time,sustainable=on_time/len(trace)>=MC["minimum_deadline_fraction"],
-                evidence={p:digest(folder/p) for p in ("before.json","after.json","trace.jsonl","traffic/programs.jsonl","traffic/requests.jsonl","traffic/run.json")})
+                evidence={p:digest(folder/p) for p in paths})
 
 
 async def calibrate(root,endpoint,tokenizer):
@@ -77,21 +85,39 @@ async def calibrate(root,endpoint,tokenizer):
     ready=read(scope/"ready.json")
     check(os.environ["RIDE_SHAPE"]=="mixed" and scope.name==ready["run"] and endpoint==ready["endpoint"]
           and os.environ["RIDE_APPLICATION"]==ready["application"],"bind mixed calibration to the actual release")
-    model_cfg=read(scope/"models.json")["args"]["llm_configs"]
-    configs={v["model_loading_config"]["model_id"]:v["model_loading_config"]["model_source"] for v in model_cfg}
-    check(set(configs)=={"qwen-0.5b","qwen-7b"} and configs[MC["traffic_model"]]==tokenizer,"wrong calibration tokenizer or model")
+    from mixed_target import model_sources,prepare,profile,NPU
+    from model_deployments import discover
+    config=read(scope/"models.json")
+    actual_tokenizer=model_sources(config)[MC["traffic_model"]]
+    check(tokenizer is None or tokenizer==actual_tokenizer,"wrong calibration tokenizer")
+    tokenizer=actual_tokenizer
+    hardware=None
+    if profile()==NPU:
+        import ray
+        gcs=read(scope/"head.json")
+        ray.init(address=gcs,ignore_reinit_error=True,logging_level="ERROR")
+        hardware=prepare(ray,scope,root,ready,config,gcs,create=True)
     runtime=RideClient(ready["management"],token=(scope/"management.token").read_text().strip(),timeout=10)
-    args=SimpleNamespace(dashboard=os.environ["RIDE_DASHBOARD_URL"],application=ready["application"],deployment="LLMServer:qwen-7b")
+    dashboard=os.environ["RIDE_DASHBOARD_URL"]
+    model_keys=discover(dashboard,os.environ.get("RAY_AUTH_TOKEN"),ready["application"],endpoint,list(model_sources(config)))
+    args=SimpleNamespace(dashboard=dashboard,application=ready["application"],deployment=model_keys[MC["traffic_model"]])
     async def target():
         state=await asyncio.to_thread(runtime.status)
         check(not any(r["job_status"] in ("PENDING","RUNNING") for r in state["controllers"]) and
               [r["job_id"] for r in state["model_services"] if r["ready"]]==[ready["job"]],"mixed calibration requires baseline without Mods")
         auth=os.environ.get("RAY_AUTH_TOKEN")
         async with httpx.AsyncClient(headers={"Authorization":"Bearer "+auth} if auth else {},trust_env=False) as http:
-            return await snapshot(http,args)
+            traffic=await snapshot(http,args)
+            if hardware is not None:
+                from mixed_target import capacity_readback
+                cache=await snapshot(http,SimpleNamespace(dashboard=dashboard,application=args.application,deployment=model_keys["qwen-0.5b"]))
+                ready_groups=[dict(s,ready=sum(r["state"]=="RUNNING" for r in s["replicas"])) for s in (traffic,cache)]
+                traffic["npu"]=capacity_readback(ray,hardware,*ready_groups)
+            return traffic
     module=replayer()
     for i,rate in enumerate(MC["rates"]):
         folder=root/f"mixed-cal-{i}";folder.mkdir()
+        if profile()==NPU:write(folder/"mixed-target.json",read(root/"mixed-target.json"))
         write(folder/"before.json",await target())
         path=folder/"trace.jsonl"
         trace_file(path,rate,MC["arrival_seconds"],MC["seed"]+i,False)
@@ -127,6 +153,9 @@ def verify_mixed_manifest(root, manifest):
           and [mixed_cal_point(root,i) for i in range(len(plan["calibration"]))]==plan["calibration"],"sealed inputs differ")
     rate=plan["calibration"][-2]["rate"]
     check(records(root/"mixed.jsonl")==list(trace_rows(rate,3660,94319,True)), "formal trace differs from registered schedule")
+    operator=read(root/"operator.json")
+    if "mixed_target" in operator or (root/"mixed-target.json").exists():
+        check(operator.get("mixed_target")==read(root/"mixed-target.json") and all(point.get("evidence",{}).get("mixed-target.json")==digest(root/"mixed-target.json") for point in plan["calibration"]),"operator or calibration NPU evidence differs")
     return plan
 
 
@@ -190,6 +219,9 @@ def audit(root, output, manifest):
     for e in events:
         check("effect" in e and "error" not in e,"control action failed")
         effect=e["effect"]; name=e["operation"]
+        if (root/"mixed-target.json").exists():
+            from mixed_target import check_capacity_effect
+            check_capacity_effect(name,effect,read(root/"mixed-target.json"))
         if name=="request.hold_and_release":
             check(effect["before"]["state"]["phase"]=="inactive" and effect["after"]["state"]["phase"]=="active" and effect["receipt"]["action"]=="activate","no admission transition")
         elif name.startswith("capacity."):
@@ -231,7 +263,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("action",choices=["calibrate","freeze","run","audit"]);p.add_argument("root",type=Path)
     p.add_argument("--output",type=Path);p.add_argument("--manifest-sha256")
-    p.add_argument("--model-endpoint",default=__import__("os").getenv("RIDE_MODEL_URL"));p.add_argument("--tokenizer",default="/data/shared_upload/myc-instance-9455-1119-r1-model")
+    p.add_argument("--model-endpoint",default=__import__("os").getenv("RIDE_MODEL_URL"));p.add_argument("--tokenizer",help="optional assertion against the deployed model source")
     args=p.parse_args()
     args.root=scoped(args.root)
     if args.output:args.output=scoped(args.output)

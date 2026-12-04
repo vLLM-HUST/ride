@@ -1,0 +1,145 @@
+"""Bind the three-Mod workload to the exact RIDE-managed dual model and generation."""
+import argparse
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import subprocess
+import sys
+import time
+from urllib.parse import quote
+
+from bridge import BASE,HERE,MGMT,TOOLS,check,current,get,keep,object_hash,private,read,sha
+
+SERVICE="ride-v01-9460-dual-qualification"
+ENDPOINT="http://127.0.0.1:18671/"+SERVICE
+
+
+def capability(source,destination):
+    check(source.is_file() and not source.is_symlink() and source.stat().st_uid==os.getuid()
+          and source.stat().st_mode&0o077==0,"invalid scoped capability")
+    if not destination.exists():os.link(source,destination)
+    check(not destination.is_symlink() and destination.samefile(source),"writer capability differs from model")
+
+
+def confirm_artifacts(files,topology,sources,lock):
+    check(len(files)==4 and {r["pod"] for r in files}=={r["pod"] for r in topology.values()},"four deployment model inspections required")
+    for r in files:
+        for model_id,src in sources.items():
+            evidence=r["models"][model_id]
+            check({n:v["sha256"] for n,v in evidence["files"].items()}==lock[model_id] and evidence["verified_files"]==len(lock[model_id]) and evidence["path"]==src
+                  and set(evidence["weights"])=={n for n in lock[model_id] if n.endswith(".safetensors")},"incomplete model file checks")
+
+
+def bind(args,active,token):
+    from ride.sdk import RideClient
+    from model_deployments import at_route
+    from mixed_target import model_sources
+
+    state_dir=BASE/"control-state"/active["run"]
+    owners=[f for f in state_dir.glob("*/runtime-owner.json") if read(f)["runtime"]==args.expected_runtime]
+    check(len(owners)==1,"expected one owned runtime")
+    scope=owners[0].parent
+    owner=read(owners[0]);storage=scope/SERVICE
+    check(owner["run"]==active["run"] and owner["workspace"]=="admin/myc-ride-prod-260","wrong runtime owner")
+    client=RideClient(MGMT,token=(scope/"management.token").read_text().strip(),timeout=10)
+    state=client.status();model=client.models.describe(SERVICE)
+    check(state["workspace"]==owner["workspace"] and state["run_id"]==owner["runtime"],"different live runtime")
+    saved=read(storage/"owner.json");cfg=read(storage/"dual.json");job=args.expected_model_job
+    check(saved["runtime"]==args.expected_runtime and saved["job"]==model["job_id"]==job and model["ready"] and model["endpoint"]==ENDPOINT
+          and saved["config"]==sha(storage/"dual.json"),"owned managed model is absent or configuration differs")
+    observed=get(active["dashboard"]+"/api/jobs/"+quote(job,safe=""),token)
+    check(observed["submission_id"]==job and observed["status"]=="RUNNING","managed model Job not live in private cluster")
+    actual=SERVICE+"-"+observed["job_id"]
+    apps=get(active["dashboard"]+"/api/serve/applications/",token)["applications"]
+    check(set(apps)=={actual} and apps[actual]["status"]=="RUNNING" and
+          apps[actual]["external_scaler_enabled"] is True,"requires exclusive qualified application with external scaling")
+    targets=at_route(apps,actual,ENDPOINT,model_sources(cfg))
+    for model_id,name in targets.items():
+        dep=apps[actual]["deployments"][name]
+        check(dep["status"]=="HEALTHY" and dep["deployment_config"]["ray_actor_options"]["resources"]=={"NPU":1}
+              and not dep["deployment_config"].get("autoscaling_config"),"unexpected replica ownership or placement")
+    topology=read(Path(active["scope"])/"topology.json")["nodes"]
+    pods=read(HERE/"npu-pods.json")
+    check(set((r["uid"],ip,r["host"]) for ip,r in topology.items())==
+          {(p["metadata"]["uid"],p["status"]["podIP"],p["spec"]["nodeName"]) for p in pods["items"]},"different workspace pod generation")
+    lock=read(HERE/"mixed-model-lock.json")
+    confirm_artifacts(read(storage/"files.json"),topology,model_sources(cfg),lock)
+    generation="prod-"+object_hash([active["run"],job,apps[actual]["last_deployed_time_s"],args.expected_runtime])[:16]
+    campaign=private(BASE/"mixed-study"/active["run"]/generation)
+    run=private(campaign/generation);root=private(campaign/"study")
+    keep(run/"head.json",active["gcs"]);keep(run/"models.json",cfg);keep(run/"npu-pods.json",pods)
+    keep(run/"mixed-model-lock.json",lock)
+    keep(run/"ready.json",dict(run=generation,private_run=active["run"],job=job,models=list(targets),management=MGMT,
+                               application=actual,endpoint=ENDPOINT,deployments=targets,epoch=apps[actual]["last_deployed_time_s"]))
+    capability(scope/"management.token",run/"management.token");capability(storage/"kv-writer.token",run/"kv-writer.token")
+    os.environ.update(RIDE_RUN_DIR=str(run),RIDE_CAMPAIGN_DIR=str(campaign),RIDE_HARDWARE_PROFILE="9460-ascend",
+                      RIDE_SHAPE="mixed",RIDE_MODEL_URL=ENDPOINT,RIDE_DASHBOARD_URL=active["dashboard"],RIDE_APPLICATION=actual)
+    return root,run
+
+
+def execute(args,active,token):
+    sys.path.insert(0,str(TOOLS))
+    if args.action=="remove":
+        # Already-owned Mods must remain removable after a replica or model health failure.
+        scopes=[]
+        for r in (BASE/"mixed-study"/active["run"]).glob("*/prod-*/ready.json"):
+            record=read(r)
+            root=r.parent.parent/"study"
+            ledger=root/"fixture/scope.json"
+            if record.get("private_run")==args.expected_run and record.get("job")==args.expected_model_job and ledger.is_file() and read(ledger)["runtime_id"]==args.expected_runtime:
+                scopes.append((root,r.parent))
+        check(len(scopes)==1,"cannot uniquely locate previously owned fixture")
+        root,run=scopes[0]
+        os.environ.update(RIDE_RUN_DIR=str(run),RIDE_CAMPAIGN_DIR=str(root.parent),RIDE_HARDWARE_PROFILE="9460-ascend")
+    else:
+        root,run=bind(args,active,token)
+    result=dict(run=run.name,private_run=active["run"],root=str(root),action=args.action)
+    if args.action=="check":
+        print("RIDE_MIXED "+json.dumps(result));return
+    with (root.parent/"qualification.lock").open("a") as guard:
+        fcntl.flock(guard,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        if args.action in ("setup","remove"):
+            cli=["fixture.py",args.action,"--root",str(root),"--scope",str(run),"--expected-run",run.name]
+        else:
+            cli=["mixed.py",args.action,str(root)]
+        if args.action in ("run","audit"):
+            check(re.fullmatch("[a-f0-9]{64}",args.manifest_sha256 or ""),"expected immutable formal workload seal")
+            cli+=["--manifest-sha256",args.manifest_sha256,"--output",str(root/"mixed-run")]
+        subprocess.run([sys.executable,str(TOOLS/cli[0]),*cli[1:]],check=True)
+        if args.action in ("freeze","run","audit"):result["seal"]=sha(root/"mixed-plan.json")
+        if args.action=="audit":result["audit"]=read(root/"mixed-run/dynamic-audit.json")
+    print("RIDE_MIXED "+json.dumps(result))
+
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("action",choices=("check","calibrate","setup","freeze","run","audit","remove"));p.add_argument("--submit",action="store_true")
+    for k in ("expected-run","expected-runtime","expected-model-job","operation"):p.add_argument("--"+k,required=True)
+    p.add_argument("--manifest-sha256");args=p.parse_args()
+    active,token=current(args.expected_run)
+    if not args.submit:execute(args,active,token);return
+    import requests
+    check(re.fullmatch("[a-z0-9][a-z0-9-]{0,40}",args.operation),"invalid operation ID")
+    session=requests.Session();session.trust_env=False;session.headers["Authorization"]="Bearer "+token
+    base=active["dashboard"];api=base+"/api/jobs/"
+    check(get(base+"/api/version",token)["ray_version"]=="2.60.0","wrong private Ray dashboard")
+    job="ride-mixed-"+active["run"].split("-")[-1]+"-"+args.operation
+    cmd=shlex.join([str(BASE/"venv/bin/python"),"-u",str(Path(__file__).resolve()),*[a for a in sys.argv[1:] if a!="--submit"]])
+    seen=next((r for r in get(api,token) if r["submission_id"]==job),None)
+    if seen is None:
+        response=session.post(api,json=dict(submission_id=job,entrypoint=cmd,entrypoint_num_cpus=0,
+                    entrypoint_resources={"node:__internal_head__":.001}),timeout=15);response.raise_for_status()
+    while True:
+        row=get(api+job,token);check(row["entrypoint"]==cmd,"another operation owns this Job")
+        if row["status"] not in ("PENDING","RUNNING"):break
+        time.sleep(3)
+    text=get(api+job+"/logs",token)["logs"].replace(token,"[REDACTED]")
+    if row["status"]!="SUCCEEDED":raise RuntimeError(job+" "+row["status"]+"; inspect its private scoped evidence")
+    receipt,=[json.loads(l.removeprefix("RIDE_MIXED ")) for l in text.splitlines() if l.startswith("RIDE_MIXED ")]
+    print(json.dumps({"job":job,"result":receipt}))
+
+
+if __name__=="__main__":main()

@@ -22,15 +22,17 @@ def setup(scope,root,expected,port):
     check({"qwen-0.5b","qwen-7b"}==set(ready["models"]),"two-model mixed profile required")
     root.mkdir(parents=True,exist_ok=True)
     work=root/"fixture"
-    work.mkdir(mode=0o700,exist_ok=False)
     runtime=RideClient(ready["management"],token=(scope/"management.token").read_text().strip(),timeout=10)
     state=runtime.status()
     check(not [r for r in state["controllers"] if r["job_status"] in ("RUNNING","PENDING")],"other Mods already attached")
     model,=[r for r in state["model_services"] if r["job_id"]==ready["job"] and r["ready"] and r["endpoint"]==ready["endpoint"]]
     gcs=read(scope/"head.json")
     ray.init(address=gcs,ignore_reinit_error=True,logging_level="ERROR")
-    check(ray.get_runtime_context().gcs_address==gcs and ray.cluster_resources().get("GPU")==4,"wrong GCS")
-    dashboard="http://127.0.0.1:18675"
+    from mixed_target import model_sources,prepare
+    config=read(scope/"models.json")
+    hardware=prepare(ray,scope,root,ready,config,gcs,create=False)
+    work.mkdir(mode=0o700,exist_ok=False)
+    dashboard=os.environ.get("RIDE_DASHBOARD_URL","http://127.0.0.1:18675")
     auth=os.environ["RAY_AUTH_TOKEN"]
     active_model="qwen-7b";cache_model="qwen-0.5b"
     types={"request":"request-throttling-managed","kv":"serve-kv","instance":"instance-serve-scaling"}
@@ -61,8 +63,9 @@ def setup(scope,root,expected,port):
              runtime=ready["management"],management_token_file=str(scope/"management.token"),writer_token_files={role:str(file) for role,file in writers.items()},writer=op,
              operation_prefix=op,ray_address=gcs,gcs=gcs,model_job=ready["job"],model_resource=model["id"],application=actual,
              model_endpoint=ready["endpoint"],traffic_deployment=active,kv_deployment=cache,traffic_model=active_model,kv_model=cache_model,
-             request_endpoint=request_url,dashboard=dashboard,epoch=epoch,tokenizer="/data/shared_upload/myc-instance-9455-1119-r1-model",
+             request_endpoint=request_url,dashboard=dashboard,epoch=epoch,tokenizer=model_sources(config)[active_model],
              controller_jobs={})
+    if hardware is not None:cfg["mixed_target"]=hardware
     write(work/"scope.json",{k:cfg[k] for k in ("runtime","runtime_id","workspace","operation_prefix","management_token_file","model_job","model_resource")})
     for role,c in configs.items():
         name=op+"-"+role

@@ -1,0 +1,76 @@
+{
+  "time_utc": "2026-12-04T12:41:08Z",
+  "private_run": "ride-9460-private-b41fab4d4cc1",
+  "gcs": "10.244.2.26:18379",
+  "ray": "2.60.0",
+  "nodes": [
+    {
+      "node_id": "18113265ee3b35e7745fbafb16b31edd3fe50aaf89b02d7f43f99fbb",
+      "node_ip": "10.244.2.26",
+      "state": "ALIVE",
+      "resources_total": {
+        "NPU": 1.0,
+        "node:10.244.2.26": 1.0,
+        "memory": 64000000000.0,
+        "object_store_memory": 268435456.0,
+        "accelerator_type:Ascend910B2": 1.0,
+        "CPU": 8.0,
+        "ride9460": 1.0,
+        "node:__internal_head__": 1.0
+      }
+    },
+    {
+      "node_id": "2f83be0a5050773ae9e9d6cff37f432037718c05c3f4a59fa410183b",
+      "node_ip": "10.244.0.26",
+      "state": "ALIVE",
+      "resources_total": {
+        "NPU": 1.0,
+        "accelerator_type:Ascend910B2": 1.0,
+        "CPU": 8.0,
+        "memory": 64000000000.0,
+        "node:10.244.0.26": 1.0,
+        "object_store_memory": 268435456.0,
+        "ride9460": 1.0
+      }
+    },
+    {
+      "node_id": "4be48529dddda6582ffd5a94b1fa1a825ffa064a369b8c8d5930734f",
+      "node_ip": "10.244.0.27",
+      "state": "ALIVE",
+      "resources_total": {
+        "NPU": 1.0,
+        "accelerator_type:Ascend910B2": 1.0,
+        "node:10.244.0.27": 1.0,
+        "CPU": 8.0,
+        "memory": 64000000000.0,
+        "object_store_memory": 268435456.0,
+        "ride9460": 1.0
+      }
+    },
+    {
+      "node_id": "6c9257066eac9c07223cab5f52d0b04da4c8da81506a3df27895e820",
+      "node_ip": "10.244.2.27",
+      "state": "ALIVE",
+      "resources_total": {
+        "NPU": 1.0,
+        "accelerator_type:Ascend910B2": 1.0,
+        "CPU": 8.0,
+        "memory": 64000000000.0,
+        "object_store_memory": 268435456.0,
+        "node:10.244.2.27": 1.0,
+        "ride9460": 1.0
+      }
+    }
+  ],
+  "applications": {
+    "myc-ride-9460-qwen": {
+      "route": "/myc-ride-9460-qwen",
+      "status": "RUNNING",
+      "deployments": [
+        "LLMServer:qwen-0_5b",
+        "OpenAiIngress"
+      ]
+    }
+  },
+  "mixed_app_present": false
+}

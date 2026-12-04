@@ -12,11 +12,11 @@ from measure import check
 ARM=r"r[0-2]-n[124]-m[0-8]-(?:ray-default|ride-off|ride-noop|ride-request)"
 BATCH=r"(?:cal-[0-8]|"+ARM+r")"
 ALLOWED=[
-    r"(?:frozen|binding|production-audit|mixed-plan)\.json",r"mixed\.jsonl",
+    r"(?:frozen|binding|production-audit|mixed-plan|mixed-target)\.json",r"mixed\.jsonl",
     r"prod-[a-f0-9]{16}-identity\.json",
     BATCH+r"/(?:run|before|after|replica-access|runtime)\.json", BATCH+r"/(?:resources|requests)\.jsonl",
     r"setup-"+ARM+r"/(?:arm|capacity|ready-capacity|activate|native-scale)\.json",
-    r"mixed-cal-[0-8]?[0-9]/(?:trace\.jsonl|before\.json|after\.json)",
+    r"mixed-cal-[0-8]?[0-9]/(?:trace\.jsonl|before\.json|after\.json|mixed-target\.json)",
     r"mixed-cal-[0-8]?[0-9]/traffic/(?:run\.json|requests\.jsonl|programs\.jsonl)",
     r"mixed-run/(?:effects\.jsonl|dynamic-audit\.json|traffic/(?:run\.json|requests\.jsonl|programs\.jsonl))",
 ]
