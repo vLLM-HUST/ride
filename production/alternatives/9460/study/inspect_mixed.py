@@ -104,6 +104,11 @@ def audit(root, seal):
             post=[r["request_id"] for r in good if r["arrival"]>=end]
             row.update(overlap_count=len(overlap),first_overlapping_request=next(iter(overlap),None),post_count=len(post))
             row["overlapped_by_successful_traffic"]=bool(overlap and post)
+            if name=="mod.restart":
+                resets=[e["effect"]["receipt"] for e in effects if e["operation"]=="kv.reset" and "effect" in e]
+                state=action["effect"]
+                condition(resets==[state["replayed"]] and state["before"]["resource_version"]==state["after"]["resource_version"],
+                          "restarted controller did not return the original reset receipt and resource version")
             proof(name,action["effect"])
             hardware(name,action["effect"],target["node_hosts"])
             row["mechanism"]="PASS"
