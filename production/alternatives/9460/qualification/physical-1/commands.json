@@ -1,0 +1,147 @@
+{
+  "query": [
+    "kubectl",
+    "-n",
+    "coder-workspaces",
+    "get",
+    "pods",
+    "-l",
+    "ray.io/cluster=ray-admin-myc-ride-prod-260",
+    "-o",
+    "json"
+  ],
+  "workers": [
+    {
+      "host": "host-192-168-0-5",
+      "pod": "ray-admin-myc-ride-prod-260-head-vxcw8",
+      "sha256": "0427edc6af96e8656ec3320fb6ca94215c6ec22b943427bbbdb0c207bd94f3be",
+      "mapping_sha256": "3a7d2865316c945e86964a1cee2416354b9a1c7700f63647b48d5f334bb7a8b2",
+      "commands": [
+        [
+          "kubectl",
+          "-n",
+          "coder-workspaces",
+          "exec",
+          "ray-admin-myc-ride-prod-260-head-vxcw8",
+          "-c",
+          "ray-head",
+          "--",
+          "npu-smi",
+          "info"
+        ],
+        [
+          "kubectl",
+          "-n",
+          "coder-workspaces",
+          "exec",
+          "ray-admin-myc-ride-prod-260-head-vxcw8",
+          "-c",
+          "ray-head",
+          "--",
+          "npu-smi",
+          "info",
+          "-m"
+        ]
+      ]
+    },
+    {
+      "host": "host-192-168-0-5",
+      "pod": "ray-admin-myc-ride-prod-260-npu-worker-worker-2rkzz",
+      "sha256": "e7c21533b0aba11638d2dccb9ac94b34f57149bf43224d68c25f39f4400be34b",
+      "mapping_sha256": "4561f59592618120098a1987cf85e5b41579a1dfc45d2f15563115d37ba5711b",
+      "commands": [
+        [
+          "kubectl",
+          "-n",
+          "coder-workspaces",
+          "exec",
+          "ray-admin-myc-ride-prod-260-npu-worker-worker-2rkzz",
+          "-c",
+          "ray-worker",
+          "--",
+          "npu-smi",
+          "info"
+        ],
+        [
+          "kubectl",
+          "-n",
+          "coder-workspaces",
+          "exec",
+          "ray-admin-myc-ride-prod-260-npu-worker-worker-2rkzz",
+          "-c",
+          "ray-worker",
+          "--",
+          "npu-smi",
+          "info",
+          "-m"
+        ]
+      ]
+    },
+    {
+      "host": "host-192-168-0-5",
+      "pod": "ray-admin-myc-ride-prod-260-npu-worker-worker-9sxcs",
+      "sha256": "e225237a3bf706e22fd70810de655c6b3ea4b867d2e976b396cba4f7ad1d49ad",
+      "mapping_sha256": "83f5c16d541c1ca53fe0c099c545ee7ae481cae95136126b909d5972ae18950d",
+      "commands": [
+        [
+          "kubectl",
+          "-n",
+          "coder-workspaces",
+          "exec",
+          "ray-admin-myc-ride-prod-260-npu-worker-worker-9sxcs",
+          "-c",
+          "ray-worker",
+          "--",
+          "npu-smi",
+          "info"
+        ],
+        [
+          "kubectl",
+          "-n",
+          "coder-workspaces",
+          "exec",
+          "ray-admin-myc-ride-prod-260-npu-worker-worker-9sxcs",
+          "-c",
+          "ray-worker",
+          "--",
+          "npu-smi",
+          "info",
+          "-m"
+        ]
+      ]
+    },
+    {
+      "host": "host-192-168-0-5",
+      "pod": "ray-admin-myc-ride-prod-260-npu-worker-worker-lgdnk",
+      "sha256": "b30825cb2a80642bdcd1ed9d0e13d39b4d4270c20e16d2c0ca8caad42edce173",
+      "mapping_sha256": "b5688b4db288d097562a1ae47e19bce51d5b186ed3f51138c2d18eeb59af93f4",
+      "commands": [
+        [
+          "kubectl",
+          "-n",
+          "coder-workspaces",
+          "exec",
+          "ray-admin-myc-ride-prod-260-npu-worker-worker-lgdnk",
+          "-c",
+          "ray-worker",
+          "--",
+          "npu-smi",
+          "info"
+        ],
+        [
+          "kubectl",
+          "-n",
+          "coder-workspaces",
+          "exec",
+          "ray-admin-myc-ride-prod-260-npu-worker-worker-lgdnk",
+          "-c",
+          "ray-worker",
+          "--",
+          "npu-smi",
+          "info",
+          "-m"
+        ]
+      ]
+    }
+  ]
+}

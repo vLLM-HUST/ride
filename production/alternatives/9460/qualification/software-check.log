@@ -1,0 +1,8 @@
+test_cost_uses_full_recorded_window (__main__.QualificationTests) ... ok
+test_frozen_originals (__main__.QualificationTests) ... ok
+test_pod_bound_by_uid_and_ip (__main__.QualificationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

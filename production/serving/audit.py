@@ -35,7 +35,16 @@ def batch(root, item):
     check(len(ready)==item["replicas"] and set(ready)=={r["replica_id"] for r in after["replicas"] if r["state"]=="RUNNING"},"ready membership mismatch")
     requests={r["request"] for r in records(folder/"requests.jsonl") if r["outcome"]=="ok"}
     counts=access_counts(read(folder/"replica-access.json")["servers"],meta["application"],meta["deployment"],requests,ready)
+    bound=read(root/"binding.json")
+    npu=bound.get("hardware_profile")=="9460-ascend"
+    if npu:
+        from ascend import verified_batch_hosts
+        hosts=verified_batch_hosts(folder,meta,bound)
+        used={hosts[ready[r]["node_id"]] for r in counts}
+
     resource=records(folder/"resources.jsonl")
+    if npu:
+        check(all(r.get("accelerator")=="NPU" and set(r["nodes"])==set(hosts) for r in resource),"NPU observations incomplete")
     span=resource[-1]["unix"]-resource[0]["unix"]
     check(span>=item["arrival_seconds"]+item["drain_seconds"]-3,"short resource accounting window")
     reserved_seconds=0.
@@ -45,7 +54,10 @@ def batch(root, item):
         reserved=current["total"]-current["available"]
         check(reserved==item["replicas"],"other GPU allocations or unexpected replica cost")
         reserved_seconds+=reserved*interval
-    return dict(**item,**summary_row,start=meta["unix"],endpoint=meta["endpoint"],counts=counts,gpu_seconds=reserved_seconds)
+    cost={"npu_seconds" if npu else "gpu_seconds":reserved_seconds}
+    if npu:
+        cost["observed_physical_hosts"]=sorted(used)
+    return dict(**item,**summary_row,start=meta["unix"],endpoint=meta["endpoint"],counts=counts,**cost)
 
 
 def audit(root, manifest_sha):
@@ -70,6 +82,9 @@ def audit(root, manifest_sha):
                 check(passed and len(passed)<len(series),"capacity unbracketed: "+str((arm,n,seed)))
                 at_capacity=passed[-1]
                 balanced=(len(at_capacity["counts"])==n and min(at_capacity["counts"].values())/at_capacity["completed"]>=F["minimum_replica_fraction"])
+                if "npu_seconds" in at_capacity:
+                    from ascend import crosses_hosts
+                    balanced=balanced and crosses_hosts(n,at_capacity["observed_physical_hosts"])
                 capacities.append(dict(arm=arm,seed=seed,replicas=n,rate=at_capacity["rate"],
                                        goodput=at_capacity["goodput"],balanced=balanced))
     for arm in ("ray-default","ride-off"):
@@ -84,7 +99,8 @@ def audit(root, manifest_sha):
                             and median(a/b for a,b in zip(ratios[4],ratios[2]))>1))
     for arm in F["arms"][1:]:
         for multiplier in (0.3,0.8):
-            changes={"end_p95":[],"ttft_p95":[],"tpot_p95":[],"goodput":[],"gpu_seconds":[]}
+            unit="npu_seconds" if "npu_seconds" in batches[0] else "gpu_seconds"
+            changes={"end_p95":[],"ttft_p95":[],"tpot_p95":[],"goodput":[],unit:[]}
             for seed in F["seeds"]:
                 native=by_key["ray-default",1,seed,data["base_rate"]*multiplier]
                 candidate=by_key[arm,1,seed,data["base_rate"]*multiplier]

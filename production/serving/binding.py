@@ -41,10 +41,17 @@ def live(root,scope):
         uuid,device=lines[0].split(",",1)
         if "RTX A6000" not in device:raise ValueError("unsupported GPU")
         return {"device":device.strip(),"uuid":uuid,"node":ray.get_runtime_context().get_node_id()}
-    nodes=[n["NodeID"] for n in ray.nodes() if n["Alive"] and n["Resources"].get("GPU")==1]
-    check(len(nodes)==4,"four nodes required")
-    gpu=ray.get([inventory.options(scheduling_strategy=NodeAffinitySchedulingStrategy(n,False)).remote() for n in nodes],timeout=30)
-    check({r["node"] for r in gpu}==set(nodes) and len({r["uuid"] for r in gpu})==4,"device inventory mismatch")
+    profile=os.getenv("RIDE_HARDWARE_PROFILE","9455-a6000")
+    if profile=="9460-ascend":
+        from ascend import inventory as npu_inventory
+        hardware=npu_inventory(ray,scope,ready["application"])
+    else:
+        check(profile=="9455-a6000","unknown hardware profile")
+        nodes=[n["NodeID"] for n in ray.nodes() if n["Alive"] and n["Resources"].get("GPU")==1]
+        check(len(nodes)==4,"four nodes required")
+        gpu=ray.get([inventory.options(scheduling_strategy=NodeAffinitySchedulingStrategy(n,False)).remote() for n in nodes],timeout=30)
+        check({r["node"] for r in gpu}==set(nodes) and len({r["uuid"] for r in gpu})==4,"device inventory mismatch")
+        hardware=dict(gpu_uuids=sorted(r["uuid"] for r in gpu))
     model_cfg=read(scope/"models.json")["args"]["llm_configs"]
     check(len(model_cfg)==1,"single model required")
     opts=model_cfg[0]
@@ -58,7 +65,7 @@ def live(root,scope):
     return dict(candidate_sha256=object_hash(ready["versions"]),configuration_sha256=object_hash(model_cfg),
                 model_revision_sha256=object_hash(model_files),tokenizer_sha256=object_hash(tokenizer_files),
                 model=model,workspace=runtime.status()["workspace"],noop_type="serve-kv",request_type="request-throttling-managed",
-                gpu_uuids=sorted(r["uuid"] for r in gpu),model_files=model_files,tokenizer_files=tokenizer_files)
+                **hardware,model_files=model_files,tokenizer_files=tokenizer_files)
 
 
 if __name__=="__main__":

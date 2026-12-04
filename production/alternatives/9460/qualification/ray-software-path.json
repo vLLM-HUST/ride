@@ -1,0 +1,8 @@
+{
+  "scope": "Local pinned Ray wheel inspection only",
+  "version": "2.60.0",
+  "source": "ray/_private/accelerators/npu.py",
+  "sha256": "9a277c39226e4511148f90663cb60274835a4bac9fb4461e5d9c5255e7572ca3",
+  "scheduler_resource": "NPU",
+  "visibility": "ASCEND_RT_VISIBLE_DEVICES"
+}

@@ -166,12 +166,25 @@ async def measure(args, plan, folder):
         catalog.raise_for_status()
         check(args.model in {m["id"] for m in catalog.json()["data"]},"wrong model catalog")
         meta = dict(plan,binding=digest(folder.parent/"binding.json"),endpoint=args.endpoint,model=args.model,application=args.application,deployment=args.deployment,unix=time.time())
+        npu=bound.get("hardware_profile")=="9460-ascend"
+        if npu:
+            from ascend import placement
+            check(bool(os.getenv("RIDE_RUN_DIR")),"NPU qualification requires a live campaign generation")
+            meta["physical_hosts"]=placement(scope,args.application,bound["npu_devices"])
+            meta["hardware_profile"]="9460-ascend"
+            write(folder/"npu-attestation.json",read(scope/"npu-attestation.json"))
+            meta["npu_attestation_sha256"]=digest(folder/"npu-attestation.json")
         write(folder/"run.json",meta)
         import ray
         if not ray.is_initialized():
             ray.init(address=args.ray_address,logging_level="ERROR")
         check(ray.__version__=="2.60.0","unsupported Ray version")
         def gpu_sample():
+            if npu:
+                members={r["NodeID"] for r in ray.nodes() if r["Alive"] and r["Resources"].get("NPU")==1}
+                check(members==set(meta["physical_hosts"]) and ray.get_runtime_context().gcs_address==read(scope/"head.json"),"different NPU cluster")
+                return {"unix":time.time(),"total":ray.cluster_resources().get("NPU",0),
+                        "available":ray.available_resources().get("NPU",0), "nodes":sorted(members),"accelerator":"NPU"}
             return {"unix":time.time(),"total":ray.cluster_resources().get("GPU",0),
                     "available":ray.available_resources().get("GPU",0),
                     "nodes":[n["NodeID"] for n in ray.nodes() if n["Alive"]]}
@@ -251,8 +264,14 @@ def binding(root):
     value=read(path)
     for k in ("candidate_sha256","model_revision_sha256","configuration_sha256","tokenizer_sha256"):
         check(re.fullmatch(r"[0-9a-f]{64}",value[k]) is not None,"missing frozen artifact digest "+k)
-    check(len(set(value["gpu_uuids"]))==4 and all(u.startswith("GPU-") for u in value["gpu_uuids"]),
-          "expected four distinct real device UUIDs")
+    if value.get("hardware_profile")=="9460-ascend":
+        from ascend import validated_hardware
+        validated_hardware(value["npu_devices"])
+        check("gpu_uuids" not in value,"ambiguous hardware identity")
+    else:
+        check("hardware_profile" not in value,"unexpected hardware profile")
+        check(len(set(value["gpu_uuids"]))==4 and all(u.startswith("GPU-") for u in value["gpu_uuids"]),
+              "expected four distinct real device UUIDs")
     check(all(isinstance(value[k],str) and value[k] for k in ("model","noop_type","request_type","workspace")),"missing identity")
     return value
 
@@ -262,7 +281,7 @@ def calibration_plan(index):
 
 
 def freeze(root):
-    binding(root)
+    bound=binding(root)
     measurements=[]; prior_rate=None
     for idx,rate in enumerate(C["rate_grid"]):
         item=calibration_plan(idx); path=root/item["key"]
@@ -272,9 +291,17 @@ def freeze(root):
         check(before["target"]==after["target"]==1 and before["epoch"]==after["epoch"] and
               len(before["replicas"])==len(after["replicas"])==1 and before["replicas"][0]["state"]==after["replicas"][0]["state"]=="RUNNING" and
               before["replicas"][0]["replica_id"]==after["replicas"][0]["replica_id"],"invalid calibration replica state")
+        artifact_names=["run.json","requests.jsonl","before.json","after.json"]
+        if bound.get("hardware_profile")=="9460-ascend":
+            from ascend import verified_batch_hosts
+            hosts=verified_batch_hosts(path,meta,bound)
+            resource=records(path/"resources.jsonl")
+            check(bool(resource) and all(r.get("accelerator")=="NPU" and set(r["nodes"])==set(hosts)
+                  and r["total"]==4 and r["available"]==3 for r in resource),"invalid NPU calibration allocation")
+            artifact_names.extend(["npu-attestation.json","resources.jsonl"])
         observed=summary(path)
         measurements.append(dict(key=item["key"],rate=rate,results=observed,
-                                 digests={f:digest(path/f) for f in ("run.json","requests.jsonl","before.json","after.json")}))
+                                 digests={f:digest(path/f) for f in artifact_names}))
         if not observed["sustainable"]:break
         prior_rate=rate
     check(prior_rate is not None and not measurements[-1]["results"]["sustainable"],"calibration did not bracket capacity")

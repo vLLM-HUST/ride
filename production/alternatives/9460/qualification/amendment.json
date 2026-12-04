@@ -1,0 +1,32 @@
+{
+  "schema": "ride.hardware-substitution/v1",
+  "authorization": "9460 hardware substitution only",
+  "baseline": "9455 remains separately adjudicated",
+  "changed": {
+    "site": "9460",
+    "isa": "Linux aarch64",
+    "accelerator": "four whole Ascend NPUs, identity from physical host + PCI bus + chip",
+    "cost_unit": "allocated physical NPU seconds"
+  },
+  "unchanged": {
+    "production/ACCEPTANCE.yaml": "c17ec4ef3163af4364de49aa24ec92bfe9c6cbdfe94d597d719a1469c7a595d3",
+    "production/serving/protocol.json": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+    "production/serving/mixed-calibration.json": "090012bdb36e28ed1c5d0353c1a7bf23fa7d8d865940918bad50348541fb79b9"
+  },
+  "gates": {
+    "P1": "Same Ray 2.60.0 Jobs/Actors, owner/version/permission evidence; show Serve native autoscaling exclusion. Device type cannot exempt action replay or failure isolation.",
+    "P2": "Fresh locked arm64 environment; actual wheel and image hashes, clean service, upgrade, rollback, real responses, scoped uninstall. Match all four accelerator reservations to physical release.",
+    "P3": "One ingress, two real models, IDs joined to 1/2/4 Ready replicas on actual nodes; physical-host and pod identities distinguished. Preserve all wait, cancellation, load and scaling criteria.",
+    "P4": "Same three Mods, same Runtime and Application, engine effect counters on vLLM-Ascend, real hold/release, 1→2→4→1, stream, drain, physical inventory plus independent third-party wheel. Unsupported engine action stays unsupported.",
+    "P5": "Same >=3600s mixed traffic, three turns, all six operations and fault evidence. Maintain actual recovery times, allocation checks and all request denominators.",
+    "P6": "Calibrate again on 9460. Exact frozen numeric values, rates, SLO, traces/seeds, arms, repeats and cost formula from hashed originals. Report raw total NPU-seconds, observe utilization separately. Do not combine A6000 and Ascend arms.",
+    "P7": "Inventory scope across Kubernetes, Ray, Serve, each physical NPU and engine; monitoring per model/Program/replica/actions, stale state alerts and independent clearance unchanged.",
+    "P8": "Repeat third-party wheel install, discover, action, rejection, replay, restore, uninstall and actual model response in 9460 candidate. Existing CPU evidence remains partial.",
+    "P9": "Use separate measured hardware-specific image/lock; exact candidate Core and Mod wheel hashes. Join actual clean lifecycle, tag and persistent service under this profile only."
+  },
+  "baseline_reviewer": {
+    "path": "production/serving/audit.py",
+    "sha256": "f9380be06575bc9f737ea6ea6480baab0464ef1aabb8383eba483a36f0acaa06",
+    "commit": "60e3cb0"
+  }
+}
