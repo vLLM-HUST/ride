@@ -59,6 +59,8 @@ def attest_request(endpoint, backend, model, state_dir, binding, count, candidat
                 if not (len(actual)==count and all(r["state"]=="RUNNING" for r in actual) and
                         app["last_deployed_time_s"]==sample["deployed_at"] and ids(actual)==ids(sample["replicas"])):
                     return False
+                if binding.get("geometry_dir") and sample.get("geometry_source")!="engine-init-record":return False
+                if binding.get("engine_sampler") and sample.get("dynamic_source")!=binding["engine_sampler"]:return False
                 latest=dict(engine=engine,replicas=sample["replicas"],timestamp=sample["sampled_at"])
             else:
                 if not valid_sample(latest,time.time()):return False
@@ -190,6 +192,7 @@ def prepare(scope,root,manifest_sha,key,preflight=False):
                 check(path.is_dir() and not path.is_symlink() and path.stat().st_uid==os.getuid() and
                       not path.stat().st_mode&0o077,"invalid scoped read-only engine geometry")
                 service["metrics"]["geometry_dir"]=str(path)
+                if candidate.get("engine_sampler"):service["metrics"]["engine_sampler"]=candidate["engine_sampler"]
         start("request","request-throttling-managed",dict(role="requests",endpoint=endpoint,ride_endpoint=ready["management"],
                   control_token_file=str(request_token),observer_token_file=str(observer),scheduler_interval_seconds=1,
                   metrics_interval_seconds=1,model_services={model["id"]:service}))

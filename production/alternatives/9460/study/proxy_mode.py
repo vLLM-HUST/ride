@@ -89,7 +89,8 @@ def model_class(actor):
     actual=type(actor._replica_impl._user_callable_wrapper._callable)
     return dict(actor=ray.get_runtime_context().get_actor_id(),module=actual.__module__,name=actual.__name__,
                 stock=actual is original,base_is_stock=actual.__base__ is original,
-                method_overrides=sorted(k for k,v in actual.__dict__.items() if callable(v) and k!="__init__") if actual is not original else [],
+                method_overrides=sorted(k for k,v in actual.__dict__.items() if hasattr(original,k) and callable(v) and k!="__init__") if actual is not original else [],
+                declared_methods=sorted(k for k,v in actual.__dict__.items() if callable(v)) if actual is not original else [],
                 source=hashlib.sha256(inspect.getsource(actual).encode()).hexdigest())
 
 

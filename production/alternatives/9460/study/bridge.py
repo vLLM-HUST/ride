@@ -90,7 +90,8 @@ def native_receipt(active,token):
     config,=configs
     check(config["model_loading_config"]["model_id"]==NAME and config["deployment_config"]["num_replicas"]==1,"initial native configuration differs")
     if VARIANT:
-        check(config["log_engine_metrics"] is True and config["engine_kwargs"]["disable_log_stats"] is False,
+        policy=read(CANDIDATE)
+        check(config["log_engine_metrics"] is policy["log_engine_metrics"] and config["engine_kwargs"]["disable_log_stats"] is policy["disable_log_stats"],
               "native and managed arms require engine telemetry")
     management,=[j for j in jobs if (j.get("submission_id") or "").startswith("ride-9460-control-") and j["status"]=="RUNNING"]
     manager=BASE/"control-state"/active["run"]/management["submission_id"]

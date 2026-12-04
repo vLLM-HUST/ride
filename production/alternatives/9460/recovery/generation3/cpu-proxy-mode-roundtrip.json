@@ -1,0 +1,38 @@
+{
+  "scope": "macOS isolated CPU-only Ray 2.60.0, real HTTP, no LLM",
+  "observations": [
+    {
+      "mode": 0,
+      "actual": {
+        "environment": "0",
+        "constant": false,
+        "actor": "f3277a4fca734cbb32e7a7ee01000000",
+        "handles": [
+          false
+        ]
+      }
+    },
+    {
+      "mode": 1,
+      "actual": {
+        "environment": "1",
+        "constant": true,
+        "actor": "b12e0cb5e4d7fe2c72031c1601000000",
+        "handles": [
+          true
+        ]
+      }
+    },
+    {
+      "mode": 0,
+      "actual": {
+        "environment": "0",
+        "constant": false,
+        "actor": "60ed94bacc8db4061d06a47a01000000",
+        "handles": [
+          false
+        ]
+      }
+    }
+  ]
+}

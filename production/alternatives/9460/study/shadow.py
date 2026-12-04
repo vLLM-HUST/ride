@@ -10,7 +10,7 @@ import sys
 import time
 from types import SimpleNamespace
 
-from bridge import ARTIFACT,BASE,HERE,MGMT,NAME,STUDY,TOOLS,VARIANT,check,current,get,keep,object_hash,private,read,sha
+from bridge import ARTIFACT,BASE,CANDIDATE,HERE,MGMT,NAME,STUDY,TOOLS,VARIANT,check,current,get,keep,object_hash,private,read,sha
 from proxy_mode import attest,attest_server,configure
 from shape import manager
 from supervisor import write_atomic
@@ -23,7 +23,8 @@ def stock_config(reference,service):
     model,=cfg["args"]["llm_configs"]
     observed=model.pop("server_cls")
     check(observed=="thunderagent_controller_mod.ride_managed.geometry_server.LLMServer","unexpected original observation class")
-    check(model["log_engine_metrics"] and model["engine_kwargs"]["disable_log_stats"] is False,"native telemetry settings differ")
+    policy=read(CANDIDATE)
+    check(model["log_engine_metrics"] is policy["log_engine_metrics"] and model["engine_kwargs"]["disable_log_stats"] is policy["disable_log_stats"],"native telemetry settings differ")
     for runtime in (model["runtime_env"],cfg["args"]["ingress_deployment_config"]["ray_actor_options"]["runtime_env"]):
         variables=runtime["env_vars"]
         variables.pop("RIDE_KV_GEOMETRY_DIR",None)

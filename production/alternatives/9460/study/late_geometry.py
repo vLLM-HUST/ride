@@ -40,7 +40,12 @@ def observe_raw(ray,active,token,ready):
           all(type(record[v]) is int and record[v]>0 for v in ("block_size","num_gpu_blocks")),
           "geometry witness describes another worker or is incomplete")
     matching=[]
-    needed=dict.fromkeys(("ray_vllm_num_requests_running","ray_vllm_num_requests_waiting","ray_vllm_kv_cache_usage_perc","ray_vllm_cache_config_info"))
+    candidate=ready["versions"]["request_mod"]
+    native=("num_requests_running","num_requests_waiting","kv_cache_usage_perc")
+    prefix="ray_ride_vllm_" if candidate.get("engine_sampler")=="replica-registry" else "ray_vllm_"
+    required=[prefix+key for key in native]
+    if candidate.get("engine_sampler"):required.append(prefix+"sampled_at_seconds")
+    needed=dict.fromkeys([*required,"ray_vllm_cache_config_info"])
     for line in data.splitlines():
         if line.split("{",1)[0] not in needed:continue
         for family in text_string_to_metric_families(line):
@@ -68,6 +73,11 @@ def delayed(active,token,ready,directory):
     late=observe_raw(ray,active,token,ready)
     check(begin["replica"]["actor_id"]==late["replica"]["actor_id"] and begin["geometry_sha256"]==late["geometry_sha256"] and all(v is not None for v in late["dynamic"].values()),
           "late telemetry is not from the original Ready engine")
+    stamp="ray_ride_vllm_sampled_at_seconds"
+    if stamp in late["dynamic"]:
+        check(0<=late["sampled"]-late["dynamic"][stamp]<=20 and
+              (begin["dynamic"].get(stamp) is None or late["dynamic"][stamp]>begin["dynamic"][stamp]),
+              "idle worker engine registry sampling stopped")
     keep(directory/"late-exporter.json",late)
     return late
 
@@ -98,6 +108,7 @@ def replacement(active,token,ready,root,output,previous,model):
     arm=read(root/"setup-request-preflight/arm.json")
     bound=dict(type="ray-serve-vllm",dashboard=active["dashboard"],gcs=active["gcs"],application=ready["application"],
                deployment=dep,model=NAME,geometry_dir=ready["request_geometry_dir"])
+    if ready["versions"]["request_mod"].get("engine_sampler"):bound["engine_sampler"]=ready["versions"]["request_mod"]["engine_sampler"]
     sample_dir=output/"replaced-request";sample_dir.mkdir(mode=0o700)
     attest_request(arm["endpoint"],ready["endpoint"],model,sample_dir,bound,1,ready["versions"]["request_mod"])
     new=read(sample_dir/"request-health.json")

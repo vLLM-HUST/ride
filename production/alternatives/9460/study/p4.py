@@ -52,7 +52,7 @@ def execute(active,token,runtime,out,attempt):
     endpoint="http://127.0.0.1:18671/"+name
     cfg.update(id=name,endpoint=endpoint)
     model=cfg["args"]["llm_configs"][0]
-    check(model["log_engine_metrics"] and model["engine_kwargs"]["disable_log_stats"] is False,"different telemetry profile")
+    check(model["log_engine_metrics"] is candidate["log_engine_metrics"] and model["engine_kwargs"]["disable_log_stats"] is candidate["disable_log_stats"],"different telemetry profile")
     # The maximum time Serve may wait on existing streams is a replica lifecycle policy.
     model["deployment_config"]["graceful_shutdown_timeout_s"]=180
     model["deployment_config"]["graceful_shutdown_wait_loop_s"]=1
