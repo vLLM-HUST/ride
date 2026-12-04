@@ -32,14 +32,20 @@ def main():
           "calibration did not bracket capacity" in state["error"] and not (root/"frozen.json").exists()
           and not list(root.glob("r[0-9]-*")),"the frozen performance campaign is not an unbracketed negative")
     sys.path.insert(0,str(TOOLS))
-    from measure import freeze,summary
+    from measure import freeze
     try:freeze(root)
     except ValueError as err:
         check(str(err)=="calibration did not bracket capacity","independent freeze failed for another reason")
     else:raise ValueError("a sustainable base exists; keep the formal experiment")
     from audit import batch
     from measure import calibration_plan
-    results={"instrumented":summary(root/"cal-0")}
+    import ray
+    import access_records
+    ray.cloudpickle.register_pickle_by_value(access_records)
+    point=root/"cal-0"
+    if not (point/"replica-access.json").exists():
+        access_records.collect(point,active["gcs"])
+    results={"instrumented":batch(root,calibration_plan(0))}
     for mode in (0,1):
         profile=home/"stock-controls"/("calibration-stock-proxy-"+str(mode))
         r=batch(profile/"study",calibration_plan(0))
@@ -73,12 +79,12 @@ def main():
     proc=subprocess.run([sys.executable,str(source/"shape.py"),"stop",*arguments],capture_output=True,text=True,check=True)
     released=json.loads(proc.stdout.splitlines()[-1])
     idle(active,token,a.expected_runtime)
-    import ray
     devs=physical(ray,read(HERE/"npu-pods.json"),read(root/"binding.json")["npu_devices"])
     check(len(devs)==4 and not any(d["processes"] for d in devs),"hardware remains occupied")
     remaining=[dict(job=x.submission_id,status=x.status.value) for x in jobs.list_jobs()
                if x.submission_id and not x.status.is_terminal()]
-    receipt=dict(study=facts,results=results,frozen=False,formal_windows=0,stock_windows=0,model_removed=released,
+    files=("run.json","requests.jsonl","resources.jsonl","before.json","after.json","npu-attestation.json","replica-access.json")
+    receipt=dict(study=facts,results=results,primary_raw={name:sha(point/name) for name in files},frozen=False,formal_windows=0,stock_windows=0,model_removed=released,
                  stock_job=stock,stock_status=jobs.get_job_status(stock).value,devices=devs,remaining=remaining)
     keep(home/"unbracketed-release.json",receipt);print(json.dumps(receipt))
 
