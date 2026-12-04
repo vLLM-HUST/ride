@@ -93,6 +93,13 @@ def exercise(args):
     spec = {"id": name, "type": "readiness-history", "executor": "ray", "endpoint": args.endpoint,
             "configuration": str(cfg), "configuration_sha256": hashlib.sha256(cfg.read_bytes()).hexdigest(),
             "resources": {"node:__internal_head__": .001}, "num_cpus": 0}
+    plugin_path = getattr(args, "plugin_path", None)
+    if plugin_path:
+        from importlib.metadata import distribution
+        installed = Path(distribution("ride-readiness-history-mod").locate_file("")).resolve()
+        if installed != Path(plugin_path).resolve():
+            raise ValueError("Child Job plugin directory differs from the verified installation")
+        spec["runtime_env"] = {"env_vars": {"PYTHONPATH": str(installed)}}
     (folder/"spec.json").write_text(json.dumps(spec, indent=2))
     prior = None
     def entry(job):
@@ -171,5 +178,6 @@ if __name__ == "__main__":
         parser.add_argument("--"+key, required=True)
     for key in ("manager-token-file", "reader-token-file", "dashboard-token-file"):
         parser.add_argument("--"+key)
+    parser.add_argument("--plugin-path", type=Path, help="Verified plugin installation visible to child Ray Jobs")
     parser.add_argument("--software-fixture",action="store_true",help="Developer software check only")
     print(exercise(parser.parse_args()))

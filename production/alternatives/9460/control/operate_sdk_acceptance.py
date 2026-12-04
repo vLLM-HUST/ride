@@ -43,7 +43,7 @@ if hashlib.sha256(source).hexdigest()!=expected:raise ValueError('workflow diges
 folder=scope/'p8'/operation
 sys.argv=['developer_accept.py','--id','review-'+operation,'--management',origin,'--dashboard',active['dashboard'],
           '--endpoint','http://127.0.0.1:18772','--model-service',model,'--model-id','qwen-7b','--output',str(folder),
-          '--manager-token-file',str(key),'--dashboard-token-file',active['token_file']]
+          '--plugin-path',os.environ['PYTHONPATH'],'--manager-token-file',str(key),'--dashboard-token-file',active['token_file']]
 exec(compile(source,'developer_accept.py','exec'),{'__name__':'__main__'})
 print(json.dumps({'generation':generation,'runtime':runtime,'model_job':job,'workflow_sha256':expected,
                   'events':[json.loads(s) for s in (folder/'events.jsonl').read_text().splitlines()]}))
