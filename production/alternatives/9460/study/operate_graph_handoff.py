@@ -1,0 +1,47 @@
+"""Join final live vacancy and independently verified original evidence for the service operator."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+from operate import DEPLOY,HERE,K,call,install
+
+
+def sha(path):
+    d=hashlib.sha256()
+    with path.open("rb") as fp:
+        for block in iter(lambda:fp.read(1024*1024),b""):d.update(block)
+    return d.hexdigest()
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory",type=Path)
+    a=parser.parse_args();d=a.directory.resolve()
+    def read(path):return json.loads(path.read_bytes())
+    manager=read(d/"runtime.json");seal=read(d/"freeze-receipt.json")["sha256"]
+    originals=d/"window-originals"
+    jobs=read(d/"frozen.json")["jobs"]
+    groups={"primary":jobs,"stock-proxy-0":[j for j in jobs if j["arm"]=="ray-default"],
+            "stock-proxy-1":[j for j in jobs if j["arm"]=="ray-default"]}
+    required={"requests.jsonl","resources.jsonl","before.json","after.json","replica-access.json","run.json","npu-attestation.json"}
+    transfers={(r["group"],r["key"],r["file"]):r for r in map(json.loads,(originals/"transfers.jsonl").read_text().splitlines())}
+    for group,items in groups.items():
+        for item in items:
+            folder=originals/group/item["key"]
+            for filename in required:
+                rec=transfers[group,item["key"],filename]
+                if sha(folder/filename)!=rec["sha256"]:raise ValueError("original local window changed")
+    if sha(d/"frozen.json")!=seal or not (d/"stock.tar.gz").is_file():raise ValueError("required paired archive or seal missing")
+    head,cap=install({name:HERE/name for name in ("graph_handoff.py","shape.py","devices.py")})
+    result=call([*K,"exec",head,"-c","ray-head","--",DEPLOY+"/venv/bin/python",cap+"/graph_handoff.py",
+                 "--expected-run",manager["private_run"],"--expected-runtime",manager["runtime"],
+                 "--management-job",manager["management_job"],"--manifest-sha256",seal],capture_output=True)
+    row=json.loads(result.stdout)
+    row["evidence"]={n:sha(d/n) for n in ("runtime.json","frozen.json","freeze-receipt.json","stock.tar.gz",
+                         "window-originals/transfers.jsonl","observation/first-window.json","observation/observation.jsonl")}
+    path=d/"final-handoff.json"
+    with path.open("x") as fp:json.dump(row,fp,sort_keys=True,indent=2);fp.write("\n")
+    print(json.dumps(dict(receipt=str(path),sha256=sha(path))))
+
+
+if __name__=="__main__":main()
