@@ -58,7 +58,12 @@ def inspect(root):
                          transition_indices=[r["index"] for r in overlaps],
                          scheduled_ttft_p95_ms=percentile([(r["first_token"]-r["scheduled"])*1000 for r in completed],.95) if completed else None)
     ok=bool(samples and len(good)==len(requests) and all(r["transition_indices"] for r in report.values()))
-    return dict(status="PASS" if ok else "FAIL",arms=report,previous_actor=sorted(original),expanded_actors=sorted(doubled),
+    waiting=[s for s in samples if s["engine"].get("telemetry_state")=="WAITING_FOR_NEW_REPLICA_METRICS" and
+             s["routing"].get("waiting_for_replica_metrics",0)>0]
+    waiting_requests=[r["index"] for r in good if r["arm"]=="request" and
+                      any(r["start"]<=s["offset"]<=r["first_token"] for s in waiting)]
+    return dict(status="PASS" if ok else "FAIL",arms=report,positive_queue_samples=len(waiting),
+                successful_request_calls_overlapping_queue_before_first_token=waiting_requests,previous_actor=sorted(original),expanded_actors=sorted(doubled),
                 final_actor=sorted(final),scope_observations=len(telemetry),one_fresh_survivor_offsets=[s["offset"] for s in samples],
                 queue_state_samples=dict(Counter(r["engine"].get("telemetry_state") for r in samples)),
                 max_observed_queue=max((r["routing"].get("waiting_for_replica_metrics",0) for r in samples),default=0),
