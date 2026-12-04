@@ -89,7 +89,17 @@ def audit(folder, expected):
         w=post/"cancel-waiting";before,wait,after=(read(w/(n+".json")) for n in ("before","queued","after"))
         require(wait["active"]>0 and wait["waiting"]>0 and before["waiting"]==before["active"]==after["waiting"]==after["active"]==0 and
                 before["selected"]==after["selected"] and before["unknown"]==after["unknown"],"queued request forwarded, unaccounted, or wait not observed")
-        return dict(request_id=wait["request_id"],telemetry=wait["telemetry"],unknown=after["unknown"])
+        require(wait["telemetry"]=="WAITING_FOR_NEW_REPLICA_METRICS" and wait["active"]==1 and
+                wait["waiting"]==1 and wait["selected"]==before["selected"],"cancel did not target the telemetry queue")
+        revived,=rows(w/"restored.jsonl")
+        require(revived["status"]==200 and revived["outcome"]=="ok" and revived["done"] and
+                min(revived["usage"]["prompt_tokens"],revived["usage"]["completion_tokens"])>0,
+                "Model did not complete after queued cancellation")
+        up,down=read(w/"scale-up.json"),read(w/"scale-down.json")
+        require([x["ready"] for x in (up["before"],up["after"],down["before"],down["after"])]==[1,2,2,1],
+                "queue cancellation scope did not restore model capacity")
+        return dict(request_id=wait["request_id"],telemetry=wait["telemetry"],unknown=after["unknown"],
+                    subsequent_usage=revived["usage"],final_ready=down["after"]["ready"])
 
     def developer():
         events=read(folder/"p8.json")
