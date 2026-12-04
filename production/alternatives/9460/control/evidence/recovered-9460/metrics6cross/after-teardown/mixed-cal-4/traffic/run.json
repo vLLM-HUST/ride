@@ -1,0 +1,14 @@
+{
+  "trace_sha256": "5159163e5c89b5e7a0dfc176c57a9c3b5a82f2ed29b3d1e7373798139fd90cf6",
+  "model": "qwen-7b",
+  "arrival_seconds": 120,
+  "drain_seconds": 60,
+  "deadline": 45,
+  "scheduled_programs": 240,
+  "started_unix": 1796406374.0813766,
+  "release_programs": false,
+  "streaming": true,
+  "business_timeout": -1,
+  "mode": "paired-substudy",
+  "tokenizer": "/workspace/home/ride-production-260/models/Qwen2.5-7B-Instruct"
+}

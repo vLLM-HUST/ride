@@ -1,0 +1,4 @@
+{"operation": "capacity.up", "arm": "native", "denominator": 88, "ttft_median_ms": 217.2558067832142, "ttft_p95_ms": 233.30747499130666}
+{"operation": "capacity.up", "arm": "request", "denominator": 88, "ttft_median_ms": 234.92268892005086, "ttft_p95_ms": 299.2363048251718}
+{"operation": "capacity.down", "arm": "native", "denominator": 16, "ttft_median_ms": 218.65818998776376, "ttft_p95_ms": 268.80013779737055}
+{"operation": "capacity.down", "arm": "request", "denominator": 16, "ttft_median_ms": 235.41366285644472, "ttft_p95_ms": 303.2716419547796}

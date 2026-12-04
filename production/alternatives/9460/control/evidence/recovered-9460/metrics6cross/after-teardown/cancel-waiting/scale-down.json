@@ -1,0 +1,98 @@
+{
+  "before": {
+    "application": "ride-v01-9460-dual-qualification-metrics6cross-5a000000",
+    "deployment": "LLMServer:qwen-7b",
+    "deployed_at": 1796405330.4248857,
+    "target": 2,
+    "replicas": [
+      {
+        "replica_id": "ct8qeh0f",
+        "state": "RUNNING",
+        "node_id": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+        "node_ip": "10.244.2.27",
+        "actor_id": "2455d773c4311ad6ce17e1f70b000000",
+        "pid": 74153
+      },
+      {
+        "replica_id": "ovdxqzc2",
+        "state": "RUNNING",
+        "node_id": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+        "node_ip": "10.244.0.33",
+        "actor_id": "b54183983bc640109b5c2fa30b000000",
+        "pid": 57878
+      }
+    ],
+    "ready": 2
+  },
+  "receipt": {
+    "operation_id": "prod-663df79269d35a5a-mixed-queue-cancel-capacity-1",
+    "actor_id": "prod-663df79269d35a5a-mixed",
+    "owner_id": "prod-663df79269d35a5a-mixed-instance",
+    "owner_uid": "182b8e3a967f807d0bc7f733c4534e0c11c84b250d20fd0f5192fcf19ba848ae",
+    "target": {
+      "kind": "InstancePool",
+      "name": "LLMServer:qwen-7b",
+      "uid": "1796405330.4248857"
+    },
+    "action": "set_capacity",
+    "schema": "ride.action-result/v1",
+    "request_sha256": "4e5c2ea0e64e1a6ce4fa023ccd965267af405b6f26f7ac4bf6283f8a67c3ceda",
+    "before_resource_version": "3",
+    "resource_version": "4",
+    "object": {
+      "kind": "InstancePool",
+      "name": "LLMServer:qwen-7b",
+      "uid": "1796405330.4248857"
+    },
+    "recorded_at": 1796410557.8023388,
+    "result": {
+      "status": "ACCEPTED",
+      "before": {
+        "application": "ride-v01-9460-dual-qualification-metrics6cross-5a000000",
+        "deployment": "LLMServer:qwen-7b",
+        "deployed_at": 1796405330.4248857,
+        "target": 2,
+        "replicas": [
+          {
+            "replica_id": "ct8qeh0f",
+            "state": "RUNNING",
+            "node_id": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+            "node_ip": "10.244.2.27",
+            "actor_id": "2455d773c4311ad6ce17e1f70b000000",
+            "pid": 74153
+          },
+          {
+            "replica_id": "ovdxqzc2",
+            "state": "RUNNING",
+            "node_id": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+            "node_ip": "10.244.0.33",
+            "actor_id": "b54183983bc640109b5c2fa30b000000",
+            "pid": 57878
+          }
+        ],
+        "ready": 2
+      },
+      "target": 1,
+      "reply": {
+        "message": "Scaling request received. Deployment will get scaled asynchronously."
+      }
+    }
+  },
+  "after": {
+    "application": "ride-v01-9460-dual-qualification-metrics6cross-5a000000",
+    "deployment": "LLMServer:qwen-7b",
+    "deployed_at": 1796405330.4248857,
+    "target": 1,
+    "replicas": [
+      {
+        "replica_id": "ct8qeh0f",
+        "state": "RUNNING",
+        "node_id": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+        "node_ip": "10.244.2.27",
+        "actor_id": "2455d773c4311ad6ce17e1f70b000000",
+        "pid": 74153
+      }
+    ],
+    "ready": 1
+  }
+}
