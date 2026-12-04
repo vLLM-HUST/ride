@@ -59,6 +59,9 @@ def setup(scope,root,expected,port):
                          writer=op,kv_action="reset_prefix_cache",guarded_model=True),
                  instance=dict(role="serve-instance",endpoint=dashboard,application=actual,deployment=active,token_file=str(writers["instance"]),
                                writer=op,maximum=2,request_level_drain=True))
+    from request_precheck import binding,qualify
+    requested=binding(ready,gcs,actual,active,active_model,dashboard)
+    if requested:configs["request"]["model_services"][model["id"]]["metrics"]=requested[0]
     cfg=dict(dedicated_fault_injection=True,exclusive_cache_target=True,workspace=state["workspace"],runtime_id=state["run_id"],
              runtime=ready["management"],management_token_file=str(scope/"management.token"),writer_token_files={role:str(file) for role,file in writers.items()},writer=op,
              operation_prefix=op,ray_address=gcs,gcs=gcs,model_job=ready["job"],model_resource=model["id"],application=actual,
@@ -73,6 +76,9 @@ def setup(scope,root,expected,port):
         path=work/(name+".json");write(path,c)
         spec=dict(id=name,type=types[role],endpoint=c["endpoint"],configuration=str(path),
                   configuration_sha256=digest(path),executor="ray",num_cpus=0,resources={"node:__internal_head__":.001})
+        if role=="request" and requested:
+            spec["runtime_env"]=requested[1]
+            qualify(runtime,work,c,spec,cfg,requested[0])
         operation=op+"-register-"+role
         write(work/(role+"-intent.json"),dict(operation_id=operation,spec=spec))
         job=runtime.controllers.start(name,spec,expected_job_id=None,operation_id=operation)["job_id"]
@@ -83,6 +89,15 @@ def setup(scope,root,expected,port):
                 raise RuntimeError("Scoped controller failed: "+name)
             return r["ready"]
         wait_until(live,120)
+        if role=="request" and requested:
+            from ride.sdk import PeerClient
+            from request_precheck import MODULE
+            peer=PeerClient(c["endpoint"],timeout=8)
+            identity=peer.get("/identity")
+            check(identity["id"]==name and identity["configuration_sha256"]==digest(path)
+                  and identity["source_sha256"]["ray_metrics.py"]==MODULE
+                  and peer.get("/status")["members"][model["id"]]["phase"]=="inactive","formal Request Mod identity or initial state differs")
+            write(work/"request-initial-state.json",dict(id=name,job_id=job,phase="inactive",module_sha256=MODULE))
         cfg["controller_jobs"][role]=dict(id=name,job_id=job,type=types[role],spec=spec,configuration_sha256=digest(path))
     write(root/"operator.json",cfg)
 
@@ -95,9 +110,9 @@ def remove(root):
     status=client.status()
     check(status["run_id"]==scope["runtime_id"] and status["workspace"]==scope["workspace"],"Runtime changed before removal")
     check(client.models.describe(scope["model_resource"])["job_id"]==scope["model_job"],"model ownership changed")
-    for role in ("instance","kv","request"):
+    for role in ("instance","kv","request","precheck"):
         intent=work/(role+"-intent.json")
-        if not intent.exists():continue
+        if not intent.exists() or (work/(role+"-removed.json")).exists():continue
         record=work/(role+"-job.json")
         if record.exists():job=read(record)["job_id"]
         else:
