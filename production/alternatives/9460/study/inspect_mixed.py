@@ -48,8 +48,22 @@ def proof(name, effect):
                   and effect.get("replayed"),"controller state or deduplication missing")
 
 
+def hardware(name,effect,nodes):
+    before,after=effect["npu_before"],effect["npu_after"]
+    for point in (before,after):
+        assigned=point["actors"]
+        condition(point["node_hosts"]==nodes and len(nodes)==4 and point["total"]==4 and
+                  len(assigned)==len(set(assigned.values())) and set(assigned.values())<=set(nodes)
+                  and point["available"]==4-len(assigned),"NPU reservation or topology mismatch")
+    condition(after["available"]-before["available"]=={"capacity.up":-1,"capacity.down":1}.get(name,0),
+              "wrong NPU capacity delta")
+    if name=="replica.replace":
+        condition(set(before["actors"])-set(after["actors"])=={effect["killed_actor_id"]}
+                  and len(set(after["actors"])-set(before["actors"]))==1,"NPU readback lacks the replacement actor")
+
+
 def audit(root, seal):
-    files={name:root/name for name in ("mixed-plan.json","mixed.jsonl","mixed-run/traffic/run.json",
+    files={name:root/name for name in ("mixed-plan.json","mixed-target.json","mixed.jsonl","mixed-run/traffic/run.json",
            "mixed-run/traffic/programs.jsonl","mixed-run/traffic/requests.jsonl","mixed-run/effects.jsonl")}
     hashes={}
     for name,path in files.items():
@@ -62,6 +76,8 @@ def audit(root, seal):
     condition(hashes["mixed-plan.json"]==seal,"frozen plan mismatch")
     plan=json.loads(files["mixed-plan.json"].read_text())
     condition(plan["trace"]==hashes["mixed.jsonl"] and tuple(x[1] for x in plan["hooks"])==ACTIONS,"frozen trace or actions changed")
+    target=json.loads(files["mixed-target.json"].read_text())
+    condition(all(cal["evidence"]["mixed-target.json"]==hashes["mixed-target.json"] for cal in plan["calibration"]),"hardware differs from calibration")
     base=root/"mixed-run"
     metadata=json.loads((base/"traffic/run.json").read_text())
     condition(metadata["trace_sha256"]==plan["trace"] and metadata["business_timeout"]==-1,"traffic config or trace differs")
@@ -88,6 +104,7 @@ def audit(root, seal):
             row.update(overlap_count=len(overlap),first_overlapping_request=next(iter(overlap),None),post_count=len(post))
             condition(bool(overlap and post),"successful live traffic or subsequent requests missing")
             proof(name,action["effect"])
+            hardware(name,action["effect"],target["node_hosts"])
             row["status"]="PASS"
         except (KeyError,TypeError,ValueError,IndexError) as exc:
             row.update(status="FAIL",reason=str(exc))

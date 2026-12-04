@@ -18,3 +18,12 @@ def test_cache_counts_require_same_replica_and_real_queries():
     with pytest.raises(ValueError):proof("kv.reset",effect)
     effect["samples"][1]=segment("A",48)
     with pytest.raises(ValueError):proof("kv.reset",effect)
+
+def test_unreleased_npu_rejected_even_when_serve_declares_scale_down():
+    from inspect_mixed import hardware
+    nodes=dict(n1="h1",n2="h2",n3="h1",n4="h2")
+    point=dict(node_hosts=nodes,actors={"a":"n1","b":"n2","c":"n3"},available=1,total=4)
+    effect=dict(npu_before=point,npu_after={**point,"actors":{"a":"n1","c":"n3"},"available":2})
+    hardware("capacity.down",effect,nodes)
+    effect["npu_after"]["available"]=1
+    with pytest.raises(ValueError):hardware("capacity.down",effect,nodes)
