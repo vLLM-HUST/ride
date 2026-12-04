@@ -60,9 +60,9 @@ def setup(scope,root,expected,port):
                  instance=dict(role="serve-instance",endpoint=dashboard,application=actual,deployment=active,token_file=str(writers["instance"]),
                                writer=op,maximum=2,request_level_drain=True))
     from request_precheck import binding,qualify
-    requested=binding(ready,gcs,actual,active,active_model,dashboard)
+    traffic_config=next(r for r in config["args"]["llm_configs"] if r["model_loading_config"]["model_id"]==active_model)
+    requested=binding(ready,gcs,actual,active,active_model,dashboard,traffic_config)
     if hardware is not None:
-        traffic_config=next(r for r in config["args"]["llm_configs"] if r["model_loading_config"]["model_id"]==active_model)
         check((requested is not None)==(traffic_config.get("log_engine_metrics") is True),
               "Request metrics qualification and Ray engine metrics setting disagree")
     if requested:configs["request"]["model_services"][model["id"]]["metrics"]=requested[0]
@@ -82,7 +82,7 @@ def setup(scope,root,expected,port):
                   configuration_sha256=digest(path),executor="ray",num_cpus=0,resources={"node:__internal_head__":.001})
         if role=="request" and requested:
             spec["runtime_env"]=requested[1]
-            qualify(runtime,work,c,spec,cfg,requested[0])
+            qualify(runtime,work,c,spec,cfg,requested[0],requested[2])
         operation=op+"-register-"+role
         write(work/(role+"-intent.json"),dict(operation_id=operation,spec=spec))
         job=runtime.controllers.start(name,spec,expected_job_id=None,operation_id=operation)["job_id"]
@@ -95,13 +95,13 @@ def setup(scope,root,expected,port):
         wait_until(live,120)
         if role=="request" and requested:
             from ride.sdk import PeerClient
-            from request_precheck import MODULE
+            module=requested[2]
             peer=PeerClient(c["endpoint"],timeout=8)
             identity=peer.get("/identity")
             check(identity["id"]==name and identity["configuration_sha256"]==digest(path)
-                  and identity["source_sha256"]["ray_metrics.py"]==MODULE
+                  and identity["source_sha256"]["ray_metrics.py"]==module
                   and peer.get("/status")["members"][model["id"]]["phase"]=="inactive","formal Request Mod identity or initial state differs")
-            write(work/"request-initial-state.json",dict(id=name,job_id=job,phase="inactive",module_sha256=MODULE))
+            write(work/"request-initial-state.json",dict(id=name,job_id=job,phase="inactive",module_sha256=module))
         cfg["controller_jobs"][role]=dict(id=name,job_id=job,type=types[role],spec=spec,configuration_sha256=digest(path))
     write(root/"operator.json",cfg)
 
@@ -124,8 +124,12 @@ def remove(root):
             detail=client.operation(read(intent)["operation_id"])
             job=detail.get("job_id")
             check(isinstance(job,str) and job,"unknown submission state; inspect "+str(intent))
-        if role=="kv" and (work/"kv-restarted-job.json").is_file():
-            job=read(work/"kv-restarted-job.json")["job_id"]
+        if role in ("kv","precheck") and (work/(role+"-restarted-job.json")).is_file():
+            job=read(work/(role+"-restarted-job.json"))["job_id"]
+        elif role=="precheck" and (work/"precheck-restart-intent.json").is_file():
+            detail=client.operation(read(work/"precheck-restart-intent.json")["operation_id"])
+            check(detail.get("job_id"),"unresolved precheck restart")
+            job=detail["job_id"]
         name=read(intent)["spec"]["id"]
         row=client.controllers.describe(name)
         check(row["job_id"]==job,"refusing to stop a replaced controller")

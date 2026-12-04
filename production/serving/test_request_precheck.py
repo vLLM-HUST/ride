@@ -22,3 +22,20 @@ def test_precheck_requires_real_current_engine_identity():
     assert valid_observation(status,"member",target) is None
     sample["deployment"]="wrong"
     with pytest.raises(ValueError,match="different target"):valid_observation(status,"member",target)
+
+
+def test_static_geometry_requires_exact_actor_identity_and_capacity(tmp_path):
+    import json
+    from geometry_precheck import bound_records
+    target=dict(geometry_dir=str(tmp_path),application="app",deployment="dep",model="m")
+    rep=dict(replica_id="R",actor_id="a"*32,worker_id="b"*56,node_id="n",pid=42,block_size=128,num_gpu_blocks=80)
+    fname=rep["actor_id"]+"-"+rep["worker_id"]+".json"
+    record=dict(schema="ride.engine-kv-geometry/v1",application="app",deployment="dep",model="m",**rep)
+    path=tmp_path/fname
+    path.write_text(json.dumps(record))
+    observed=dict(geometry_source="engine-init-record",replicas=[rep],kv_capacity_tokens=10240)
+    assert bound_records(observed,target)["R"]["capacity"]==10240
+    observed["kv_capacity_tokens"]-=1
+    with pytest.raises(ValueError,match="capacity mismatch"):bound_records(observed,target)
+    path.write_text(json.dumps(dict(record,pid=43)))
+    with pytest.raises(ValueError,match="process changed"):bound_records(observed,target)

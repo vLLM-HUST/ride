@@ -12,19 +12,37 @@ WHEEL="a2d95e8a9f7b575c4aa738b0a119646e6569888c3bed4fb996dac13c01b255c2"
 MODULE="d63323ef4fc59a909c609b5ab172231687ece76e3502eb343a3e0b5f4c1140c7"
 
 
-def binding(ready,gcs,application,deployment,model,dashboard):
+GEOMETRY_WHEEL="e34165e3f5a485ad45896c103c690ed8ef7195d773ca1c1759d28068aa1a5400"
+GEOMETRY_MODULE="f7f526a3169b6f8dcc5dc319d2b79867cc525ceebeb4c01ebb50b66fd9bc9866"
+GEOMETRY_SERVER="de391aa07046866fc0931ad52f3db78dd07a052b8493df0716c2f5a02119b5af"
+GEOMETRY_SOURCE="5c97cdb4ecc0ec570ff662a414d114217aa61f8071b2c9d8094ea1e637649893"
+
+
+def binding(ready,gcs,application,deployment,model,dashboard,traffic=None):
     fields={"request_overlay","request_wheel_sha256","request_metrics"}
     if not fields.intersection(ready):return None
     check(fields<=ready.keys(),"partial Request metrics binding")
     metrics=dict(type="ray-serve-vllm",gcs=gcs,application=application,deployment=deployment,model=model,dashboard=dashboard)
-    check(ready["request_wheel_sha256"]==WHEEL and ready["request_metrics"]==metrics,"wrong Request artifact or telemetry target")
+    pin=ready["request_wheel_sha256"]
+    hashes={"ray_metrics.py":MODULE}
+    if pin==GEOMETRY_WHEEL:
+        check(traffic and traffic.get("server_cls")=="thunderagent_controller_mod.ride_managed.geometry_server.LLMServer",
+              "missing model-side engine geometry exporter")
+        folder=Path(traffic["runtime_env"]["env_vars"]["RIDE_KV_GEOMETRY_DIR"])
+        parent=Path("/workspace/home/ride-production-260/control-state")/ready["private_run"]
+        check(folder.is_absolute() and folder.resolve()==folder and folder.is_dir() and folder.name=="engine-geometry"
+              and folder.parent.parent.parent==parent and not folder.stat().st_mode&0o077 and folder.stat().st_uid==os.getuid(),
+              "wrong private model geometry directory")
+        metrics["geometry_dir"]=str(folder)
+        hashes={"ray_metrics.py":GEOMETRY_MODULE,"geometry_server.py":GEOMETRY_SERVER,"geometry.py":GEOMETRY_SOURCE}
+    check(pin in (WHEEL,GEOMETRY_WHEEL) and ready["request_metrics"]==metrics,"wrong Request artifact or telemetry target")
     directory=Path(ready["request_overlay"])
-    expected=Path("/workspace/home/ride-production-260/control/request-overlays")/WHEEL
+    expected=Path("/workspace/home/ride-production-260/control/request-overlays")/pin
     check(directory==expected and directory.resolve()==expected and
-          digest(directory/"thunderagent_controller_mod/ride_managed/ray_metrics.py")==MODULE,"Request overlay differs from stage")
+          all(digest(directory/"thunderagent_controller_mod/ride_managed"/n)==h for n,h in hashes.items()),"Request overlay differs from stage")
     # Ray's authenticated workers inherit the private token; do not serialize it in a spec or journal.
     search=[str(directory)]+[p for p in os.environ.get("PYTHONPATH","").split(os.pathsep) if p and p!=str(directory)]
-    return metrics,dict(env_vars={"PYTHONPATH":os.pathsep.join(search)})
+    return metrics,dict(env_vars={"PYTHONPATH":os.pathsep.join(search)}),hashes["ray_metrics.py"]
 
 
 def valid_observation(status,name,target):
@@ -40,7 +58,7 @@ def valid_observation(status,name,target):
     return sample if 0<=time.time()-sample["sampled_at"]<=30 else None
 
 
-async def completions(url,model,pid,work):
+async def completions(url,model,pid,work,file_prefix="precheck"):
     import httpx
     results={}
     async with httpx.AsyncClient(timeout=None,trust_env=False) as http:
@@ -65,14 +83,14 @@ async def completions(url,model,pid,work):
                 check(done and text and usage and min(usage["prompt_tokens"],usage["completion_tokens"])>0,
                       "incomplete streaming generation")
                 results[kind]=dict(request_id=req_id,model=model,text="".join(text),usage=usage)
-                write(work/("precheck-"+kind+".json"),results[kind])
+                write(work/(file_prefix+"-"+kind+".json"),results[kind])
         response=await http.post(url+"/programs/release",json={"program_id":pid})
         response.raise_for_status();release=response.json()
         check(release["program_id"]==pid and release["released"] is True,"precheck Program not released")
         return dict(responses=results,release=release)
 
 
-def qualify(runtime,work,configuration,spec,cfg,metrics):
+def qualify(runtime,work,configuration,spec,cfg,metrics,module=MODULE):
     from ride.sdk import PeerClient,StateClient,make_action
     name=cfg["operation_prefix"]+"-precheck"
     service=cfg["model_resource"]
@@ -83,41 +101,76 @@ def qualify(runtime,work,configuration,spec,cfg,metrics):
     write(work/"precheck-intent.json",dict(operation_id=op,spec=owned))
     job=runtime.controllers.start(name,owned,expected_job_id=None,operation_id=op)["job_id"]
     write(work/"precheck-job.json",dict(job_id=job,id=name))
-    try:
-        def live():
-            row=runtime.controllers.describe(name)
-            check(row["job_id"]==job and row["job_status"] not in ("STOPPED","SUCCEEDED","FAILED"),"precheck Job is not live")
-            return row.get("ready")
-        wait_until(live,120)
-        peer=PeerClient(c["endpoint"],token=Path(c["control_token_file"]).read_text().strip(),timeout=8)
-        identity=peer.get("/identity")
-        check(identity["id"]==name and identity["configuration_sha256"]==owned["configuration_sha256"]
-              and identity["source_sha256"]["ray_metrics.py"]==MODULE,"live Request code or config differs")
-        state=StateClient(peer);before=state.observe_instance(service)
-        check(before["state"]["phase"]=="inactive","precheck journal is not fresh")
-        action=make_action(before,"activate",dict(replica=service,job_id=cfg["model_job"],endpoint=cfg["model_endpoint"]),
-                           operation_id=name+"-activate",actor_id=cfg["writer"])
-        ack=state.apply(action)
-        sample=wait_until(lambda:valid_observation(peer.get("/status"),service,metrics),90)
-        write(work/"precheck-health.json",dict(job=job,identity_sha256=identity["source_sha256"],before=before,activate=ack,engine=sample))
-        # The whole qualification gate has an operational watchdog. Model requests use timeout=None.
-        completed=asyncio.run(asyncio.wait_for(completions(c["endpoint"],metrics["model"],name,work),timeout=180))
-        status=peer.get("/status")
-        check(status["ordinary_request_routing"]["selected"][service]>=1 and not status["active_programs"],
-              "ordinary request did not route, or the Program is still active")
-        after=valid_observation(status,service,metrics)
-        check(after,"stale engine observation after generation")
-        write(work/"precheck-generations.json",dict(job=job,identity=identity["source_sha256"],action=ack,
-              real_engine=sample,after=after,**completed))
-    except Exception as exc:
-        write(work/"precheck-failure.json",dict(job=job,error=type(exc).__name__,detail=str(exc)[:300]))
-        raise
-    finally:
+    def live():
+        row=runtime.controllers.describe(name)
+        check(row["job_id"]==job and row["job_status"] not in ("STOPPED","SUCCEEDED","FAILED"),"precheck Job is not live")
+        return row.get("ready")
+
+    def stop_job():
         runtime.controllers.stop(name,expected_job_id=job)
         def stopped():
             row=runtime.controllers.describe(name)
             check(row["job_id"]==job,"precheck Job replaced")
             return row if row["job_status"] in ("FAILED","STOPPED","SUCCEEDED") else None
         row=wait_until(stopped,120)
-        write(work/"precheck-removed.json",{k:row[k] for k in ("id","job_id","job_status")})
         check(row["job_status"]=="STOPPED","precheck Job did not shut down cleanly")
+        return {k:row[k] for k in ("id","job_id","job_status")}
+
+    with_geometry="geometry_dir" in metrics
+    receipt=None
+    restart_pending=False
+    try:
+        for attempt in range(2 if with_geometry else 1):
+            prefix="precheck" if attempt==0 else "precheck-restarted"
+            if attempt:
+                old=job
+                write(work/"precheck-earlier-stop.json",stop_job())
+                restart_op=name+"-restart"
+                write(work/"precheck-restart-intent.json",dict(previous=old,operation_id=restart_op))
+                restart_pending=True
+                job=runtime.controllers.start(name,owned,expected_job_id=old,operation_id=restart_op)["job_id"]
+                check(job!=old,"precheck Job did not change")
+                write(work/"precheck-restarted-job.json",dict(job_id=job,previous=old,id=name))
+                restart_pending=False
+            wait_until(live,120)
+            peer=PeerClient(c["endpoint"],token=Path(c["control_token_file"]).read_text().strip(),timeout=8)
+            identity=peer.get("/identity")
+            check(identity["id"]==name and identity["configuration_sha256"]==owned["configuration_sha256"]
+                  and identity["source_sha256"]["ray_metrics.py"]==module,"live Request code or config differs")
+            state=StateClient(peer);before=state.observe_instance(service)
+            if not attempt:
+                check(before["state"]["phase"]=="inactive","precheck journal is not fresh")
+                action=make_action(before,"activate",dict(replica=service,job_id=cfg["model_job"],endpoint=cfg["model_endpoint"]),
+                                   operation_id=name+"-activate",actor_id=cfg["writer"])
+                receipt=state.apply(action)
+            else:
+                check(before["state"]["phase"]=="active" and before["state"]["job_id"]==cfg["model_job"]
+                      and state.apply(action)==receipt,"same Job membership or deduplication lost on restart")
+            if with_geometry:
+                from geometry_precheck import surviving_snapshot
+                sample,scrape=surviving_snapshot(peer,service,metrics)
+                if attempt:
+                    previous=json.loads((work/"precheck-gauge.json").read_bytes())["engine_records"]
+                    check(previous==scrape["engine_records"],"engine geometry changed during Request Mod restart")
+                write(work/(prefix+"-gauge.json"),scrape)
+            else:
+                sample=wait_until(lambda:valid_observation(peer.get("/status"),service,metrics),90)
+            write(work/(prefix+"-health.json"),dict(job=job,identity_sha256=identity["source_sha256"],before=before,activate=receipt,engine=sample))
+            # The whole qualification gate has an operational watchdog. Model requests use timeout=None.
+            completed=asyncio.run(asyncio.wait_for(completions(c["endpoint"],metrics["model"],name+str(attempt),work,prefix),timeout=180))
+            status=peer.get("/status")
+            check(status["ordinary_request_routing"]["selected"][service]>=1 and not status["active_programs"],
+                  "ordinary request did not route, or the Program is still active")
+            after=valid_observation(status,service,metrics)
+            check(after,"stale engine observation after generation")
+            write(work/(prefix+"-generations.json"),dict(job=job,identity=identity["source_sha256"],action=receipt,
+                  real_engine=sample,after=after,**completed))
+    except Exception as exc:
+        write(work/"precheck-failure.json",dict(job=job,error=type(exc).__name__,detail=str(exc)[:300]))
+        raise
+    finally:
+        if restart_pending:
+            recovered=runtime.operation(restart_op).get("job_id")
+            check(recovered and recovered!=old,"precheck restart not reconciled; keep the intent for scoped removal")
+            job=recovered
+        write(work/"precheck-removed.json",stop_job())
