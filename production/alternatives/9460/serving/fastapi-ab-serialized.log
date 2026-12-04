@@ -1,0 +1,8 @@
+
+Authorized users only. All activities may be monitored and reported.
+{'stack': 'venv', 'ray': '2.60.0', 'fastapi': '0.165.1', 'starlette': '1.10.0', 'status': 200, 'body': '{"model":"qwen"}'}
+{'stack': 'venv', 'path': 'separate-worker', 'status': 422, 'body': '{"detail":[{"type":"missing","loc":["query","self"],"msg":"Field required","input":null}]}'}
+{'stack': 'venv', 'ray': '2.60.0', 'fastapi': '0.165.1', 'starlette': '1.10.0', 'status': 200, 'body': '{"model":"qwen"}'}
+{'stack': 'image', 'ray': '2.60.0', 'fastapi': '0.123.10', 'starlette': '0.50.0', 'status': 200, 'body': '{"model":"qwen"}'}
+{'stack': 'image', 'path': 'separate-worker', 'status': 200, 'body': '{"model":"qwen"}'}
+{'stack': 'image', 'ray': '2.60.0', 'fastapi': '0.123.10', 'starlette': '0.50.0', 'status': 200, 'body': '{"model":"qwen"}'}

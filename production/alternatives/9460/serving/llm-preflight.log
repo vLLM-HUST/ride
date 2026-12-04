@@ -1,0 +1,19 @@
+
+Authorized users only. All activities may be monitored and reported.
+INFO 12-04 12:07:26 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+INFO 12-04 12:07:26 [__init__.py:46] - ascend -> vllm_ascend:register
+INFO 12-04 12:07:26 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-04 12:07:26 [__init__.py:238] Platform plugin ascend is activated
+INFO 12-04 12:07:26 [platform.py:62] Breakable cudagraph is force disabled on Ascend because DeepSeek V4 PIECEWISE cudagraph is not supported yet.
+COMPAT023_INSTALLED 0.23.0 /vllm-workspace/vllm/vllm/__init__.py
+/usr/local/python3.12.13/lib/python3.12/site-packages/cupy/_environment.py:493: UserWarning: 
+nccl library could not be loaded.
+
+Reason: ImportError (libnccl.so.2: cannot open shared object file: No such file or directory)
+
+You can install the library by:
+  $ pip install "nvidia-nccl-cu12>=2.16.5,<3"
+
+  warnings.warn(f'''
+RAY 2.60.0 /workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ray/__init__.py
+ENGINE ray.llm._internal.serve.engines.vllm.vllm_engine mp [{'CPU': 1.0}]

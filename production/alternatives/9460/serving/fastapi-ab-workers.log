@@ -1,0 +1,37 @@
+
+Authorized users only. All activities may be monitored and reported.
+{'stack': 'venv', 'ray': '2.60.0', 'fastapi': '0.165.1', 'starlette': '1.10.0', 'status': 200, 'body': '{"model":"qwen"}'}
+Traceback (most recent call last):
+  File "/workspace/home/ride-production-260/serving/fastapi_ab.py", line 52, in <module>
+    path.write_bytes(cloudpickle.dumps(app))
+                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ray/cloudpickle/cloudpickle.py", line 1544, in dumps
+    cp.dump(obj)
+  File "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ray/cloudpickle/cloudpickle.py", line 1313, in dump
+    return super().dump(obj)
+           ^^^^^^^^^^^^^^^^^
+TypeError: cannot pickle '_thread.lock' object
+{'stack': 'image', 'ray': '2.60.0', 'fastapi': '0.123.10', 'starlette': '0.50.0', 'status': 200, 'body': '{"model":"qwen"}'}
+Traceback (most recent call last):
+  File "/workspace/home/ride-production-260/serving/fastapi_ab.py", line 42, in <module>
+    app=cloudpickle.loads(Path(path).read_bytes())
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/starlette/datastructures.py", line 685, in __getattr__
+    return self._state[key]
+           ^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/starlette/datastructures.py", line 685, in __getattr__
+    return self._state[key]
+           ^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/site-packages/starlette/datastructures.py", line 685, in __getattr__
+    return self._state[key]
+           ^^^^^^^^^^^
+  [Previous line repeated 996 more times]
+RecursionError: maximum recursion depth exceeded
+{'stack': 'image', 'ray': '2.60.0', 'fastapi': '0.123.10', 'starlette': '0.50.0', 'status': 200, 'body': '{"model":"qwen"}'}
+Traceback (most recent call last):
+  File "/workspace/home/ride-production-260/serving/fastapi_ab.py", line 53, in <module>
+    subprocess.run([sys.executable,__file__,args.stack],env=dict(os.environ,RIDE_DIAGNOSTIC_ASGI=str(path)),check=True)
+  File "/usr/local/python3.12.13/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/workspace/home/ride-production-260/venv/bin/python', '/workspace/home/ride-production-260/serving/fastapi_ab.py', 'image']' returned non-zero exit status 1.
+command terminated with exit code 1

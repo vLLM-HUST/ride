@@ -1,0 +1,29 @@
+{
+  "root": "/vllm-workspace/vllm/vllm",
+  "files": {
+    "entrypoints/launchers/cli_args.py": {
+      "exists": false,
+      "FrontendArgs": null
+    },
+    "entrypoints/serve/engine/protocol.py": {
+      "exists": false,
+      "FrontendArgs": null
+    },
+    "exceptions.py": {
+      "exists": true,
+      "FrontendArgs": false
+    },
+    "entrypoints/openai/cli_args.py": {
+      "exists": true,
+      "FrontendArgs": true
+    },
+    "entrypoints/openai/protocol.py": {
+      "exists": false,
+      "FrontendArgs": null
+    },
+    "entrypoints/openai/api_server.py": {
+      "exists": true,
+      "FrontendArgs": false
+    }
+  }
+}

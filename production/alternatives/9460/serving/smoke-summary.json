@@ -1,0 +1,66 @@
+{
+  "ray": "2.60.0",
+  "app": "myc-ride-9460-qwen",
+  "release": "ride-9460-private-b41fab4d4cc1",
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "replica": {
+    "application": "myc-ride-9460-qwen",
+    "deployment": "LLMServer:qwen-0_5b",
+    "replica": "mpsfa0q1",
+    "epoch": 1796387118.878611,
+    "actor": "65ab3ddbf64ffc51bb33f0ca0c000000",
+    "node": "4be48529dddda6582ffd5a94b1fa1a825ffa064a369b8c8d5930734f",
+    "pid": 1570
+  },
+  "requests": [
+    {
+      "id": "myc-9460-1796387284919373408",
+      "stream": false,
+      "duration": 0.4248847651761025,
+      "output": "The capital of France is Paris.",
+      "usage": {
+        "prompt_tokens": 41,
+        "total_tokens": 49,
+        "completion_tokens": 8,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "status": 200,
+      "model": "qwen-0.5b"
+    },
+    {
+      "id": "myc-9460-1796387285353522790",
+      "stream": true,
+      "duration": 0.41477093286812305,
+      "output": "The capital of France is Paris.",
+      "usage": {
+        "prompt_tokens": 41,
+        "total_tokens": 49,
+        "completion_tokens": 8
+      },
+      "status": 200,
+      "model": "qwen-0.5b"
+    }
+  ],
+  "physical_node": "ray-admin-myc-ride-prod-260-ride-npu-peer-worker-pp8cm",
+  "engine_process_rows": [
+    "| 2       0                 | 2216          | VLLMWorker         | 22117                 | 2216                    |"
+  ],
+  "request_to_replica": {
+    "myc-9460-1796387284919373408": [
+      "\u001b[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)\u001b[0m INFO 2026-12-04 12:28:05,336 myc-ride-9460-qwen_LLMServer:qwen-0_5b mpsfa0q1 myc-9460-1796387284919373408 -- CALL chat OK 406.4ms"
+    ],
+    "myc-9460-1796387285353522790": [
+      "\u001b[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)\u001b[0m INFO 2026-12-04 12:28:05,766 myc-ride-9460-qwen_LLMServer:qwen-0_5b mpsfa0q1 myc-9460-1796387285353522790 -- CALL chat OK 402.1ms"
+    ]
+  },
+  "earlier_http_status": 400,
+  "framework_gate": "Single-model NPU OpenAI smoke PASS",
+  "sha256": {
+    "verified.log": "5701043f21467a0dc268f313cc89c2cc11507184796f494ae377f9ad0827f6f0",
+    "private-job.log": "9991b8ba31e7c1542d782fd93f6d27faf022dbbc7383e00f1c9d3526a6775896",
+    "app-events.jsonl": "bb27d719116f7ba2c684f9e0c11d02590cd70af981dfc919415e29bc48efb463",
+    "http-path-diagnosis.txt": "d82758b31fc5d34b4984c9e00648ee26c7dde3b1814ec336ed7a1c061b2b27bc",
+    "real-ingress-ab-with-compat.log": "f44d5ea9e816661261eb2fcd08ba1aa379f1293ac4a8981fb892458f99cda6f9"
+  }
+}

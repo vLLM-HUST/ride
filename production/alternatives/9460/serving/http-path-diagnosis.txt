@@ -1,0 +1,4 @@
+/myc-ride-9460-qwen/v1/models 400 {"error":{"message":"Invalid request format: Field required at ('query', 'self')","type":"missing","param":null,"code":"invalid_parameter"}}
+/myc-ride-9460-qwen/v1/models/ 400 {"error":{"message":"Invalid request format: Field required at ('query', 'self')","type":"missing","param":null,"code":"invalid_parameter"}}
+/-/routes 200 {"/myc-ride-9460-qwen":"myc-ride-9460-qwen"}
+POST 400 {"error":{"message":"Invalid request format: Field required at ('query', 'self')","type":"missing","param":null,"code":"invalid_parameter"}}

@@ -1,0 +1,31 @@
+
+Authorized users only. All activities may be monitored and reported.
+INFO 12-04 12:21:39 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+INFO 12-04 12:21:39 [__init__.py:46] - ascend -> vllm_ascend:register
+INFO 12-04 12:21:39 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-04 12:21:39 [__init__.py:238] Platform plugin ascend is activated
+INFO 12-04 12:21:39 [platform.py:62] Breakable cudagraph is force disabled on Ascend because DeepSeek V4 PIECEWISE cudagraph is not supported yet.
+COMPAT023_INSTALLED 0.23.0 /vllm-workspace/vllm/vllm/__init__.py
+INFO 12-04 12:22:02 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+INFO 12-04 12:22:02 [__init__.py:46] - ascend -> vllm_ascend:register
+INFO 12-04 12:22:02 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-04 12:22:02 [__init__.py:238] Platform plugin ascend is activated
+INFO 12-04 12:22:02 [platform.py:62] Breakable cudagraph is force disabled on Ascend because DeepSeek V4 PIECEWISE cudagraph is not supported yet.
+COMPAT023_INSTALLED 0.23.0 /vllm-workspace/vllm/vllm/__init__.py
+{"asctime": "2026-12-04 12:22:15,696", "levelname": "INFO", "message": "get env RIDE_REAL_ASGI_DIAGNOSTIC = /tmp/tmpkmic7dwt/ingress.pkl", "filename": "patch_getenv.py", "lineno": 15, "process": 12481, "timestamp_ns": 1796386935696930701}
+{"asctime": "2026-12-04 12:22:15,759", "levelname": "INFO", "message": "HTTP Request: GET http://testserver/v1/models \"HTTP/1.1 400 Bad Request\"", "filename": "_client.py", "lineno": 1085, "process": 12481, "timestamp_ns": 1796386935759701350}
+REAL_ROUTE {'fastapi': '0.165.1', 'starlette': '1.10.0', 'status': 400, 'body': '{"error":{"message":"Invalid request format: Field required at (\'query\', \'self\')","type":"missing","param":null,"code":"invalid_parameter"}}'}
+INFO 12-04 12:22:30 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+INFO 12-04 12:22:30 [__init__.py:46] - ascend -> vllm_ascend:register
+INFO 12-04 12:22:30 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-04 12:22:30 [__init__.py:238] Platform plugin ascend is activated
+INFO 12-04 12:22:30 [platform.py:62] Breakable cudagraph is force disabled on Ascend because DeepSeek V4 PIECEWISE cudagraph is not supported yet.
+COMPAT023_INSTALLED 0.23.0 /vllm-workspace/vllm/vllm/__init__.py
+INFO 12-04 12:22:53 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+INFO 12-04 12:22:53 [__init__.py:46] - ascend -> vllm_ascend:register
+INFO 12-04 12:22:53 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-04 12:22:53 [__init__.py:238] Platform plugin ascend is activated
+INFO 12-04 12:22:53 [platform.py:62] Breakable cudagraph is force disabled on Ascend because DeepSeek V4 PIECEWISE cudagraph is not supported yet.
+COMPAT023_INSTALLED 0.23.0 /vllm-workspace/vllm/vllm/__init__.py
+{"asctime": "2026-12-04 12:23:06,422", "levelname": "INFO", "message": "get env RIDE_REAL_ASGI_DIAGNOSTIC = /tmp/tmpo6lygusi/ingress.pkl", "filename": "patch_getenv.py", "lineno": 15, "process": 12561, "timestamp_ns": 1796386986422174118}
+REAL_ROUTE {'fastapi': '0.123.10', 'starlette': '0.50.0', 'status': 200, 'body': '{"data":[],"object":"list"}'}

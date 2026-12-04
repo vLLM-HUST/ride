@@ -1,0 +1,55 @@
+
+Authorized users only. All activities may be monitored and reported.
+{"asctime": "2026-12-04 12:20:36,670", "levelname": "INFO", "message": "get env ASCEND_HOME_PATH = /usr/local/Ascend/cann-9.1.0", "filename": "patch_getenv.py", "lineno": 15, "process": 12299, "timestamp_ns": 1796386836670911390}
+{"asctime": "2026-12-04 12:20:42,096", "levelname": "INFO", "message": "get env PATH = /usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/bin:/usr/local/Ascend/ascend-toolkit/latest/bin:/usr/local/Ascend/ascend-toolkit/latest/compiler/ccec_compiler/bin:/usr/local/Ascend/ascend-toolkit/latest/tools/ccec_compiler/bin:/usr/local/Ascend/cann-9.1.0/tools/show_kernel_debug_data:/usr/local/Ascend/cann-9.1.0/tools/msobjdump:/usr/local/Ascend/cann-9.1.0/bin:/usr/local/Ascend/cann-9.1.0/tools/ccec_compiler/bin:/usr/local/Ascend/cann-9.1.0/tools/profiler/bin:/usr/local/Ascend/cann-9.1.0/tools/ascend_system_advisor/asys:/usr/local/python3.12.13/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "filename": "patch_getenv.py", "lineno": 15, "process": 12299, "timestamp_ns": 1796386842096719116}
+INFO 12-04 12:20:43 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+INFO 12-04 12:20:43 [__init__.py:46] - ascend -> vllm_ascend:register
+INFO 12-04 12:20:43 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-04 12:20:43 [__init__.py:238] Platform plugin ascend is activated
+INFO 12-04 12:20:43 [platform.py:62] Breakable cudagraph is force disabled on Ascend because DeepSeek V4 PIECEWISE cudagraph is not supported yet.
+{"asctime": "2026-12-04 12:20:47,276", "levelname": "INFO", "message": "get env LD_LIBRARY_PATH = /usr/local/Ascend/cann-9.1.0/lib64:/usr/local/Ascend/cann-9.1.0/lib64/plugin/opskernel:/usr/local/Ascend/cann-9.1.0/lib64/plugin/nnengine:/usr/local/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe/op_tiling:/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/lib:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/examples:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/tests/atbopstest:/usr/local/Ascend/ascend-toolkit/latest/tools/aml/lib64:/usr/local/Ascend/ascend-toolkit/latest/tools/aml/lib64/plugin:/usr/local/Ascend/ascend-toolkit/latest/lib64:/usr/local/Ascend/ascend-toolkit/latest/lib64/plugin/opskernel:/usr/local/Ascend/ascend-toolkit/latest/lib64/plugin/nnengine:/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe/op_tiling:/usr/local/python3.12.13/lib:", "filename": "patch_getenv.py", "lineno": 15, "process": 12299, "timestamp_ns": 1796386847276888262}
+Traceback (most recent call last):
+  File "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ray/llm/_internal/serve/core/configs/openai_api_models.py", line 35, in <module>
+    from vllm.entrypoints.serve.engine.protocol import (
+ModuleNotFoundError: No module named 'vllm.entrypoints.serve.engine'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/home/ride-production-260/serving/real_ingress_ab.py", line 24, in <module>
+    from ray.llm._internal.serve.core.ingress.ingress import OpenAiIngress,make_fastapi_ingress
+  File "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ray/llm/_internal/serve/core/ingress/ingress.py", line 34, in <module>
+    from ray.llm._internal.serve.core.configs.openai_api_models import (
+  File "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ray/llm/_internal/serve/core/configs/openai_api_models.py", line 71, in <module>
+    raise_llm_engine_import_error(_vllm_import_error, _sglang_import_error)
+  File "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ray/llm/_internal/common/utils/import_utils.py", line 77, in raise_llm_engine_import_error
+    raise ImportError("\n".join(messages)) from cause
+ImportError: vLLM is installed but failed to import. This may indicate a CUDA version mismatch or a missing vLLM dependency. Original error: No module named 'vllm.entrypoints.serve.engine'
+[ERROR] 2026-12-04-12:20:48 (PID:12299, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+{"asctime": "2026-12-04 12:21:02,038", "levelname": "INFO", "message": "get env ASCEND_HOME_PATH = /usr/local/Ascend/cann-9.1.0", "filename": "patch_getenv.py", "lineno": 15, "process": 12389, "timestamp_ns": 1796386862038716124}
+{"asctime": "2026-12-04 12:21:07,194", "levelname": "INFO", "message": "get env PATH = /usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/bin:/usr/local/Ascend/ascend-toolkit/latest/bin:/usr/local/Ascend/ascend-toolkit/latest/compiler/ccec_compiler/bin:/usr/local/Ascend/ascend-toolkit/latest/tools/ccec_compiler/bin:/usr/local/Ascend/cann-9.1.0/tools/show_kernel_debug_data:/usr/local/Ascend/cann-9.1.0/tools/msobjdump:/usr/local/Ascend/cann-9.1.0/bin:/usr/local/Ascend/cann-9.1.0/tools/ccec_compiler/bin:/usr/local/Ascend/cann-9.1.0/tools/profiler/bin:/usr/local/Ascend/cann-9.1.0/tools/ascend_system_advisor/asys:/usr/local/python3.12.13/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "filename": "patch_getenv.py", "lineno": 15, "process": 12389, "timestamp_ns": 1796386867194249958}
+INFO 12-04 12:21:08 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+INFO 12-04 12:21:08 [__init__.py:46] - ascend -> vllm_ascend:register
+INFO 12-04 12:21:08 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-04 12:21:08 [__init__.py:238] Platform plugin ascend is activated
+INFO 12-04 12:21:08 [platform.py:62] Breakable cudagraph is force disabled on Ascend because DeepSeek V4 PIECEWISE cudagraph is not supported yet.
+{"asctime": "2026-12-04 12:21:11,876", "levelname": "INFO", "message": "get env LD_LIBRARY_PATH = /usr/local/Ascend/cann-9.1.0/lib64:/usr/local/Ascend/cann-9.1.0/lib64/plugin/opskernel:/usr/local/Ascend/cann-9.1.0/lib64/plugin/nnengine:/usr/local/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe/op_tiling:/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/lib:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/examples:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/tests/atbopstest:/usr/local/Ascend/ascend-toolkit/latest/tools/aml/lib64:/usr/local/Ascend/ascend-toolkit/latest/tools/aml/lib64/plugin:/usr/local/Ascend/ascend-toolkit/latest/lib64:/usr/local/Ascend/ascend-toolkit/latest/lib64/plugin/opskernel:/usr/local/Ascend/ascend-toolkit/latest/lib64/plugin/nnengine:/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe/op_tiling:/usr/local/python3.12.13/lib:", "filename": "patch_getenv.py", "lineno": 15, "process": 12389, "timestamp_ns": 1796386871876655049}
+Traceback (most recent call last):
+  File "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ray/llm/_internal/serve/core/configs/openai_api_models.py", line 35, in <module>
+    from vllm.entrypoints.serve.engine.protocol import (
+ModuleNotFoundError: No module named 'vllm.entrypoints.serve.engine'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/home/ride-production-260/serving/real_ingress_ab.py", line 24, in <module>
+    from ray.llm._internal.serve.core.ingress.ingress import OpenAiIngress,make_fastapi_ingress
+  File "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ray/llm/_internal/serve/core/ingress/ingress.py", line 34, in <module>
+    from ray.llm._internal.serve.core.configs.openai_api_models import (
+  File "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ray/llm/_internal/serve/core/configs/openai_api_models.py", line 71, in <module>
+    raise_llm_engine_import_error(_vllm_import_error, _sglang_import_error)
+  File "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ray/llm/_internal/common/utils/import_utils.py", line 77, in raise_llm_engine_import_error
+    raise ImportError("\n".join(messages)) from cause
+ImportError: vLLM is installed but failed to import. This may indicate a CUDA version mismatch or a missing vLLM dependency. Original error: No module named 'vllm.entrypoints.serve.engine'
+[ERROR] 2026-12-04-12:21:13 (PID:12389, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+command terminated with exit code 1

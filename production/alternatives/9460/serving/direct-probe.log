@@ -1,0 +1,15 @@
+
+Authorized users only. All activities may be monitored and reported.
+INFO 12-04 12:18:12 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+INFO 12-04 12:18:12 [__init__.py:46] - ascend -> vllm_ascend:register
+INFO 12-04 12:18:12 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-04 12:18:12 [__init__.py:238] Platform plugin ascend is activated
+INFO 12-04 12:18:12 [platform.py:62] Breakable cudagraph is force disabled on Ascend because DeepSeek V4 PIECEWISE cudagraph is not supported yet.
+COMPAT023_INSTALLED 0.23.0 /vllm-workspace/vllm/vllm/__init__.py
+{"asctime": "2026-12-04 12:18:25,463", "levelname": "INFO", "message": "get env RAY_ADDRESS = 10.244.2.26:18379", "filename": "patch_getenv.py", "lineno": 15, "process": 11609, "timestamp_ns": 1796386705463887217}
+2026-12-04 12:18:25,470	INFO worker.py:1841 -- Connecting to existing Ray cluster at address: 10.244.2.26:18379...
+2026-12-04 12:18:25,494	INFO worker.py:2029 -- Connected to Ray cluster. View the dashboard at [1m[32mhttp://127.0.0.1:18675 [39m[22m
+{"asctime": "2026-12-04 12:18:25,511", "levelname": "INFO", "message": "get env RAY_AUTH_TOKEN = [REDACTED]", "filename": "patch_getenv.py", "lineno": 15, "process": 11609, "job_id": "12000000", "worker_id": "12000000ffffffffffffffffffffffffffffffffffffffffffffffff", "node_id": "26ddd87c104ad86d871886171697ed852d522cb465f82c4c06e22fc4", "timestamp_ns": 1796386705511919679}
+INFO 2026-12-04 12:18:25,638 serve 11609 -- Started <ray.serve._private.router.SharedRouterLongPollClient object at 0xffff240eabd0>.
+RIDE_9460_DIRECT_GENERATION {"model": "qwen-0.5b", "deployment": "LLMServer:qwen-0_5b", "response": "The capital of France is Paris.", "usage": {"prompt_tokens": 36, "total_tokens": 44, "completion_tokens": 8, "prompt_tokens_details": null, "completion_tokens_details": null}}
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=2806, ip=10.244.2.27)[0m INFO 2026-12-04 12:19:00,103 myc-ride-9460-qwen_LLMServer:qwen-0_5b r30lsbcg 222353f6-fc2e-499f-a2e0-f0062675eff9 -- CALL chat OK 34434.3ms

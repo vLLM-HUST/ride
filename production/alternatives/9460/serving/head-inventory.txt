@@ -1,0 +1,25 @@
+ray-admin-myc-ride-prod-260-head-vxcw8
+Python 3.12.13
+Name: ray
+Version: 2.48.0
+Name: vllm
+Version: 0.23.0+empty
+Name: vllm_ascend
+Version: 0.23.0.post1
+Name: torch_npu
+Version: 2.10.0.post4
+/models
+gennova-q35-fixed256-20261122
+/data/shared_models
+gennova-q35-fixed256-20261122
+/local_models
+DeepSeek-V4-Flash-0731-w8a8
+GLM-5.3-Flash-w8a8
+Hy4-flash
+gennova-decode-fletcher
+/data/shared_upload/myc-ride-prod-260-assets
+Qwen2.5-0.5B-Instruct
+fetch_model.py
+model-05-manifest.json
+/dev/davinci0
+/dev/davinci_manager

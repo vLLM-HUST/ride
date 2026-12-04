@@ -1,0 +1,36 @@
+
+Authorized users only. All activities may be monitored and reported.
+2026-12-04 12:08:51,938	INFO job_manager.py:531 -- Runtime env is setting up.
+INFO 12-04 12:09:03 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+INFO 12-04 12:09:03 [__init__.py:46] - ascend -> vllm_ascend:register
+INFO 12-04 12:09:03 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-04 12:09:03 [__init__.py:238] Platform plugin ascend is activated
+INFO 12-04 12:09:03 [platform.py:62] Breakable cudagraph is force disabled on Ascend because DeepSeek V4 PIECEWISE cudagraph is not supported yet.
+COMPAT023_INSTALLED 0.23.0 /vllm-workspace/vllm/vllm/__init__.py
+{"asctime": "2026-12-04 12:09:17,994", "levelname": "INFO", "message": "get env RAY_SERVE_LLM_ENABLE_DIRECT_STREAMING = 0", "filename": "patch_getenv.py", "lineno": 15, "process": 6380, "timestamp_ns": 1796386157994805347}
+/usr/local/python3.12.13/lib/python3.12/site-packages/cupy/_environment.py:493: UserWarning: 
+nccl library could not be loaded.
+
+Reason: ImportError (libnccl.so.2: cannot open shared object file: No such file or directory)
+
+You can install the library by:
+  $ pip install "nvidia-nccl-cu12>=2.16.5,<3"
+
+  warnings.warn(f'''
+{"asctime": "2026-12-04 12:09:19,099", "levelname": "INFO", "message": "get env PYTHONPATH = /usr/local/Ascend/cann-9.1.0/python/site-packages:/usr/local/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe:/usr/local/Ascend/ascend-toolkit/latest/python/site-packages:/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe:", "filename": "patch_getenv.py", "lineno": 15, "process": 6380, "timestamp_ns": 1796386159099351085}
+{"asctime": "2026-12-04 12:09:19,100", "levelname": "INFO", "message": "get env RAY_ADDRESS = 10.244.2.26:6379", "filename": "patch_getenv.py", "lineno": 15, "process": 6380, "timestamp_ns": 1796386159100325562}
+{"asctime": "2026-12-04 12:09:19,100", "levelname": "INFO", "message": "get env RAY_JOB_CONFIG_JSON_ENV_VAR = {\"runtime_env\": {\"env_vars\": {\"HF_HUB_OFFLINE\": \"1\", \"RAY_SERVE_LLM_ENABLE_DIRECT_STREAMING\": \"0\", \"RAY_worker_niceness\": \"0\", \"TRANSFORMERS_OFFLINE\": \"1\"}}, \"metadata\": {\"job_submission_id\": \"myc-ride-9460-qwen-0de868cebfef\", \"job_name\": \"myc-ride-9460-qwen-0de868cebfef\"}}", "filename": "patch_getenv.py", "lineno": 15, "process": 6380, "timestamp_ns": 1796386159100588687}
+Traceback (most recent call last):
+  File "/workspace/home/ride-production-260/serving/serve_qwen.py", line 146, in <module>
+    else:serve_model(args)
+         ^^^^^^^^^^^^^^^^^
+  File "/workspace/home/ride-production-260/serving/serve_qwen.py", line 107, in serve_model
+    ray.init(address=args.gcs, namespace=APP, runtime_env={"env_vars":env})
+  File "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ray/_private/client_mode_hook.py", line 134, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ray/_private/worker.py", line 1804, in init
+    raise ValueError(
+ValueError: Failed to merge the Job's runtime env {'env_vars': {'HF_HUB_OFFLINE': '1', 'RAY_SERVE_LLM_ENABLE_DIRECT_STREAMING': '0', 'RAY_worker_niceness': '0', 'TRANSFORMERS_OFFLINE': '1'}} with a ray.init's runtime env {'env_vars': {'PYTHONPATH': '/workspace/home/ride-production-260/source:/vllm-workspace/vllm:/usr/local/Ascend/cann-9.1.0/python/site-packages:/usr/local/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe:/usr/local/Ascend/ascend-toolkit/latest/python/site-packages:/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe:', 'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1'}} because of a conflict. Specifying the same runtime_env fields or the same environment variable keys is not allowed. Use RAY_OVERRIDE_JOB_RUNTIME_ENV=1 to instruct Ray to combine Job and Driver's runtime environment in the event of a conflict.
+[ERROR] 2026-12-04-12:09:19 (PID:6380, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+

@@ -1,0 +1,250 @@
+2026-12-04 12:24:40,769	INFO job_manager.py:581 -- Runtime env is setting up.
+Running entrypoint for job myc-ride-9460-qwen-7b58ea8773c1: /workspace/home/ride-production-260/venv/bin/python -u /workspace/home/ride-production-260/serving/serve_qwen.py deploy --gcs 10.244.2.26:18379
+INFO 12-04 12:24:53 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+INFO 12-04 12:24:53 [__init__.py:46] - ascend -> vllm_ascend:register
+INFO 12-04 12:24:53 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-04 12:24:53 [__init__.py:238] Platform plugin ascend is activated
+INFO 12-04 12:24:53 [platform.py:62] Breakable cudagraph is force disabled on Ascend because DeepSeek V4 PIECEWISE cudagraph is not supported yet.
+COMPAT023_INSTALLED 0.23.0 /vllm-workspace/vllm/vllm/__init__.py
+/usr/local/python3.12.13/lib/python3.12/site-packages/cupy/_environment.py:493: UserWarning: 
+nccl library could not be loaded.
+
+Reason: ImportError (libnccl.so.2: cannot open shared object file: No such file or directory)
+
+You can install the library by:
+  $ pip install "nvidia-nccl-cu12>=2.16.5,<3"
+
+  warnings.warn(f'''
+2026-12-04 12:25:09,260	INFO worker.py:1841 -- Connecting to existing Ray cluster at address: 10.244.2.26:18379...
+2026-12-04 12:25:09,312	INFO worker.py:2029 -- Connected to Ray cluster. View the dashboard at [1m[32mhttp://127.0.0.1:18675 [39m[22m
+RIDE_9460_RAY {"version": "2.60.0", "executable": "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ray/__init__.py", "cluster": {"0": {"node": "6c9257066eac9c07223cab5f52d0b04da4c8da81506a3df27895e820", "resources": {"memory": 64000000000.0, "CPU": 8.0, "ride9460": 1.0, "node:10.244.2.27": 1.0, "accelerator_type:Ascend910B2": 1.0, "object_store_memory": 268435456.0, "NPU": 1.0}}, "1": {"node": "4be48529dddda6582ffd5a94b1fa1a825ffa064a369b8c8d5930734f", "resources": {"node:10.244.0.27": 1.0, "memory": 64000000000.0, "CPU": 8.0, "ride9460": 1.0, "object_store_memory": 268435456.0, "accelerator_type:Ascend910B2": 1.0, "NPU": 1.0}}, "2": {"node": "2f83be0a5050773ae9e9d6cff37f432037718c05c3f4a59fa410183b", "resources": {"memory": 64000000000.0, "CPU": 8.0, "ride9460": 1.0, "node:10.244.0.26": 1.0, "accelerator_type:Ascend910B2": 1.0, "object_store_memory": 268435456.0, "NPU": 1.0}}, "3": {"node": "18113265ee3b35e7745fbafb16b31edd3fe50aaf89b02d7f43f99fbb", "resources": {"node:10.244.2.26": 1.0, "memory": 64000000000.0, "CPU": 8.0, "node:__internal_head__": 1.0, "ride9460": 1.0, "accelerator_type:Ascend910B2": 1.0, "object_store_memory": 268435456.0, "NPU": 1.0}}}, "owner_job": "0c000000", "gcs": "10.244.2.26:18379"}
+RIDE_9460_WEIGHTS {"path": "/data/shared_upload/myc-ride-prod-260-assets/Qwen2.5-0.5B-Instruct", "sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"}
+[36m(ProxyActor pid=15938)[0m INFO 2026-12-04 12:25:17,821 proxy 10.244.2.26 -- Proxy starting on node 18113265ee3b35e7745fbafb16b31edd3fe50aaf89b02d7f43f99fbb (HTTP port: 18671).
+INFO 2026-12-04 12:25:18,028 serve 15149 -- Started Serve in namespace "serve".
+RIDE_9460_CONFIG {"log_engine_metrics": false, "model_loading_config": {"model_id": "qwen-0.5b", "model_source": "/data/shared_upload/myc-ride-prod-260-assets/Qwen2.5-0.5B-Instruct"}, "placement_group_config": {"bundles": [{"CPU": 1}], "strategy": "STRICT_PACK"}, "deployment_config": {"num_replicas": 1, "ray_actor_options": {"num_cpus": 1, "resources": {"NPU": 1}}}, "engine_kwargs": {"dtype": "float16", "max_model_len": 2048, "max_num_seqs": 8, "gpu_memory_utilization": 0.35, "enforce_eager": true, "tensor_parallel_size": 1}}
+[36m(ProxyActor pid=15938)[0m INFO 2026-12-04 12:25:18,023 proxy 10.244.2.26 -- Got updated endpoints: {}.
+INFO 2026-12-04 12:25:18,129 serve 15149 -- ============== Deployment Options ==============
+INFO 2026-12-04 12:25:18,130 serve 15149 -- {'health_check_period_s': 10,
+ 'health_check_timeout_s': 10,
+ 'max_ongoing_requests': 1000000000,
+ 'name': 'LLMServer:qwen-0_5b',
+ 'num_replicas': 1,
+ 'placement_group_bundles': [{'CPU': 2.0, 'GPU': 0, 'NPU': 1}],
+ 'placement_group_strategy': 'STRICT_PACK',
+ 'ray_actor_options': {'num_cpus': 1,
+                       'resources': {'NPU': 1},
+                       'runtime_env': {'env_vars': {'HF_HUB_OFFLINE': '1',
+                                                    'PYTHONPATH': '/workspace/home/ride-production-260/source:/vllm-workspace/vllm:/usr/local/Ascend/cann-9.1.0/python/site-packages:/usr/local/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe:/usr/local/Ascend/ascend-toolkit/latest/python/site-packages:/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe:',
+                                                    'RAY_SERVE_VLLM023_COMPAT': '1',
+                                                    'TRANSFORMERS_OFFLINE': '1'},
+                                       'worker_process_setup_hook': 'ray_serve_compat023.install'}}}
+INFO 2026-12-04 12:25:18,367 serve 15149 -- ============== Ingress Options ==============
+INFO 2026-12-04 12:25:18,368 serve 15149 -- {'autoscaling_config': {'target_ongoing_requests': 1000000000},
+ 'max_ongoing_requests': 1000000000,
+ 'ray_actor_options': {'runtime_env': {'env_vars': {'HF_HUB_OFFLINE': '1',
+                                                    'PYTHONPATH': '/workspace/home/ride-production-260/source:/vllm-workspace/vllm:/usr/local/Ascend/cann-9.1.0/python/site-packages:/usr/local/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe:/usr/local/Ascend/ascend-toolkit/latest/python/site-packages:/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe:',
+                                                    'RAY_SERVE_VLLM023_COMPAT': '1',
+                                                    'TRANSFORMERS_OFFLINE': '1'},
+                                       'worker_process_setup_hook': 'ray_serve_compat023.install'}}}
+INFO 2026-12-04 12:25:18,869 serve 15149 -- Connecting to existing Serve app in namespace "serve". New http_options/controller_options will not be applied.
+[36m(ServeController pid=15837)[0m INFO 2026-12-04 12:25:18,947 controller 15837 -- Deploying new version of Deployment(name='LLMServer:qwen-0_5b', app='myc-ride-9460-qwen') (initial target replicas: 1).
+[36m(ServeController pid=15837)[0m INFO 2026-12-04 12:25:18,949 controller 15837 -- Registering autoscaling state for deployment Deployment(name='OpenAiIngress', app='myc-ride-9460-qwen')
+[36m(ServeController pid=15837)[0m INFO 2026-12-04 12:25:18,950 controller 15837 -- Deploying new version of Deployment(name='OpenAiIngress', app='myc-ride-9460-qwen') (initial target replicas: 1).
+[36m(ProxyActor pid=15938)[0m INFO 2026-12-04 12:25:18,958 proxy 10.244.2.26 -- Got updated endpoints: {Deployment(name='OpenAiIngress', app='myc-ride-9460-qwen'): EndpointInfo(route='/myc-ride-9460-qwen', app_is_cross_language=False, route_patterns=None)}.
+[36m(ProxyActor pid=15938)[0m INFO 2026-12-04 12:25:18,970 proxy 10.244.2.26 -- Started <ray.serve._private.router.SharedRouterLongPollClient object at 0xfffe9c62da60>.
+[36m(ServeController pid=15837)[0m INFO 2026-12-04 12:25:19,060 controller 15837 -- Adding 1 replica to Deployment(name='LLMServer:qwen-0_5b', app='myc-ride-9460-qwen').
+[36m(ServeController pid=15837)[0m INFO 2026-12-04 12:25:19,064 controller 15837 -- Adding 1 replica to Deployment(name='OpenAiIngress', app='myc-ride-9460-qwen').
+[33m(raylet, ip=10.244.0.27)[0m INFO 12-04 12:25:29 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+[33m(raylet, ip=10.244.0.27)[0m INFO 12-04 12:25:29 [__init__.py:46] - ascend -> vllm_ascend:register
+[33m(raylet, ip=10.244.0.27)[0m INFO 12-04 12:25:29 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+[33m(raylet, ip=10.244.0.27)[0m INFO 12-04 12:25:29 [__init__.py:238] Platform plugin ascend is activated
+[33m(raylet, ip=10.244.0.27)[0m INFO 12-04 12:25:29 [platform.py:62] Breakable cudagraph is force disabled on Ascend because DeepSeek V4 PIECEWISE cudagraph is not supported yet.
+[33m(raylet, ip=10.244.0.27)[0m COMPAT023_INSTALLED 0.23.0 /vllm-workspace/vllm/vllm/__init__.py
+[33m(raylet, ip=10.244.0.27)[0m COMPAT023_BOOTSTRAP_PID 1570
+[33m(raylet, ip=10.244.0.27)[0m COMPAT023_BOOTSTRAP_PID 1571
+[33m(raylet, ip=10.244.0.27)[0m INFO 12-04 12:25:29 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+[33m(raylet, ip=10.244.0.27)[0m INFO 12-04 12:25:29 [__init__.py:46] - ascend -> vllm_ascend:register
+[33m(raylet, ip=10.244.0.27)[0m INFO 12-04 12:25:29 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+[33m(raylet, ip=10.244.0.27)[0m INFO 12-04 12:25:29 [__init__.py:238] Platform plugin ascend is activated
+[33m(raylet, ip=10.244.0.27)[0m INFO 12-04 12:25:29 [platform.py:62] Breakable cudagraph is force disabled on Ascend because DeepSeek V4 PIECEWISE cudagraph is not supported yet.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m /usr/local/python3.12.13/lib/python3.12/site-packages/cupy/_environment.py:493: UserWarning: 
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m nccl library could not be loaded.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m 
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m Reason: ImportError (libnccl.so.2: cannot open shared object file: No such file or directory)
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m 
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m You can install the library by:
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m   $ pip install "nvidia-nccl-cu12>=2.16.5,<3"
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m 
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m   warnings.warn(f'''
+[36m(ProxyActor pid=15938)[0m INFO 2026-12-04 12:25:44,337 proxy 10.244.2.26 -- Got updated endpoints: {Deployment(name='OpenAiIngress', app='myc-ride-9460-qwen'): EndpointInfo(route='/myc-ride-9460-qwen', app_is_cross_language=False, route_patterns=[RoutePattern(methods=['POST'], path='/detokenize'), RoutePattern(methods=['GET', 'HEAD'], path='/docs'), RoutePattern(methods=['GET', 'HEAD'], path='/docs/oauth2-redirect'), RoutePattern(methods=['GET', 'HEAD'], path='/openapi.json'), RoutePattern(methods=['GET', 'HEAD'], path='/redoc'), RoutePattern(methods=['POST'], path='/tokenize'), RoutePattern(methods=['POST'], path='/v1/audio/transcriptions'), RoutePattern(methods=['POST'], path='/v1/chat/completions'), RoutePattern(methods=['POST'], path='/v1/completions'), RoutePattern(methods=['POST'], path='/v1/embeddings'), RoutePattern(methods=['GET'], path='/v1/models'), RoutePattern(methods=['GET'], path='/v1/models/{model:path}'), RoutePattern(methods=['POST'], path='/v1/score')])}.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 2026-12-04 12:25:45,207 myc-ride-9460-qwen_LLMServer:qwen-0_5b mpsfa0q1 -- Running tasks to download model files on worker nodes
+[36m(ServeController pid=15837)[0m WARNING 2026-12-04 12:25:49,072 controller 15837 -- Deployment 'LLMServer:qwen-0_5b' in application 'myc-ride-9460-qwen' has 1 replicas that have taken more than 30s to initialize.
+[36m(ServeController pid=15837)[0m This may be caused by a slow __init__ or reconfigure method.
+[33m(raylet, ip=10.244.0.27)[0m COMPAT023_INSTALLED 0.23.0 /vllm-workspace/vllm/vllm/__init__.py
+[33m(raylet, ip=10.244.0.27)[0m INFO 12-04 12:25:55 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+[33m(raylet, ip=10.244.0.27)[0m INFO 12-04 12:25:55 [__init__.py:46] - ascend -> vllm_ascend:register
+[33m(raylet, ip=10.244.0.27)[0m INFO 12-04 12:25:55 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+[33m(raylet, ip=10.244.0.27)[0m INFO 12-04 12:25:55 [__init__.py:238] Platform plugin ascend is activated
+[33m(raylet, ip=10.244.0.27)[0m INFO 12-04 12:25:55 [platform.py:62] Breakable cudagraph is force disabled on Ascend because DeepSeek V4 PIECEWISE cudagraph is not supported yet.
+[33m(raylet, ip=10.244.0.27)[0m COMPAT023_INSTALLED 0.23.0 /vllm-workspace/vllm/vllm/__init__.py
+[33m(raylet, ip=10.244.0.27)[0m COMPAT023_BOOTSTRAP_PID 1852
+[33m(raylet, ip=10.244.0.27)[0m INFO 12-04 12:25:55 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+[33m(raylet, ip=10.244.0.27)[0m INFO 12-04 12:25:55 [__init__.py:46] - ascend -> vllm_ascend:register
+[33m(raylet, ip=10.244.0.27)[0m INFO 12-04 12:25:55 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+[33m(raylet, ip=10.244.0.27)[0m INFO 12-04 12:25:55 [__init__.py:238] Platform plugin ascend is activated
+[33m(raylet, ip=10.244.0.27)[0m INFO 12-04 12:25:55 [platform.py:62] Breakable cudagraph is force disabled on Ascend because DeepSeek V4 PIECEWISE cudagraph is not supported yet.
+[36m(initialize_remote_node pid=1852, ip=10.244.0.27)[0m /usr/local/python3.12.13/lib/python3.12/site-packages/cupy/_environment.py:493: UserWarning: 
+[36m(initialize_remote_node pid=1852, ip=10.244.0.27)[0m nccl library could not be loaded.
+[36m(initialize_remote_node pid=1852, ip=10.244.0.27)[0m 
+[36m(initialize_remote_node pid=1852, ip=10.244.0.27)[0m Reason: ImportError (libnccl.so.2: cannot open shared object file: No such file or directory)
+[36m(initialize_remote_node pid=1852, ip=10.244.0.27)[0m 
+[36m(initialize_remote_node pid=1852, ip=10.244.0.27)[0m You can install the library by:
+[36m(initialize_remote_node pid=1852, ip=10.244.0.27)[0m   $ pip install "nvidia-nccl-cu12>=2.16.5,<3"
+[36m(initialize_remote_node pid=1852, ip=10.244.0.27)[0m 
+[36m(initialize_remote_node pid=1852, ip=10.244.0.27)[0m   warnings.warn(f'''
+[36m(initialize_remote_node pid=1852, ip=10.244.0.27)[0m No cloud storage mirror configured
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m 2026-12-04 12:26:08,378 - 1570 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.23.0+empty: default 1
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:10 [__init__.py:115] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:10 [__init__.py:115] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+[33m(raylet, ip=10.244.0.27)[0m COMPAT023_BOOTSTRAP_PID 1853
+[33m(raylet, ip=10.244.0.27)[0m COMPAT023_INSTALLED 0.23.0 /vllm-workspace/vllm/vllm/__init__.py
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:10 [model.py:611] Resolved architecture: Qwen2ForCausalLM
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m WARNING 12-04 12:26:10 [model.py:2083] Casting torch.bfloat16 to torch.float16.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:10 [model.py:1745] Using max model len 2048
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:10 [arg_utils.py:1805] Using ray runtime env (env vars redacted): {'env_vars': {'HF_HUB_OFFLINE': '***', 'PYTHONPATH': '***', 'RAY_SERVE_LLM_ENABLE_DIRECT_STREAMING': '***', 'RAY_SERVE_VLLM023_COMPAT': '***', 'RAY_worker_niceness': '***', 'TRANSFORMERS_OFFLINE': '***'}, 'worker_process_setup_hook': 'ray_serve_compat023.install'}
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:10 [scheduler.py:239] Chunked prefill is enabled with max_num_batched_tokens=2048.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:10 [vllm.py:999] Asynchronous scheduling is enabled.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m WARNING 12-04 12:26:10 [vllm.py:1055] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m WARNING 12-04 12:26:10 [vllm.py:1097] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:10 [kernel.py:270] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:10 [vllm.py:1273] Cudagraph is disabled under eager mode
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:10 [utils.py:174] No quantization signature detected from model files for "/data/shared_upload/myc-ride-prod-260-assets/Qwen2.5-0.5B-Instruct". The model will be loaded as float. To force a quantization method, pass "--quantization <method>" explicitly.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m WARNING 12-04 12:26:10 [platform.py:1067] GPU-specific parameter is not supported on Ascend. parameter=disable_cascade_attn, value=True, action: resetting to False.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:10 [platform.py:1277] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:10 [ascend_config.py:893] Dynamic EPLB is False
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:10 [ascend_config.py:894] The number of redundant experts is 0
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:10 [platform.py:528] Compilation disabled, using eager mode by default
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:10 [utils.py:1404] Block size is set to 128 if prefix cache or chunked prefill is enabled.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:10 [platform.py:790] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:10 [compilation.py:321] Enabled custom fusions: norm_quant, act_quant
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 2026-12-04 12:26:10,798 myc-ride-9460-qwen_LLMServer:qwen-0_5b mpsfa0q1 -- Using executor class: <class 'vllm.v1.executor.multiproc_executor.MultiprocExecutor'>
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m WARNING 12-04 12:26:16 [system_utils.py:157] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: In a Ray actor and can only be spawned
+[36m(ServeController pid=15837)[0m WARNING 2026-12-04 12:26:19,156 controller 15837 -- Deployment 'LLMServer:qwen-0_5b' in application 'myc-ride-9460-qwen' has 1 replicas that have taken more than 30s to initialize.
+[36m(ServeController pid=15837)[0m This may be caused by a slow __init__ or reconfigure method.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:26 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:26 [__init__.py:46] - ascend -> vllm_ascend:register
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:26 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:26 [__init__.py:238] Platform plugin ascend is activated
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:26 [platform.py:62] Breakable cudagraph is force disabled on Ascend because DeepSeek V4 PIECEWISE cudagraph is not supported yet.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:26 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:26 [__init__.py:46] - ascend -> vllm_ascend:register
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:26 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:26 [__init__.py:238] Platform plugin ascend is activated
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:26 [platform.py:62] Breakable cudagraph is force disabled on Ascend because DeepSeek V4 PIECEWISE cudagraph is not supported yet.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m COMPAT023_INSTALLED 0.23.0 /vllm-workspace/vllm/vllm/__init__.py
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m COMPAT023_BOOTSTRAP_PID 2106
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m COMPAT023_INSTALLED 0.23.0 /vllm-workspace/vllm/vllm/__init__.py
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m COMPAT023_BOOTSTRAP_PID 2105
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (EngineCore pid=2106) 2026-12-04 12:26:37,767 - 2106 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.23.0+empty: default 1
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (EngineCore pid=2106) INFO 12-04 12:26:38 [__init__.py:115] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (EngineCore pid=2106) INFO 12-04 12:26:38 [__init__.py:115] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (EngineCore pid=2106) INFO 12-04 12:26:38 [core.py:113] Initializing a V1 LLM engine (v0.23.0) with config: model='/data/shared_upload/myc-ride-prod-260-assets/Qwen2.5-0.5B-Instruct', speculative_config=None, tokenizer='/data/shared_upload/myc-ride-prod-260-assets/Qwen2.5-0.5B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=2048, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=None, quantization_config=None, enforce_eager=True, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=npu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=0, served_model_name=qwen-0.5b, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native']), enable_flashinfer_autotune=True, moe_backend='auto', linear_backend='auto')
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (EngineCore pid=2106) INFO 12-04 12:26:38 [multiproc_executor.py:140] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=10.244.0.27 (local), world_size=1, local_world_size=1
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:47 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:47 [__init__.py:46] - ascend -> vllm_ascend:register
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:47 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:47 [__init__.py:238] Platform plugin ascend is activated
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:47 [platform.py:62] Breakable cudagraph is force disabled on Ascend because DeepSeek V4 PIECEWISE cudagraph is not supported yet.
+[36m(ServeController pid=15837)[0m WARNING 2026-12-04 12:26:49,202 controller 15837 -- Deployment 'LLMServer:qwen-0_5b' in application 'myc-ride-9460-qwen' has 1 replicas that have taken more than 30s to initialize.
+[36m(ServeController pid=15837)[0m This may be caused by a slow __init__ or reconfigure method.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m COMPAT023_INSTALLED 0.23.0 /vllm-workspace/vllm/vllm/__init__.py
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m COMPAT023_BOOTSTRAP_PID 2216
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m 2026-12-04 12:26:57,812 - 2216 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.23.0+empty: default 1
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:59 [__init__.py:115] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:26:59 [__init__.py:115] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m [transformers] `Qwen2VLImageProcessorFast` is deprecated. The `Fast` suffix for image processors has been removed; use `Qwen2VLImageProcessor` instead.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:27:02 [ascend_config.py:893] Dynamic EPLB is False
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:27:02 [ascend_config.py:894] The number of redundant experts is 0
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (Worker pid=2216) INFO 12-04 12:27:13 [parallel_state.py:1568] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://127.0.0.1:41773 backend=hccl
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (Worker pid=2216) INFO 12-04 12:27:13 [parallel_state.py:1903] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m [rank0]:[W1204 12:27:13.141131598 NPUCachingAllocator.cpp:202] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m [Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m [Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m [Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m [Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m [Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m [Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m [Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (Worker pid=2216) INFO 12-04 12:27:13 [model_runner_v1.py:3720] Starting to load model /data/shared_upload/myc-ride-prod-260-assets/Qwen2.5-0.5B-Instruct...
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (Worker pid=2216) INFO 12-04 12:27:14 [weight_utils.py:922] Filesystem type for checkpoints: NFS4. Checkpoint size: 0.92 GiB. Available RAM: 1976.98 GiB.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (Worker pid=2216) INFO 12-04 12:27:14 [weight_utils.py:884] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (Worker pid=2216) 
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (Worker pid=2216) INFO 12-04 12:27:14 [weight_utils.py:856] Prefetching checkpoint files: 10% (1/1)
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (Worker pid=2216) INFO 12-04 12:27:14 [weight_utils.py:879] Prefetching checkpoint files into page cache finished in 0.37s
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (Worker pid=2216) 
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:01<00:00,  1.11s/it]
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (Worker pid=2216) 
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:01<00:00,  1.11s/it]
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (Worker pid=2216) 
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (Worker pid=2216) INFO 12-04 12:27:15 [default_loader.py:397] Loading weights took 1.17 seconds
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (Worker pid=2216) INFO 12-04 12:27:16 [model_runner_v1.py:3796] Loading model weights took 0.9320 GB
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (Worker pid=2216) INFO 12-04 12:27:16 [model_runner_v1.py:3823] Model runner load_model total time: 3.08 seconds
+[36m(ServeController pid=15837)[0m WARNING 2026-12-04 12:27:19,262 controller 15837 -- Deployment 'LLMServer:qwen-0_5b' in application 'myc-ride-9460-qwen' has 1 replicas that have taken more than 30s to initialize.
+[36m(ServeController pid=15837)[0m This may be caused by a slow __init__ or reconfigure method.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (Worker pid=2216) INFO 12-04 12:27:19 [worker.py:593] Available KV cache memory: 20.29 GiB
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (EngineCore pid=2106) INFO 12-04 12:27:19 [kv_cache_utils.py:1744] GPU KV cache size: 1,773,056 tokens
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (EngineCore pid=2106) INFO 12-04 12:27:19 [kv_cache_utils.py:1745] Maximum concurrency for 2,048 tokens per request: 865.75x
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (Worker pid=2216) INFO 12-04 12:27:20 [worker.py:771] Free memory on device (60.59/60.96 GiB) on startup. Desired GPU memory utilization is (0.35, 21.33 GiB). Actual usage: 0.93 GiB for weights, 0.08 GiB for peak activation, 0.03 GiB for non-torch memory, 0.0 GiB for NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=21631435776` (20.15 GiB) to fit into requested memory, or `--kv-cache-memory=63785944064` (59.41 GiB) to fully utilize NPU free memory. Current KV cache memory: 20.29 GiB.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (Worker pid=2216) INFO 12-04 12:27:21 [cpu_binding.py:542] [cpu_bind_mode] mode=topo_affinity rank=0 visible_npus=[0]
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (Worker pid=2216) WARNING 12-04 12:27:21 [worker.py:783] Bind cpus failed in rank0: CPUs available in 'Cpus_allowed_list' conflict with NUMA affinity. Skip binding cpu.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (EngineCore pid=2106) INFO 12-04 12:27:21 [core.py:313] init engine (profile, create kv cache, warmup model) took 4.64 s
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (EngineCore pid=2106) INFO 12-04 12:27:22 [vllm.py:999] Asynchronous scheduling is enabled.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (EngineCore pid=2106) WARNING 12-04 12:27:22 [vllm.py:1055] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (EngineCore pid=2106) WARNING 12-04 12:27:22 [vllm.py:1097] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (EngineCore pid=2106) INFO 12-04 12:27:22 [kernel.py:270] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (EngineCore pid=2106) INFO 12-04 12:27:22 [vllm.py:1273] Cudagraph is disabled under eager mode
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (EngineCore pid=2106) INFO 12-04 12:27:23 [utils.py:174] No quantization signature detected from model files for "/data/shared_upload/myc-ride-prod-260-assets/Qwen2.5-0.5B-Instruct". The model will be loaded as float. To force a quantization method, pass "--quantization <method>" explicitly.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (EngineCore pid=2106) INFO 12-04 12:27:23 [platform.py:1277] The timeout interval of the HCCL operator is 1836s. Timeout in seconds for execute_model RPC calls in multiprocessing must be greater than 1836s, Set VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=3000
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (EngineCore pid=2106) INFO 12-04 12:27:23 [ascend_config.py:893] Dynamic EPLB is False
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (EngineCore pid=2106) INFO 12-04 12:27:23 [ascend_config.py:894] The number of redundant experts is 0
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (EngineCore pid=2106) INFO 12-04 12:27:23 [platform.py:528] Compilation disabled, using eager mode by default
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (EngineCore pid=2106) INFO 12-04 12:27:23 [platform.py:790] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m (EngineCore pid=2106) INFO 12-04 12:27:23 [compilation.py:321] Enabled custom fusions: norm_quant, act_quant
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m WARNING 12-04 12:27:23 [model.py:1502] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'repetition_penalty': 1.1, 'temperature': 0.7, 'top_k': 20, 'top_p': 0.8}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 12-04 12:27:23 [hf.py:548] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 2026-12-04 12:27:24,030 myc-ride-9460-qwen_LLMServer:qwen-0_5b mpsfa0q1 -- Started vLLM engine.
+[33m(raylet)[0m INFO 12-04 12:27:34 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+[33m(raylet)[0m INFO 12-04 12:27:34 [__init__.py:46] - ascend -> vllm_ascend:register
+[33m(raylet)[0m INFO 12-04 12:27:34 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+[33m(raylet)[0m INFO 12-04 12:27:34 [__init__.py:238] Platform plugin ascend is activated
+[33m(raylet)[0m INFO 12-04 12:27:34 [platform.py:62] Breakable cudagraph is force disabled on Ascend because DeepSeek V4 PIECEWISE cudagraph is not supported yet.
+[33m(raylet)[0m COMPAT023_INSTALLED 0.23.0 /vllm-workspace/vllm/vllm/__init__.py
+[33m(raylet)[0m COMPAT023_BOOTSTRAP_PID 17282
+INFO 2026-12-04 12:27:48,454 serve 15149 -- Application 'myc-ride-9460-qwen' is ready at http://127.0.0.1:18671/myc-ride-9460-qwen.
+RIDE_9460_SERVE {"route": "/myc-ride-9460-qwen", "status": "RUNNING", "deployments": {"LLMServer:qwen-0_5b": {"status": "HEALTHY", "target_num_replicas": 1, "replicas": [{"replica_id": "mpsfa0q1", "state": "RUNNING", "actor_id": "65ab3ddbf64ffc51bb33f0ca0c000000", "node_id": "4be48529dddda6582ffd5a94b1fa1a825ffa064a369b8c8d5930734f", "node_ip": "10.244.0.27", "pid": 1570}]}, "OpenAiIngress": {"status": "HEALTHY", "target_num_replicas": 1, "replicas": [{"replica_id": "82ki8a9d", "state": "RUNNING", "actor_id": "0e937e84b62f414fc49441760c000000", "node_id": "4be48529dddda6582ffd5a94b1fa1a825ffa064a369b8c8d5930734f", "node_ip": "10.244.0.27", "pid": 1571}]}}}
+[36m(ServeReplica:myc-ride-9460-qwen:OpenAiIngress pid=1571, ip=10.244.0.27)[0m INFO 2026-12-04 12:27:48,492 myc-ride-9460-qwen_OpenAiIngress 82ki8a9d 33fb0b7d-1dc6-4dac-8422-e4e2013e6e39 -- GET /myc-ride-9460-qwen/v1/models 200 4.5ms
+[36m(ServeReplica:myc-ride-9460-qwen:OpenAiIngress pid=1571, ip=10.244.0.27)[0m INFO 2026-12-04 12:27:48,514 myc-ride-9460-qwen_OpenAiIngress 82ki8a9d myc-9460-1796387268494209265 -- Started <ray.serve._private.router.SharedRouterLongPollClient object at 0xfffe025ab980>.
+[36m(ServeReplica:myc-ride-9460-qwen:OpenAiIngress pid=1571, ip=10.244.0.27)[0m INFO 2026-12-04 12:27:49,031 myc-ride-9460-qwen_OpenAiIngress 82ki8a9d 24f8bbfb-fafa-4060-9966-edc065ef2724 -- GET /myc-ride-9460-qwen/v1/models 200 2.8ms
+[36m(ServeReplica:myc-ride-9460-qwen:OpenAiIngress pid=1571, ip=10.244.0.27)[0m INFO 2026-12-04 12:27:52,788 myc-ride-9460-qwen_OpenAiIngress 82ki8a9d 524b0f75-bf9f-4fad-b424-428d20100db3 -- GET /myc-ride-9460-qwen/v1/models 200 2.8ms
+RIDE_9460_RESPONSE {"id": "myc-9460-1796387268494209265", "stream": false, "duration": 11.125930928857997, "output": "The capital of France is Paris.", "usage": {"prompt_tokens": 41, "total_tokens": 49, "completion_tokens": 8, "prompt_tokens_details": null, "completion_tokens_details": null}, "status": 200, "model": "qwen-0.5b"}
+[36m(ServeReplica:myc-ride-9460-qwen:OpenAiIngress pid=1571, ip=10.244.0.27)[0m INFO 2026-12-04 12:27:59,617 myc-ride-9460-qwen_OpenAiIngress 82ki8a9d myc-9460-1796387268494209265 -- POST /myc-ride-9460-qwen/v1/chat/completions 200 11118.6ms
+[36m(ServeReplica:myc-ride-9460-qwen:OpenAiIngress pid=1571, ip=10.244.0.27)[0m INFO 2026-12-04 12:27:59,628 myc-ride-9460-qwen_OpenAiIngress 82ki8a9d e999cdc3-3d03-43b3-8cf3-092512284957 -- GET /myc-ride-9460-qwen/v1/models 200 2.4ms
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 2026-12-04 12:27:59,611 myc-ride-9460-qwen_LLMServer:qwen-0_5b mpsfa0q1 myc-9460-1796387268494209265 -- CALL chat OK 11061.2ms
+[36m(ServeReplica:myc-ride-9460-qwen:OpenAiIngress pid=1571, ip=10.244.0.27)[0m INFO 2026-12-04 12:27:59,778 myc-ride-9460-qwen_OpenAiIngress 82ki8a9d ride-rotation-e4458bf122834387a417fcc6d5f73c20 -- POST /myc-ride-9460-qwen/v1/chat/completions 200 10741.6ms
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 2026-12-04 12:27:59,773 myc-ride-9460-qwen_LLMServer:qwen-0_5b mpsfa0q1 ride-rotation-e4458bf122834387a417fcc6d5f73c20 -- CALL chat OK 10728.6ms
+[36m(ServeReplica:myc-ride-9460-qwen:OpenAiIngress pid=1571, ip=10.244.0.27)[0m INFO 2026-12-04 12:27:59,832 myc-ride-9460-qwen_OpenAiIngress 82ki8a9d ride9460-client-a92548c535064c6e822de03708721d43 -- POST /myc-ride-9460-qwen/v1/chat/completions 200 4765.4ms
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 2026-12-04 12:27:59,827 myc-ride-9460-qwen_LLMServer:qwen-0_5b mpsfa0q1 ride9460-client-a92548c535064c6e822de03708721d43 -- CALL chat OK 4752.5ms
+RIDE_9460_RESPONSE {"id": "myc-9460-1796387279631642971", "stream": true, "duration": 0.5448496539611369, "output": "The capital of France is Paris.", "usage": {"prompt_tokens": 41, "total_tokens": 49, "completion_tokens": 8}, "status": 200, "model": "qwen-0.5b"}
+RIDE_9460_READY {"app": "myc-ride-9460-qwen", "endpoint": "http://127.0.0.1:18671/myc-ride-9460-qwen", "job": "0c000000"}
+[36m(ServeReplica:myc-ride-9460-qwen:OpenAiIngress pid=1571, ip=10.244.0.27)[0m INFO 2026-12-04 12:28:00,177 myc-ride-9460-qwen_OpenAiIngress 82ki8a9d myc-9460-1796387279631642971 -- POST /myc-ride-9460-qwen/v1/chat/completions 200 541.7ms
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 2026-12-04 12:28:00,174 myc-ride-9460-qwen_LLMServer:qwen-0_5b mpsfa0q1 myc-9460-1796387279631642971 -- CALL chat OK 531.0ms
+[36m(ProxyActor pid=15938)[0m INFO 2026-12-04 12:28:00,177 proxy 10.244.2.26 myc-9460-1796387279631642971 -- Client for request myc-9460-1796387279631642971 disconnected, cancelling request.
+[36m(ServeReplica:myc-ride-9460-qwen:OpenAiIngress pid=1571, ip=10.244.0.27)[0m INFO 2026-12-04 12:28:04,917 myc-ride-9460-qwen_OpenAiIngress 82ki8a9d 1e1bcb9c-4de1-4abc-a527-2e4bff0fe04a -- GET /myc-ride-9460-qwen/v1/models 200 2.8ms
+[36m(ServeReplica:myc-ride-9460-qwen:OpenAiIngress pid=1571, ip=10.244.0.27)[0m INFO 2026-12-04 12:28:05,342 myc-ride-9460-qwen_OpenAiIngress 82ki8a9d myc-9460-1796387284919373408 -- POST /myc-ride-9460-qwen/v1/chat/completions 200 419.1ms
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 2026-12-04 12:28:05,336 myc-ride-9460-qwen_LLMServer:qwen-0_5b mpsfa0q1 myc-9460-1796387284919373408 -- CALL chat OK 406.4ms
+[36m(ServeReplica:myc-ride-9460-qwen:OpenAiIngress pid=1571, ip=10.244.0.27)[0m INFO 2026-12-04 12:28:05,351 myc-ride-9460-qwen_OpenAiIngress 82ki8a9d 5f98ebdb-f09f-4dc6-a01a-9984a95a78de -- GET /myc-ride-9460-qwen/v1/models 200 2.3ms
+[36m(ProxyActor pid=15938)[0m INFO 2026-12-04 12:28:05,768 proxy 10.244.2.26 myc-9460-1796387285353522790 -- Client for request myc-9460-1796387285353522790 disconnected, cancelling request.
+[36m(ServeReplica:myc-ride-9460-qwen:OpenAiIngress pid=1571, ip=10.244.0.27)[0m INFO 2026-12-04 12:28:05,769 myc-ride-9460-qwen_OpenAiIngress 82ki8a9d myc-9460-1796387285353522790 -- POST /myc-ride-9460-qwen/v1/chat/completions 200 411.8ms
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=1570, ip=10.244.0.27)[0m INFO 2026-12-04 12:28:05,766 myc-ride-9460-qwen_LLMServer:qwen-0_5b mpsfa0q1 myc-9460-1796387285353522790 -- CALL chat OK 402.1ms
+

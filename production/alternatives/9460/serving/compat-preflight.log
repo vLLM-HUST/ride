@@ -1,0 +1,10 @@
+
+Authorized users only. All activities may be monitored and reported.
+INFO 12-04 12:05:13 [__init__.py:44] Available plugins for group vllm.platform_plugins:
+INFO 12-04 12:05:13 [__init__.py:46] - ascend -> vllm_ascend:register
+INFO 12-04 12:05:13 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-04 12:05:13 [__init__.py:238] Platform plugin ascend is activated
+INFO 12-04 12:05:14 [platform.py:62] Breakable cudagraph is force disabled on Ascend because DeepSeek V4 PIECEWISE cudagraph is not supported yet.
+COMPAT023_INSTALLED 0.23.0 /vllm-workspace/vllm/vllm/__init__.py
+COMPAT_IMPORTS vllm.entrypoints.openai.cli_args vllm.entrypoints.openai.engine.protocol VLLMNotFoundError
+DEVICE npu True 1

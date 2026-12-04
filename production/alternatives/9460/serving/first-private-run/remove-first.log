@@ -1,0 +1,17 @@
+
+Authorized users only. All activities may be monitored and reported.
+2026-12-04 12:19:35,747	INFO worker.py:1841 -- Connecting to existing Ray cluster at address: 10.244.2.26:18379...
+2026-12-04 12:19:35,771	INFO worker.py:2029 -- Connected to Ray cluster. View the dashboard at [1m[32mhttp://127.0.0.1:18675 [39m[22m
+INFO 2026-12-04 12:19:35,896 serve 12049 -- Deleting app ['myc-ride-9460-qwen']
+[36m(ProxyActor pid=8595)[0m INFO 2026-12-04 12:19:35,918 proxy 10.244.2.26 -- Got updated endpoints: {}.
+[36m(ServeController pid=8521)[0m INFO 2026-12-04 12:19:36,020 controller 8521 -- Removing 1 replica from Deployment(name='LLMServer:qwen-0_5b', app='myc-ride-9460-qwen').
+[36m(ServeController pid=8521)[0m INFO 2026-12-04 12:19:36,021 controller 8521 -- Removing 1 replica from Deployment(name='OpenAiIngress', app='myc-ride-9460-qwen').
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=2806, ip=10.244.2.27)[0m (EngineCore pid=3334) INFO 12-04 12:19:38 [core.py:1178] [shutdown] EngineCore: trigger received signal=SIGTERM
+[36m(ServeController pid=8521)[0m INFO 2026-12-04 12:19:38,127 controller 8521 -- Replica(id='r30lsbcg', deployment='LLMServer:qwen-0_5b', app='myc-ride-9460-qwen') is stopped.
+[36m(ServeController pid=8521)[0m INFO 2026-12-04 12:19:38,129 controller 8521 -- Replica(id='ikuh8te4', deployment='OpenAiIngress', app='myc-ride-9460-qwen') is stopped.
+[36m(ServeController pid=8521)[0m INFO 2026-12-04 12:19:38,130 controller 8521 -- Deregistering autoscaling state for deployment Deployment(name='LLMServer:qwen-0_5b', app='myc-ride-9460-qwen')
+[36m(ServeController pid=8521)[0m WARNING 2026-12-04 12:19:38,130 controller 8521 -- Cannot deregister autoscaling state for deployment Deployment(name='LLMServer:qwen-0_5b', app='myc-ride-9460-qwen') because it is not registered
+[36m(ServeController pid=8521)[0m INFO 2026-12-04 12:19:38,130 controller 8521 -- Deregistering autoscaling state for deployment Deployment(name='OpenAiIngress', app='myc-ride-9460-qwen')
+[36m(ServeController pid=8521)[0m INFO 2026-12-04 12:19:38,131 controller 8521 -- Deregistering autoscaling state for application myc-ride-9460-qwen
+[36m(ServeReplica:myc-ride-9460-qwen:LLMServer:qwen-0_5b pid=2806, ip=10.244.2.27)[0m (Worker pid=3455) INFO 12-04 12:19:38 [multiproc_executor.py:790] Parent process exited, terminating worker queues
+{"removed": "myc-ride-9460-qwen", "job": "myc-ride-9460-qwen-1ba0db509b8a"}
