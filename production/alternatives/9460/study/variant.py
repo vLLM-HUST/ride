@@ -144,8 +144,31 @@ def main():
     if args.action=="submit":
         if matches:check(matches[0].entrypoint==entry,"an earlier capsule already owns this candidate bootstrap")
         else:jobs.submit_job(submission_id=name,entrypoint=entry,entrypoint_num_cpus=0,entrypoint_resources={"node:__internal_head__":.001})
-    print(json.dumps(dict(status=jobs.get_job_status(name).value,job=name,variant=VARIANT,capsule=HERE.name,
-                          handoff=(home/"handoff.json").exists(),bound=(home/"binding-receipt.json").exists())))
+    actual=jobs.get_job_info(name)
+    argv=shlex.split(actual.entrypoint)
+    path=Path(argv[2])
+    check(argv[:2]==[sys.executable,"-u"] and path.parent.parent==BASE/"p6-capsules" and path.name=="variant.py" and
+          path.is_file() and not path.is_symlink() and sha(path.parent/"p6-candidate.json")==VARIANT and
+          argv[3:]==["run","--expected-run",active["run"],"--expected-runtime",args.expected_runtime],"different bootstrap provenance")
+    bound=home/"binding-receipt.json"
+    result=dict(status=actual.status.value,job=name,variant=VARIANT,capsule=path.parent.name,
+                operator_capsule=HERE.name,handoff=(home/"handoff.json").exists(),bound=bound.exists())
+    if bound.exists():
+        owner=read(bound)
+        check(owner["private_run"]==active["run"] and owner["native_owner"]["runtime"]==args.expected_runtime,
+              "binding receipt belongs to a different deployment")
+        study=STUDY/active["run"]/"study"
+        check(sha(study/"binding.json")==owner["binding_sha256"],"changed study binding")
+        checkpoint=study.parent/"orchestration/checkpoint.json"
+        result.update(binding=owner["binding_sha256"],calibration_scope=owner["run"],
+                      preflight=(home/"request-chat.json").exists(),calibrated=sum((study/("cal-"+str(i))/"run.json").is_file() for i in range(9)),
+                      frozen_sha256=sha(study/"frozen.json") if (study/"frozen.json").exists() else None)
+        if checkpoint.exists():
+            state=read(checkpoint)
+            check(state["study"]["binding"]==owner["binding_sha256"],"different matrix checkpoint")
+            result["matrix"]={k:state.get(k) for k in ("phase","completed","key","updated","error","job")}
+            result["matrix"]["status"]=jobs.get_job_status(state["job"]).value
+    print(json.dumps(result))
 
 
 if __name__=="__main__":
