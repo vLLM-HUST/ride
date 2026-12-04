@@ -1,0 +1,51 @@
+{
+  "stage": "initial replica-local counter readback",
+  "application": "ride-v01-9460-dual-qualification-prefix1-15000000",
+  "model_job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-dbab99d9",
+  "replica": {
+    "replica_id": "gppy58j5",
+    "actor_id": "f06f69572e4d813c09f4b5320b000000",
+    "node_id": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+    "state": "RUNNING"
+  },
+  "engine_counts": {
+    "replica_id": "gppy58j5",
+    "queries": 66.0,
+    "hits": 0.0
+  },
+  "request_evidence": [
+    {
+      "model": "qwen-0.5b",
+      "id": "chatcmpl-35c29d4d-92f3-4eaf-8c5e-de09a6040998",
+      "stream": false,
+      "input_tokens": 33,
+      "output_tokens": 16
+    },
+    {
+      "model": "qwen-0.5b",
+      "id": "chatcmpl-fbff00a8-3c00-4b14-b3c3-26780f15094b",
+      "stream": true,
+      "input_tokens": 33,
+      "output_tokens": 16
+    },
+    {
+      "model": "qwen-7b",
+      "id": "chatcmpl-10c3738d-dca4-4477-a3ee-4ce6b892a143",
+      "stream": false,
+      "input_tokens": 33,
+      "output_tokens": 6
+    },
+    {
+      "model": "qwen-7b",
+      "id": "chatcmpl-11c80ed1-c81b-4baa-82bf-55c5533dd29d",
+      "stream": true,
+      "input_tokens": 33,
+      "output_tokens": 6
+    }
+  ],
+  "scope": "Observed initial readback. No reset or cache benefit is established by these samples.",
+  "hashes": {
+    "model-ready.json": "65d3b2a0150dafd23ef562d4e4bdfb4e14d6467b847f9612c3ba93f30f52e62c",
+    "model-timeline.jsonl": "decd0d63bfd56f567a61ea8e72ececa7139ad0beaa5a4788f7872fa9770ae1a2"
+  }
+}
