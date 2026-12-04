@@ -1,0 +1,107 @@
+{
+  "source": "framework05 and mb0-framework-tm{1,2,4}",
+  "application": "ride-v01-framework05-04000000",
+  "capacity": [
+    1,
+    2,
+    4,
+    1
+  ],
+  "head_requests_by_replica": {
+    "o9fcdr7b": 32
+  },
+  "distributed_requests_by_replica": {
+    "znwo8sfl": 4,
+    "o9fcdr7b": 4,
+    "j704xagr": 4,
+    "c0w3w36c": 4
+  },
+  "held_output_tokens": 16,
+  "kv_engine_hits": [
+    16.0,
+    352.0,
+    0.0,
+    352.0
+  ],
+  "soak_turns": 225,
+  "soak_span": 3611.1423082351685,
+  "actions_during_soak": [],
+  "ordinary_chat_arrivals": 432,
+  "ordinary_chat_p95_vs_ray": {
+    "low-stream": {
+      "paired_pct": [
+        11.578110455563252,
+        -15.817461974174208,
+        0.17153447764663987
+      ],
+      "median_pct": 0.17153447764663987
+    },
+    "low-full": {
+      "paired_pct": [
+        4.623922128929392,
+        -0.4843914475789135,
+        29.008368966369602
+      ],
+      "median_pct": 4.623922128929392
+    },
+    "high-stream": {
+      "paired_pct": [
+        5.895113411300668,
+        18.38926985275615,
+        26.93113724039502
+      ],
+      "median_pct": 18.38926985275615
+    },
+    "high-full": {
+      "paired_pct": [
+        -0.9694163418164092,
+        2.948023577440928,
+        -1.0504339805162743
+      ],
+      "median_pct": -0.9694163418164092
+    }
+  },
+  "source_sha256": {
+    "framework05/events.jsonl": "a2140b2fb828580b9bdeedc91e505f4639e9809fe071df083adda500171db281",
+    "framework05/replica-access.json": "817248554a47fe0bd8ec333225054cbf111b49220803d09011fbfea28b9a3434",
+    "framework05/independent-readback.json": "a8c085395f792fa8e54a67c3808610cc572c9f0d1dd36a66f8c4c4d7c30ee681",
+    "framework05/gpu-inventory.json": "a10bcf2f3b2dad4d6b1c0dd4ac99c25d69353efe6d817ea1597a1c97bbd6a513",
+    "framework05/job.json": "f9706553c176d4c608c4aab5c68fc272e4d59d3735ebd20b44852f055b0b5bcc",
+    "mb0-framework-tm1/model/high-full/requests.jsonl": "6decd3a44af7a893b455ac3872bf391acf23566f028f98f64bf884edca28b259",
+    "mb0-framework-tm1/model/high-stream/requests.jsonl": "449725d1683e045ad2ea04941b1702062fa0cf7582ec30c83ad2b379adc6414b",
+    "mb0-framework-tm1/model/low-full/requests.jsonl": "98eefc00bedbddaf039d40337f49bb6ce864677943b14ea88b270be9a27567fe",
+    "mb0-framework-tm1/model/low-stream/requests.jsonl": "c6368e841f899b846995d7d362bf52d47f4fb1daba8fe66256e4ec733584a45b",
+    "mb0-framework-tm1/native/high-full/requests.jsonl": "79d51f73a3b8971d13ea455fa0eef3341980c3c39acd189470534309fb97f620",
+    "mb0-framework-tm1/native/high-stream/requests.jsonl": "9a251facd8ad9d922ba854aaa16c7bec0792f35c881560f9d2186a0043088442",
+    "mb0-framework-tm1/native/low-full/requests.jsonl": "798076bef933f33d13cc703dbb68547040e64cc56d860701660d0e0e3b2f3755",
+    "mb0-framework-tm1/native/low-stream/requests.jsonl": "35a41820d1a60ab8dadf28ecb9ce34fbdd272532c628b88d4c2addba7ac0058e",
+    "mb0-framework-tm1/ray-default/high-full/requests.jsonl": "98324b4f2ff9b58996926e4b191deaa442b3074d214e5888a3b05ecc634d9b79",
+    "mb0-framework-tm1/ray-default/high-stream/requests.jsonl": "ea9137c5864bef048a0d89fc3689ff2ddce057fe071c37c3f506af1842ea5e4c",
+    "mb0-framework-tm1/ray-default/low-full/requests.jsonl": "7ac608e9ac7f905b848b86c45edd109958677e1d29188e1ddc5312de4339d111",
+    "mb0-framework-tm1/ray-default/low-stream/requests.jsonl": "cc1baeb56d1cbf4de145f22c2da209850278aab16b6f4943199ea39d113a177b",
+    "mb0-framework-tm2/model/high-full/requests.jsonl": "646d2ccef7a5017a2181df1a393126bf6bbdc9c20fa7bd8a085994b9aaee3af8",
+    "mb0-framework-tm2/model/high-stream/requests.jsonl": "03a54c1bba88385527d424b42ffc312daff2211f541312e0ef4624f98aeac576",
+    "mb0-framework-tm2/model/low-full/requests.jsonl": "b36ddfbbbaca90d8f2090044755da04a72f83d616d249333510f3143c1482fdb",
+    "mb0-framework-tm2/model/low-stream/requests.jsonl": "f932b446cc4575b6b65ca77cde8b3819aec931f6aec68b2cfba1c8e0cd99e6b0",
+    "mb0-framework-tm2/native/high-full/requests.jsonl": "81b2c7abcab63ce9d028be55389eebd2a141f7e2dfd5c2057fb2f02356611226",
+    "mb0-framework-tm2/native/high-stream/requests.jsonl": "1d4199844fb284a62e465709cb73fc84e8f44fa480b27bb7467a55ec900a38d2",
+    "mb0-framework-tm2/native/low-full/requests.jsonl": "7b48cbb248fd3f9cd45865c712ac52383ce702f1cf83802cb9ea25edbf59ea7b",
+    "mb0-framework-tm2/native/low-stream/requests.jsonl": "2b07b47e7e6d8e0b917d13124fc06df1d52c44b50531e56935914964a7cbf095",
+    "mb0-framework-tm2/ray-default/high-full/requests.jsonl": "905af67d56f6a0afc0b97c1a96a4a58c792d3c015fba0c42e02ca8d6e533ae62",
+    "mb0-framework-tm2/ray-default/high-stream/requests.jsonl": "6359e95df9a3695e34373ab0c6e3c01038d304437aa2abe4275466aa8fc5b15e",
+    "mb0-framework-tm2/ray-default/low-full/requests.jsonl": "84ac096f92b392f9df55c4ceb6f72c7a538d042da0922359a6abc21de311ba92",
+    "mb0-framework-tm2/ray-default/low-stream/requests.jsonl": "43f41121de5ecee4853c6b026dd538af02fb6a6ff103a30824be531359330250",
+    "mb0-framework-tm4/model/high-full/requests.jsonl": "9aa8c8a9af6b59471446de418f2fbd87d43e75728d12fa72f06bbd06afce5f05",
+    "mb0-framework-tm4/model/high-stream/requests.jsonl": "74b3be464224e7ebc0be4b99dd94319a46b926676c4c5489c11cd877b64c693f",
+    "mb0-framework-tm4/model/low-full/requests.jsonl": "3c9ae11da65f9e82d0fe9dfe3118531cffc0c438a570c35b3886b517f7b3d5ae",
+    "mb0-framework-tm4/model/low-stream/requests.jsonl": "745305afd1996280d4d8b268020c3bef4ce9181fb2ce25db58f938047305813b",
+    "mb0-framework-tm4/native/high-full/requests.jsonl": "60967ea2142420da94f8ad108804093a9703c2a7c5558f80e97d716d5817311c",
+    "mb0-framework-tm4/native/high-stream/requests.jsonl": "689bec0c862dbc3838c1be163ce6f7ca7a4758bf7feee63adf28aa769f9a716a",
+    "mb0-framework-tm4/native/low-full/requests.jsonl": "279723592889c4b103ac38f278ad8a0fac1d2f73f105f39bd6e3bf94a890e669",
+    "mb0-framework-tm4/native/low-stream/requests.jsonl": "b6c98b869d55b101620ede7c54897a81eaf802ee2c0fddba3a1f7daf258c59b2",
+    "mb0-framework-tm4/ray-default/high-full/requests.jsonl": "2324e71dd471da3ef0e77c88646dc2cbc7429e73b6d62fa8dd3515062285c893",
+    "mb0-framework-tm4/ray-default/high-stream/requests.jsonl": "a051fe4aa62ad1996719338de44b9cfed8e973ce219a25867cf124b7f2021ede",
+    "mb0-framework-tm4/ray-default/low-full/requests.jsonl": "eb8fa1824d1ab0026248f9b5e11b846415647e6d08b83903d14ae755db6b6d6b",
+    "mb0-framework-tm4/ray-default/low-stream/requests.jsonl": "e68bc2b84ce2407fa08c011e3e55387cd2bba22032d5a12448d46a4dca914fd8"
+  }
+}

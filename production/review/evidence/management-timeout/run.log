@@ -1,0 +1,47 @@
+PACKAGES {'ride-control-plane': '0.3.5rc1', 'ray': '2.60.0', 'ride-readiness-history-mod': '0.1.0'} ADAPTER readiness_history:Adapter
+2026-12-04 18:05:40,105	INFO worker.py:2029 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:49985 [39m[22m
+Traceback (most recent call last):
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/review/cpu_check.py", line 86, in <module>
+    main()
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/review/cpu_check.py", line 67, in main
+    job=api.models.start(name,model,operation_id="cpu-model",expected_job_id=None)["job_id"]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ride-review-venv.j50TA0KL/lib/python3.12/site-packages/ride/sdk/client.py", line 55, in start
+    return self.client.post(self.path(name)+'/start',dict(spec=spec,operation_id=operation_id,expected_job_id=expected_job_id))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ride-review-venv.j50TA0KL/lib/python3.12/site-packages/ride/sdk/client.py", line 40, in post
+    def post(self,path,body):return self.call('POST',path,body)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ride-review-venv.j50TA0KL/lib/python3.12/site-packages/ride/sdk/client.py", line 34, in call
+    with urlopen(request,timeout=self.timeout) as response:return json.load(response)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/urllib/request.py", line 1373, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/urllib/request.py", line 1348, in do_open
+    r = h.getresponse()
+        ^^^^^^^^^^^^^^^
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/http/client.py", line 1478, in getresponse
+    response.begin()
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/http/client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/http/client.py", line 304, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: timed out

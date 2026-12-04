@@ -1,0 +1,10 @@
+{
+  "scope": "CPU lifetime unit; real Batcher class, deliberately delayed generator cleanup",
+  "ray": "2.60.0",
+  "module": "ray/llm/_internal/serve/utils/batcher.py",
+  "sha256": "de30ba632598ebff63f9ffd1534003bc09acb36188be7954dfd681be323feab9",
+  "first": [
+    "first"
+  ],
+  "engine_reader_pending_after_outer_aclose": true
+}

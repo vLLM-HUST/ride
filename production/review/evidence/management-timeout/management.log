@@ -1,0 +1,3 @@
+{"service": "ride", "pid": 7243, "listen": "127.0.0.1:50112", "workspace": "review"}
+127.0.0.1 - - [04/Dec/2026 18:05:42] "GET /healthz HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 18:05:42] "GET /api/v1/capabilities HTTP/1.1" 200 -

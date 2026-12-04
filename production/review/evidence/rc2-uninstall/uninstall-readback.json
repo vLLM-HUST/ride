@@ -1,0 +1,38 @@
+{
+  "entry_points": [],
+  "controller": {
+    "id": "review-test",
+    "type": "readiness-history",
+    "kind": "controllers",
+    "executor": "ray",
+    "endpoint": "http://127.0.0.1:53062",
+    "job_id": "ride-controller-review-8c5d3ac0c871428bb8b897e5fd81a81e-439b2dec",
+    "job_status": "STOPPED",
+    "ready": false,
+    "probe_error": "AdapterNotInstalled"
+  },
+  "runtime_run_id": "8c5d3ac0c871428bb8b897e5fd81a81e",
+  "model_job": "ride-model-review-8c5d3ac0c871428bb8b897e5fd81a81e-550c0cf4",
+  "generation": {
+    "id": "mock-4",
+    "object": "chat.completion",
+    "created": 1796379078,
+    "model": "mock-vllm",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "hello"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8,
+      "completion_tokens": 1,
+      "total_tokens": 9
+    },
+    "ride_evidence_type": "mock"
+  }
+}

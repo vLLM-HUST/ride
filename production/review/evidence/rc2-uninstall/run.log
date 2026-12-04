@@ -1,0 +1,6 @@
+PACKAGES {'ride-control-plane': '0.3.5rc2', 'ray': '2.60.0', 'ride-readiness-history-mod': '0.1.0'} ADAPTER readiness_history:Adapter
+2026-12-04 18:11:08,526	INFO worker.py:2029 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:52871 [39m[22m
+RAW /private/tmp/ride-review-final2-cpu.aouXrwvW/session/workflow/events.jsonl
+Using Python 3.12.14 environment at: /tmp/ride-review-final2-venv.B8e97Yvz
+Uninstalled 1 package in 12ms
+ - ride-readiness-history-mod==0.1.0 (from file:///Users/myc/workspace/ride-ray-serve-llm-reference/production/review/dist/ride_readiness_history_mod-0.1.0-py3-none-any.whl)

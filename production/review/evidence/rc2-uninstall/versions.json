@@ -1,0 +1,8 @@
+{
+  "packages": {
+    "ride-control-plane": "0.3.5rc2",
+    "ray": "2.60.0",
+    "ride-readiness-history-mod": "0.1.0"
+  },
+  "scope": "local CPU, real Ray Jobs, mock model"
+}

@@ -1,0 +1,28 @@
+{
+  "model_evidence": "mock",
+  "ray_jobs": [
+    "ride-controller-review-8c5d3ac0c871428bb8b897e5fd81a81e-94f27067",
+    "ride-controller-review-8c5d3ac0c871428bb8b897e5fd81a81e-439b2dec"
+  ],
+  "resource_status_after_uninstall": {
+    "id": "review-test",
+    "type": "readiness-history",
+    "kind": "controllers",
+    "executor": "ray",
+    "endpoint": "http://127.0.0.1:53062",
+    "job_id": "ride-controller-review-8c5d3ac0c871428bb8b897e5fd81a81e-439b2dec",
+    "job_status": "STOPPED",
+    "ready": false,
+    "probe_error": "AdapterNotInstalled"
+  },
+  "operator_actions": 1,
+  "denied_action_http": 403,
+  "stale_job_stop_http": 409,
+  "model_job": "ride-model-review-8c5d3ac0c871428bb8b897e5fd81a81e-550c0cf4",
+  "runtime_run": "8c5d3ac0c871428bb8b897e5fd81a81e",
+  "packages": {
+    "ride-control-plane": "0.3.5rc2",
+    "ray": "2.60.0",
+    "ride-readiness-history-mod": "0.1.0"
+  }
+}

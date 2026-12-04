@@ -1,0 +1,32 @@
+{
+  "entry_points": [],
+  "model_job": "ride-model-review-96001d100aed4e35bd2bdacb9c550cb2-b2045874",
+  "generation": {
+    "id": "mock-3",
+    "object": "chat.completion",
+    "created": 1796378864,
+    "model": "mock-vllm",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "hello"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 8,
+      "completion_tokens": 1,
+      "total_tokens": 9
+    },
+    "ride_evidence_type": "mock"
+  },
+  "status_error": {
+    "status": 503,
+    "message": "KeyError"
+  },
+  "controller": null,
+  "system": null
+}

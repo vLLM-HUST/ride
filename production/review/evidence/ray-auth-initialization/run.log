@@ -1,0 +1,54 @@
+PACKAGES {'ride-control-plane': '0.3.5rc1', 'ray': '2.60.0', 'ride-readiness-history-mod': '0.1.0'} ADAPTER readiness_history:Adapter
+[2026-12-04 18:04:46,513 W 6962 16797225] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 18:04:47,526 W 6962 16797225] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 18:04:48,540 W 6962 16797225] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 18:04:49,557 W 6962 16797225] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 18:04:50,562 W 6962 16797225] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 18:04:51,576 W 6962 16797225] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 18:04:52,581 W 6962 16797225] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 18:04:53,589 W 6962 16797225] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 18:04:54,598 W 6962 16797225] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 18:04:55,606 W 6962 16797225] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 18:04:56,611 W 6962 16797225] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 18:04:57,615 W 6962 16797225] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 18:04:58,622 W 6962 16797225] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 18:04:59,632 W 6962 16797225] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 18:05:00,643 W 6962 16797225] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 18:05:01,649 W 6962 16797225] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 18:05:02,662 W 6962 16797225] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 18:05:03,672 W 6962 16797225] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 18:05:04,677 W 6962 16797225] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+[2026-12-04 18:05:05,680 W 6962 16797225] gcs_client.cc:210: Failed to get cluster ID from GCS server: Unauthenticated: RPC error: InvalidAuthToken: Authentication token is missing or incorrect
+Traceback (most recent call last):
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/review/cpu_check.py", line 86, in <module>
+    main()
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/review/cpu_check.py", line 50, in main
+    ctx=ray.init(address="local",num_cpus=1,num_gpus=0,include_dashboard=True,dashboard_port=port(),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ride-review-venv.j50TA0KL/lib/python3.12/site-packages/ray/_private/client_mode_hook.py", line 134, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ride-review-venv.j50TA0KL/lib/python3.12/site-packages/ray/_private/worker.py", line 1927, in init
+    _global_node = ray._private.node.Node(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ride-review-venv.j50TA0KL/lib/python3.12/site-packages/ray/_private/node.py", line 416, in __init__
+    self.start_head_processes()
+  File "/tmp/ride-review-venv.j50TA0KL/lib/python3.12/site-packages/ray/_private/node.py", line 1651, in start_head_processes
+    assert self.get_gcs_client() is not None
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ride-review-venv.j50TA0KL/lib/python3.12/site-packages/ray/_private/node.py", line 952, in get_gcs_client
+    self._init_gcs_client()
+  File "/tmp/ride-review-venv.j50TA0KL/lib/python3.12/site-packages/ray/_private/node.py", line 1025, in _init_gcs_client
+    raise RuntimeError(
+RuntimeError: Failed to start GCS.  Last 0 lines of error files:
+
+.Please check /tmp/rrl4sdwjr6/session_2026-12-04_18-04-46_398594_6962/logs/gcs_server.out for details. Last connection error: Traceback (most recent call last):
+  File "/tmp/ride-review-venv.j50TA0KL/lib/python3.12/site-packages/ray/_private/node.py", line 996, in _init_gcs_client
+    client = GcsClient(
+             ^^^^^^^^^^
+  File "python/ray/_raylet.pyx", line 3198, in ray._raylet.GcsClient.__cinit__
+  File "python/ray/includes/gcs_client.pxi", line 78, in ray._raylet.InnerGcsClient.standalone
+  File "python/ray/includes/common.pxi", line 146, in ray._raylet.check_status_timeout_as_rpc_error
+  File "python/ray/includes/common.pxi", line 119, in ray._raylet.check_status
+ray.exceptions.AuthenticationError: RPC error: InvalidAuthToken: Authentication token is missing or incorrect. Note: RAY_AUTH_MODE is currently 'disabled' (not 'token'). Ensure that the token for the cluster is available in a local file (e.g., ~/.ray/auth_token or via RAY_AUTH_TOKEN_PATH) or as the `RAY_AUTH_TOKEN` environment variable. To generate a token for local development, use `ray get-auth-token --generate` For remote clusters, ensure that the token is propagated to all nodes of the cluster when token authentication is enabled. For more information, see: https://docs.ray.io/en/latest/ray-security/token-auth.html
+

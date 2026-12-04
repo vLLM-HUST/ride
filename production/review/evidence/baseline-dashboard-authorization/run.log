@@ -1,0 +1,59 @@
+PACKAGES {'ride-control-plane': '0.3.4+ridev01.7', 'ray': '2.60.0', 'ride-readiness-history-mod': '0.1.0'} ADAPTER readiness_history:Adapter
+2026-12-04 18:02:27,101	WARNING authentication_token_setup.py:85 -- Token authentication is enabled for this Ray cluster. Set RAY_AUTH_MODE=disabled to opt out. For more information, see https://docs.ray.io/en/latest/ray-security/token-auth.html
+2026-12-04 18:02:35,333	INFO worker.py:2029 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:64499 [39m[22m
+Traceback (most recent call last):
+  File "/tmp/ride-review-venv.j50TA0KL/lib/python3.12/site-packages/ride/sdk/client.py", line 31, in call
+    # urllib must not replay credentials after an HTTP redirect.
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 401: Unauthorized
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/review/developer_accept.py", line 106, in exercise
+    raise AssertionError("Restart unexpectedly reused a Job")
+       ^^^^^^^^^^
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/review/developer_accept.py", line 93, in entry
+    (folder/"spec.json").write_text(json.dumps(spec, indent=2))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ride-review-venv.j50TA0KL/lib/python3.12/site-packages/ride/sdk/client.py", line 36, in get
+    try:message=json.load(error).get('error','Management API error')
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ride-review-venv.j50TA0KL/lib/python3.12/site-packages/ride/sdk/client.py", line 35, in call
+    except HTTPError as error:
+        ^^^^^^^^^^^^^^^^^^^^^^^
+ride.sdk.client.ApiError: Management API error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/review/cpu_check.py", line 73, in <module>
+    finally:
+^^^^^^
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/review/cpu_check.py", line 61, in main
+    "--config",str(conf)],stdout=log,stderr=log)
+^^^^^^^^^^^^^^
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/review/developer_accept.py", line 148, in exercise
+    raise AssertionError("Rejected stop changed a live Job")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/review/developer_accept.py", line 32, in wait
+    except (URLError, TimeoutError):
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: Timed out verifying the requested lifecycle state

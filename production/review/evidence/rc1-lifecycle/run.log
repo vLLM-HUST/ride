@@ -1,0 +1,3 @@
+PACKAGES {'ride-control-plane': '0.3.5rc1', 'ray': '2.60.0', 'ride-readiness-history-mod': '0.1.0'} ADAPTER readiness_history:Adapter
+2026-12-04 18:06:23,425	INFO worker.py:2029 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:50332 [39m[22m
+RAW /private/tmp/ride-review-cpu.axN2iFPA/session/workflow/events.jsonl
