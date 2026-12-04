@@ -104,3 +104,11 @@ python production/alternatives/9460/control/run_metrics_qualification.py \
 ```
 
 上述入口从新应用开始，重新校准并冻结 trace，然后提交 3,660 秒正式混跑与独立审计。每次正式运行与审计均保留退出码。结果目录须为新路径。所有权标识随首次调用写入，可用于部分失败后的精准恢复或卸载。
+
+### 区分模型服务和限流层健康状态
+
+`read_request_metrics.py` 在私有 head 上检查同一 Application 的实际模型 Job、OpenAI 模型列表、7B Deployment 和当前 Replica 的引擎指标。结果中的 `native_model_catalog_ready`、`request_telemetry_ready` 可以分别为 true 和 false。完整模型就绪证据另见该次 `operate_dual-status.json` 中四次带真实 token 的流式和非流式生成。团队服务默认不启用这些实验策略。
+
+已授权用户在限流层遥测故障时，可从当前 RIDE 模型登记读出 `endpoint`，直接访问 `<endpoint>/v1/chat/completions`。这条路径属于 Ray Serve LLM 的原生模型服务。正式 Controller 实验仍按冻结 trace 向本次限流层发送请求，在结果中保留排队、失败和窗口结束记录。
+
+`0.1.5+ridev01.2` 的真实反例见 `evidence/recovered-9460/metrics2`。同一 7B 副本启动时从 Ray exporter 成功读出 127,104 token 的 KV 容量；在空闲期，原生 exporter 会先淘汰一次性的容量时序，随后淘汰队列和使用率时序。在这一状态下两种模型仍能真实生成，限流层的健康检查拒绝放行。版本 `.4` 从同一 vLLM 进程的 Prometheus registry 实际读取三个动态值，定期向 Ray exporter 发布，并校验样本时间及引擎初始化时按 Actor 和 Worker 保存的块大小与数量。启动资格命令增加 `--engine-geometry --engine-sampler`，使用独立版本标识和输出目录。性能结论取自正式实验数据。

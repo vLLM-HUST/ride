@@ -53,10 +53,19 @@ def main():
         deployment="LLMServer:qwen-7b"
         if app["deployments"][deployment]["status"]!="HEALTHY":raise ValueError("No healthy traffic model")
         endpoint="http://127.0.0.1:18671/"+args.service
+        # Independent user-facing readiness. Do not forward the dashboard capability to inference.
+        with requests.Session() as inference:
+            inference.trust_env=False
+            catalog=inference.get(endpoint+"/v1/models",timeout=8)
+            catalog.raise_for_status()
+            models=sorted(m["id"] for m in catalog.json()["data"])
+        if models!=["qwen-0.5b","qwen-7b"]:raise ValueError("Wrong model catalog behind the native endpoint")
     client=RayServeMetricsClient(endpoint,dict(type="ray-serve-vllm",dashboard=active["dashboard"],
                                   gcs=active["gcs"],application=application,deployment=deployment,model="qwen-7b",**binding))
     healthy=asyncio.run(client.fetch_metrics())
     print(json.dumps(dict(run=active["run"],job=args.model_job,application=application,healthy=healthy,
+                          native_model_catalog_ready=True,models=models,native_inference_endpoint=endpoint,
+                          request_telemetry_ready=healthy,
                           source_sha256=implementation_hashes()["ray_metrics.py"],state=client.to_dict())))
 
 
