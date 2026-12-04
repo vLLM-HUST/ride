@@ -137,10 +137,10 @@ def remove(root):
             detail=client.operation(read(intent)["operation_id"])
             job=detail.get("job_id")
             check(isinstance(job,str) and job,"unknown submission state; inspect "+str(intent))
-        if role in ("kv","precheck") and (work/(role+"-restarted-job.json")).is_file():
+        if role in ("kv","precheck","request") and (work/(role+"-restarted-job.json")).is_file():
             job=read(work/(role+"-restarted-job.json"))["job_id"]
-        elif role=="precheck" and (work/"precheck-restart-intent.json").is_file():
-            detail=client.operation(read(work/"precheck-restart-intent.json")["operation_id"])
+        elif role in ("precheck","request") and (work/(role+"-restart-intent.json")).is_file():
+            detail=client.operation(read(work/(role+"-restart-intent.json"))["operation_id"])
             check(detail.get("job_id"),"unresolved precheck restart")
             job=detail["job_id"]
         name=read(intent)["spec"]["id"]

@@ -6,7 +6,7 @@ from operate import HERE, DEPLOY, K, call, install
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action",choices=("check","calibrate","precheck","handoff","cancel-wait","setup","freeze","run","audit","remove","cancel"))
+    parser.add_argument("action",choices=("check","single-program","calibrate","precheck","handoff","cancel-wait","setup","freeze","run","audit","remove","cancel"))
     for name in ("expected-run","expected-runtime","expected-model-job","operation"):
         parser.add_argument("--"+name,required=True)
     parser.add_argument("--manifest-sha256")
@@ -16,6 +16,8 @@ def main():
     parser.add_argument("--require-geometry",action="store_true")
     args=parser.parse_args()
     extra={"mixed_bridge.py":HERE/"mixed_bridge.py","mixed-model-lock.json":HERE.parent/"control/dual-artifacts.json"}
+    if args.action=="single-program":
+        extra["inspect_runtime.py"]=HERE.parents[2]/"operations/inspect_runtime.py"
     if args.request_wheel_sha256:
         receipts=[f for f in (HERE.parents[2]/"wheels").glob("9460-request-metrics*.json")
                   if json.loads(f.read_bytes()).get("sha256")==args.request_wheel_sha256]

@@ -176,7 +176,7 @@ class Operator:
         check(before["replicas"]==after["replicas"] and cold["hits"] < warm["hits"]/4 and rewarm["hits"]>=128,"no stable warm-cold-warm engine evidence")
         return dict(before=before,receipt=receipt,after=after,samples=[warm,cold,rewarm],action_seconds=elapsed)
 
-    def restart(self):
+    def restart(self, observe_failure=None):
         c=self.cfg;grant=c["controller_jobs"]["kv"]
         snap=self.ray.get(self.kv.observe.remote())
         check(snap["owner_uid"]==grant["configuration_sha256"] and snap["owner_id"]==grant["id"],"fault target does not match owned KV Mod")
@@ -190,6 +190,8 @@ class Operator:
             row=self.control.controllers.describe(grant["id"])
             return row if row["job_id"]==old and row["job_status"]=="FAILED" else None
         exited=wait_until(failed,90)
+        if observe_failure is not None:
+            observe_failure(exited)
         new=self.control.controllers.start(grant["id"],spec,expected_job_id=old,operation_id=c["operation_prefix"]+"-restart-kv")
         self.kjob=new["job_id"]
         from measure import write
