@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 import unittest
-from shape import arm_configuration,predecessor
+from shape import arm_configuration,predecessor,stable_model_configuration
 from devices import parse_table
 
 HERE=Path(__file__).resolve().parent
@@ -20,6 +20,21 @@ class ShapeTests(unittest.TestCase):
         m=native["args"]["llm_configs"][0]
         self.assertDictEqual({k:v for k,v in m.items() if k!="runtime_env"},BASE["args"]["llm_configs"][0])
         self.assertEqual(m["deployment_config"]["ray_actor_options"]["resources"],{"NPU":1})
+
+    def test_stable_registration_only_rebinds_the_actor_witness_directory(self):
+        import copy
+        earlier=arm_configuration(BASE,"capacity","old")
+        current=copy.deepcopy(earlier)
+        for config,name in ((earlier,"request-preflight"),(current,"window-1")):
+            args=config["args"]
+            for env in (args["llm_configs"][0]["runtime_env"],
+                        args["ingress_deployment_config"]["ray_actor_options"]["runtime_env"]):
+                env["env_vars"]["RIDE_KV_GEOMETRY_DIR"]="/study/model/"+name
+        witness=Path("/study/model/request-preflight")
+        self.assertEqual(stable_model_configuration(current,earlier,witness),earlier)
+        current["endpoint"]="http://another-model"
+        with self.assertRaisesRegex(ValueError,"frozen model"):
+            stable_model_configuration(current,earlier,witness)
 
     def test_stable_route_requires_reclaimed_exact_last_ride_job(self):
         import tempfile

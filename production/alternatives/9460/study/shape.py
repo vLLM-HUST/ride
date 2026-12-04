@@ -1,5 +1,6 @@
 """Start or retire an isolated P6 application using either native Serve or the installed RIDE SDK."""
 import argparse
+import copy
 import fcntl
 import json
 import os
@@ -36,6 +37,26 @@ def arm_configuration(source, mode, operation, service="ride-v01-9460-p6"):
     return dict(id=service,endpoint="http://127.0.0.1:18671/"+service,external_scaler_enabled=True,
                 args=dict(llm_configs=[model],ingress_deployment_config={
                     "num_replicas":1,"autoscaling_config":None,"ray_actor_options":{"runtime_env":runtime}}))
+
+
+def stable_model_configuration(requested, registered, witness):
+    """Only the generation-local geometry directory may differ on an identical model."""
+    corrected=copy.deepcopy(requested)
+    source=registered["args"]
+    target=corrected["args"]
+    pairs=[(source["llm_configs"][0],target["llm_configs"][0]),
+           (source["ingress_deployment_config"]["ray_actor_options"],
+            target["ingress_deployment_config"]["ray_actor_options"])]
+    for old,new in pairs:
+        before=old["runtime_env"]["env_vars"]
+        after=new["runtime_env"]["env_vars"]
+        if "RIDE_KV_GEOMETRY_DIR" in before or "RIDE_KV_GEOMETRY_DIR" in after:
+            check(before["RIDE_KV_GEOMETRY_DIR"]==str(witness) and
+                  Path(after["RIDE_KV_GEOMETRY_DIR"]).parent==witness.parent,
+                  "geometry belongs to a different campaign or service")
+            after["RIDE_KV_GEOMETRY_DIR"]=str(witness)
+    check(corrected==registered,"a frozen model or ingress property changed")
+    return registered
 
 
 def predecessor(status,service,campaign,runtime):
@@ -100,6 +121,26 @@ def action(args):
     spec=dict(id=service,type="ray-serve-llm",model=NAME,endpoint=config["endpoint"],executor="ray",num_cpus=0,
               configuration=str(cfg),configuration_sha256=sha(cfg),resources={"node:__internal_head__":.001},
               runtime_env={"env_vars":env})
+    # The Runtime owns a stable model registration. Each new Serve Job still gets
+    # its own generation and actor-bound geometry records in that registration.
+    if args.mode=="capacity" and args.operation.startswith("window-"):
+        preflight=campaign/"generations"/shape_generation(active["run"],args.expected_runtime,"capacity","request-preflight")
+        original=preflight/"config.json"
+        reg=read(key.parent/"runtime.json")["specs"]["model_services"][service]
+        check(original.resolve()==original and reg["configuration"]==str(original)
+              and sha(original)==reg["configuration_sha256"]==read(preflight/"job-owner.json")["config"]
+              and read(preflight/"job-owner.json")["runtime"]==args.expected_runtime and
+              not any(card["processes"] for card in read(preflight/"physical-after.json")),"unverified initial registration")
+        witness=ARTIFACT/"geometry"/active["run"]/service/"request-preflight"
+        config=stable_model_configuration(config,read(original),witness)
+        spec["configuration"]=str(original)
+        spec["configuration_sha256"]=sha(original)
+        variables=spec["runtime_env"]["env_vars"]
+        if "RIDE_KV_GEOMETRY_DIR" in variables: variables["RIDE_KV_GEOMETRY_DIR"]=str(witness)
+        check(spec==reg,"registered model Job specification differs")
+        keep(scope/"effective-registration.json",dict(configuration_sha256=sha(original),intended_sha256=sha(cfg),
+              registration=str(original),runtime=args.expected_runtime,
+              request_configuration=read(preflight/"job-owner.json")["job"]))
     Adapter.load(spec)
     native_id="ride-native-"+generation
     receipt=scope/"job-owner.json"
