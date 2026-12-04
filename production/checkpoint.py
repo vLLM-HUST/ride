@@ -64,7 +64,7 @@ sections="".join(f"<details><summary>{k} · {v['status']} {notes[k]}</summary>
 links="".join(f"<li>{anchor(str(Path(p).relative_to('production')))} <code>{h[:16]}</code></li>" for p,h in files.items())
 (PROD/"report.html").write_text(f"""<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RIDE 生产验收</title>
 <style>body{{max-width:1100px;margin:3rem auto;padding:0 1.2rem;font:16px/1.65 system-ui;color:#182838}}h1,h2{{line-height:1.25}}table{{border-collapse:collapse}}th,td{{padding:.35em 1em;border-bottom:1px solid #bac6ce;text-align:left}}details{{padding:.5em 0}}summary{{cursor:pointer}}a{{color:#075b8b}}svg{{max-width:100%;height:auto}}pre{{overflow:auto;background:#f1f4f5;padding:1em}}code{{overflow-wrap:anywhere}}</style>
-<h1>RIDE 内部生产发布验收</h1><p><strong>INCOMPLETE · 2026-12-04</strong>　当前候选没有经过最终四卡干净部署，没有发布生产标签或取得在线服务地址。</p>
+<h1>RIDE 内部生产发布验收</h1><p>当前实机目标已由用户从 9455 切换至 9460。原 P1–P9 和性能门槛保留。<a href="alternatives/9460/report.html">9460 实机启动及验收证据</a>。下文保留 9455 候选快照。</p><p><strong>INCOMPLETE · 2026-12-04</strong>　当前候选没有经过最终四卡干净部署，没有发布生产标签或取得在线服务地址。</p>
 <h2>发布判定</h2><ul>{''.join(f'<li>{esc(k)} — {esc(v)}</li>' for k,v in ledger['decisions'].items())}</ul>
 <h2>系统和支持边界</h2><p>原四卡部署的组件与数据流如下。候选复用这一结构，增加了经过鉴权的管理写入口和可选的 KV 清空互斥。Ray Jobs 管理 Controller，Actor 保存运行态，SDK 检查动作权限与版本，Ray Serve 管理 LLMServer 副本，vLLM-HUST 执行生成。普通 Chat 默认关闭实验策略。</p>
 {graph}<p>目标为 Linux x86_64、9455 四张 RTX A6000、独立 Ray 2.60.0、Qwen2.5 0.5B 与 7B。源与目标前缀复制需要显式绑定、可返回真实状态的 LMCache 后端。指定缩容受害副本、Program 状态安全迁移、跨租户隔离没有获得本次资格。</p>

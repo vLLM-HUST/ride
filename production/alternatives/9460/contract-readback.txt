@@ -1,0 +1,1 @@
+production/ACCEPTANCE.yaml: OK

@@ -1,0 +1,31 @@
+
+Authorized users only. All activities may be monitored and reported.
+ride-9460-private-f8d1164420b0 SUCCEEDED
+raycluster.ray.io/ray-admin-myc-ride-prod-260 patched
+raycluster.ray.io/ray-admin-myc-ride-prod-260 patched
+[
+  {
+    "name": "ray-admin-myc-ride-prod-260-head-vxcw8",
+    "uid": "8359ddbf-089c-4193-9440-741cc3ef8a32",
+    "ip": "10.244.2.26",
+    "host": "host-192-168-0-5"
+  },
+  {
+    "name": "ray-admin-myc-ride-prod-260-npu-worker-worker-9sxcs",
+    "uid": "bca471e6-3561-4b68-8165-92de124311b3",
+    "ip": "10.244.2.27",
+    "host": "host-192-168-0-5"
+  },
+  {
+    "name": "ray-admin-myc-ride-prod-260-ride-npu-peer-worker-dgccs",
+    "uid": "64e911c0-e6b6-4140-b16a-ce22731fdff1",
+    "ip": "10.244.0.26",
+    "host": "host-192-168-0-4"
+  },
+  {
+    "name": "ray-admin-myc-ride-prod-260-ride-npu-peer-worker-pp8cm",
+    "uid": "e78ae6c5-0704-4d3b-922e-4e68ff3ea63b",
+    "ip": "10.244.0.27",
+    "host": "host-192-168-0-4"
+  }
+]

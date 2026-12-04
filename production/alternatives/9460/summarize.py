@@ -1,0 +1,58 @@
+"""Render the 9460 acceptance checkpoint from real independent reads and the frozen contract."""
+import hashlib
+import html
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PRODUCTION = HERE.parents[1]
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def main():
+    contract=PRODUCTION/'ACCEPTANCE.yaml'
+    digest=hashlib.sha256(contract.read_bytes()).hexdigest()
+    if digest != (PRODUCTION/'ACCEPTANCE.sha256').read_text().split()[0]:
+        raise ValueError('Unexpected acceptance contract')
+    runtime=read(HERE/'runtime/live.json')
+    if runtime['ray']!='2.60.0' or runtime['dashboard']['ray_version']!='2.60.0':
+        raise ValueError('Unexpected private Ray version')
+    model=read(HERE/'model-05-lock.json')
+    gpu_reads=read(HERE/'verified-model-pods-two-hosts.json')
+    if len(gpu_reads)!=4 or any(p['exit'] or p['sha256']!=gpu_reads[0]['sha256'] for p in gpu_reads):
+        raise ValueError('Four separate model reads required')
+    states=[json.loads(line) for line in (HERE/'serve-timeline.jsonl').read_text().splitlines() if line]
+    last=states[-1]
+    app=last['applications'].get('myc-ride-9460-qwen',{})
+    live=HERE/'client-from-mac.json'
+    inference=None
+    if live.exists():
+        r=read(live)
+        deployments=app.get('deployments',{})
+        replicas=[x for name,dep in deployments.items() if name.startswith('LLMServer:') for x in dep['replicas'] if x['state']=='RUNNING']
+        response=r['response']
+        if app.get('status')!='RUNNING' or not replicas or not response['choices'][0]['message']['content'].strip() or response['usage']['completion_tokens']<=0:
+            raise ValueError('Model response not corroborated by Serve state')
+        inference=dict(model=response['model'],text=response['choices'][0]['message']['content'],usage=response['usage'],
+                       request_id=r['request_id'],model_replicas=replicas,endpoint=r['base'],observed_at=r['utc'])
+    gates={k:{'status':'NOT RUN','assertions':v['assertions']} for k,v in read(contract)['checks'].items()}
+    out=dict(target='9460',contract_sha256=digest,policy='Original gate criteria and numerical thresholds retained',
+             release='INCOMPLETE',runtime=runtime['dashboard'],instance=runtime['release']['run'],verified_model=model['repository'],
+             physical_hosts=sorted({p['node'] for p in gpu_reads}),latest_serve_state=last,client_inference=inference,gates=gates)
+    (HERE/'summary.json').write_text(json.dumps(out,indent=2,ensure_ascii=False)+'\n')
+    esc=html.escape
+    rows=''.join(f'<tr><td>{k}</td><td>{v["status"]}</td><td>{esc(v["assertions"][0])}</td></tr>' for k,v in gates.items())
+    reply=esc(json.dumps(inference,indent=2,ensure_ascii=False)) if inference else '等待实际生成回执'
+    (HERE/'report.html').write_text(f"""<!doctype html><html lang="zh"><meta charset="utf-8"><title>9460 RIDE 实机验收</title>
+<style>body{{font:16px/1.65 system-ui;max-width:980px;margin:3rem auto;padding:0 1rem;color:#162536}}table{{border-collapse:collapse}}td,th{{border-bottom:1px solid #ced7de;padding:.4rem;text-align:left}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f5;padding:1rem}}a{{color:#125d83}}</style>
+<h1>9460 · RIDE 实机验收</h1><p><strong>INCOMPLETE</strong>　用户授权在 9460 执行原 P1–P9。冻结合同 SHA-256 <code>{digest}</code>。本页记录当前启动里程碑。</p>
+<p>工作区 <code>admin/myc-ride-prod-260</code>。外层为模板 Ray 2.48，内层 Ray {esc(runtime['ray'])} 已在 4 个 NPU Pod 启动。初始四个 Pod 位于同一台物理机。定向释放首轮资源后，现拓扑跨 {len(out['physical_hosts'])} 台物理机，每台两张卡。实际跨机请求分流和容量仍待验。vLLM 0.23.0+empty 与 vLLM Ascend 0.23.0.post1 使用 9450 的兼容代码；正式测量需固定所有对照的软件和硬件。</p>
+<h2>通过 Coder 入口采集的模型响应</h2><pre>{reply}</pre><p><a href="serve-timeline.jsonl">Serve 副本时间线</a> · <a href="verified-model-pods-two-hosts.json">四 Pod 模型字节读回</a> · <a href="runtime/live.json">Ray 身份及设备</a></p>
+<h2>原合同的完整门槛</h2><table><tr><th>门槛</th><th>完整验收</th><th>第一项断言</th></tr>{rows}</table><p><a href="summary.json">全部逐项断言和实测机器信息</a> · <a href="qualification/README.md">硬件映射及 NPU 成本口径</a> · <a href="../../ACCEPTANCE.yaml">冻结合同</a></p></html>""")
+
+
+if __name__=='__main__':
+    main()

@@ -1,0 +1,118 @@
+{
+  "items": [
+    {
+      "metadata": {
+        "uid": "8359ddbf-089c-4193-9440-741cc3ef8a32",
+        "namespace": "coder-workspaces",
+        "name": "ray-admin-myc-ride-prod-260-head-vxcw8"
+      },
+      "spec": {
+        "nodeName": "host-192-168-0-5",
+        "containers": [
+          {
+            "name": "ray-head",
+            "resources": {
+              "limits": {
+                "cpu": "16",
+                "huawei.com/Ascend910": "1",
+                "memory": "128Gi"
+              }
+            }
+          },
+          {
+            "name": "coder-agent",
+            "resources": {
+              "limits": {
+                "cpu": "4",
+                "memory": "16Gi"
+              }
+            }
+          }
+        ]
+      },
+      "status": {
+        "podIP": "10.244.2.26",
+        "phase": "Running"
+      }
+    },
+    {
+      "metadata": {
+        "uid": "bca471e6-3561-4b68-8165-92de124311b3",
+        "namespace": "coder-workspaces",
+        "name": "ray-admin-myc-ride-prod-260-npu-worker-worker-9sxcs"
+      },
+      "spec": {
+        "nodeName": "host-192-168-0-5",
+        "containers": [
+          {
+            "name": "ray-worker",
+            "resources": {
+              "limits": {
+                "cpu": "16",
+                "huawei.com/Ascend910": "1",
+                "memory": "128Gi"
+              }
+            }
+          }
+        ]
+      },
+      "status": {
+        "podIP": "10.244.2.27",
+        "phase": "Running"
+      }
+    },
+    {
+      "metadata": {
+        "uid": "64e911c0-e6b6-4140-b16a-ce22731fdff1",
+        "namespace": "coder-workspaces",
+        "name": "ray-admin-myc-ride-prod-260-ride-npu-peer-worker-dgccs"
+      },
+      "spec": {
+        "nodeName": "host-192-168-0-4",
+        "containers": [
+          {
+            "name": "ray-worker",
+            "resources": {
+              "limits": {
+                "cpu": "16",
+                "huawei.com/Ascend910": "1",
+                "memory": "128Gi"
+              }
+            }
+          }
+        ]
+      },
+      "status": {
+        "podIP": "10.244.0.26",
+        "phase": "Running"
+      }
+    },
+    {
+      "metadata": {
+        "uid": "e78ae6c5-0704-4d3b-922e-4e68ff3ea63b",
+        "namespace": "coder-workspaces",
+        "name": "ray-admin-myc-ride-prod-260-ride-npu-peer-worker-pp8cm"
+      },
+      "spec": {
+        "nodeName": "host-192-168-0-4",
+        "containers": [
+          {
+            "name": "ray-worker",
+            "resources": {
+              "limits": {
+                "cpu": "16",
+                "huawei.com/Ascend910": "1",
+                "memory": "128Gi"
+              }
+            }
+          }
+        ]
+      },
+      "status": {
+        "podIP": "10.244.0.27",
+        "phase": "Running"
+      }
+    }
+  ],
+  "unix": "2026-12-04T12:22:47.416614+00:00"
+}

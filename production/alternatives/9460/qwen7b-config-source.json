@@ -1,0 +1,7 @@
+{
+  "source_repo": "vllm-hust-benchmark",
+  "path": "archive/mod-targeted-20261023/manager-formal/snapshot/experiments/formal_campaign/artifacts/kv-selected-tensor-observation-20261014",
+  "archive_sha256": "666ac1a117f1f08d2472c9aa06dd5e2cccad3458ef29196775f9abba21d79e7c",
+  "member": "snapshots/816bb59cb57cc72533900435706aa36680b293aebb6512d6891652e587e00a86",
+  "config_sha256": "816bb59cb57cc72533900435706aa36680b293aebb6512d6891652e587e00a86"
+}
