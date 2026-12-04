@@ -1,0 +1,46 @@
+{
+  "application": "ride-v01-9460-p6-8c000000",
+  "deployment": "LLMServer:qwen-0_5b",
+  "dynamic": {
+    "ray_ride_vllm_kv_cache_usage_perc": 0.0,
+    "ray_ride_vllm_num_requests_running": 0.0,
+    "ray_ride_vllm_num_requests_waiting": 0.0,
+    "ray_ride_vllm_sampled_at_seconds": 1796412250.686541
+  },
+  "epoch": 1796412141.3379025,
+  "geometry": {
+    "actor_id": "13287f695947608ec76e18b77a000000",
+    "application": "ride-v01-9460-p6-8c000000",
+    "block_size": 128,
+    "deployment": "LLMServer:qwen-0_5b",
+    "model": "qwen-0.5b",
+    "node_id": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+    "num_gpu_blocks": 13853,
+    "pid": 63950,
+    "replica_id": "57yyw3lx",
+    "schema": "ride.engine-kv-geometry/v1",
+    "worker_id": "368ae72775969fb396b28fce0653da613fef3e205d3ce80fcd6147ea"
+  },
+  "geometry_sha256": "30b6d789fc959010680ee96bb9f1d1ed022a0fd8ff4df1cd8e5a2db5c4f185be",
+  "raw": [
+    "ray_ride_vllm_kv_cache_usage_perc{Component=\"core_worker\",NodeAddress=\"10.244.0.32\",ReplicaId=\"57yyw3lx\",SessionName=\"session_2026-12-04_13-57-13_275461_47151\",Version=\"2.60.0\",WorkerId=\"368ae72775969fb396b28fce0653da613fef3e205d3ce80fcd6147ea\",otel_scope_name=\"ray._private.telemetry.open_telemetry_metric_recorder\",otel_scope_schema_url=\"\",otel_scope_version=\"\"} 0.0",
+    "ray_ride_vllm_num_requests_running{Component=\"core_worker\",NodeAddress=\"10.244.0.32\",ReplicaId=\"57yyw3lx\",SessionName=\"session_2026-12-04_13-57-13_275461_47151\",Version=\"2.60.0\",WorkerId=\"368ae72775969fb396b28fce0653da613fef3e205d3ce80fcd6147ea\",otel_scope_name=\"ray._private.telemetry.open_telemetry_metric_recorder\",otel_scope_schema_url=\"\",otel_scope_version=\"\"} 0.0",
+    "ray_ride_vllm_num_requests_waiting{Component=\"core_worker\",NodeAddress=\"10.244.0.32\",ReplicaId=\"57yyw3lx\",SessionName=\"session_2026-12-04_13-57-13_275461_47151\",Version=\"2.60.0\",WorkerId=\"368ae72775969fb396b28fce0653da613fef3e205d3ce80fcd6147ea\",otel_scope_name=\"ray._private.telemetry.open_telemetry_metric_recorder\",otel_scope_schema_url=\"\",otel_scope_version=\"\"} 0.0",
+    "ray_ride_vllm_sampled_at_seconds{Component=\"core_worker\",NodeAddress=\"10.244.0.32\",ReplicaId=\"57yyw3lx\",SessionName=\"session_2026-12-04_13-57-13_275461_47151\",Version=\"2.60.0\",WorkerId=\"368ae72775969fb396b28fce0653da613fef3e205d3ce80fcd6147ea\",otel_scope_name=\"ray._private.telemetry.open_telemetry_metric_recorder\",otel_scope_schema_url=\"\",otel_scope_version=\"\"} 1.796412250686541e+09"
+  ],
+  "replica": {
+    "actor_id": "13287f695947608ec76e18b77a000000",
+    "actor_name": "SERVE_REPLICA::ride-v01-9460-p6-8c000000#LLMServer:qwen-0_5b#57yyw3lx",
+    "log_file_path": "/serve/replica_ride-v01-9460-p6-8c000000_LLMServer_qwen-0_5b_57yyw3lx.log",
+    "node_id": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+    "node_instance_id": "",
+    "node_ip": "10.244.0.32",
+    "pid": 63950,
+    "replica_id": "57yyw3lx",
+    "start_time_s": 1796412141.468055,
+    "state": "RUNNING",
+    "worker_id": "368ae72775969fb396b28fce0653da613fef3e205d3ce80fcd6147ea"
+  },
+  "sampled": 1796412254.6171954,
+  "static": null
+}

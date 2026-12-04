@@ -1,0 +1,10 @@
+{
+  "request_id": "p6-sse-prod-10be848429fad5a4-6-chat",
+  "model": "qwen-0.5b",
+  "text": "One of the planets in our solar system is Mercury. It",
+  "usage": {
+    "prompt_tokens": 33,
+    "total_tokens": 45,
+    "completion_tokens": 12
+  }
+}
