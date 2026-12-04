@@ -11,6 +11,7 @@ def main():
     p.add_argument('--controller',action='append',default=[])
     p.add_argument('--deployment',action='append',required=True)
     p.add_argument('--request-port',type=int)
+    p.add_argument('--request-token-file', type=Path, help='Local path on the head to the scoped receipt-reader credential')
     p.add_argument('--action-id',action='append',default=[])
     args=p.parse_args()
     pods=json.loads(invoke(KUBE+['get','pod','-l','ray.io/cluster=ray-admin-myc-ride-prod-260,ray.io/node-type=head','-o','json']).stdout)
@@ -20,6 +21,11 @@ def main():
              controllers=args.controller,model_services=[args.service],deployments=args.deployment)
     if args.request_port:
         cfg.update(request=dict(endpoint=f'http://127.0.0.1:{args.request_port}'),action_ids=args.action_id)
+        if args.request_token_file:
+            key=args.request_token_file
+            if not key.is_relative_to(Path(BASE)/'mixed-study') or '..' in key.parts or key.name!='request-writer':
+                raise ValueError('Expected the private mixed run credential')
+            cfg['request']['token_file']=str(key)
     script=(ROOT.parents[3]/'production/operations/inspect_runtime.py').read_text()
     run="exec(compile("+repr(script)+",'inspect_runtime.py','exec'),variables := {'__name__':'ride_inspect'}); import json,sys; print(json.dumps(variables['snapshot'](json.loads(sys.argv[1]))))"
     result=invoke(KUBE+['exec',head,'-c','ray-head','--',BASE+'/venv/bin/python','-c',run,json.dumps(cfg)])
