@@ -1,0 +1,121 @@
+{
+  "class_source": [
+    {
+      "actor": "8a7bad6b88b1d92aada2cbfb7a000000",
+      "base_is_stock": false,
+      "declared_methods": [],
+      "method_overrides": [],
+      "module": "ray.llm._internal.serve.core.server.llm_server",
+      "name": "LLMServer",
+      "source": "7532e90e689b46bdd47f3f889f47bb579d9fd1e4a635118ce00d38490748ceb5",
+      "stock": true
+    }
+  ],
+  "jobs": [
+    {
+      "arm": "ray-default",
+      "arrival_seconds": 120,
+      "drain_seconds": 45,
+      "key": "cal-0",
+      "phase": "calibration",
+      "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+      "rate": 0.5,
+      "replicas": 1,
+      "seed": 74000
+    },
+    {
+      "arm": "ray-default",
+      "arrival_seconds": 120,
+      "drain_seconds": 45,
+      "key": "cal-1",
+      "phase": "calibration",
+      "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+      "rate": 1,
+      "replicas": 1,
+      "seed": 74000
+    },
+    {
+      "arm": "ray-default",
+      "arrival_seconds": 120,
+      "drain_seconds": 45,
+      "key": "cal-2",
+      "phase": "calibration",
+      "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+      "rate": 2,
+      "replicas": 1,
+      "seed": 74000
+    },
+    {
+      "arm": "ray-default",
+      "arrival_seconds": 120,
+      "drain_seconds": 45,
+      "key": "cal-3",
+      "phase": "calibration",
+      "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+      "rate": 4,
+      "replicas": 1,
+      "seed": 74000
+    },
+    {
+      "arm": "ray-default",
+      "arrival_seconds": 120,
+      "drain_seconds": 45,
+      "key": "cal-4",
+      "phase": "calibration",
+      "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+      "rate": 8,
+      "replicas": 1,
+      "seed": 74000
+    },
+    {
+      "arm": "ray-default",
+      "arrival_seconds": 120,
+      "drain_seconds": 45,
+      "key": "cal-5",
+      "phase": "calibration",
+      "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+      "rate": 16,
+      "replicas": 1,
+      "seed": 74000
+    },
+    {
+      "arm": "ray-default",
+      "arrival_seconds": 120,
+      "drain_seconds": 45,
+      "key": "cal-6",
+      "phase": "calibration",
+      "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+      "rate": 32,
+      "replicas": 1,
+      "seed": 74000
+    },
+    {
+      "arm": "ray-default",
+      "arrival_seconds": 120,
+      "drain_seconds": 45,
+      "key": "cal-7",
+      "phase": "calibration",
+      "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+      "rate": 64,
+      "replicas": 1,
+      "seed": 74000
+    },
+    {
+      "arm": "ray-default",
+      "arrival_seconds": 120,
+      "drain_seconds": 45,
+      "key": "cal-8",
+      "phase": "calibration",
+      "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+      "rate": 128,
+      "replicas": 1,
+      "seed": 74000
+    }
+  ],
+  "mode": 0,
+  "original_binding": "fa0247823dc6298f4b2c7cc50848427f2548392b37e890dbad3fc54d95ab8ad5",
+  "original_seal": "fa0247823dc6298f4b2c7cc50848427f2548392b37e890dbad3fc54d95ab8ad5",
+  "phase": "calibration",
+  "protocol_sha256": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+  "stock_binding": "724e471d03aca210628a22990ce250865a092ec566e56c1a3767b239b53b3735"
+}
