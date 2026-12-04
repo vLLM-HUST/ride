@@ -61,7 +61,7 @@ def main():
             for model in sorted(live["models"]):
                 out=directory/(model+".json")
                 require(proc.poll() is None,"owned Coder tunnel exited")
-                subprocess.run([sys.executable,str(HERE.parent/"client_probe.py"),str(out),"--base",base,"--model",model],check=True)
+                subprocess.run([sys.executable,str(HERE.parent/"client_probe.py"),str(out),"--base",base,"--model",model],check=True,stdout=subprocess.DEVNULL)
                 row=read(out);item=row["response"]
                 result[model]=dict(client_id=row["request_id"],completion_id=item["id"],usage=item["usage"])
             require(proc.poll() is None,"Coder tunnel changed during requests")
