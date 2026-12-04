@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 import httpx
 from hooks import Operator
 from measure import check, read, write
-from replica_handoff import CrossHostPlacement, append, chat
+from replica_handoff import CrossHostPlacement, chat
 
 
 async def exercise(root):
@@ -49,10 +49,14 @@ async def exercise(root):
             await asyncio.to_thread(placement.acquire)
             scaled=asyncio.create_task(asyncio.to_thread(operator.scale,True))
             stop=time.monotonic()+300
+            reached=None
             while time.monotonic()<stop:
                 sample=await status()
                 if sample["telemetry"]=="WAITING_FOR_NEW_REPLICA_METRICS":break
-                if scaled.done() and scaled.exception():raise scaled.exception()
+                if scaled.done():
+                    if scaled.exception():raise scaled.exception()
+                    if reached is None:reached=time.monotonic()
+                    if time.monotonic()-reached>30:raise RuntimeError("replica became and stayed ready without an observed handoff queue")
                 await asyncio.sleep(.15)
             else:raise RuntimeError("no real telemetry handoff observed during this probe")
             write(out/"transition.json",sample)
