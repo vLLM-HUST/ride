@@ -1,0 +1,71 @@
+{
+  "utc": "2026-12-04T15:37:02.671152+00:00",
+  "app": "ride-v01-9460-dual-qualification-metrics2-22000000",
+  "deployed_at": 1796398174.7703004,
+  "replicas": {
+    "LLMServer:qwen-0_5b": [
+      {
+        "actor_id": "d7f3eb17b31d6ce1e160da9e0b000000",
+        "worker_id": "1a0d2a00880fa5243d172ef47cbbab64957e26df0fa7eb47196dbc0e",
+        "pid": 18006,
+        "replica_id": "n7aq1rn2",
+        "node_id": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+        "node_ip": "10.244.0.32",
+        "state": "RUNNING"
+      }
+    ],
+    "LLMServer:qwen-7b": [
+      {
+        "actor_id": "1e5cad9d98047c63114e29110b000000",
+        "worker_id": "6a9a421697ecf3078cd2ccb4943dcb9202526ca94fbf1bd23f523fc4",
+        "pid": 18982,
+        "replica_id": "bkez8sdt",
+        "node_id": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+        "node_ip": "10.244.0.33",
+        "state": "RUNNING"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "path": "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ray/_private/telemetry/open_telemetry_metric_recorder.py",
+      "sha256": "7ceaaeefaf2dabcae87cfc4d37665de0d16ad6d699c12b1364d2a516f1fe0b1d",
+      "first_line": 105,
+      "text": [
+        "        NOTE: this mirrors the ``max(..., 1000)`` clamp and the export cadence in",
+        "        ``stats.h``. If either changes, update this derivation.",
+        "",
+        "        Callers may pass an explicit ``override`` (used by tests and available for",
+        "        future injection from above).",
+        "        \"\"\"",
+        "        if override is not None:",
+        "            return override",
+        "        # Mirror the emitter's SetReportInterval floor (stats.h): the export cadence is",
+        "        # max(metrics_report_interval_ms, 1000ms), never less than 1s."
+      ]
+    },
+    {
+      "path": "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ray/_private/telemetry/open_telemetry_metric_recorder.py",
+      "sha256": "7ceaaeefaf2dabcae87cfc4d37665de0d16ad6d699c12b1364d2a516f1fe0b1d",
+      "first_line": 144,
+      "text": [
+        "                    retained = {}",
+        "                    observations = {}",
+        "                    for tag_set, (val, ts) in stored.items():",
+        "                        if now - ts <= self._gauge_metric_ttl_s:",
+        "                            retained[tag_set] = (val, ts)",
+        "                            observations[tag_set] = val",
+        "                    self._gauge_observations_by_name[metric_name] = retained"
+      ]
+    },
+    {
+      "path": "/vllm-workspace/vllm/vllm/v1/metrics/loggers.py",
+      "sha256": "ce2a0535d2b2b69e4368f34b692dac081be764e8d0eadab4f791b1afdcf43df4",
+      "first_line": 1238,
+      "text": [
+        "    def log_engine_initialized(self):",
+        "        self.log_metrics_info(\"cache_config\", self.vllm_config.cache_config)"
+      ]
+    }
+  ]
+}

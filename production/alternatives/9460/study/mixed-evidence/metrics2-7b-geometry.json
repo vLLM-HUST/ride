@@ -1,0 +1,62 @@
+{
+  "replica_pid": 18982,
+  "worker_id": "6a9a421697ecf3078cd2ccb4943dcb9202526ca94fbf1bd23f523fc4",
+  "logs": {
+    "/tmp/r9460-ac4617c8/ray/session_2026-12-04_13-57-13_275461_47151/logs/worker-6a9a421697ecf3078cd2ccb4943dcb9202526ca94fbf1bd23f523fc4-0b000000-18982.out": [],
+    "/tmp/r9460-ac4617c8/ray/session_2026-12-04_13-57-13_275461_47151/logs/worker-6a9a421697ecf3078cd2ccb4943dcb9202526ca94fbf1bd23f523fc4-0b000000-18982.err": [
+      {
+        "line": 45,
+        "engine_pid": [
+          "19387"
+        ],
+        "model": [
+          "/workspace/home/ride-production-260/models/Qwen2.5-7B-Instruct",
+          "qwen-7b"
+        ]
+      },
+      {
+        "line": 65,
+        "geometry": [
+          "block_size=16777216"
+        ],
+        "source": "checkpoint prefetch bytes, not KV block geometry",
+        "engine_pid": [
+          "19504"
+        ],
+        "model": []
+      },
+      {
+        "line": 88,
+        "geometry": [
+          "GPU KV cache size: 127,104"
+        ],
+        "engine_pid": [
+          "19387"
+        ],
+        "model": []
+      }
+    ]
+  },
+  "processes": [
+    {
+      "pid": 18982,
+      "ppid": 976,
+      "name": "ray::ServeRepli"
+    },
+    {
+      "pid": 19386,
+      "ppid": 18982,
+      "name": "python"
+    },
+    {
+      "pid": 19387,
+      "ppid": 18982,
+      "name": "VLLM::EngineCor"
+    },
+    {
+      "pid": 19504,
+      "ppid": 19387,
+      "name": "VLLM::Worker"
+    }
+  ]
+}
