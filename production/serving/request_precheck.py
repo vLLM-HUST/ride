@@ -7,7 +7,7 @@ import time
 
 from hooks import wait_until
 from measure import check,digest,write
-from stream_precheck import HASHES as STREAM_HASHES,WHEEL as STREAM_WHEEL
+from stream_precheck import HANDOFF_MODULE,HANDOFF_WHEEL,STREAM_CANDIDATES
 
 WHEEL="a2d95e8a9f7b575c4aa738b0a119646e6569888c3bed4fb996dac13c01b255c2"
 MODULE="d63323ef4fc59a909c609b5ab172231687ece76e3502eb343a3e0b5f4c1140c7"
@@ -31,7 +31,7 @@ def binding(ready,gcs,application,deployment,model,dashboard,traffic=None):
     metrics=dict(type="ray-serve-vllm",gcs=gcs,application=application,deployment=deployment,model=model,dashboard=dashboard)
     pin=ready["request_wheel_sha256"]
     hashes={"ray_metrics.py":MODULE}
-    if pin in (GEOMETRY_WHEEL,SAMPLER_WHEEL,STREAM_WHEEL):
+    if pin in (GEOMETRY_WHEEL,SAMPLER_WHEEL,*STREAM_CANDIDATES):
         check(traffic and traffic.get("server_cls")=="thunderagent_controller_mod.ride_managed.geometry_server.LLMServer",
               "missing model-side engine geometry exporter")
         folder=Path(traffic["runtime_env"]["env_vars"]["RIDE_KV_GEOMETRY_DIR"])
@@ -41,18 +41,19 @@ def binding(ready,gcs,application,deployment,model,dashboard,traffic=None):
               "wrong private model geometry directory")
         metrics["geometry_dir"]=str(folder)
         hashes={"ray_metrics.py":GEOMETRY_MODULE,"geometry_server.py":GEOMETRY_SERVER,"geometry.py":GEOMETRY_SOURCE}
-    if pin in (SAMPLER_WHEEL,STREAM_WHEEL):
+    if pin in (SAMPLER_WHEEL,*STREAM_CANDIDATES):
         check(traffic.get("log_engine_metrics") is False and traffic.get("engine_kwargs",{}).get("disable_log_stats") is False,
               "native engine registry must record statistics for the sampler")
         metrics["engine_sampler"]="replica-registry"
-        hashes.update({"ray_metrics.py":SAMPLER_MODULE,"geometry_server.py":SAMPLER_SERVER})
-    check(pin in (WHEEL,GEOMETRY_WHEEL,SAMPLER_WHEEL,STREAM_WHEEL) and ready["request_metrics"]==metrics,"wrong Request artifact or telemetry target")
+        hashes.update({"ray_metrics.py":HANDOFF_MODULE if pin==HANDOFF_WHEEL else SAMPLER_MODULE,"geometry_server.py":SAMPLER_SERVER})
+    check(pin in (WHEEL,GEOMETRY_WHEEL,SAMPLER_WHEEL,*STREAM_CANDIDATES) and ready["request_metrics"]==metrics,"wrong Request artifact or telemetry target")
     directory=Path(ready["request_overlay"])
     expected=Path("/workspace/home/ride-production-260/control/request-overlays")/pin
     check(directory==expected and directory.resolve()==expected and
           all(digest(directory/"thunderagent_controller_mod/ride_managed"/n)==h for n,h in hashes.items()),"Request overlay differs from stage")
-    if pin==STREAM_WHEEL:
-        check(all(digest(directory/"thunderagent_controller_mod/serving"/n)==h for n,h in STREAM_HASHES.items()),
+    if pin in STREAM_CANDIDATES:
+        check(all(digest(directory/"thunderagent_controller_mod"/("ride_managed/membership.py" if n=="ride_membership.py" else "serving/"+n))==h
+                  for n,h in STREAM_CANDIDATES[pin].items()),
               "wrong stream outcome implementation on the overlay")
     # Ray's authenticated workers inherit the private token; do not serialize it in a spec or journal.
     search=[str(directory)]+[p for p in os.environ.get("PYTHONPATH","").split(os.pathsep) if p and p!=str(directory)]
@@ -106,7 +107,7 @@ async def completions(url,model,pid,work,file_prefix="precheck"):
         return dict(responses=results,release=release)
 
 
-def qualify(runtime,work,configuration,spec,cfg,metrics,module=MODULE,verify_stream=False):
+def qualify(runtime,work,configuration,spec,cfg,metrics,module=MODULE,verify_stream=None):
     from ride.sdk import PeerClient,StateClient,make_action
     name=cfg["operation_prefix"]+"-precheck"
     service=cfg["model_resource"]
@@ -154,7 +155,7 @@ def qualify(runtime,work,configuration,spec,cfg,metrics,module=MODULE,verify_str
             check(identity["id"]==name and identity["configuration_sha256"]==owned["configuration_sha256"]
                   and identity["source_sha256"]["ray_metrics.py"]==module,"live Request code or config differs")
             if verify_stream:
-                check(all(identity["source_sha256"].get(n)==h for n,h in STREAM_HASHES.items()),"stream accounting source differs")
+                check(all(identity["source_sha256"].get(n)==h for n,h in verify_stream.items()),"stream accounting source differs")
             state=StateClient(peer);before=state.observe_instance(service)
             if not attempt:
                 check(before["state"]["phase"]=="inactive","precheck journal is not fresh")

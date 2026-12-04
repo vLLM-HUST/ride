@@ -59,11 +59,11 @@ def setup(scope,root,expected,port,precheck_only=False):
                          writer=op,kv_action="reset_prefix_cache",guarded_model=True),
                  instance=dict(role="serve-instance",endpoint=dashboard,application=actual,deployment=active,token_file=str(writers["instance"]),
                                writer=op,maximum=2,request_level_drain=True))
-    from request_precheck import STREAM_HASHES,STREAM_WHEEL,binding,qualify
+    from request_precheck import STREAM_CANDIDATES,binding,qualify
     traffic_config=next(r for r in config["args"]["llm_configs"] if r["model_loading_config"]["model_id"]==active_model)
     requested=binding(ready,gcs,actual,active,active_model,dashboard,traffic_config)
     if precheck_only:
-        check(requested and ready["request_wheel_sha256"]==STREAM_WHEEL,"targeted stream check needs the exact verified candidate")
+        check(requested and ready["request_wheel_sha256"] in STREAM_CANDIDATES,"targeted stream check needs the exact verified candidate")
     if hardware is not None:
         ray_stats=requested is not None and requested[0].get("engine_sampler")!="replica-registry"
         check(ray_stats==(traffic_config.get("log_engine_metrics") is True),
@@ -85,11 +85,11 @@ def setup(scope,root,expected,port,precheck_only=False):
                   configuration_sha256=digest(path),executor="ray",num_cpus=0,resources={"node:__internal_head__":.001})
         if role=="request" and requested:
             spec["runtime_env"]=requested[1]
-            verify_stream=ready["request_wheel_sha256"]==STREAM_WHEEL
+            verify_stream=STREAM_CANDIDATES.get(ready["request_wheel_sha256"])
             qualify(runtime,work,c,spec,cfg,requested[0],requested[2],verify_stream=verify_stream)
             if verify_stream:
                 from stream_precheck import early_close
-                early_close(runtime,work,c,spec,cfg,requested[0])
+                early_close(runtime,work,c,spec,cfg,requested[0],verify_stream)
             if precheck_only:
                 write(work/"precheck-only.json",dict(scope=expected,model_job=ready["job"],wheel=ready["request_wheel_sha256"],formal_mods_started=False))
                 return
@@ -112,7 +112,7 @@ def setup(scope,root,expected,port,precheck_only=False):
                   and identity["source_sha256"]["ray_metrics.py"]==module
                   and peer.get("/status")["members"][model["id"]]["phase"]=="inactive","formal Request Mod identity or initial state differs")
             if verify_stream:
-                check(all(identity["source_sha256"].get(n)==h for n,h in STREAM_HASHES.items()) and
+                check(all(identity["source_sha256"].get(n)==h for n,h in verify_stream.items()) and
                       peer.get("/status")["unknown_requests"]==0,"new formal Request Mod lacks verified stream accounting")
             write(work/"request-initial-state.json",dict(id=name,job_id=job,phase="inactive",module_sha256=module))
         cfg["controller_jobs"][role]=dict(id=name,job_id=job,type=types[role],spec=spec,configuration_sha256=digest(path))

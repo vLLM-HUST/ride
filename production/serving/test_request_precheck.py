@@ -65,3 +65,19 @@ def test_persistent_stream_accounting_must_match_peer(tmp_path):
         def get(self,path):return dict(unknown_requests=1,active_requests=0)
     assert accounting(Peer(),db,1)["sqlite_unknown"]==1
     with pytest.raises(ValueError,match="journal"):accounting(Peer(),db,0)
+
+
+def test_stream_candidates_match_frozen_wheel_descriptors():
+    import json
+    import hashlib
+    from pathlib import Path
+    from stream_precheck import HANDOFF_WHEEL, HANDOFF_MODULE, STREAM_CANDIDATES, WHEEL
+
+    folder = Path(__file__).resolve().parents[1] / "wheels"
+    for version, pin in ((5, WHEEL), (6, HANDOFF_WHEEL)):
+        row = json.loads((folder / f"9460-request-metrics{version}.json").read_bytes())
+        assert row["sha256"] == pin == hashlib.sha256((folder / row["wheel"]).read_bytes()).hexdigest()
+        assert all(row["source_sha256"][name] == digest for name, digest in STREAM_CANDIDATES[pin].items())
+        if version == 6:
+            assert row["source_sha256"]["ray_metrics.py"] == HANDOFF_MODULE
+            assert {"ride_membership.py", "stateless_routing.py"} <= STREAM_CANDIDATES[pin].keys()

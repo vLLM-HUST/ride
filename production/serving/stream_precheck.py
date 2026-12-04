@@ -1,4 +1,4 @@
-"""Separate .5 qualification windows for OpenAI termination, conservative cancellation and Program drain."""
+"""Separate qualification windows for OpenAI termination, conservative cancellation and Program drain."""
 import asyncio
 import json
 from pathlib import Path
@@ -10,6 +10,18 @@ from measure import check,digest,write
 WHEEL="dd4f1bc0aab1b70a9d0a557613ddbc054d38fc322321f8555c5055a45d13f2e1"
 HASHES={"requests.py":"d87ce99b8e724b61e2e07f4a099498db5ff61264a70064349c2d7de79064be1b",
         "sse_terminal.py":"a0fa98e25c33f2989c786d682a07e1621c6a3ace2e1b77d5692f28d7a59cc89b"}
+
+
+HANDOFF_WHEEL="a4b5b14152689bb6f213516013d2c367a4898efc73e595cb09b636b9cf3a9df0"
+HANDOFF_MODULE="7b5fa31a548369535eeec2bea0994055c16198bf855cbfbb23e7da7a28967ecf"
+STREAM_CANDIDATES={
+    WHEEL: HASHES,
+    HANDOFF_WHEEL: dict(HASHES, **{
+        "requests.py": "02d7e040279b4ab517a720f70e715892e69b766c89de9518b036f920e0dc7015",
+        "stateless_routing.py": "9404ce27120acac0faa72b39f7c4e70814a46a5be0017db19d7538d6d139d1dd",
+        "ride_membership.py": "96270c75f7f7c78a0700d5b24c3969546b96a4446b6f6f8bba43b059e7be37e1",
+    }),
+}
 
 
 def accounting(peer,path,expected):
@@ -76,7 +88,7 @@ async def drain_program(c,peer,state,cfg,name):
     return dict(program=program,turns=[first,second],release=release,after=after,journal=journal,**snapshots)
 
 
-def early_close(runtime,work,request,spec,cfg,metrics):
+def early_close(runtime,work,request,spec,cfg,metrics,stream_hashes):
     from ride.sdk import PeerClient,StateClient,make_action
     from request_precheck import valid_observation
     import httpx
@@ -96,7 +108,7 @@ def early_close(runtime,work,request,spec,cfg,metrics):
         peer=PeerClient(c["endpoint"],token=Path(c["control_token_file"]).read_text().strip(),timeout=8)
         ident=peer.get("/identity")
         check(ident["id"]==name and ident["configuration_sha256"]==owned["configuration_sha256"] and
-              all(ident["source_sha256"].get(n)==h for n,h in HASHES.items()),"wrong cancellation fixture")
+              all(ident["source_sha256"].get(n)==h for n,h in stream_hashes.items()),"wrong cancellation fixture")
         state=StateClient(peer);before=state.observe_instance(target)
         check(before["state"]["phase"]=="inactive" and accounting(peer,c["state_file"],0),"cancellation fixture must have a fresh journal")
         ack=state.apply(make_action(before,"activate",dict(replica=target,job_id=cfg["model_job"],endpoint=cfg["model_endpoint"]),
