@@ -1,0 +1,11 @@
+{
+  "scope": "Dedicated, authenticated team Ray 2.60.0 workspace. Externally managed Ray and storage survive application lifecycle. Experimental controllers disabled on initial deployment.",
+  "requirements": {
+    "install": "On a clean operator environment verify the four locked distributions and their registered entry points; independently verify versions on each serving node.",
+    "deploy": "Verify workspace and session identity; bound model Job, actual Serve application and model IDs; generate real nonempty output for every model before reporting Ready.",
+    "upgrade": "A predeclared maintenance window drains active traffic. Confirm the target deployment, complete all in-flight work, advance to a distinct pinned release; receive real model generation after the transition.",
+    "rollback": "Reapply the exact preceding pinned release and verify actual package versions, catalog and real generation. Interrupting a transition must retain the journal and old pin.",
+    "remove": "Confirm current job IDs and ownership against immutable receipt, stop only those Jobs. Verify route and application absence and original GPU availability plus unrelated Jobs preserved.",
+    "publish": "After the clean final acceptance redeploy with trusted workspace-only access; authorized client obtains generated tokens; a release tag points at that accepted source."
+  }
+}

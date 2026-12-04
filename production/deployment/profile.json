@@ -1,0 +1,21 @@
+{
+  "workspace":"admin/myc-ride-v01-four",
+  "workspace_id":"4010838d-df3c-4fca-bfac-86e1abd0c2b0",
+  "session":"session_2026-12-03_17-51-15_681860_1",
+  "shared":"/data/shared_upload/myc-ride-v01-4010838d",
+  "head":"10.72.2.73",
+  "nodes":{
+    "10.72.2.73":"GPU-5aa452a8-9e42-ad7f-5722-b27eb2e781d3",
+    "10.72.1.90":"GPU-bd39cf18-24d2-f0ea-f260-77ec997a76a6",
+    "10.72.0.168":"GPU-a1a8d289-2757-7c59-2f62-c18b6313beaa",
+    "10.72.5.59":"GPU-4d611587-c1f5-9f74-a585-a7fc97665b8a"
+  },
+  "ingress_patch_sha256":"dc4f40398b565c7af98c82f8a41c3ad3c58b310730a6c8b0c776b2ea62472a10",
+  "ray":"2.60.0","outer_ray":"2.56.1","vllm":"0.30.1rc1.dev535+gd2125ea68",
+  "application":"ride-v01-production",
+  "models":{
+    "qwen-0.5b":{"directory":"/models/Qwen2.5-0.5B-Instruct","config_sha256":"18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45"},
+    "qwen-7b":{"directory":"/data/shared_upload/myc-instance-9455-1119-r1-model","config_sha256":"816bb59cb57cc72533900435706aa36680b293aebb6512d6891652e587e00a86"}
+  },
+  "management_port":18676,"dashboard_port":18675,"http_port":18671
+}

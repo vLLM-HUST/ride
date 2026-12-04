@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if [[ $# -ge 2 && "$1" == production-* ]]; then
+  exec "${RIDE_PYTHON:-python3}" "$root/production/deployment/release.py" "${1#production-}" "${@:2}"
+fi
 if [[ $# -ge 3 && ( "$1" == v01-deploy || "$1" == v01-accept || "$1" == v01-cleanup ) ]]; then
   exec "${RIDE_PYTHON:-python3}" "$root/scripts/v01_lifecycle.py" "${1#v01-}" "${@:2}"
 fi

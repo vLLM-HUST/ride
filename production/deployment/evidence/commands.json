@@ -1,0 +1,46 @@
+{
+  "scope": "P2/P9 operator candidate, not release acceptance",
+  "at": "2026-12-04T10:21:27.483256+00:00",
+  "commands": [
+    {
+      "command": "RIDE_PYTHON=python3.12 scripts/one-click.sh production-install <fresh-venv>",
+      "raw": "clean-install.log",
+      "boundary": "operator SDK and official distribution discovery only"
+    },
+    {
+      "command": "/Users/myc/workspace/request-throttling-controller/.venv/bin/python -m pytest -q production/deployment/test_release.py",
+      "raw": "operator-tests.log",
+      "boundary": "local validation only"
+    },
+    {
+      "command": "/tmp/ride-review-final2-venv.B8e97Yvz/bin/python production/deployment/cpu_jobs_check.py",
+      "raw": "cpu-jobs-staging.log",
+      "boundary": "actual token-authenticated Ray 2.60.0 Jobs lifecycle with no devices"
+    },
+    {
+      "command": "python3.12 production/deployment/probe_access.py",
+      "raw": "access-02.json",
+      "boundary": "remote reachability observation"
+    },
+    {
+      "command": "strict alternative access probes (individual argv recorded in raw)",
+      "raw": "alternate-access.json",
+      "boundary": "alternate path observations"
+    },
+    {
+      "command": "RIDE_PYTHON=python3.12 scripts/one-click.sh production-identify <private-state>; production-deploy <private-state>",
+      "raw": "deploy-attempt.log",
+      "boundary": "observed SSH handshake before outer Ray API; no release created"
+    }
+  ],
+  "gates": {
+    "P2": "BLOCKED",
+    "P9": "BLOCKED"
+  },
+  "pending": [
+    "real four-worker model/OCI identity",
+    "GPU service deployment and API readback",
+    "directed GPU service upgrade/rollback/removal and unrelated service survival",
+    "final sustained authorization-scoped service and release tag"
+  ]
+}

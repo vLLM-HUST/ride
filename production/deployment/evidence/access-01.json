@@ -1,0 +1,79 @@
+{
+  "at": "2026-12-04T09:58:56.918066+00:00",
+  "checks": {
+    "strict_direct": {
+      "command": [
+        "ssh",
+        "-S",
+        "none",
+        "-o",
+        "ProxyCommand=/usr/bin/nc -b en0 -G 6 -w 12 %h %p",
+        "-o",
+        "HostName=222.20.95.34",
+        "-p",
+        "50032",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "UpdateHostKeys=no",
+        "-o",
+        "ConnectTimeout=9",
+        "campus-50032",
+        "curl --noproxy '*' --max-time 6 -fsS http://10.72.0.169:8265/api/version"
+      ],
+      "exit": 255,
+      "stdout": "",
+      "stderr": "Connection closed by UNKNOWN port 65535\n"
+    },
+    "configured_jump": {
+      "command": [
+        "ssh",
+        "-S",
+        "none",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "campus-50032",
+        "curl --noproxy '*' --max-time 6 -fsS http://10.72.0.169:8265/api/version"
+      ],
+      "exit": 255,
+      "stdout": "",
+      "stderr": "channel 0: open failed: connect failed: Connection refused\nstdio forwarding failed\nConnection closed by UNKNOWN port 65535\n"
+    },
+    "coder_9455": {
+      "command": [
+        "curl",
+        "--noproxy",
+        "*",
+        "--max-time",
+        "10",
+        "-sS",
+        "-w",
+        "\nHTTP %{http_code}",
+        "https://coder-9455.sage.org.ai/api/v2/buildinfo"
+      ],
+      "exit": 0,
+      "stdout": "error code: 502\n\nHTTP 502",
+      "stderr": ""
+    },
+    "direct_dashboard": {
+      "command": [
+        "curl",
+        "--noproxy",
+        "*",
+        "--max-time",
+        "6",
+        "-fsS",
+        "http://10.72.0.169:8265/api/version"
+      ],
+      "exit": 52,
+      "stdout": "",
+      "stderr": "curl: (52) Empty reply from server\n"
+    }
+  }
+}

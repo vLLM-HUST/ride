@@ -1,0 +1,22 @@
+utc=2026-12-04T10:21:27Z
+private_state=/tmp/ride-production-rc4.miCOFS0K
+command=RIDE_PYTHON=python3.12 scripts/one-click.sh production-deploy /tmp/ride-production-rc4.miCOFS0K
+Traceback (most recent call last):
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/deployment/release.py", line 390, in <module>
+    main()
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/deployment/release.py", line 384, in main
+    check_platform(profile)
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/deployment/release.py", line 212, in check_platform
+    version=access.api("/api/version")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/acceptance/framework-v01/access.py", line 39, in api
+    try:return json.loads(gzip.decompress(ssh(command)))
+                                          ^^^^^^^^^^^^
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/acceptance/framework-v01/access.py", line 27, in ssh
+    if result.returncode:raise RuntimeError(f"workspace SSH exit {result.returncode}: {result.stderr.decode(errors='replace')[:220]}")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: workspace SSH exit 255: Connection timed out during banner exchange
+Connection to UNKNOWN port 65535 timed out
+
+exit=1
+operator.lock

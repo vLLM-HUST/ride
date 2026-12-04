@@ -1,0 +1,38 @@
+2026-12-04 18:20:19,923	INFO worker.py:2029 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:56836 [39m[22m
+{
+  "scope": "CPU Ray Jobs management transport only",
+  "ray": "2.60.0",
+  "devices": 0,
+  "staged_job": "ride-prod-0580d057ce0a92c7",
+  "staged_bytes": 80000,
+  "stage_sha256": "e2b3dfc2a49833b93c41bfebee29790e4150382456cb0755551279f948f9f908",
+  "observations": [
+    {
+      "job": "prod-check-93c8647c0f-0",
+      "output": "VERSION a",
+      "replay": "prod-check-93c8647c0f-0",
+      "conflict_rejected": true,
+      "terminal": "STOPPED",
+      "unrelated_job": "prod-check-93c8647c0f-sentinel",
+      "unrelated_status": "RUNNING"
+    },
+    {
+      "job": "prod-check-93c8647c0f-1",
+      "output": "VERSION b",
+      "replay": "prod-check-93c8647c0f-1",
+      "conflict_rejected": true,
+      "terminal": "STOPPED",
+      "unrelated_job": "prod-check-93c8647c0f-sentinel",
+      "unrelated_status": "RUNNING"
+    },
+    {
+      "job": "prod-check-93c8647c0f-2",
+      "output": "VERSION a",
+      "replay": "prod-check-93c8647c0f-2",
+      "conflict_rejected": true,
+      "terminal": "STOPPED",
+      "unrelated_job": "prod-check-93c8647c0f-sentinel",
+      "unrelated_status": "RUNNING"
+    }
+  ]
+}

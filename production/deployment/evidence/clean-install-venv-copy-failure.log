@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/deployment/release.py", line 367, in <module>
+    main()
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/deployment/release.py", line 334, in main
+    print(json.dumps(install(args.directory,wheels(lock)),indent=2))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/deployment/installation.py", line 50, in install
+    venv.EnvBuilder(with_pip=True).create(dest)
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/venv/__init__.py", line 77, in create
+    self._setup_pip(context)
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/venv/__init__.py", line 387, in _setup_pip
+    self._call_new_python(context, '-m', 'ensurepip', '--upgrade',
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/venv/__init__.py", line 383, in _call_new_python
+    subprocess.check_output(args, **kwargs)
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/tmp/ride-operator-final.X15CZDX0/operator/bin/python3.12', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.

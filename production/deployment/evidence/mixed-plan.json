@@ -1,0 +1,89 @@
+{
+  "capsule": "81ad861b64cf031b2e5937cc36e7b723a6b7da9494643bdc1ce50c795e6ee78c",
+  "profile": {
+    "workspace": "admin/myc-ride-v01-four",
+    "workspace_id": "4010838d-df3c-4fca-bfac-86e1abd0c2b0",
+    "session": "session_2026-12-03_17-51-15_681860_1",
+    "shared": "/data/shared_upload/myc-ride-v01-4010838d",
+    "head": "10.72.2.73",
+    "nodes": {
+      "10.72.2.73": "GPU-5aa452a8-9e42-ad7f-5722-b27eb2e781d3",
+      "10.72.1.90": "GPU-bd39cf18-24d2-f0ea-f260-77ec997a76a6",
+      "10.72.0.168": "GPU-a1a8d289-2757-7c59-2f62-c18b6313beaa",
+      "10.72.5.59": "GPU-4d611587-c1f5-9f74-a585-a7fc97665b8a"
+    },
+    "ingress_patch_sha256": "dc4f40398b565c7af98c82f8a41c3ad3c58b310730a6c8b0c776b2ea62472a10",
+    "ray": "2.60.0",
+    "outer_ray": "2.56.1",
+    "vllm": "0.30.1rc1.dev535+gd2125ea68",
+    "application": "ride-v01-production",
+    "models": {
+      "qwen-0.5b": {
+        "directory": "/models/Qwen2.5-0.5B-Instruct",
+        "config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45"
+      },
+      "qwen-7b": {
+        "directory": "/data/shared_upload/myc-instance-9455-1119-r1-model",
+        "config_sha256": "816bb59cb57cc72533900435706aa36680b293aebb6512d6891652e587e00a86"
+      }
+    },
+    "management_port": 18676,
+    "dashboard_port": 18675,
+    "http_port": 18671,
+    "shape": "mixed",
+    "routing_env": {
+      "RAY_SERVE_PROXY_PREFER_LOCAL_NODE_ROUTING": "1"
+    },
+    "routing_source_sha256": "a489a42ab07e939c81c6cb27f9bd3c2b339dd08eab9a3207adf1150a0fa3e764",
+    "wheels": {
+      "thunderagent-0.1.0-py3-none-any.whl": "adb0c2434f454ffbbabfbca2261d9cf9eca2be450a72431c2375b6e61c31c55e",
+      "boto3-1.40.70-py3-none-any.whl": "e8c2f4f4cb36297270f1023ebe5b100333e0e88ab6457a9687d80143d2e15bf9",
+      "botocore-1.40.70-py3-none-any.whl": "4a394ad25f5d9f1ef0bed610365744523eeb5c22de6862ab25d8c93f9f6d295c",
+      "grpcio_reflection-1.76.0-py3-none-any.whl": "d7c43f2047a2a9c9320a5905aa7133c677977436b5f63e6a868e507864a11c73",
+      "jmespath-1.0.1-py3-none-any.whl": "02e2e4cc71b5bcab88332eebf907519190dd9e6e82107fa7f83b1003a6252980",
+      "pyarrow-22.0.0-cp312-cp312-manylinux_2_28_x86_64.whl": "c6c791b09c57ed76a18b03f2631753a4960eefbbca80f846da8baefc6491fcfe",
+      "ray-2.60.0-cp312-cp312-manylinux2014_x86_64.whl": "b951b40965947a63615830916be04f26440d234de1e9a29dbf2155d03fa9ad2a",
+      "ray_haproxy-2.8.25-py3-none-manylinux_2_17_x86_64.whl": "51671f11afb571ed5b37042f9287daf48de235f2d32ad18b732ee9587e9ad076",
+      "s3transfer-0.14.0-py3-none-any.whl": "ea3b790c7077558ed1f02a3072fb3cb992bbbd253392f4b6e9e8976941c7d456",
+      "vllm_hust_thunderagent_controller-0.1.5+ridev01.1-py3-none-any.whl": "dc17d0b7f5d6ecbd242db6e769d111a6730151997f644eec5b67b06dda1af628",
+      "ride_control_plane-0.3.5rc2-py3-none-any.whl": "8f321afd4c10d2f03d22485b3bb10657e560c7a45e9b70bf1c8630817f299ce5",
+      "ride_instance_controller-0.1.7+serve260.4-py3-none-any.whl": "df824956ef395e3cc37b55e01880623600ba29de2a06aecf42e54c54f726d4e1",
+      "ride_kv_controller-0.1.4-py3-none-any.whl": "e77342c676953e81e51b9f88f958dc7ff39a6449daeca33daf018c5cfb678a06",
+      "ride_serve_kv_mod-0.1.2rc4-py3-none-any.whl": "07bc92f4da675cb2064db0074a9d8d42fd85af0b799fad8b071d8e08f1f36d3e",
+      "ride_readiness_history_mod-0.1.0-py3-none-any.whl": "246a5ec9873f06a94ea54d9e8744ca2c02e87fc2b2ffcf0387102dfaf5d6d5e3"
+    },
+    "core_sha256": "8f321afd4c10d2f03d22485b3bb10657e560c7a45e9b70bf1c8630817f299ce5",
+    "core_version": "0.3.5rc2",
+    "tree": "acb680d301fe2bb8330e895adb648246412779ac",
+    "production_policies": [],
+    "check_files": {
+      "production/serving/fixture.py": "2ff3538fea6375cbf825a47a0b3227cee92debc272cc218bd357e4fe26dd8528",
+      "production/serving/measure.py": "816723a6931376a0493b24a460d42a2820d83144f0241d611529074655c99f88",
+      "production/serving/hooks.py": "a5ec842a33a29edfd0c3209951a814012a844c067928acdbe241aa7ae4cbbca8",
+      "production/serving/cancel_probe.py": "8c4a56cf37a09ad2dd35747e5e8e68d26ac07086525b7b9c286a15d541ad3652",
+      "production/serving/audit.py": "f9380be06575bc9f737ea6ea6480baab0464ef1aabb8383eba483a36f0acaa06",
+      "production/serving/export.py": "77bfe847a747ea37a8b93999fca1fe7e895f437c2e54791de3f1919413243dff",
+      "production/serving/campaign.py": "da47d5d6ef3678554539c52a9710884889fd4a146b20155b62bed997e15a0af5",
+      "production/serving/mixed.py": "416387e3d1ca4f5d5c4b8d1bdeccbb769bf9582a79db39e1fd8e89de5c9c339e",
+      "production/serving/legacy_audit.py": "096cd280933dd196ad647255dba97a3f3b77b2a38d58b09ac920dbbc34f9a132",
+      "production/serving/mixed-calibration.json": "090012bdb36e28ed1c5d0353c1a7bf23fa7d8d865940918bad50348541fb79b9",
+      "production/serving/routing.py": "a489a42ab07e939c81c6cb27f9bd3c2b339dd08eab9a3207adf1150a0fa3e764",
+      "production/serving/capacity_arm.py": "a4110b78cdd2f5613a5e41d16d2bed008d5f7edb3c22467c4641d18e7bb05207",
+      "production/serving/protocol.json": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+      "production/serving/binding.py": "5cca22f7cbfc64a5f2464959e48bb90a8c09349aa739c3a30c8c9e12cfb155ca",
+      "production/serving/access_records.py": "b6486f302cb5a699ae9e5723314d70b02a9b604d89b8bbc861bb0ae89116c9d9",
+      "production/operations/check_cpu_observability.py": "b4c6121a6f6fe212892ee8194b3ea46046ef6aed7c4f2e71fd2c9a9bfd3be635",
+      "production/operations/model_identity.py": "e7198df1a42d486d033a38cb45a50c9fa73bce89fc00f1196ed195e67b04c832",
+      "production/operations/inspect_runtime.py": "c6151078a258352310fbe2449b615abb0f8021755749c867d16e8401b8b5d527",
+      "production/operations/check_cpu_routing.py": "ec14f24b50ca6cb11ced2778954c258eb08093feec91b9bf382b977cca4c38a3",
+      "benchmarks/v01/workload.json": "cb67362a5a09e170cbd89c83a8196e3a8fc36b01c43dab2ae5b8d1aa240577bc",
+      "benchmarks/v01/programs.py": "1aa2ec2b42feb011232ee98035ee19094d7d0c1d334b7b2d1e01dca790597ebc",
+      "benchmarks/v01/chat.py": "124fcfef69920f34001bf45932c90f3809e4c723d6a77368bea2a37d7fee8b1b",
+      "production/deployment/check_bridge.py": "c40b2004a84b46b40099d161a43b0f1fe71996b44692fef7c42ad117afb078eb",
+      "production/deployment/native.py": "b623816498280f08671f14ca75ff4f698330e186ad0fa77f4b2e49ee6834392e",
+      "production/deployment/retire_addon.py": "d481fa570a27f73af2fa6f95c146369ad89e99c1d1ab6457277369407a18124b",
+      "production/review/developer_accept.py": "bcc26885fdb7b936fdf8c0f9df5c35f1bece1ebba0206c15f93a28968aa6f851",
+      "production/review/uninstall_check.py": "62ddaba6bea947298af58ceafdba76059a02f9a930eee45e2f148bcc5627ba15"
+    }
+  }
+}

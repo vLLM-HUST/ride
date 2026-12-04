@@ -1,0 +1,61 @@
+{
+  "at": "2026-12-04T10:06:37.226682+00:00",
+  "checks": {
+    "direct-vpn-ssh": {
+      "command": [
+        "ssh",
+        "-S",
+        "none",
+        "-o",
+        "ProxyCommand=/usr/bin/nc -G 6 -w 10 %h %p",
+        "-o",
+        "HostName=222.20.95.34",
+        "-p",
+        "50032",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "campus-50032",
+        "hostname"
+      ],
+      "exit": 255,
+      "stdout": "",
+      "stderr": "Connection closed by UNKNOWN port 65535\n"
+    },
+    "coder-9450-buildinfo": {
+      "command": [
+        "curl",
+        "--noproxy",
+        "*",
+        "-sS",
+        "--max-time",
+        "8",
+        "-w",
+        "\nHTTP %{http_code}",
+        "https://coder-9450.sage.org.ai/api/v2/buildinfo"
+      ],
+      "exit": 0,
+      "stdout": "{\"external_url\":\"https://github.com/coder/coder/commit/165de21fdd913a0ae9f742de732f21dcc26b75b2\",\"version\":\"v2.36.6+165de21\",\"dashboard_url\":\"https://coder-9450.sage.org.ai\",\"telemetry\":false,\"workspace_proxy\":false,\"agent_api_version\":\"1.0\",\"provisioner_api_version\":\"1.18\",\"upgr",
+      "stderr": ""
+    },
+    "direct-dashboard-en0": {
+      "command": [
+        "curl",
+        "--noproxy",
+        "*",
+        "--interface",
+        "en0",
+        "--max-time",
+        "8",
+        "-fsS",
+        "http://10.72.0.169:8265/api/version"
+      ],
+      "exit": 28,
+      "stdout": "",
+      "stderr": "curl: (28) Connection timed out after 8007 milliseconds\n"
+    }
+  }
+}
