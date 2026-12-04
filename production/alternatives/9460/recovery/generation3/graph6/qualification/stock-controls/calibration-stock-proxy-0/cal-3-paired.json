@@ -1,0 +1,37 @@
+{
+  "input_sha256": "12b8d7545ccefd357762dc095fad262e1488d50c7cdcd989ac3e8e055cdc6e58",
+  "instrumented": null,
+  "original_binding": "c20565a352ef7fa9611950fe2ec7d76359057a78118870e52b12ade4d01f8450",
+  "stock": {
+    "arm": "ray-default",
+    "arrival_seconds": 120,
+    "arrivals": 480,
+    "completed": 480,
+    "counts": {
+      "nioqhxci": 480
+    },
+    "drain_seconds": 45,
+    "end_p95": 1.7327005970291793,
+    "endpoint": "http://127.0.0.1:18671/ride-v01-9460-p6",
+    "failures": 0,
+    "goodput": 2.909090909090909,
+    "key": "cal-3",
+    "npu_seconds": 164.99205899238586,
+    "observed_physical_hosts": [
+      "host-192-168-0-5"
+    ],
+    "offered_rate": 4,
+    "on_time": 480,
+    "phase": "calibration",
+    "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+    "rate": 4,
+    "replicas": 1,
+    "seed": 74000,
+    "start": 1796417231.0528765,
+    "sustainable": true,
+    "tokens": 61440,
+    "tpot_p95": 0.01267543255798812,
+    "ttft_p95": 0.1267936050426215
+  },
+  "stock_binding": "bc13f877ea50c4fabba81d48f376e1eb6a621c49f0bc7c7b9d65f61ee07cee7c"
+}

@@ -1,0 +1,18 @@
+{
+  "actor_id": "c353041618a9f796b6ea4ae136010000",
+  "constant": false,
+  "environment": "0",
+  "factory_sha256": "24cea359625d1a21f6aa46d5c6aa76d9f9226c5adbcffa0090d39932188f8e4e",
+  "handles": [
+    {
+      "app": "ride-v01-9460-p6-40010000",
+      "deployment": "OpenAiIngress",
+      "prefer_local": false,
+      "source": "DeploymentHandleSource.PROXY"
+    }
+  ],
+  "node_id": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+  "pid": 321291,
+  "ray": "2.60.0",
+  "worker_id": "808376da972393ab94b23dcfb26808a31fe2e85968a78dc65aece164"
+}

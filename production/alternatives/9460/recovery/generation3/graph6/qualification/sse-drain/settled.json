@@ -1,0 +1,58 @@
+{
+  "active_programs": 0,
+  "active_requests": 0,
+  "drain_scope": "conservative global program drain",
+  "engine_metrics": {
+    "ride-v01-9460-p6": {
+      "error": null,
+      "handoff": {},
+      "healthy": true,
+      "last_observation": {
+        "application": "ride-v01-9460-p6-49010000",
+        "deployed_at": 1796417632.4286928,
+        "deployment": "LLMServer:qwen-0_5b",
+        "dynamic_source": "replica-registry",
+        "geometry_source": "engine-init-record",
+        "kv_capacity_tokens": 1773824,
+        "kv_usage_fraction": 0.0,
+        "model": "qwen-0.5b",
+        "replicas": [
+          {
+            "actor_id": "abeb50c833cb71795c4e89b136010000",
+            "block_size": 128,
+            "node_id": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+            "num_gpu_blocks": 13858,
+            "pid": 107843,
+            "replica_id": "8k6mdoj7",
+            "worker_id": "fe16f576444e0500c39503218cb254da073e853484a264840bd507f7"
+          }
+        ],
+        "running_requests": 0,
+        "sampled_at": 1796418132.961835,
+        "waiting_requests": 0
+      },
+      "monitoring": true,
+      "source": "ray-serve-vllm",
+      "telemetry_state": "READY"
+    }
+  },
+  "members": {
+    "ride-v01-9460-p6": {
+      "job_id": "ride-model-admin-myc-ride-prod-260-28a98815558048fb8d65e739b0646e4d-aaf836e6",
+      "phase": "active"
+    }
+  },
+  "ordinary_request_routing": {
+    "inflight": {
+      "ride-v01-9460-p6": 0
+    },
+    "policy": "least-inflight",
+    "scope": "Local forwarded ordinary requests, including streaming lifetime",
+    "selected": {
+      "ride-v01-9460-p6": 10
+    },
+    "waiting_for_replica_metrics": 0
+  },
+  "unknown_requests": 0,
+  "waiting_requests": 0
+}

@@ -1,0 +1,22 @@
+{
+  "object": {
+    "kind": "Instance",
+    "name": "ride-v01-9460-p6",
+    "uid": "ride-model-admin-myc-ride-prod-260-28a98815558048fb8d65e739b0646e4d-aaf836e6"
+  },
+  "observations": {
+    "drained": true,
+    "inflight_requests": 0,
+    "remaining_programs": 0,
+    "unknown_requests": 0
+  },
+  "observed_at": 1796418134.0563955,
+  "owner_id": "prod-0f650ee8cb09caa5-perf-request",
+  "owner_uid": "e9119708e72a48e38b7cbfd72e9d75a4",
+  "resource_version": "e9119708e72a48e38b7cbfd72e9d75a4:2",
+  "schema": "ride.object/v1",
+  "state": {
+    "job_id": "ride-model-admin-myc-ride-prod-260-28a98815558048fb8d65e739b0646e4d-aaf836e6",
+    "phase": "draining"
+  }
+}

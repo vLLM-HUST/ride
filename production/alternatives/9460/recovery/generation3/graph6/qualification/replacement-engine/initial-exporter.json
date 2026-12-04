@@ -1,0 +1,41 @@
+{
+  "application": "ride-v01-9460-p6-49010000",
+  "deployment": "LLMServer:qwen-0_5b",
+  "dynamic": {
+    "ray_ride_vllm_kv_cache_usage_perc": null,
+    "ray_ride_vllm_num_requests_running": null,
+    "ray_ride_vllm_num_requests_waiting": null,
+    "ray_ride_vllm_sampled_at_seconds": null
+  },
+  "epoch": 1796417632.4286928,
+  "geometry": {
+    "actor_id": "abeb50c833cb71795c4e89b136010000",
+    "application": "ride-v01-9460-p6-49010000",
+    "block_size": 128,
+    "deployment": "LLMServer:qwen-0_5b",
+    "model": "qwen-0.5b",
+    "node_id": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+    "num_gpu_blocks": 13858,
+    "pid": 107843,
+    "replica_id": "8k6mdoj7",
+    "schema": "ride.engine-kv-geometry/v1",
+    "worker_id": "fe16f576444e0500c39503218cb254da073e853484a264840bd507f7"
+  },
+  "geometry_sha256": "88fc5400973a12406e353f1a6e70a06611280ab808b46de2ddf716ab3f79d3d1",
+  "raw": [],
+  "replica": {
+    "actor_id": "abeb50c833cb71795c4e89b136010000",
+    "actor_name": "SERVE_REPLICA::ride-v01-9460-p6-49010000#LLMServer:qwen-0_5b#8k6mdoj7",
+    "log_file_path": "/serve/replica_ride-v01-9460-p6-49010000_LLMServer_qwen-0_5b_8k6mdoj7.log",
+    "node_id": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+    "node_instance_id": "",
+    "node_ip": "10.244.2.27",
+    "pid": 107843,
+    "replica_id": "8k6mdoj7",
+    "start_time_s": 1796417890.1472795,
+    "state": "RUNNING",
+    "worker_id": "fe16f576444e0500c39503218cb254da073e853484a264840bd507f7"
+  },
+  "sampled": 1796418011.1330805,
+  "static": null
+}

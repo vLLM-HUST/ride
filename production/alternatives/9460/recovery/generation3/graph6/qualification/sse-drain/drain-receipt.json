@@ -1,0 +1,31 @@
+{
+  "action": "drain",
+  "actor_id": "prod-0f650ee8cb09caa5-benchmark",
+  "before_resource_version": "e9119708e72a48e38b7cbfd72e9d75a4:1",
+  "object": {
+    "kind": "Instance",
+    "name": "ride-v01-9460-p6",
+    "uid": "ride-model-admin-myc-ride-prod-260-28a98815558048fb8d65e739b0646e4d-aaf836e6"
+  },
+  "operation_id": "prod-0f650ee8cb09caa5-sse-drain",
+  "owner_id": "prod-0f650ee8cb09caa5-perf-request",
+  "owner_uid": "e9119708e72a48e38b7cbfd72e9d75a4",
+  "recorded_at": 1796418133.9666002,
+  "request_sha256": "2b72186cf3df02669a3fd2f3ade7903b4faeac2d35ef9b0b3ede52f6dd6f0f73",
+  "resource_version": "e9119708e72a48e38b7cbfd72e9d75a4:2",
+  "result": {
+    "drained": true,
+    "inflight_requests": 0,
+    "job_id": "ride-model-admin-myc-ride-prod-260-28a98815558048fb8d65e739b0646e4d-aaf836e6",
+    "remaining_programs": 0,
+    "replica": "ride-v01-9460-p6",
+    "scope": "conservative global program drain",
+    "unknown_requests": 0
+  },
+  "schema": "ride.action-result/v1",
+  "target": {
+    "kind": "Instance",
+    "name": "ride-v01-9460-p6",
+    "uid": "ride-model-admin-myc-ride-prod-260-28a98815558048fb8d65e739b0646e4d-aaf836e6"
+  }
+}

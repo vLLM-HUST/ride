@@ -1,0 +1,25 @@
+[
+  {
+    "actor": "51e9e78e3cd44f93437e8cf07a000000",
+    "base_is_stock": true,
+    "declared_methods": [
+      "__init__"
+    ],
+    "engine": {
+      "capture_sizes": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "compilation_mode": "VLLM_COMPILE",
+      "enforce_eager": false,
+      "graph_mode": "FULL_DECODE_ONLY"
+    },
+    "method_overrides": [],
+    "module": "thunderagent_controller_mod.ride_managed.geometry_server",
+    "name": "LLMServer",
+    "source": "58c12eed3321c34686f1fb0db274151b27fe6619036bff79beb026bcac30a798",
+    "stock": false
+  }
+]
