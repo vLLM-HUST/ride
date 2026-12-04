@@ -1,17 +1,23 @@
-# Production release checkpoint
+# RIDE 内部生产发布检查点 · INCOMPLETE
 
-Contract commit 35d7005. Candidate Core 0.3.5rc1. Resume in this checkout. Check ACCEPTANCE.sha256 and candidate-lock.json before new measurements.
+先在本目录所在的仓库执行 `python3 production/verify.py --offline` 核验合同和原始数据。完整发布资格用 `python3 production/verify.py` 检查，当前返回 3。冻结合同 SHA-256 为 `c17ec4ef3163af4364de49aa24ec92bfe9c6cbdfe94d597d719a1469c7a595d3`，原始提交 35d7005。候选二进制版本和摘要以 [candidate-lock.json](candidate-lock.json) 为准。
 
-| Gate | Work in progress / next independent check |
-| --- | --- |
-| P1 | Authenticated conditional management and durable action replay. Revalidate identities, conflict refusal and crash recovery on the release candidate. |
-| P2 | Check owner/workspace/runtime identity, install locked release, run persistent lifecycle, upgrade and rollback, scoped cleanup. |
-| P3 | Single HTTP ingress, baseline versus routing candidate, dual model stream and cancellation probes, calibrated 1/2/4 capacity. |
-| P4 | Real Program admission, bounded KV effect with source/destination readback or exclusive invalidation, capacity actions and external package lifecycle. |
-| P5 | Capture mixed open-loop trace and non-empty traffic around each injected fault, reconcile all requests and resource state. |
-| P6 | Freeze numeric load manifest from independent calibration before formal runs. Run identical arms three times in interleaved order. |
-| P7 | Verify scoped read-only diagnostics and alerts on failure and recovery. |
-| P8 | Build external wheel from public SDK in clean environment, validate package/actor and genuine model response. |
-| P9 | Independent full chain from clean install to fresh authorized persistent endpoint. Tag only after all mandatory checks pass. |
+## 已经完成的软件工作
 
-Historical formal input, raw requests and replica logs reside in acceptance/framework-v01. Preserve failed attempts. Append commands, exit codes, digests and gate-specific limitations to EVIDENCE.json. Do not reuse old run IDs or rebind token files from a prior run.
+- 三种官方插件的 entry point 和 wheel 可从离线安装器核验。Core 0.3.5rc2 限制管理写入口，并允许物理卸载后的对象保留身份、返回 STOPPED。独立 SDK 通过真实 CPU Ray 2.60 Jobs 生命周期和操作幂等审计。
+- 在可选 KV 维护目标上，未自然结束的流会封禁该副本后续的破坏性清空，继续允许生成。只有 Serve 替换副本后才可重新做破坏性维护。细粒度复制复用原 KVController、Journal 和 LMCache；软件级回归检查源保留和目标读回。真实模型、复制成本、跨 worker 的状态一致性待验。
+- [部署工具](deployment/README.md)、[校准及正式 benchmark](serving/README.md)、[外部开发者](review/README.md)、[可观测性](operations/inspect_runtime.py) 和 [独立审查](review/FINDINGS.md) 可分别执行。
+- 真实 CPU Serve Echo 的 Ready 数 0→1→0、Actor/PID 及告警变化见 [状态原件](evidence/p7-live-cpu.json)。旧四卡结果和未通过项见 [原始数据重算](review/evidence/prior-recomputed.json)。
+
+## 唯一获准的最终硬件环境
+
+9455 Coder workspace `admin/myc-ride-v01-four`。冻结 session、节点、四个物理 GPU UUID、管理及模型端口和模型目录见 [profile.json](deployment/profile.json)。目前存在独立于认证的入口故障。真实部署失败在 SSH banner exchange，未读到 Ray 版本，也未发出部署 [原始命令及退出码](deployment/evidence/deploy-attempt.log)。最小外部操作是恢复指定工作区的一条已授权入口，经该入口 GET Ray Dashboard 的 `/api/version` 能返回实际版本。如果重建导致 session 或硬件改变，先由操作员独立取证并审批新的目标身份。
+
+## 恢复后的执行顺序
+
+1. 读 [部署手册](deployment/README.md)，复核版本、session、四个 GPU UUID、全量模型字节与隔离目录。给本轮使用新的 0700 操作员目录。先执行 identify，再以 dual 默认配置执行 deploy。从公开使用路径实际调用两个模型。
+2. 用同一 campaign 的 native shape 独立校准、冻结模型和负载哈希。按 [容量运行手册](serving/README.md) 的交错顺序执行原生、all-off、no-op 和限流层，保存各请求及真实副本访问日志。在一个客户端入口核验 1、2、4 副本以及取消读回。
+3. 用 mixed shape 在同一 Serve Application 中并行运行三个 Mod。预先冻结混合负载，执行至少 60 分钟、期间发生控制动作和故障的运行。运行独立审查，保持失败分母和 UUID/PID 记录。P8 在同一候选真实模型上完成外部包全生命周期。LMCache 后端不可用时，前缀复制报告 UNSUPPORTED。
+4. 完成真实升级、回滚、定向卸载和四卡核销，再次干净部署默认服务，获取可供授权用户使用的端点。由独立审查者在真实 release 身份下运行全链路并记录。全部达标后才可创建生产标签。任一缺项保留其实际状态。
+
+[逐项证据台账](EVIDENCE.json) 保留合同原文。软件检查可重复执行；已完成的正式窗口不得改写或用后来选择的负载替代。发布包命令为 `python3 production/package.py /path/to/internal-artifacts`，它从 Git 提交导出、解包后复跑 offline verifier，并输出 SHA-256。
