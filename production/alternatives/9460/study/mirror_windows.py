@@ -62,6 +62,8 @@ def main():
     p.add_argument("--interval-seconds",type=int,default=120)
     p.add_argument("--once",action="store_true")
     args=p.parse_args()
+    if args.interval_seconds < 60:
+        raise ValueError("poll at most once a minute")
     here=args.receipts.resolve()
     generation=json.loads((here/"runtime.json").read_bytes())
     candidate=json.loads((here/"bootstrap-submit.json").read_bytes())["variant"]

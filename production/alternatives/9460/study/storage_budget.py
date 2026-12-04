@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 import math
 import os
+import subprocess
 from pathlib import Path
 import time
 
@@ -81,8 +82,8 @@ def main():
             try:
                 row["mounts"]=storage(args.expected_run)
                 row["forecast"]=forecast
-            except (OSError,ValueError) as exc:
-                row["error"]=str(exc)
+            except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+                row["error"]=type(exc).__name__
             stream.write(json.dumps(row,sort_keys=True)+"\n")
             if args.interval_seconds is None:return
             time.sleep(args.interval_seconds)
