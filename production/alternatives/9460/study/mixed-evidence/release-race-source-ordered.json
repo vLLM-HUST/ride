@@ -1,0 +1,252 @@
+{
+  "source_commit": "f41fa03dafef8d9f05a5d46575b527fb3fa1e387",
+  "platform": "macOS loopback Uvicorn, deterministic HTTPX upstream, source candidate",
+  "results": {
+    "before-close": [
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p0",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p1",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p2",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p3",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p4",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p5",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p6",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p7",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p8",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p9",
+          "released": true
+        },
+        "unknown": 0
+      }
+    ],
+    "after-close": [
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p0",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p1",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p2",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p3",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p4",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p5",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p6",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p7",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p8",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p9",
+          "released": true
+        },
+        "unknown": 0
+      }
+    ],
+    "after-close-deferred-fin": [
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p0",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p1",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p2",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p3",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p4",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p5",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p6",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p7",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p8",
+          "released": true
+        },
+        "unknown": 0
+      },
+      {
+        "http": 200,
+        "body": {
+          "program_id": "p9",
+          "released": true
+        },
+        "unknown": 0
+      }
+    ]
+  }
+}
