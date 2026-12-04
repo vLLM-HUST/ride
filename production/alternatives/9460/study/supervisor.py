@@ -10,7 +10,8 @@ import sys
 import time
 from pathlib import Path
 
-from bridge import HERE,STUDY,check,current,keep,object_hash,private,read,sha
+from bridge import current as active_generation
+from bridge import HERE,STUDY,check,keep,object_hash,private,read,sha
 
 
 def parse():
@@ -31,20 +32,20 @@ def write_atomic(path,row):
     os.replace(staging,path)
 
 
-def invoke(script,*extra):
+def invoke(script,*extra,accepted=(0,)):
     command=[sys.executable,"-u",str(HERE/(script+".py")),*extra]
     # No credentials in argv; send bounded diagnostics only on failure.
     p=subprocess.run(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
     def safe(value):
         token=os.environ.get("RAY_AUTH_TOKEN")
         return value.replace(token,"[REDACTED]") if token else value
-    if p.returncode:raise RuntimeError(f"{script} {extra[0]} exit={p.returncode}: "+safe(p.stdout[-900:]+p.stderr[-2200:]))
+    if p.returncode not in accepted:raise RuntimeError(f"{script} {extra[0]} exit={p.returncode}: "+safe(p.stdout[-900:]+p.stderr[-2200:]))
     return p.stdout
 
 
 def main():
     a=parse()
-    active,token=current(a.expected_run)
+    active,token=active_generation(a.expected_run)
     campaign=private(STUDY/active["run"])
     root=campaign/"study"
     check(sha(root/"binding.json")==a.expected_binding and re.fullmatch("[a-z0-9-]{1,24}",a.attempt),"wrong binding or attempt")
@@ -132,10 +133,17 @@ def main():
             invoke("formal","window",*formal,"--scope",scope,"--key",item["key"])
             save("WINDOW_RECORDED",completed=n+1)
         save("AUDITING")
-        invoke("formal","audit",*formal)
-        current=state["owner"]
-        invoke("shape","stop",*common,"--mode",current["mode"],"--operation",current["operation"],"--calibration-scope",a.calibration_scope)
-        save("FINISHED",owner=None)
+        try:
+            invoke("formal","audit",*formal,accepted=(0,3))
+            report=read(root/"production-audit.json")
+            passed=report["framework_budget_met"] and all(row["passed"] for row in report["scaling"])
+        finally:
+            current=state["owner"]
+            if current:
+                invoke("shape","stop",*common,"--mode",current["mode"],"--operation",current["operation"],"--calibration-scope",a.calibration_scope)
+                save("FINAL_SHAPE_REMOVED",owner=None)
+        save("FINISHED" if passed else "FINISHED_WITH_NEGATIVE_RESULTS",framework_budget_met=report["framework_budget_met"],
+             audit_sha256=sha(root/"production-audit.json"))
     except BaseException as exc:
         save("ERROR",error=str(exc)[-3000:],failed_phase=state["phase"])
         raise

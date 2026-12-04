@@ -19,7 +19,7 @@ if __name__=="__main__":
     guard="""import fcntl,json,os,subprocess,sys
 from pathlib import Path
 base=Path(sys.argv[1]);expected=sys.argv[2]
-with (base/'operator.lock').open('a') as lock:
+with (base/'operator.lock').open('r+') as lock:
     fcntl.flock(lock,fcntl.LOCK_SH|fcntl.LOCK_NB)
     release=json.loads((base/'active.json').read_bytes())
     if release['run']!=expected:raise ValueError('private generation changed')

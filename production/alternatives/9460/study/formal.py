@@ -47,7 +47,8 @@ def main():
             print(json.dumps(dict(completed=len(done),total=len(jobs),next=jobs[len(done)] if len(done)<len(jobs) else None)));return
         if args.action=="audit":
             check(len(done)==len(jobs),"formal series incomplete")
-            run("audit",root,args.manifest_sha256);return
+            result=subprocess.run([sys.executable,str(TOOLS/"audit.py"),str(root),args.manifest_sha256])
+            raise SystemExit(result.returncode)
         item={"arm":"ray-default","key":None} if calibration else jobs[len(done)]
         check(args.key==item["key"] and re.fullmatch(r"prod-[a-f0-9]{16}",args.scope or ""),"wrong formal window or scope")
         scope=campaign/"generations"/args.scope
