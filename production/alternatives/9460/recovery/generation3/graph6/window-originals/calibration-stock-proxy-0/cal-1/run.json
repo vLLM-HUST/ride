@@ -1,0 +1,25 @@
+{
+  "key": "cal-1",
+  "phase": "calibration",
+  "rate": 1,
+  "seed": 74000,
+  "arm": "ray-default",
+  "replicas": 1,
+  "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+  "arrival_seconds": 120,
+  "drain_seconds": 45,
+  "binding": "bc13f877ea50c4fabba81d48f376e1eb6a621c49f0bc7c7b9d65f61ee07cee7c",
+  "endpoint": "http://127.0.0.1:18671/ride-v01-9460-p6",
+  "model": "qwen-0.5b",
+  "application": "ride-v01-9460-p6-40010000",
+  "deployment": "LLMServer:qwen-0_5b",
+  "unix": 1796416893.2195199,
+  "physical_hosts": {
+    "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da": "host-192-168-0-5",
+    "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6": "host-192-168-0-4",
+    "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8": "host-192-168-0-5",
+    "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816": "host-192-168-0-4"
+  },
+  "hardware_profile": "9460-ascend",
+  "npu_attestation_sha256": "3a96413d2a9b0b62c3f4b5a9355b67abcf47358dab38f39a46e35bfcac396e9c"
+}

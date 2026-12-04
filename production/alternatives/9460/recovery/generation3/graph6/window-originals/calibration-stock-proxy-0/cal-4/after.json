@@ -1,0 +1,19 @@
+{
+  "time": 1796417569.9608,
+  "application": "ride-v01-9460-p6-40010000",
+  "deployment": "LLMServer:qwen-0_5b",
+  "epoch": 1796416591.9717453,
+  "route": "/ride-v01-9460-p6",
+  "status": "HEALTHY",
+  "target": 1,
+  "replicas": [
+    {
+      "replica_id": "nioqhxci",
+      "state": "RUNNING",
+      "node_id": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+      "actor_id": "5ba8cb819757c8fc78f2532136010000",
+      "pid": 103052,
+      "node_ip": "10.244.2.27"
+    }
+  ]
+}

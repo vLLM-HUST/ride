@@ -1,0 +1,54 @@
+{
+  "run": "prod-0eef92d93b187bf6",
+  "application": "ride-v01-9460-p6-3d010000",
+  "rows": [
+    {
+      "pod": "ray-admin-myc-ride-prod-260-npu-worker-worker-9sxcs",
+      "ip": "10.244.2.27",
+      "node": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+      "soc": "Ascend910B2",
+      "pci": "0000:41:00.0",
+      "smi_sha256": "02c1c29e87819a3f796da4945e8c4377037e5d997255b26748315a84b0cf36d8",
+      "device": "davinci5",
+      "host": "host-192-168-0-5",
+      "uid": "bca471e6-3561-4b68-8165-92de124311b3",
+      "namespace": "coder-workspaces"
+    },
+    {
+      "pod": "ray-admin-myc-ride-prod-260-ride-npu-peer-worker-9mwg8",
+      "ip": "10.244.0.33",
+      "node": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+      "soc": "Ascend910B2",
+      "pci": "0000:c2:00.0",
+      "smi_sha256": "3c2ac43e94ef2494d477894c8e15de29edee32892ff1cd2f0b672d1a4a5d5d79",
+      "device": "davinci2",
+      "host": "host-192-168-0-4",
+      "uid": "12253675-09b7-4c79-85de-df86ab364ecf",
+      "namespace": "coder-workspaces"
+    },
+    {
+      "pod": "ray-admin-myc-ride-prod-260-head-vxcw8",
+      "ip": "10.244.2.26",
+      "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+      "soc": "Ascend910B2",
+      "pci": "0000:c1:00.0",
+      "smi_sha256": "1cd492693ec4a07df59bd6e2728866dea8b3322ee2868213694fc5cb898de62c",
+      "device": "davinci0",
+      "host": "host-192-168-0-5",
+      "uid": "8359ddbf-089c-4193-9440-741cc3ef8a32",
+      "namespace": "coder-workspaces"
+    },
+    {
+      "pod": "ray-admin-myc-ride-prod-260-ride-npu-peer-worker-mnbj4",
+      "ip": "10.244.0.32",
+      "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+      "soc": "Ascend910B2",
+      "pci": "0000:01:00.0",
+      "smi_sha256": "6f6e3e06874afab7b52f5bde55b644de96d471d995acddcbcfc9d64e0d9be04b",
+      "device": "davinci1",
+      "host": "host-192-168-0-4",
+      "uid": "954ff73c-2403-4cad-8456-79be1a8091c2",
+      "namespace": "coder-workspaces"
+    }
+  ]
+}
