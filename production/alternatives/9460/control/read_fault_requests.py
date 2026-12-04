@@ -56,9 +56,11 @@ def main():
     start=json.loads((out/"traffic/run.json").read_bytes())["started_unix"]
     rows=[json.loads(l) for l in (out/"traffic/requests.jsonl").read_text().splitlines()]
     # Use the action's exact window. A time match is a search input, never proof of the victim.
+    controls=[r for r in rows if r["outcome"]=="ok" and r["last_token"] is not None
+              and 0<=effect["start"]-start-r["last_token"]<=8][-4:]
     rows=[r for r in rows if r["outcome"]!="ok" and r["first_token"] is not None and
           effect["start"]-start<=r["last_token"]<=effect["end"]-start]
-    ids={v for r in rows for v in (r["request_id"],r.get("response_id"),r.get("response_request_id")) if v}
+    ids={v for r in [*rows,*controls] for v in (r["request_id"],r.get("response_id"),r.get("response_request_id")) if v}
     if not all(isinstance(v,str) and re.fullmatch(r"[0-9A-Za-z_-]{1,160}",v) for v in ids):raise ValueError("unexpected ID")
     os.environ.update(RAY_AUTH_MODE="token",RAY_AUTH_TOKEN=Path(active["token_file"]).read_text().strip(),RAY_ADDRESS=active["gcs"])
     import ray
@@ -71,7 +73,7 @@ def main():
     worker=ray.remote(num_cpus=0,max_retries=0)(inspect)
     result=ray.get([worker.options(scheduling_strategy=NodeAffinitySchedulingStrategy(node,False)).remote(node,replicas,sorted(ids))
                     for node,replicas in grouped.items()])
-    print(json.dumps(dict(study=args.study,job=args.model_job,killed_actor=victim,requests=rows,
+    print(json.dumps(dict(study=args.study,job=args.model_job,killed_actor=victim,requests=rows,successful_controls=controls,
                           replica_logs=[item for group in result for item in group]),indent=2))
 
 
