@@ -1,12 +1,29 @@
 """Qualify native decode graph capture and real replay before binding a new capacity series."""
 import hashlib
 import json
+import re
 import shlex
 import subprocess
 import sys
 import time
 
 from bridge import BASE,CANDIDATE,HERE,NATIVE_SOURCE,check,get,keep,private,read,sha
+
+
+def failure_record(info, log, error):
+    """Retain identifiable backend errors without exporting full private Job logs."""
+    names=re.compile(r"\b(?:[A-Za-z_][A-Za-z_0-9.]{0,100}(?:Error|Exception)|ACL_ERROR_[A-Z_0-9]+|E[HZ][0-9]{4}|EZ[0-9]{4})\b")
+    trace=re.compile(r'File "(?:[^"]*/)?([a-zA-Z0-9_.-]+\.py)", line (\d+), in ([a-zA-Z0-9_<>]+)')
+    frames=[]
+    for number,line in enumerate(log.splitlines(),1):
+        errors=sorted(set(names.findall(line)))
+        frame=trace.search(line)
+        if errors or frame:
+            frames.append(dict(line=number,sha256=hashlib.sha256(line.encode()).hexdigest(),
+                               symbols=errors,frame=list(frame.groups()) if frame else None))
+    return dict(job=info.submission_id,status=info.status.value,driver=info.job_id,
+                error_type=type(error).__name__,log_sha256=hashlib.sha256(log.encode()).hexdigest(),
+                log_lines=len(log.splitlines()),diagnostics=frames[-100:])
 
 
 def run(active,token,runtime,home):
@@ -76,6 +93,10 @@ def run(active,token,runtime,home):
         keep(out/"effective-stock-engine.json",class_rows)
         keep(out/"requests.json",requests)
         keep(out/"graph-replay.json",verify(active,token,app,requests))
+    except Exception as exc:
+        info=api.get_job_info(job)
+        keep(out/"failure.json",failure_record(info,api.get_job_logs(job),exc))
+        raise
     finally:
         j=api.get_job_info(job)
         check(j.entrypoint==entry,"foreign stock model Job")

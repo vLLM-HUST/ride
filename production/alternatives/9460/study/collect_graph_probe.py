@@ -10,7 +10,7 @@ import sys
 from operate import DEPLOY, K, call, install
 
 FILES = ("model-job.json", "application-owner.json", "effective-stock-engine.json", "requests.json",
-         "graph-replay.json", "physical-before.json", "physical-after.json")
+         "graph-replay.json", "physical-before.json", "physical-after.json", "failure.json")
 
 REMOTE = """
 import base64, hashlib, json, os, re, sys
@@ -66,7 +66,7 @@ def main():
             with path.open("xb") as out:
                 out.write(data)
         hashes[name] = digest
-    print(json.dumps(dict(**row, files=hashes, complete=set(hashes)==set(FILES)), indent=2))
+    print(json.dumps(dict(**row, files=hashes, complete=set(hashes)==set(FILES)-{"failure.json"}), indent=2))
 
 
 if __name__ == "__main__":
