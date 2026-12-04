@@ -1,0 +1,2532 @@
+{
+  "hardware_generation": "ride-9460-private-aaf2ac4617c8",
+  "jobs": [
+    "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-ea84466a",
+    "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-ca94231d"
+  ],
+  "input_trace_sha": "e964dc2a37d4d0ca2e5a7e2877039e87ce1ee36c2e117157d58d757d395c4106",
+  "arrivals": 1997,
+  "requests": [
+    3990,
+    3991
+  ],
+  "outcomes": [
+    {
+      "older": "HTTP 409",
+      "newer": "completed",
+      "count": 25
+    },
+    {
+      "older": "HTTP 500",
+      "newer": "completed",
+      "count": 6
+    },
+    {
+      "older": "completed",
+      "newer": "completed",
+      "count": 1964
+    },
+    {
+      "older": "incomplete stream",
+      "newer": "completed",
+      "count": 1
+    },
+    {
+      "older": "incomplete stream",
+      "newer": "incomplete stream",
+      "count": 1
+    }
+  ],
+  "exceptions": [
+    {
+      "program": "mixed-94319-95",
+      "kind": "program",
+      "older": {
+        "result": "HTTP 409",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-95-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 358.45654690638185
+          },
+          {
+            "request_id": "mixed-94319-95-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 230.90325202792883
+          },
+          {
+            "request_id": "mixed-94319-95-2",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 315.60818618163466
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-95-0",
+            "http_status": 200,
+            "response_request_id": "99c1d6f5-0a8e-4237-8fff-bf0321e7b74b",
+            "response_id": "chatcmpl-99c1d6f5-0a8e-4237-8fff-bf0321e7b74b",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 307.31647089123726
+          },
+          {
+            "request_id": "mixed-94319-95-1",
+            "http_status": 200,
+            "response_request_id": "43ce8329-3dfe-414e-82cc-ead6f14e3d24",
+            "response_id": "chatcmpl-43ce8329-3dfe-414e-82cc-ead6f14e3d24",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 187.7455860376358
+          },
+          {
+            "request_id": "mixed-94319-95-2",
+            "http_status": 200,
+            "response_request_id": "5cb6dcb8-f9c0-4d77-9c7e-a5e6fcfd19f8",
+            "response_id": "chatcmpl-5cb6dcb8-f9c0-4d77-9c7e-a5e6fcfd19f8",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 250.58879796415567
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-115",
+      "kind": "program",
+      "older": {
+        "result": "HTTP 409",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-115-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 387.6608859281987
+          },
+          {
+            "request_id": "mixed-94319-115-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 334.3089809641242
+          },
+          {
+            "request_id": "mixed-94319-115-2",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 342.8127581719309
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-115-0",
+            "http_status": 200,
+            "response_request_id": "80ed3a1f-e8cd-4961-83f2-cf5f13f93d95",
+            "response_id": "chatcmpl-80ed3a1f-e8cd-4961-83f2-cf5f13f93d95",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 237.58594202809036
+          },
+          {
+            "request_id": "mixed-94319-115-1",
+            "http_status": 200,
+            "response_request_id": "25634c08-6f0d-42c5-8e88-aab60cd7003b",
+            "response_id": "chatcmpl-25634c08-6f0d-42c5-8e88-aab60cd7003b",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 229.76511996239424
+          },
+          {
+            "request_id": "mixed-94319-115-2",
+            "http_status": 200,
+            "response_request_id": "102d896c-8888-4f7f-95a1-edfd40b2c419",
+            "response_id": "chatcmpl-102d896c-8888-4f7f-95a1-edfd40b2c419",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 182.6806531753391
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-129",
+      "kind": "program",
+      "older": {
+        "result": "HTTP 409",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-129-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 243.5546461492777
+          },
+          {
+            "request_id": "mixed-94319-129-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 229.91518396884203
+          },
+          {
+            "request_id": "mixed-94319-129-2",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 423.812183085829
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-129-0",
+            "http_status": 200,
+            "response_request_id": "948c8122-1cbf-4bd2-b413-6ed503a190f9",
+            "response_id": "chatcmpl-948c8122-1cbf-4bd2-b413-6ed503a190f9",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 189.39728592522442
+          },
+          {
+            "request_id": "mixed-94319-129-1",
+            "http_status": 200,
+            "response_request_id": "d44ede13-b86c-4fe9-b60f-8027e7c89df0",
+            "response_id": "chatcmpl-d44ede13-b86c-4fe9-b60f-8027e7c89df0",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 253.1629460863769
+          },
+          {
+            "request_id": "mixed-94319-129-2",
+            "http_status": 200,
+            "response_request_id": "ad2bd0ef-b4e5-4879-be21-70bff7642e2b",
+            "response_id": "chatcmpl-ad2bd0ef-b4e5-4879-be21-70bff7642e2b",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 229.3273122049868
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-173",
+      "kind": "program",
+      "older": {
+        "result": "HTTP 409",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-173-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 340.57298698462546
+          },
+          {
+            "request_id": "mixed-94319-173-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 257.3961219750345
+          },
+          {
+            "request_id": "mixed-94319-173-2",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 248.30057309009135
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-173-0",
+            "http_status": 200,
+            "response_request_id": "005eb682-4ea5-491d-ab9f-cd5e93c46d1b",
+            "response_id": "chatcmpl-005eb682-4ea5-491d-ab9f-cd5e93c46d1b",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 234.83866197057068
+          },
+          {
+            "request_id": "mixed-94319-173-1",
+            "http_status": 200,
+            "response_request_id": "bdd43043-e8c2-4fb7-8b88-b822dfc51438",
+            "response_id": "chatcmpl-bdd43043-e8c2-4fb7-8b88-b822dfc51438",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 188.9666870702058
+          },
+          {
+            "request_id": "mixed-94319-173-2",
+            "http_status": 200,
+            "response_request_id": "22a78733-7ae4-423f-90c1-48873a245e6a",
+            "response_id": "chatcmpl-22a78733-7ae4-423f-90c1-48873a245e6a",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 255.19929197616875
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-215",
+      "kind": "program",
+      "older": {
+        "result": "HTTP 409",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-215-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 307.91340419091284
+          },
+          {
+            "request_id": "mixed-94319-215-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 426.6891269944608
+          },
+          {
+            "request_id": "mixed-94319-215-2",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 535.119588021189
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-215-0",
+            "http_status": 200,
+            "response_request_id": "8c3bd534-e52b-43c7-b160-49c3dd4111b5",
+            "response_id": "chatcmpl-8c3bd534-e52b-43c7-b160-49c3dd4111b5",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 238.03682997822762
+          },
+          {
+            "request_id": "mixed-94319-215-1",
+            "http_status": 200,
+            "response_request_id": "c2cecdff-6025-40f1-b550-061b2c4805f4",
+            "response_id": "chatcmpl-c2cecdff-6025-40f1-b550-061b2c4805f4",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 334.5538559369743
+          },
+          {
+            "request_id": "mixed-94319-215-2",
+            "http_status": 200,
+            "response_request_id": "902fdd29-fbb9-467a-ad24-bc9d5d19c30a",
+            "response_id": "chatcmpl-902fdd29-fbb9-467a-ad24-bc9d5d19c30a",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 189.11024020053446
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-224",
+      "kind": "chat",
+      "older": {
+        "result": "HTTP 500",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-224-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "incomplete",
+            "output_tokens": null,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": null
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-224-0",
+            "http_status": 200,
+            "response_request_id": "c6055236-d2de-4f11-afe0-3a8b3593dc98",
+            "response_id": "chatcmpl-c6055236-d2de-4f11-afe0-3a8b3593dc98",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 7109.454976860434
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-226",
+      "kind": "chat",
+      "older": {
+        "result": "HTTP 500",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-226-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "incomplete",
+            "output_tokens": null,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": null
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-226-0",
+            "http_status": 200,
+            "response_request_id": "b2edc8ec-41e3-409e-95f3-6ae1131884cb",
+            "response_id": "chatcmpl-b2edc8ec-41e3-409e-95f3-6ae1131884cb",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 4608.222654089332
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-228",
+      "kind": "chat",
+      "older": {
+        "result": "HTTP 500",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-228-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "incomplete",
+            "output_tokens": null,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": null
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-228-0",
+            "http_status": 200,
+            "response_request_id": "c47ad985-689b-4c2c-9d3f-0f963f5254bf",
+            "response_id": "chatcmpl-c47ad985-689b-4c2c-9d3f-0f963f5254bf",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 2263.2147029507905
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-279",
+      "kind": "program",
+      "older": {
+        "result": "HTTP 409",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-279-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 232.55082219839096
+          },
+          {
+            "request_id": "mixed-94319-279-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 229.9788249656558
+          },
+          {
+            "request_id": "mixed-94319-279-2",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 211.3590920343995
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-279-0",
+            "http_status": 200,
+            "response_request_id": "33f1d6a2-3b31-40ac-8aa7-181725cee166",
+            "response_id": "chatcmpl-33f1d6a2-3b31-40ac-8aa7-181725cee166",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 246.0953372064978
+          },
+          {
+            "request_id": "mixed-94319-279-1",
+            "http_status": 200,
+            "response_request_id": "6492ed05-c1d4-4176-9fe0-2b172335019e",
+            "response_id": "chatcmpl-6492ed05-c1d4-4176-9fe0-2b172335019e",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 237.84373700618744
+          },
+          {
+            "request_id": "mixed-94319-279-2",
+            "http_status": 200,
+            "response_request_id": "08eb5d85-cf67-4935-8549-68a62f9ee3da",
+            "response_id": "chatcmpl-08eb5d85-cf67-4935-8549-68a62f9ee3da",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 232.4396891053766
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-291",
+      "kind": "program",
+      "older": {
+        "result": "HTTP 409",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-291-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 291.51520202867687
+          },
+          {
+            "request_id": "mixed-94319-291-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 183.01353906281292
+          },
+          {
+            "request_id": "mixed-94319-291-2",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 357.2897349949926
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-291-0",
+            "http_status": 200,
+            "response_request_id": "1d77630a-719e-41f1-907c-33b362da323b",
+            "response_id": "chatcmpl-1d77630a-719e-41f1-907c-33b362da323b",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 241.86294991523027
+          },
+          {
+            "request_id": "mixed-94319-291-1",
+            "http_status": 200,
+            "response_request_id": "bb43f982-e2db-4647-a539-69d7d9a650ae",
+            "response_id": "chatcmpl-bb43f982-e2db-4647-a539-69d7d9a650ae",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 228.76582108438015
+          },
+          {
+            "request_id": "mixed-94319-291-2",
+            "http_status": 200,
+            "response_request_id": "c96d9716-a333-4b9e-921c-71a087206657",
+            "response_id": "chatcmpl-c96d9716-a333-4b9e-921c-71a087206657",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 231.4093690365553
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-413",
+      "kind": "program",
+      "older": {
+        "result": "HTTP 409",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-413-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 188.4493890684098
+          },
+          {
+            "request_id": "mixed-94319-413-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 159.1154970228672
+          },
+          {
+            "request_id": "mixed-94319-413-2",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 130.89024601504207
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-413-0",
+            "http_status": 200,
+            "response_request_id": "fbc338a6-e83e-432e-8d71-bb656b044bb4",
+            "response_id": "chatcmpl-fbc338a6-e83e-432e-8d71-bb656b044bb4",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 252.84400000236928
+          },
+          {
+            "request_id": "mixed-94319-413-1",
+            "http_status": 200,
+            "response_request_id": "b14564f4-ff32-4268-b3ff-90a1e5ac7a73",
+            "response_id": "chatcmpl-b14564f4-ff32-4268-b3ff-90a1e5ac7a73",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 130.76220895163715
+          },
+          {
+            "request_id": "mixed-94319-413-2",
+            "http_status": 200,
+            "response_request_id": "59c7119e-e60d-4191-8eef-61f51cdbaea1",
+            "response_id": "chatcmpl-59c7119e-e60d-4191-8eef-61f51cdbaea1",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 144.78372386656702
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-697",
+      "kind": "program",
+      "older": {
+        "result": "HTTP 409",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-697-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 136.88536104746163
+          },
+          {
+            "request_id": "mixed-94319-697-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 153.02090789191425
+          },
+          {
+            "request_id": "mixed-94319-697-2",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 246.87994294799864
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-697-0",
+            "http_status": 200,
+            "response_request_id": "0f4159e3-bc9f-4cbe-8198-e09f15b0f246",
+            "response_id": "chatcmpl-0f4159e3-bc9f-4cbe-8198-e09f15b0f246",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 159.95966806076467
+          },
+          {
+            "request_id": "mixed-94319-697-1",
+            "http_status": 200,
+            "response_request_id": "b2d7fdea-9fce-4ece-ac5b-f2f0bf3e9986",
+            "response_id": "chatcmpl-b2d7fdea-9fce-4ece-ac5b-f2f0bf3e9986",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 204.2547210585326
+          },
+          {
+            "request_id": "mixed-94319-697-2",
+            "http_status": 200,
+            "response_request_id": "59f73b09-ccd9-4d37-bf06-2fab8c46a038",
+            "response_id": "chatcmpl-59f73b09-ccd9-4d37-bf06-2fab8c46a038",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 179.62111812084913
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-777",
+      "kind": "program",
+      "older": {
+        "result": "HTTP 409",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-777-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 239.4379659090191
+          },
+          {
+            "request_id": "mixed-94319-777-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 232.19339200295508
+          },
+          {
+            "request_id": "mixed-94319-777-2",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 262.440191116184
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-777-0",
+            "http_status": 200,
+            "response_request_id": "c4aad35f-6538-45f0-95d3-b3ff7f5e7e31",
+            "response_id": "chatcmpl-c4aad35f-6538-45f0-95d3-b3ff7f5e7e31",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 249.9121488071978
+          },
+          {
+            "request_id": "mixed-94319-777-1",
+            "http_status": 200,
+            "response_request_id": "ae725a00-d27a-4afd-8750-c977030d1436",
+            "response_id": "chatcmpl-ae725a00-d27a-4afd-8750-c977030d1436",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 232.24658495746553
+          },
+          {
+            "request_id": "mixed-94319-777-2",
+            "http_status": 200,
+            "response_request_id": "c3ccae16-670e-41a8-b25d-56767513682f",
+            "response_id": "chatcmpl-c3ccae16-670e-41a8-b25d-56767513682f",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 296.54307500459254
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-849",
+      "kind": "program",
+      "older": {
+        "result": "HTTP 409",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-849-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 277.12983288802207
+          },
+          {
+            "request_id": "mixed-94319-849-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 232.2936039417982
+          },
+          {
+            "request_id": "mixed-94319-849-2",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 227.17205993831158
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-849-0",
+            "http_status": 200,
+            "response_request_id": "f8a7eba9-756b-4718-b028-1ac35e349e59",
+            "response_id": "chatcmpl-f8a7eba9-756b-4718-b028-1ac35e349e59",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 248.40370193123817
+          },
+          {
+            "request_id": "mixed-94319-849-1",
+            "http_status": 200,
+            "response_request_id": "0daad7c2-6f7b-4700-94ca-5019fa61f887",
+            "response_id": "chatcmpl-0daad7c2-6f7b-4700-94ca-5019fa61f887",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 228.9282837882638
+          },
+          {
+            "request_id": "mixed-94319-849-2",
+            "http_status": 200,
+            "response_request_id": "eff8a312-75cf-4355-b915-f0b1d6fea55e",
+            "response_id": "chatcmpl-eff8a312-75cf-4355-b915-f0b1d6fea55e",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 230.4012409877032
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-915",
+      "kind": "program",
+      "older": {
+        "result": "HTTP 409",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-915-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 243.55936306528747
+          },
+          {
+            "request_id": "mixed-94319-915-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 233.12071920372546
+          },
+          {
+            "request_id": "mixed-94319-915-2",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 181.651707040146
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-915-0",
+            "http_status": 200,
+            "response_request_id": "15863e27-c2ba-4386-b108-af28a2ccf4a2",
+            "response_id": "chatcmpl-15863e27-c2ba-4386-b108-af28a2ccf4a2",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 199.7502080630511
+          },
+          {
+            "request_id": "mixed-94319-915-1",
+            "http_status": 200,
+            "response_request_id": "fd8c977f-1ef2-4c8a-926f-5fc2c91a5c41",
+            "response_id": "chatcmpl-fd8c977f-1ef2-4c8a-926f-5fc2c91a5c41",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 180.69583782926202
+          },
+          {
+            "request_id": "mixed-94319-915-2",
+            "http_status": 200,
+            "response_request_id": "e95408ff-107d-49fd-a06f-391660be1d27",
+            "response_id": "chatcmpl-e95408ff-107d-49fd-a06f-391660be1d27",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 230.68186594173312
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-923",
+      "kind": "program",
+      "older": {
+        "result": "HTTP 409",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-923-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 189.7035960573703
+          },
+          {
+            "request_id": "mixed-94319-923-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 180.12108001857996
+          },
+          {
+            "request_id": "mixed-94319-923-2",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 313.78178112208843
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-923-0",
+            "http_status": 200,
+            "response_request_id": "abddfd60-65eb-4fbe-910c-6646b5a2fe5a",
+            "response_id": "chatcmpl-abddfd60-65eb-4fbe-910c-6646b5a2fe5a",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 261.37799001298845
+          },
+          {
+            "request_id": "mixed-94319-923-1",
+            "http_status": 200,
+            "response_request_id": "56764ad9-04d8-4a25-9884-f7c1ee2370af",
+            "response_id": "chatcmpl-56764ad9-04d8-4a25-9884-f7c1ee2370af",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 193.24692897498608
+          },
+          {
+            "request_id": "mixed-94319-923-2",
+            "http_status": 200,
+            "response_request_id": "8573623f-aec4-4398-a6aa-0c4448fcbe1c",
+            "response_id": "chatcmpl-8573623f-aec4-4398-a6aa-0c4448fcbe1c",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 229.3313411064446
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-957",
+      "kind": "program",
+      "older": {
+        "result": "HTTP 409",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-957-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 243.6263239942491
+          },
+          {
+            "request_id": "mixed-94319-957-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 233.6246590130031
+          },
+          {
+            "request_id": "mixed-94319-957-2",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 231.2128038611263
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-957-0",
+            "http_status": 200,
+            "response_request_id": "a7ec2bdb-3165-4be3-8d86-0b01e1c8bd16",
+            "response_id": "chatcmpl-a7ec2bdb-3165-4be3-8d86-0b01e1c8bd16",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 257.80107406899333
+          },
+          {
+            "request_id": "mixed-94319-957-1",
+            "http_status": 200,
+            "response_request_id": "dd658eb7-edfe-420f-8826-9ff06637bc94",
+            "response_id": "chatcmpl-dd658eb7-edfe-420f-8826-9ff06637bc94",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 275.59072989970446
+          },
+          {
+            "request_id": "mixed-94319-957-2",
+            "http_status": 200,
+            "response_request_id": "8aba99df-97eb-49ba-ae5a-07614b2da90d",
+            "response_id": "chatcmpl-8aba99df-97eb-49ba-ae5a-07614b2da90d",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 294.37927599065006
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-969",
+      "kind": "program",
+      "older": {
+        "result": "HTTP 409",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-969-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 273.76441983506083
+          },
+          {
+            "request_id": "mixed-94319-969-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 245.25491381064057
+          },
+          {
+            "request_id": "mixed-94319-969-2",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 195.304841035977
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-969-0",
+            "http_status": 200,
+            "response_request_id": "e4becd03-cc30-4855-9787-35a5c8dd5e2a",
+            "response_id": "chatcmpl-e4becd03-cc30-4855-9787-35a5c8dd5e2a",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 234.18461997061968
+          },
+          {
+            "request_id": "mixed-94319-969-1",
+            "http_status": 200,
+            "response_request_id": "b5d7cc80-e7f1-400c-840c-fdf7b41dc1bf",
+            "response_id": "chatcmpl-b5d7cc80-e7f1-400c-840c-fdf7b41dc1bf",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 233.64900099113584
+          },
+          {
+            "request_id": "mixed-94319-969-2",
+            "http_status": 200,
+            "response_request_id": "be570a78-3caf-4069-aaa5-f6253875f95d",
+            "response_id": "chatcmpl-be570a78-3caf-4069-aaa5-f6253875f95d",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 224.7888979036361
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-1077",
+      "kind": "program",
+      "older": {
+        "result": "incomplete stream",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1077-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 248.203078052029
+          },
+          {
+            "request_id": "mixed-94319-1077-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "incomplete",
+            "output_tokens": null,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 185.9579070005566
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1077-0",
+            "http_status": 200,
+            "response_request_id": "d090d111-3ef5-4931-9a44-405720354c77",
+            "response_id": "chatcmpl-d090d111-3ef5-4931-9a44-405720354c77",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 233.70243306271732
+          },
+          {
+            "request_id": "mixed-94319-1077-1",
+            "http_status": 200,
+            "response_request_id": "dc71b1ca-84ae-4216-a918-b3c6bf8d0f15",
+            "response_id": "chatcmpl-dc71b1ca-84ae-4216-a918-b3c6bf8d0f15",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 233.20860392414033
+          },
+          {
+            "request_id": "mixed-94319-1077-2",
+            "http_status": 200,
+            "response_request_id": "6356ecbf-ebad-40e2-a82c-2c50c05a2b7e",
+            "response_id": "chatcmpl-6356ecbf-ebad-40e2-a82c-2c50c05a2b7e",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 190.07400306873024
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-1079",
+      "kind": "program",
+      "older": {
+        "result": "incomplete stream",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1079-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "incomplete",
+            "output_tokens": null,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 199.13010112941265
+          }
+        ]
+      },
+      "newer": {
+        "result": "incomplete stream",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1079-0",
+            "http_status": 200,
+            "response_request_id": "89ad2c3b-46d3-4263-88cb-e15af48e547f",
+            "response_id": "chatcmpl-89ad2c3b-46d3-4263-88cb-e15af48e547f",
+            "outcome": "incomplete",
+            "output_tokens": null,
+            "saw_done": false,
+            "saw_usage": false,
+            "finish_reason": null,
+            "ttft_ms": 190.14716404490173
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-1151",
+      "kind": "program",
+      "older": {
+        "result": "HTTP 409",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1151-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 253.4599550999701
+          },
+          {
+            "request_id": "mixed-94319-1151-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 191.91693188622594
+          },
+          {
+            "request_id": "mixed-94319-1151-2",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 255.11427503079176
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1151-0",
+            "http_status": 200,
+            "response_request_id": "7a239f09-8895-44a2-a78c-f72364b022c6",
+            "response_id": "chatcmpl-7a239f09-8895-44a2-a78c-f72364b022c6",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 242.61032603681087
+          },
+          {
+            "request_id": "mixed-94319-1151-1",
+            "http_status": 200,
+            "response_request_id": "3f6d5eef-112a-49be-bf11-9c50334ee606",
+            "response_id": "chatcmpl-3f6d5eef-112a-49be-bf11-9c50334ee606",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 188.7536090798676
+          },
+          {
+            "request_id": "mixed-94319-1151-2",
+            "http_status": 200,
+            "response_request_id": "9a3b7870-cb7b-4276-bb7d-deded5da3dfe",
+            "response_id": "chatcmpl-9a3b7870-cb7b-4276-bb7d-deded5da3dfe",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 242.84483096562326
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-1204",
+      "kind": "chat",
+      "older": {
+        "result": "HTTP 500",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1204-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "incomplete",
+            "output_tokens": null,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": null
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1204-0",
+            "http_status": 200,
+            "response_request_id": "08e0b873-a50c-4640-8b5e-57be778e35fc",
+            "response_id": "chatcmpl-08e0b873-a50c-4640-8b5e-57be778e35fc",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 290.61676608398557
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-1206",
+      "kind": "chat",
+      "older": {
+        "result": "HTTP 500",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1206-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "incomplete",
+            "output_tokens": null,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": null
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1206-0",
+            "http_status": 200,
+            "response_request_id": "e7c402fd-e743-46c4-a81e-e8a113b679ae",
+            "response_id": "chatcmpl-e7c402fd-e743-46c4-a81e-e8a113b679ae",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 241.1512490361929
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-1208",
+      "kind": "chat",
+      "older": {
+        "result": "HTTP 500",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1208-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "incomplete",
+            "output_tokens": null,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": null
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1208-0",
+            "http_status": 200,
+            "response_request_id": "33bc95db-d5c6-40f1-b793-d2f30820ec5e",
+            "response_id": "chatcmpl-33bc95db-d5c6-40f1-b793-d2f30820ec5e",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 237.06544400192797
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-1299",
+      "kind": "program",
+      "older": {
+        "result": "HTTP 409",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1299-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 291.6941421572119
+          },
+          {
+            "request_id": "mixed-94319-1299-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 227.47527994215488
+          },
+          {
+            "request_id": "mixed-94319-1299-2",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 238.795017125085
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1299-0",
+            "http_status": 200,
+            "response_request_id": "fde44225-a9ef-4752-8878-bc6138247276",
+            "response_id": "chatcmpl-fde44225-a9ef-4752-8878-bc6138247276",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 296.75775789655745
+          },
+          {
+            "request_id": "mixed-94319-1299-1",
+            "http_status": 200,
+            "response_request_id": "27da30b3-b687-4c97-8b30-61e7bb2ac57d",
+            "response_id": "chatcmpl-27da30b3-b687-4c97-8b30-61e7bb2ac57d",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 235.765720019117
+          },
+          {
+            "request_id": "mixed-94319-1299-2",
+            "http_status": 200,
+            "response_request_id": "4b008d04-91ac-4980-9a57-9ce1d528aa30",
+            "response_id": "chatcmpl-4b008d04-91ac-4980-9a57-9ce1d528aa30",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 374.7394580859691
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-1301",
+      "kind": "program",
+      "older": {
+        "result": "HTTP 409",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1301-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 252.51293694600463
+          },
+          {
+            "request_id": "mixed-94319-1301-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 299.00839598849416
+          },
+          {
+            "request_id": "mixed-94319-1301-2",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 181.8069568835199
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1301-0",
+            "http_status": 200,
+            "response_request_id": "3656f5c9-b0c5-4d81-83d3-a78ca1434c89",
+            "response_id": "chatcmpl-3656f5c9-b0c5-4d81-83d3-a78ca1434c89",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 274.8596970923245
+          },
+          {
+            "request_id": "mixed-94319-1301-1",
+            "http_status": 200,
+            "response_request_id": "4b93226f-08b6-4a0a-a6f7-296bed804f8a",
+            "response_id": "chatcmpl-4b93226f-08b6-4a0a-a6f7-296bed804f8a",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 183.65724594332278
+          },
+          {
+            "request_id": "mixed-94319-1301-2",
+            "http_status": 200,
+            "response_request_id": "f5e41824-54b4-4c7b-a16a-b91ca6600b2c",
+            "response_id": "chatcmpl-f5e41824-54b4-4c7b-a16a-b91ca6600b2c",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 182.01195495203137
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-1313",
+      "kind": "program",
+      "older": {
+        "result": "HTTP 409",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1313-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 303.34486393257976
+          },
+          {
+            "request_id": "mixed-94319-1313-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 235.14199000783265
+          },
+          {
+            "request_id": "mixed-94319-1313-2",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 233.1284841056913
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1313-0",
+            "http_status": 200,
+            "response_request_id": "77f69865-ab65-4535-b1a6-a61e808ab0c0",
+            "response_id": "chatcmpl-77f69865-ab65-4535-b1a6-a61e808ab0c0",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 189.99695195816457
+          },
+          {
+            "request_id": "mixed-94319-1313-1",
+            "http_status": 200,
+            "response_request_id": "fe0e00f0-2741-4ca0-a309-96b7211f8235",
+            "response_id": "chatcmpl-fe0e00f0-2741-4ca0-a309-96b7211f8235",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 183.9580109808594
+          },
+          {
+            "request_id": "mixed-94319-1313-2",
+            "http_status": 200,
+            "response_request_id": "fbf4ae80-6076-4cd6-83b0-8cf8fbfe32a5",
+            "response_id": "chatcmpl-fbf4ae80-6076-4cd6-83b0-8cf8fbfe32a5",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 284.35985208489
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-1325",
+      "kind": "program",
+      "older": {
+        "result": "HTTP 409",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1325-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 141.0500837955624
+          },
+          {
+            "request_id": "mixed-94319-1325-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 134.51030408032238
+          },
+          {
+            "request_id": "mixed-94319-1325-2",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 237.14995593763888
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1325-0",
+            "http_status": 200,
+            "response_request_id": "802ef7d8-2f99-419a-8255-2a86360f14b0",
+            "response_id": "chatcmpl-802ef7d8-2f99-419a-8255-2a86360f14b0",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 293.87817601673305
+          },
+          {
+            "request_id": "mixed-94319-1325-1",
+            "http_status": 200,
+            "response_request_id": "ba55b234-49da-43ac-890c-b190db60a8ad",
+            "response_id": "chatcmpl-ba55b234-49da-43ac-890c-b190db60a8ad",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 136.18657598271966
+          },
+          {
+            "request_id": "mixed-94319-1325-2",
+            "http_status": 200,
+            "response_request_id": "43edc27e-ab72-4565-8b85-618d3a1a3302",
+            "response_id": "chatcmpl-43edc27e-ab72-4565-8b85-618d3a1a3302",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 182.50147509388626
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-1367",
+      "kind": "program",
+      "older": {
+        "result": "HTTP 409",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1367-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 239.33537700213492
+          },
+          {
+            "request_id": "mixed-94319-1367-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 130.21013606339693
+          },
+          {
+            "request_id": "mixed-94319-1367-2",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 232.84250893630087
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1367-0",
+            "http_status": 200,
+            "response_request_id": "479230a4-2317-467c-be0f-497b1d2ba59a",
+            "response_id": "chatcmpl-479230a4-2317-467c-be0f-497b1d2ba59a",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 237.63256496749818
+          },
+          {
+            "request_id": "mixed-94319-1367-1",
+            "http_status": 200,
+            "response_request_id": "553fb6a0-0479-4efa-b088-400bd8656ea9",
+            "response_id": "chatcmpl-553fb6a0-0479-4efa-b088-400bd8656ea9",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 135.64977585338056
+          },
+          {
+            "request_id": "mixed-94319-1367-2",
+            "http_status": 200,
+            "response_request_id": "accbe326-ac5a-4c3a-89c6-404de3f35b9d",
+            "response_id": "chatcmpl-accbe326-ac5a-4c3a-89c6-404de3f35b9d",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 130.96987106837332
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-1429",
+      "kind": "program",
+      "older": {
+        "result": "HTTP 409",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1429-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 291.018838994205
+          },
+          {
+            "request_id": "mixed-94319-1429-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 231.64338595233858
+          },
+          {
+            "request_id": "mixed-94319-1429-2",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 234.91645604372025
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1429-0",
+            "http_status": 200,
+            "response_request_id": "d874c7d6-da05-41d9-8234-2922092fbf46",
+            "response_id": "chatcmpl-d874c7d6-da05-41d9-8234-2922092fbf46",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 193.4358950238675
+          },
+          {
+            "request_id": "mixed-94319-1429-1",
+            "http_status": 200,
+            "response_request_id": "a5886b63-9907-4dc1-9c03-51bc1d585f2c",
+            "response_id": "chatcmpl-a5886b63-9907-4dc1-9c03-51bc1d585f2c",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 234.76578202098608
+          },
+          {
+            "request_id": "mixed-94319-1429-2",
+            "http_status": 200,
+            "response_request_id": "f0eeef4c-0940-4a37-8d48-11eb4db8faa1",
+            "response_id": "chatcmpl-f0eeef4c-0940-4a37-8d48-11eb4db8faa1",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 201.0055440478027
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-1841",
+      "kind": "program",
+      "older": {
+        "result": "HTTP 409",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1841-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 288.72021404094994
+          },
+          {
+            "request_id": "mixed-94319-1841-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 182.9373489599675
+          },
+          {
+            "request_id": "mixed-94319-1841-2",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 243.1256640702486
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1841-0",
+            "http_status": 200,
+            "response_request_id": "2d948e38-d568-4308-8481-cb2e5fcc5f5a",
+            "response_id": "chatcmpl-2d948e38-d568-4308-8481-cb2e5fcc5f5a",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 287.74713980965316
+          },
+          {
+            "request_id": "mixed-94319-1841-1",
+            "http_status": 200,
+            "response_request_id": "d6e44e31-c76f-45ec-8da1-f198123472eb",
+            "response_id": "chatcmpl-d6e44e31-c76f-45ec-8da1-f198123472eb",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 229.29647890850902
+          },
+          {
+            "request_id": "mixed-94319-1841-2",
+            "http_status": 200,
+            "response_request_id": "617bd154-6427-4b1b-a007-96cd5a99b37c",
+            "response_id": "chatcmpl-617bd154-6427-4b1b-a007-96cd5a99b37c",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 238.71548287570477
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-1869",
+      "kind": "program",
+      "older": {
+        "result": "HTTP 409",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1869-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 186.7595980875194
+          },
+          {
+            "request_id": "mixed-94319-1869-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 326.254746876657
+          },
+          {
+            "request_id": "mixed-94319-1869-2",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 230.0804671831429
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1869-0",
+            "http_status": 200,
+            "response_request_id": "2de7f8ed-8359-4a6c-8fbd-6ee6ffec13f2",
+            "response_id": "chatcmpl-2de7f8ed-8359-4a6c-8fbd-6ee6ffec13f2",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 360.83236103877425
+          },
+          {
+            "request_id": "mixed-94319-1869-1",
+            "http_status": 200,
+            "response_request_id": "4148e4b2-b1a9-4726-a083-e5b714d1fb89",
+            "response_id": "chatcmpl-4148e4b2-b1a9-4726-a083-e5b714d1fb89",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 187.62313900515437
+          },
+          {
+            "request_id": "mixed-94319-1869-2",
+            "http_status": 200,
+            "response_request_id": "66f1b15d-835d-440c-adc6-30d9ecf48921",
+            "response_id": "chatcmpl-66f1b15d-835d-440c-adc6-30d9ecf48921",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 267.94653409160674
+          }
+        ]
+      }
+    },
+    {
+      "program": "mixed-94319-1921",
+      "kind": "program",
+      "older": {
+        "result": "HTTP 409",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1921-0",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 596.9936428591609
+          },
+          {
+            "request_id": "mixed-94319-1921-1",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 303.5811339505017
+          },
+          {
+            "request_id": "mixed-94319-1921-2",
+            "http_status": null,
+            "response_request_id": null,
+            "response_id": null,
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": null,
+            "saw_usage": null,
+            "finish_reason": null,
+            "ttft_ms": 227.78833494521677
+          }
+        ]
+      },
+      "newer": {
+        "result": "completed",
+        "rounds": [
+          {
+            "request_id": "mixed-94319-1921-0",
+            "http_status": 200,
+            "response_request_id": "cb99733a-96ee-4550-b5d8-36b5c730f8b8",
+            "response_id": "chatcmpl-cb99733a-96ee-4550-b5d8-36b5c730f8b8",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 397.7954948786646
+          },
+          {
+            "request_id": "mixed-94319-1921-1",
+            "http_status": 200,
+            "response_request_id": "ffc88db7-d5ba-401b-99bf-174b0916d64e",
+            "response_id": "chatcmpl-ffc88db7-d5ba-401b-99bf-174b0916d64e",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 289.2370671033859
+          },
+          {
+            "request_id": "mixed-94319-1921-2",
+            "http_status": 200,
+            "response_request_id": "8dcef3ea-3191-48fa-9a42-b6b6717e3601",
+            "response_id": "chatcmpl-8dcef3ea-3191-48fa-9a42-b6b6717e3601",
+            "outcome": "ok",
+            "output_tokens": 64,
+            "saw_done": true,
+            "saw_usage": true,
+            "finish_reason": "length",
+            "ttft_ms": 232.22772381268442
+          }
+        ]
+      }
+    }
+  ]
+}

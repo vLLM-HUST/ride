@@ -1,0 +1,26 @@
+{
+  "arrivals": 1997,
+  "programs": 998,
+  "requests": 3991,
+  "generated": 255291,
+  "failures": [
+    {
+      "program_id": "mixed-94319-1079",
+      "kind": "program",
+      "release": {
+        "program_id": "mixed-94319-1079",
+        "released": true
+      },
+      "arrived_at": 2100.8333333333267,
+      "admitted_at": null,
+      "terminal_at": 2102.28975841403,
+      "rounds_expected": 3,
+      "rounds_done": 0,
+      "outcome": "error",
+      "error": "ValueError: Missing output, usage or stream terminator",
+      "deadline_met": false
+    }
+  ],
+  "effects": 6,
+  "unexplained_loss_review_required": true
+}

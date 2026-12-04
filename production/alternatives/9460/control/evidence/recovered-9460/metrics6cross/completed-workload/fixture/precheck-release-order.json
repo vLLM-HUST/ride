@@ -1,0 +1,105 @@
+{
+  "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-8e9cec4a",
+  "trials": [
+    {
+      "program": "prod-663df79269d35a5a-mixed-precheck-cancel-order-0",
+      "generated": {
+        "id": "chatcmpl-855a7b1f-833a-4747-be69-bcd7b9336617",
+        "text": "Sure! One of the planets in our solar system is Mars.",
+        "terminal_received": true,
+        "usage": {
+          "prompt_tokens": 33,
+          "total_tokens": 47,
+          "completion_tokens": 14
+        }
+      },
+      "stream_locally_closed": true,
+      "disconnect_forwarded": false,
+      "http": 200,
+      "body": {
+        "program_id": "prod-663df79269d35a5a-mixed-precheck-cancel-order-0",
+        "released": true
+      }
+    },
+    {
+      "program": "prod-663df79269d35a5a-mixed-precheck-cancel-order-1",
+      "generated": {
+        "id": "chatcmpl-b8cab483-27b6-4271-987c-8efbcfba689e",
+        "text": "Sure! One of the planets in our solar system is Mars.",
+        "terminal_received": true,
+        "usage": {
+          "prompt_tokens": 33,
+          "total_tokens": 47,
+          "completion_tokens": 14
+        }
+      },
+      "stream_locally_closed": true,
+      "disconnect_forwarded": false,
+      "http": 200,
+      "body": {
+        "program_id": "prod-663df79269d35a5a-mixed-precheck-cancel-order-1",
+        "released": true
+      }
+    },
+    {
+      "program": "prod-663df79269d35a5a-mixed-precheck-cancel-order-2",
+      "generated": {
+        "id": "chatcmpl-4f08a5f0-983f-4ee7-8287-25aa2684ebf9",
+        "text": "Sure! One of the planets in our solar system is Mars.",
+        "terminal_received": true,
+        "usage": {
+          "prompt_tokens": 33,
+          "total_tokens": 47,
+          "completion_tokens": 14
+        }
+      },
+      "stream_locally_closed": true,
+      "disconnect_forwarded": false,
+      "http": 200,
+      "body": {
+        "program_id": "prod-663df79269d35a5a-mixed-precheck-cancel-order-2",
+        "released": true
+      }
+    },
+    {
+      "program": "prod-663df79269d35a5a-mixed-precheck-cancel-order-3",
+      "generated": {
+        "id": "chatcmpl-f35f7bee-68e0-46cd-b3ee-2dd997dbf44e",
+        "text": "Sure! One of the planets in our solar system is Mars.",
+        "terminal_received": true,
+        "usage": {
+          "prompt_tokens": 33,
+          "total_tokens": 47,
+          "completion_tokens": 14
+        }
+      },
+      "stream_locally_closed": true,
+      "disconnect_forwarded": false,
+      "http": 200,
+      "body": {
+        "program_id": "prod-663df79269d35a5a-mixed-precheck-cancel-order-3",
+        "released": true
+      }
+    },
+    {
+      "program": "prod-663df79269d35a5a-mixed-precheck-cancel-order-4",
+      "generated": {
+        "id": "chatcmpl-cb7df678-edac-4f5c-97fa-75f423dbf946",
+        "text": "Sure! One of the planets in our solar system is Mars.",
+        "terminal_received": true,
+        "usage": {
+          "prompt_tokens": 33,
+          "total_tokens": 47,
+          "completion_tokens": 14
+        }
+      },
+      "stream_locally_closed": true,
+      "disconnect_forwarded": false,
+      "http": 200,
+      "body": {
+        "program_id": "prod-663df79269d35a5a-mixed-precheck-cancel-order-4",
+        "released": true
+      }
+    }
+  ]
+}

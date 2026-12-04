@@ -1,0 +1,419 @@
+{
+  "arrivals": 1997,
+  "requests": 3991,
+  "program_outcomes": {
+    "completed": 1996,
+    "error": 1
+  },
+  "program_release_409": [],
+  "transitions": [
+    {
+      "operation": "capacity.up",
+      "start": 330.00050234794617,
+      "end": 465.79075741767883,
+      "successful_action": true,
+      "samples": 265,
+      "unknown_observations": 0,
+      "unready_samples": [
+        {
+          "offset": 467.01266598701477,
+          "telemetry_healthy": false,
+          "telemetry_error": "New Ready worker has not published its complete engine measurement",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "h0p5khfj",
+              "worker": "04e2eeaf56bc74a79d4d40a26fcc77098a1d929373c17de601eb660e",
+              "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+              "age": 5.722431182861328,
+              "fresh": true,
+              "running": 8.0
+            },
+            {
+              "replica": "nvedhphv",
+              "worker": "f1f36a65fe94bfbe7c36982c3e414bde0831f59d0f4bf23b400ef7dd",
+              "node": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        },
+        {
+          "offset": 468.0127387046814,
+          "telemetry_healthy": false,
+          "telemetry_error": "New Ready worker has not published its complete engine measurement",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "h0p5khfj",
+              "worker": "04e2eeaf56bc74a79d4d40a26fcc77098a1d929373c17de601eb660e",
+              "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+              "age": 6.561659336090088,
+              "fresh": true,
+              "running": 8.0
+            },
+            {
+              "replica": "nvedhphv",
+              "worker": "f1f36a65fe94bfbe7c36982c3e414bde0831f59d0f4bf23b400ef7dd",
+              "node": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        },
+        {
+          "offset": 469.0128219127655,
+          "telemetry_healthy": false,
+          "telemetry_error": "New Ready worker has not published its complete engine measurement",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "h0p5khfj",
+              "worker": "04e2eeaf56bc74a79d4d40a26fcc77098a1d929373c17de601eb660e",
+              "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+              "age": 7.494705677032471,
+              "fresh": true,
+              "running": 8.0
+            },
+            {
+              "replica": "nvedhphv",
+              "worker": "f1f36a65fe94bfbe7c36982c3e414bde0831f59d0f4bf23b400ef7dd",
+              "node": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        },
+        {
+          "offset": 470.0129060745239,
+          "telemetry_healthy": false,
+          "telemetry_error": "New Ready worker has not published its complete engine measurement",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "h0p5khfj",
+              "worker": "04e2eeaf56bc74a79d4d40a26fcc77098a1d929373c17de601eb660e",
+              "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+              "age": 8.44990348815918,
+              "fresh": true,
+              "running": 8.0
+            },
+            {
+              "replica": "nvedhphv",
+              "worker": "f1f36a65fe94bfbe7c36982c3e414bde0831f59d0f4bf23b400ef7dd",
+              "node": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        },
+        {
+          "offset": 471.01299118995667,
+          "telemetry_healthy": false,
+          "telemetry_error": "New Ready worker has not published its complete engine measurement",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "h0p5khfj",
+              "worker": "04e2eeaf56bc74a79d4d40a26fcc77098a1d929373c17de601eb660e",
+              "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+              "age": 9.774635314941406,
+              "fresh": true,
+              "running": 8.0
+            },
+            {
+              "replica": "nvedhphv",
+              "worker": "f1f36a65fe94bfbe7c36982c3e414bde0831f59d0f4bf23b400ef7dd",
+              "node": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        },
+        {
+          "offset": 472.01307225227356,
+          "telemetry_healthy": false,
+          "telemetry_error": "New Ready worker has not published its complete engine measurement",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "h0p5khfj",
+              "worker": "04e2eeaf56bc74a79d4d40a26fcc77098a1d929373c17de601eb660e",
+              "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+              "age": 10.45104193687439,
+              "fresh": true,
+              "running": 8.0
+            },
+            {
+              "replica": "nvedhphv",
+              "worker": "f1f36a65fe94bfbe7c36982c3e414bde0831f59d0f4bf23b400ef7dd",
+              "node": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        },
+        {
+          "offset": 473.0131552219391,
+          "telemetry_healthy": false,
+          "telemetry_error": "New Ready worker has not published its complete engine measurement",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "h0p5khfj",
+              "worker": "04e2eeaf56bc74a79d4d40a26fcc77098a1d929373c17de601eb660e",
+              "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+              "age": 11.70503568649292,
+              "fresh": true,
+              "running": 8.0
+            },
+            {
+              "replica": "nvedhphv",
+              "worker": "f1f36a65fe94bfbe7c36982c3e414bde0831f59d0f4bf23b400ef7dd",
+              "node": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+              "age": 2.2877252101898193,
+              "fresh": true,
+              "running": 0.0
+            }
+          ]
+        },
+        {
+          "offset": 474.013258934021,
+          "telemetry_healthy": false,
+          "telemetry_error": "New Ready worker has not published its complete engine measurement",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "h0p5khfj",
+              "worker": "04e2eeaf56bc74a79d4d40a26fcc77098a1d929373c17de601eb660e",
+              "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+              "age": 3.7030956745147705,
+              "fresh": true,
+              "running": 1.0
+            },
+            {
+              "replica": "nvedhphv",
+              "worker": "f1f36a65fe94bfbe7c36982c3e414bde0831f59d0f4bf23b400ef7dd",
+              "node": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+              "age": 3.2950172424316406,
+              "fresh": true,
+              "running": 0.0
+            }
+          ]
+        }
+      ],
+      "chat_failures": [],
+      "chat_ttft": {
+        "before": {
+          "successful_chat": 13,
+          "ttft_median_ms": 236.5490929223597,
+          "ttft_p95_ms": 273.7682599108666
+        },
+        "transition": {
+          "successful_chat": 54,
+          "ttft_median_ms": 240.03153713420033,
+          "ttft_p95_ms": 338.0416198633611
+        },
+        "after": {
+          "successful_chat": 12,
+          "ttft_median_ms": 245.47844496555626,
+          "ttft_p95_ms": 7109.454976860434
+        }
+      }
+    },
+    {
+      "operation": "replica.replace",
+      "start": 2100.001039981842,
+      "end": 2249.455153465271,
+      "successful_action": true,
+      "samples": 265,
+      "unknown_observations": 0,
+      "unready_samples": [
+        {
+          "offset": 2250.013526201248,
+          "telemetry_healthy": false,
+          "telemetry_error": "New Ready worker has not published its complete engine measurement",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "nvedhphv",
+              "worker": "f1f36a65fe94bfbe7c36982c3e414bde0831f59d0f4bf23b400ef7dd",
+              "node": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+              "age": 9.5722017288208,
+              "fresh": true,
+              "running": 4.0
+            },
+            {
+              "replica": "ct8qeh0f",
+              "worker": "3cce993b556afb9fd6bac438801caf50085ccf338a0858fd7952c96b",
+              "node": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        },
+        {
+          "offset": 2251.0136115550995,
+          "telemetry_healthy": false,
+          "telemetry_error": "New Ready worker has not published its complete engine measurement",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "nvedhphv",
+              "worker": "f1f36a65fe94bfbe7c36982c3e414bde0831f59d0f4bf23b400ef7dd",
+              "node": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+              "age": 10.66136384010315,
+              "fresh": true,
+              "running": 4.0
+            },
+            {
+              "replica": "ct8qeh0f",
+              "worker": "3cce993b556afb9fd6bac438801caf50085ccf338a0858fd7952c96b",
+              "node": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        },
+        {
+          "offset": 2252.013694047928,
+          "telemetry_healthy": false,
+          "telemetry_error": "New Ready worker has not published its complete engine measurement",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "nvedhphv",
+              "worker": "f1f36a65fe94bfbe7c36982c3e414bde0831f59d0f4bf23b400ef7dd",
+              "node": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+              "age": 11.555783033370972,
+              "fresh": true,
+              "running": 4.0
+            },
+            {
+              "replica": "ct8qeh0f",
+              "worker": "3cce993b556afb9fd6bac438801caf50085ccf338a0858fd7952c96b",
+              "node": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        },
+        {
+          "offset": 2253.0137820243835,
+          "telemetry_healthy": false,
+          "telemetry_error": "New Ready worker has not published its complete engine measurement",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "nvedhphv",
+              "worker": "f1f36a65fe94bfbe7c36982c3e414bde0831f59d0f4bf23b400ef7dd",
+              "node": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+              "age": 12.559365510940552,
+              "fresh": true,
+              "running": 4.0
+            },
+            {
+              "replica": "ct8qeh0f",
+              "worker": "3cce993b556afb9fd6bac438801caf50085ccf338a0858fd7952c96b",
+              "node": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        },
+        {
+          "offset": 2254.0138704776764,
+          "telemetry_healthy": false,
+          "telemetry_error": "New Ready worker has not published its complete engine measurement",
+          "member": "active",
+          "sample_error": null,
+          "workers": [
+            {
+              "replica": "nvedhphv",
+              "worker": "f1f36a65fe94bfbe7c36982c3e414bde0831f59d0f4bf23b400ef7dd",
+              "node": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+              "age": 1.5383636951446533,
+              "fresh": true,
+              "running": 0.0
+            },
+            {
+              "replica": "ct8qeh0f",
+              "worker": "3cce993b556afb9fd6bac438801caf50085ccf338a0858fd7952c96b",
+              "node": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+              "age": null,
+              "fresh": false,
+              "running": null
+            }
+          ]
+        }
+      ],
+      "chat_failures": [],
+      "chat_ttft": {
+        "before": {
+          "successful_chat": 5,
+          "ttft_median_ms": 186.2019021064043,
+          "ttft_p95_ms": 235.7001679483801
+        },
+        "transition": {
+          "successful_chat": 59,
+          "ttft_median_ms": 239.82490506023169,
+          "ttft_p95_ms": 294.61350897327065
+        },
+        "after": {
+          "successful_chat": 12,
+          "ttft_median_ms": 241.1512490361929,
+          "ttft_p95_ms": 3097.239159978926
+        }
+      }
+    },
+    {
+      "operation": "capacity.down",
+      "start": 2820.000628232956,
+      "end": 2824.8255472183228,
+      "successful_action": true,
+      "samples": 125,
+      "unknown_observations": 0,
+      "unready_samples": [],
+      "chat_failures": [],
+      "chat_ttft": {
+        "before": {
+          "successful_chat": 12,
+          "ttft_median_ms": 240.00722891651094,
+          "ttft_p95_ms": 249.7006959747523
+        },
+        "transition": {
+          "successful_chat": 2,
+          "ttft_median_ms": 194.4714041892439,
+          "ttft_p95_ms": 199.02105699293315
+        },
+        "after": {
+          "successful_chat": 12,
+          "ttft_median_ms": 276.88521402888,
+          "ttft_p95_ms": 368.3204499538988
+        }
+      }
+    }
+  ]
+}
