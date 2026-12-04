@@ -84,6 +84,10 @@ async def replay(args):
                         record = dict(request_id=request_id, program_id=pid, round=i, arrival=elapsed(),
                                       queued=None, dispatch=None, replica_id=None, first_token=None,
                                       last_token=None, input_tokens=None, output_tokens=None, cached_tokens=None)
+                        # The proxy may issue a new upstream request ID. Keep exactly
+                        # what came back, including partial streams and HTTP failures.
+                        record.update(http_status=None,response_request_id=None,response_id=None,
+                                      response_id_changed=False,finish_reason=None,saw_done=False,saw_usage=False)
                         record["messages_sha256"] = hashlib.sha256(json.dumps(history,ensure_ascii=False).encode()).hexdigest()
                         identity = {} if row.get("kind")=="chat" else dict(program_id=pid,is_last_step=i+1==row["rounds"])
                         chunks = []
@@ -94,6 +98,8 @@ async def replay(args):
                                     headers={"X-Request-ID":request_id},json=dict(model=args.model,messages=history,
                                     stream=True,stream_options={"include_usage":True},temperature=0,
                                     **identity,max_tokens=row["output"])) as response:
+                                record["http_status"]=response.status_code
+                                record["response_request_id"]=response.headers.get("x-request-id")
                                 response.raise_for_status()
                                 async for line in response.aiter_lines():
                                     if not line.startswith("data:"):
@@ -101,11 +107,18 @@ async def replay(args):
                                     data = line[5:].strip()
                                     if data == "[DONE]":
                                         done=True
+                                        record["saw_done"]=True
                                         break
                                     event=json.loads(data)
+                                    if (event_id:=event.get("id")) is not None:
+                                        if record["response_id"] is None:record["response_id"]=event_id
+                                        elif record["response_id"]!=event_id:record["response_id_changed"]=True
+                                    if event.get("usage") is not None:record["saw_usage"]=True
                                     if event.get("model") != args.model:
                                         raise ValueError("Unexpected model")
                                     for choice in event.get("choices",[]):
+                                        if choice.get("finish_reason") is not None:
+                                            record["finish_reason"]=choice["finish_reason"]
                                         piece=choice.get("delta",{}).get("content")
                                         if piece:
                                             chunks.append(piece)
