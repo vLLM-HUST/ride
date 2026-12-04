@@ -20,3 +20,18 @@ python3.12 "$study/operate.py" freeze --expected-run "$generation" --operation n
 ```
 
 原生与 RIDE 关闭 Mod 的对照需要两次真实部署和独立所有权证据。现有单副本服务的 `external_scaler_enabled=false` 从 Dashboard 实际读取，不能用于 1/2/4 容量动作。后续维护窗口需退役精确 owner 的应用、启动启用外部缩放且无原生自动伸缩的实验应用，并检查旧应用与推理进程已释放。RIDE 对照需由同一运行中的管理服务通过 SDK 启动，记录实际 Job ID、应用 epoch、单入口和四卡身份，复核引擎配置及绑定后才能与 native 配对。
+
+## 维护窗口内切换实际模型所有者
+
+`operate_shape.py plan` 已分别在实际 Ray 头节点执行，两种模式的引擎配置完全相同。原生模式以独立 Ray Job 调用发行包的 `deployment/native.py`。RIDE 模式以独立模型服务 ID 调用已安装 SDK 的 `models.start`。操作中的 `--operation` 标识一个实例，从 plan 到 stop 保持一致。下一次重建同一形态使用新标识。
+
+```bash
+common=(--expected-run ride-9460-private-b41fab4d4cc1 --expected-runtime e4664888790141459fd12126b13c8a55 --expected-binding "$seal")
+source_scope=(--calibration-scope prod-05deaaab55d38ebe)
+python3.12 "$study/operate_shape.py" plan --mode native --operation first "${common[@]}" "${source_scope[@]}"
+python3.12 "$study/operate_shape.py" plan --mode capacity --operation first "${common[@]}" "${source_scope[@]}"
+```
+
+维护时先按原应用 owner 和 epoch 定向退出其服务。随后对所选模式使用相同参数依次调用 `start` 和 `status`。后者核实 Ray Job、独立应用 epoch、模型目录和实际清单，并返回新的 `scope`。切换前对旧模式调用 `stop`，要求 Ray Job 终态、已无模型应用、四张 NPU 均可分配。物理设备进程核销需另用设备读回。
+
+若原校准单例已退役，已验证的实验 native 形态可在同一绑定上运行固定校准。通过 `operate_formal.py calibrate --scope <native-scope>` 和 `freeze` 传入 common 参数，freeze 的真实 Job 回执返回正式实验清单的 SHA256。使用 `operate_formal.py next` 附加 common 和 `--manifest-sha256 <sha>` 读取下一条。将形态切换至该项需要的所有者后执行 `operate_formal.py window --scope <scope> --key <key>`，同样带上 common 和清单校验值。每条正式测量都沿用通用 capacity_arm、measure、access_records，包括准备、读回、分流取证与 Mod 回收。全 324 个窗口按冻结顺序结束以后执行 `audit`。部分执行或失败时保留原始目录供审查。重连同一代码包和参数会重用原具名 Ray Job。

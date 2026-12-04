@@ -29,7 +29,7 @@ def prepare(scope,root,manifest_sha,key):
     state=runtime.status()
     check(read(root/"binding.json")["workspace"]==state["workspace"],"wrong workspace")
     if arm=="ray-default":
-        check(ready["job"]=="ride-native-"+scope.name and not state["model_services"],"native control path differs")
+        check(ready["job"]=="ride-native-"+scope.name and not any(r["job_status"] in ("PENDING","RUNNING") for r in state["model_services"]),"native control path differs")
         model={"id":urlsplit(ready["endpoint"]).path.lstrip("/"),"job_id":ready["job"]}
     else:
         model,=[r for r in state["model_services"] if r.get("job_id")==ready["job"] and r["ready"] and r["endpoint"]==ready["endpoint"]]
@@ -124,7 +124,7 @@ def cleanup(scope,root,key):
     client=RideClient(ready["management"],token=(scope/"management.token").read_text().strip(),timeout=10)
     state=client.status()
     if os.getenv("RIDE_SHAPE")=="native":
-        check(ready["job"]=="ride-native-"+scope.name and not state["model_services"],"wrong native release")
+        check(ready["job"]=="ride-native-"+scope.name and not any(r["job_status"] in ("PENDING","RUNNING") for r in state["model_services"]),"wrong native release")
     else:
         check(any(r["job_id"]==ready["job"] and r["ready"] for r in state["model_services"]),"wrong fixture release")
     ledger=d/"owned.jsonl"

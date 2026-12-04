@@ -44,7 +44,10 @@ def manifest(directory, run, seal):
             break
         check(part, "truncated manifest")
     check(hashlib.sha256(contents).hexdigest() == seal, "formal manifest seal mismatch")
-    data = json.loads(contents)
+    return validate_manifest(json.loads(contents))
+
+
+def validate_manifest(data):
     expected = []
     for i, seed in enumerate(F["seeds"]):
         order = F["arms"][i:] + F["arms"][:i]
