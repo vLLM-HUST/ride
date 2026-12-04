@@ -66,7 +66,8 @@ def locked_install():
     from packaging.utils import parse_wheel_filename
     lock=data(HERE/"packages.json")
     for name, expected in lock.items():
-        wheel=(HERE/"wheels"/name) if name.startswith(("ride_runtime_observer-","ride_readiness_history_mod-")) else BASE/"artifacts"/name
+        bundled=HERE/"wheels"/name
+        wheel=bundled if bundled.is_file() else BASE/"artifacts"/name
         check(sha(wheel)==expected,"wheel hash mismatch: "+name)
         project,version,_,_=parse_wheel_filename(name)
         install=md.distribution(project)

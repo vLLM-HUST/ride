@@ -35,12 +35,21 @@ def main():
                             args.expected_run,args.expected_management_job,args.action],(ROOT/"retire_control.py").read_bytes())
         print(result.stdout.decode(),end="")
         return
-    files=[ROOT/"manage.py",ROOT/"retire_control.py",ROOT/"packages.json",next((ROOT/"wheels").glob("*.whl"))]
+    files=[ROOT/"manage.py",ROOT/"retire_control.py",ROOT/"packages.json",next((ROOT/"wheels").glob("ride_runtime_observer-*.whl"))]
     third_party=ROOT.parents[2]/"review"/"dist"/"ride_readiness_history_mod-0.1.0-py3-none-any.whl"
     registry={str(f.relative_to(ROOT)):f for f in files}
     registry["wheels/"+third_party.name]=third_party
-    manifest={name:hashlib.sha256(f.read_bytes()).hexdigest() for name,f in registry.items()}
     pins=json.loads((ROOT/"packages.json").read_bytes())
+    frozen=ROOT/"release-request.json"
+    if frozen.is_file():
+        from candidate import load
+        expected=json.loads(frozen.read_bytes())
+        source=ROOT.parents[2]/"wheels"/"9460-request-metrics6.json"
+        descriptor,wheel=load(source)
+        if descriptor!=expected or pins.get(wheel.name)!=descriptor["sha256"]:
+            raise ValueError("Release Request wheel and management lock must agree")
+        registry["wheels/"+wheel.name]=wheel
+    manifest={name:hashlib.sha256(f.read_bytes()).hexdigest() for name,f in registry.items()}
     if manifest["wheels/"+third_party.name]!=pins[third_party.name]:raise ValueError("Third-party P8 wheel differs from lock")
     release=BASE+"/control/releases/"+hashlib.sha256(json.dumps(manifest,sort_keys=True).encode()).hexdigest()[:20]
     bundle=io.BytesIO()
