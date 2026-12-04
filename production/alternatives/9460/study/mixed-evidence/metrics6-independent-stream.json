@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "source_commit": "1de313f9166208090fa5139e9e8761b73322d322",
+  "wheel": "a4b5b14152689bb6f213516013d2c367a4898efc73e595cb09b636b9cf3a9df0",
+  "jobs": [
+    "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-65c037a2",
+    "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-a7e0b714"
+  ],
+  "cancellation_job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-a8636605",
+  "verified_program_turns": 2,
+  "immediate_release_http": [
+    200,
+    200,
+    200,
+    200,
+    200
+  ],
+  "early_close_unknown": 1,
+  "successful_stream_unknown": 0,
+  "scope": "prod-990d1677e693a1b0"
+}
