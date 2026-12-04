@@ -4,9 +4,9 @@ import os
 import shlex
 import time
 
-from ride.sdk import load_configuration
+from ride.sdk import PeerClient, load_configuration
 from ride.sdk.external_actions import ExternalActionOwner
-from ride.sdk.serve_capacity import ServeCapacity
+from pathlib import Path
 
 NAMESPACE = "ride-kv-mods"
 
@@ -39,21 +39,65 @@ class Adapter:
 
 
 class CacheOwner:
-    def __init__(self,cfg):
-        self.cfg=cfg
-        self.adapter=ServeCapacity(cfg["endpoint"],cfg["application"],cfg["deployment"],token=os.environ.get("RAY_AUTH_TOKEN"))
-        self.owner=ExternalActionOwner(cfg,"KVState","reset_prefix_cache")
+    """Public Ray RPC surface. The actuator lives in a separate, non-Actor object."""
+    def __init__(self, cfg):
+        self.control = CacheControl(cfg)
 
     def observe(self):
-        return self.owner.snapshot(self.adapter.observe())
+        return self.control.observe()
 
-    def apply(self,request,credential):
-        return self.owner.apply(request,credential,self.adapter.observe,self._reset)
+    def apply(self, request, credential):
+        return self.control.apply(request, credential)
 
-    def _reset(self,parameters,obs):
-        from ray import serve
-        if parameters or obs["target"]!=1 or obs["ready"]!=1 or len(obs["replicas"])!=1 or obs["deployed_at"]!=self.adapter.epoch:
-            raise ValueError("Reset requires exactly one stable, exclusively owned replica")
-        handle=serve.get_deployment_handle(self.cfg["deployment"],app_name=self.cfg["application"])
-        handle.reset_prefix_cache.remote().result()
-        return {"status":"ENGINE_RETURNED","replica":obs["replicas"][0]["replica_id"],"unix":time.time()}
+
+class CacheControl:
+    def __init__(self, cfg):
+        self.cfg = cfg
+        self.mode = cfg.get("kv_action", "observe")
+        if self.mode not in ("observe", "reset_prefix_cache", "copy_prefix"):
+            raise ValueError("Unsupported KV action")
+        self.dashboard = PeerClient(cfg["endpoint"], token=os.environ.get("RAY_AUTH_TOKEN"), timeout=5)
+        self.epoch = self.read_target()["deployed_at"]
+        self.owner = ExternalActionOwner(cfg, "KVState", self.mode)
+        if self.mode == "copy_prefix":
+            from .prefix import PrefixCopy
+            self.prefix = PrefixCopy(cfg)
+
+    def read_target(self):
+        row = self.dashboard.get("/api/serve/applications/")["applications"][self.cfg["application"]]
+        dep = row["deployments"][self.cfg["deployment"]]
+        return dict(application=self.cfg["application"], deployment=self.cfg["deployment"],
+                    deployed_at=row["last_deployed_time_s"], route_prefix=row["route_prefix"],
+                    healthy=row["status"]=="RUNNING" and dep["status"]=="HEALTHY",
+                    target=dep["target_num_replicas"], replicas=[
+                        {k:r[k] for k in ("replica_id","actor_id","state")} for r in dep["replicas"]])
+
+    def observe(self):
+        obs = self.read_target()
+        obs["enabled_action"] = self.mode
+        return self.owner.snapshot(obs)
+
+    def apply(self, request, credential):
+        if self.mode == "observe":
+            raise PermissionError("KV mutations are disabled for this binding")
+
+        def effect(parameters, before):
+            if not before["healthy"] or before["deployed_at"] != self.epoch:
+                raise ValueError("KV target changed or is unhealthy")
+            started = time.monotonic()
+            if self.mode == "copy_prefix":
+                reply = self.prefix.execute(request["operation_id"], parameters, before)
+            else:
+                if (parameters or before["route_prefix"] is not None or before["target"] != 1
+                        or len(before["replicas"]) != 1 or before["replicas"][0]["state"] != "RUNNING"):
+                    raise ValueError("Cache invalidation requires an isolated non-HTTP single-replica application")
+                from ray import serve
+                handle = serve.get_deployment_handle(self.cfg["deployment"], app_name=self.cfg["application"])
+                handle.reset_prefix_cache.remote().result()
+                reply = dict(status="ENGINE_RETURNED",replica=before["replicas"][0]["replica_id"])
+            after = self.read_target()
+            if after != before:
+                raise RuntimeError("Target changed while executing; reconcile the external effect")
+            return dict(reply, elapsed_s=time.monotonic()-started)
+
+        return self.owner.apply(request, credential, self.read_target, effect)

@@ -3,8 +3,11 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "ride-serve-kv-mod"
-version = "0.1.1"
+version = "0.1.2rc1"
 requires-python = ">=3.11"
 dependencies = ["ride-control-plane>=0.3.4,<0.4"]
 [project.entry-points."ride.controllers"]
 serve-kv = "ride_serve_kv:Adapter"
+
+[project.optional-dependencies]
+lmcache = ["ride-kv-controller==0.1.4"]

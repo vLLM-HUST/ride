@@ -5,5 +5,24 @@
   "path": "production/wheels/ride_control_plane-0.3.5rc1-py3-none-any.whl",
   "sha256": "8ab78e8c769e86a88553782c9807a76a67349bb32f69feea6e149b9980e980a6",
   "baseline": "acceptance/framework-v01/release.json",
-  "status": "candidate"
+  "status": "candidate",
+  "distributions": {
+    "vllm_hust_thunderagent_controller-0.1.5+ridev01.1-py3-none-any.whl": {
+      "path": "acceptance/runs/v01-four-9455/wheels/vllm_hust_thunderagent_controller-0.1.5+ridev01.1-py3-none-any.whl",
+      "sha256": "dc17d0b7f5d6ecbd242db6e769d111a6730151997f644eec5b67b06dda1af628"
+    },
+    "ride_kv_controller-0.1.4-py3-none-any.whl": {
+      "path": "production/wheels/ride_kv_controller-0.1.4-py3-none-any.whl",
+      "sha256": "e77342c676953e81e51b9f88f958dc7ff39a6449daeca33daf018c5cfb678a06"
+    },
+    "ride_serve_kv_mod-0.1.2rc1-py3-none-any.whl": {
+      "path": "production/wheels/ride_serve_kv_mod-0.1.2rc1-py3-none-any.whl",
+      "sha256": "a7911b84a6b2bc96031acbb058aae2f7756bb8f9ef40a07e2683a2b897b76b28"
+    },
+    "ride_instance_controller-0.1.7+serve260.4-py3-none-any.whl": {
+      "path": "production/wheels/ride_instance_controller-0.1.7+serve260.4-py3-none-any.whl",
+      "sha256": "df824956ef395e3cc37b55e01880623600ba29de2a06aecf42e54c54f726d4e1",
+      "source_commit": "a897f0a0e9d155560596978bace10bff466580f9"
+    }
+  }
 }
