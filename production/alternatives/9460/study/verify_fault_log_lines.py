@@ -15,7 +15,9 @@ def verify_files(run, checks):
         file=base/relative
         if not relative.parts or str(relative).startswith("/") or ".." in relative.parts or file.resolve()!=file or not file.is_file():
             raise ValueError("invalid worker log path")
-        if not (relative.name.endswith(f'-{item["pid"]}.err') or relative.name.endswith(f'-{item["pid"]}.out') or
+        worker_id=item.get("worker_id")
+        worker=bool(worker_id and re.fullmatch(r"worker-"+re.escape(worker_id)+r"-[a-fA-F0-9]+-"+str(item["pid"])+r"\.(?:err|out)(?:\.\d+)?",relative.name))
+        if not (worker or
                 (relative.parts[0]=="serve" and item["replica_id"] in relative.name)):
             raise ValueError("log filename not bound to actor PID or replica")
         with file.open("rb") as reader:
@@ -42,12 +44,20 @@ def audit(folder):
         return subprocess.run(ssh+[shlex.join(kube+args)],input=data,text=True,capture_output=True,check=True).stdout
     pods=json.loads(remote(["get","pods","-l","ray.io/cluster=ray-admin-myc-ride-prod-260","-o","json"]))["items"]
     pod_for={p["status"]["podIP"]:p for p in pods if p["status"]["phase"]=="Running" and not p["metadata"].get("deletionTimestamp")}
+    worker_for={}
+    for f in folder.glob("transition-readiness*.jsonl"):
+        for row in f.read_text().splitlines():
+            for replica in json.loads(row).get("dashboard",[]):
+                if replica.get("actor_id") and replica.get("worker_id"):
+                    actor=replica["actor_id"]
+                    if actor in worker_for and worker_for[actor]!=replica["worker_id"]:raise ValueError("worker/actor identity changed")
+                    worker_for[actor]=replica["worker_id"]
     work=defaultdict(list)
     for group in source["replica_logs"]:
         r=group["replica"]
         for hit in group["matches"]:
             if hit["path"] not in group["scanned"]:raise ValueError("uncited log path")
-            work[r["node_ip"]].append({**hit,**{k:r[k] for k in ("actor_id","replica_id","pid")}})
+            work[r["node_ip"]].append({**hit,"worker_id":worker_for.get(r["actor_id"]),**{k:r[k] for k in ("actor_id","replica_id","pid")}})
     matches=[]
     for ip,checks in work.items():
         pod=pod_for[ip]
