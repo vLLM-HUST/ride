@@ -7,8 +7,8 @@
   "checks": {
     "P4.1": {
       "assertion": "real queued Program released only after accepted action",
-      "status": "BLOCKED",
-      "observed_programs": [
+      "status": "PASS",
+      "formal_programs": [
         {
           "program": "mixed-94319-1",
           "request": "mixed-94319-1-0",
@@ -18,9 +18,25 @@
           "released": true
         }
       ],
-      "accepted_activate_s": 5.21258807182312,
-      "wait_gate": "positive controller waiting_requests required by hooks.release",
-      "limitation": "Overlapping Chat also awaited activation. Per-Program queue identity/dispatch was not saved. A single named Program in an otherwise idle inactive scope resolves this."
+      "formal_activate_s": 5.21258807182312,
+      "qualification_application": "ride-v01-9460-dual-qualification-maintsix-b4000000",
+      "isolated_program": "prod-2c70d11c47644f33-mixed-sole-program",
+      "queue_depth": 1,
+      "accepted_at": 1796413598.087405,
+      "first_token_at": 1796413598.324026,
+      "response_request_id": "677d36c2-a9cd-4bdc-9bd0-795714fc963d",
+      "tokens": {
+        "prompt_tokens": 37,
+        "total_tokens": 47,
+        "completion_tokens": 10
+      },
+      "final_counts": {
+        "active_requests": 0,
+        "waiting_requests": 0,
+        "active_programs": 0,
+        "unknown_requests": 0
+      },
+      "scope": "Same .6 package, separate dual-model qualification Job. Sole waiting Program independently joined to generation and release."
     },
     "P4.2": {
       "assertion": "real KV action with independent engine counters and measured elapsed and cold refill cost; unsafe live reset rejected or isolated",
@@ -276,6 +292,12 @@
     "alternatives/9460/control/evidence/recovered-9460/metrics6cross/completed-workload/mixed-plan.json": "2bc5740861f9a9e1d5d8dac99d724e0bd212bfa6d3c3982399a1d94f26443bf7",
     "alternatives/9460/control/evidence/recovered-9460/metrics6cross/operate_mixed-freeze.json": "c509cc3b1b6f16e27d830ab3c8665cb110f8b86e3354c59b59987bfb962ffe78",
     "alternatives/9460/control/evidence/recovered-9460/metrics6cross/completed-workload/mixed-run/effects.jsonl": "05ea866b0c7a62cc6395ae19c7fbf8e96122a8a36e2deb174e9ccb0eab5ba5de",
+    "alternatives/9460/release/evidence/maintenance6/raw/single-program/initial.json": "99d45829c8e8f0667ee7abf6e6c86fb0693969aac714c696fceaf7b634fa7b4a",
+    "alternatives/9460/release/evidence/maintenance6/raw/single-program/queued.json": "650699e1d2fa82b26aa8c440ca9de4025042365dcd86b342bba261d9c228d52b",
+    "alternatives/9460/release/evidence/maintenance6/raw/single-program/activate.json": "605f88339f4c937973e46f9f479ec0511c7592fcda151e247b3c89150f6be7bc",
+    "alternatives/9460/release/evidence/maintenance6/raw/single-program/generation.json": "622de5ae50d8d9a248f3787ccd59f6f3bd1fb5d8595c480c491316fe8c656923",
+    "alternatives/9460/release/evidence/maintenance6/raw/single-program/released.json": "08f16c8afcff189733741c3963f4b68ceb4ec3804b11c03ae5628a6d63f921a0",
+    "alternatives/9460/release/evidence/maintenance6/raw/single-program/program-inspector.json": "55d5a27e6ae0d7ce82f6b69b14327f4769a63c39e2ff7655c538de7fca9ab93d",
     "alternatives/9460/study/mixed-evidence/metrics6cross-action-windows.json": "0d2e4f591bdca84c0949eab1da909e28a4184315289837cb4c9c1f88abef202a",
     "alternatives/9460/recovery/generation3/metrics6-p4-observation/original.json": "c2ac7180fa274eb67f27182808df52507e1ebadb9e2350c3d8d90d874f8096e9",
     "alternatives/9460/recovery/generation3/metrics6-p4-observation/action-1.json": "43a4fa67300f38096c57ef847c92b552cb6357b34d0474421dee40bfdc819f8a",

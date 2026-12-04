@@ -51,8 +51,21 @@ def report():
                                  output_tokens=r["output_tokens"],released=program["release"]["released"]))
     assert eligible and admission["before"]["state"]["phase"]=="inactive" and admission["after"]["state"]["phase"]=="active"
     assert admission["receipt"]["result"]["activated"] and admission["after"]["state"]["job_id"]==target["model_job"]
-    add("P4.1","BLOCKED",observed_programs=eligible,accepted_activate_s=activate,wait_gate="positive controller waiting_requests required by hooks.release",
-        limitation="Overlapping Chat also awaited activation. Per-Program queue identity/dispatch was not saved. A single named Program in an otherwise idle inactive scope resolves this.")
+    one=ROOT/"release/evidence/maintenance6/raw/single-program"
+    init,queued,act,generated,release,inspection=[read(one/(f+".json")) for f in
+        ("initial","queued","activate","generation","released","program-inspector")]
+    identifier=queued["program_id"]
+    assert identifier==init["program_id"]==generated["program_id"]==release["receipt"]["program_id"]
+    assert init["phase"]=="inactive" and not any(init["counts"].values())
+    assert queued["counts"]["waiting_requests"]==1 and not queued["received_content"] and queued["counts"]["active_requests"]==0
+    assert generated["submitted_unix"]<=queued["observed_unix"]<=act["receipt"]["recorded_at"]<generated["first_token_unix"]
+    assert act["receipt"]["result"]["activated"] and generated["done"] and generated["usage"]["completion_tokens"]>0
+    assert generated["sse_id"]=="chatcmpl-"+generated["response_request_id"] and release["receipt"]["released"] and not any(release["counts"].values())
+    assert identifier in [p["program_id"] for p in inspection["program_objects"]]
+    add("P4.1","PASS",formal_programs=eligible,formal_activate_s=activate,qualification_application=inspection["application"],
+        isolated_program=identifier,queue_depth=queued["counts"]["waiting_requests"],accepted_at=act["receipt"]["recorded_at"],
+        first_token_at=generated["first_token_unix"],response_request_id=generated["response_request_id"],tokens=generated["usage"],
+        final_counts=release["counts"],scope="Same .6 package, separate dual-model qualification Job. Sole waiting Program independently joined to generation and release.")
     kv=detail("kv.reset")
     samples=[]
     for s in kv["samples"]:
