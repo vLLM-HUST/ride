@@ -79,3 +79,13 @@ python3.12 production/alternatives/9460/release/lifecycle.py verify-artifacts --
 ```
 
 实测源码 `b7b8647adb77` 的候选归档 SHA-256 为 `064df8fdd977380fab46208a0770580ff5d0c02ca9113818d08c536aa317172a`。在无 Git 元数据的临时目录，legacy 与 v6 两套基线及候选均通过校验。改变一份归档副本的锁定文件后，命令退出 1 并报告 `frozen file changed: production/alternatives/9460/control/dual-artifacts.json`。线上回滚和安装的实机证据见本页的 `ride6maint` 记录。
+
+### 图模式结束后恢复团队服务
+
+本次持卡方通过 `graph6/final-handoff.json` 交还所有权，并给出该文件的 SHA-256。交接前不运行下列命令。收到明确交接后，在仓库根目录将 `HANDOFF_SHA` 设为对方给出的完整值，再运行一次。跨会话恢复继续使用同一条命令和默认状态目录。
+
+```sh
+python3.12 production/alternatives/9460/release/final_service.py --accept-handoff-sha256 "${HANDOFF_SHA:?需要已交接的 SHA-256}"
+```
+
+入口核对主实验、stock 实验、负例与缺失窗口、原始证据哈希、实验 Job 的实际终态、授权管理 Job 和四个物理 NPU 的进程。核销后使用既有 `serve` 命令重建安全默认的 .6 双模型，全程不启动研究策略。随后在 Mac 上经 Coder 端口转发调用两个模型并保留真实 token 和文本。操作状态位于 `~/.local/state/ride/releases/ride6service`。通过后，团队使用说明、入口、定向停止命令及外部客户端原始回执将写入 `production/alternatives/9460/release/evidence/longterm6/`。此前的 `ride6maint` 已停止；其证据保存在独立目录。
