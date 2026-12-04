@@ -23,7 +23,17 @@ def inspect(root):
     operations = rows(root / "capacity.jsonl")
     requests = sorted(rows(root / "requests.jsonl"), key=lambda r:r["index"])
     telemetry = rows(root / "telemetry.jsonl")
-    check([a["operation"] for a in operations] == ["capacity.up", "capacity.down"], "missing scale round trip")
+    sequence=[a["operation"] for a in operations]
+    if sequence != ["capacity.up", "capacity.down"]:
+        target=json.loads((root/"mixed-target.json").read_bytes())
+        hosts=target["node_hosts"]
+        actions=[dict(operation=a["operation"],replicas=[dict(replica=r["replica_id"],actor=r["actor_id"],
+                     node=r["node_id"],host=hosts[r["node_id"]]) for r in a["source"]["after"]["replicas"]
+                     if r["state"]=="RUNNING"]) for a in operations]
+        return dict(status="FAIL",error="missing scale round trip",actions=actions,
+                    request_outcomes=dict(Counter((r["arm"]+":"+r["outcome"]) for r in requests)),
+                    telemetry_states=dict(Counter(r.get("engine",{}).get("telemetry_state","unavailable") for r in telemetry)))
+
     physical = [{"before":s["source"]["before"],"after":s["source"]["after"]} for s in operations]
     def members(state):
         return {r["actor_id"] for r in state["replicas"] if r["state"]=="RUNNING"}

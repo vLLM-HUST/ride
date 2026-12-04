@@ -1,0 +1,30 @@
+{
+  "status": "FAIL",
+  "error": "missing scale round trip",
+  "actions": [
+    {
+      "operation": "capacity.up",
+      "replicas": [
+        {
+          "replica": "x11h4zgt",
+          "actor": "7872b57252f938d7acefcbc40b000000",
+          "node": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+          "host": "host-192-168-0-5"
+        },
+        {
+          "replica": "gfj8wbzr",
+          "actor": "a048b23e08a9d1f3980ed44c0b000000",
+          "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+          "host": "host-192-168-0-5"
+        }
+      ]
+    }
+  ],
+  "request_outcomes": {
+    "native:ok": 80,
+    "request:ok": 80
+  },
+  "telemetry_states": {
+    "READY": 145
+  }
+}
