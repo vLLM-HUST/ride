@@ -1,0 +1,51 @@
+{
+  "locked_wheel": [
+    {
+      "terminal_received": false,
+      "natural_eof": false,
+      "persisted": 1,
+      "live": 1,
+      "inflight": 0
+    },
+    {
+      "terminal_received": true,
+      "natural_eof": false,
+      "persisted": 0,
+      "live": 0,
+      "inflight": 0
+    },
+    {
+      "terminal_received": false,
+      "natural_eof": true,
+      "persisted": 0,
+      "live": 0,
+      "inflight": 0
+    }
+  ],
+  "source_candidate": [
+    {
+      "terminal_received": false,
+      "natural_eof": false,
+      "persisted": 1,
+      "live": 1,
+      "inflight": 0
+    },
+    {
+      "terminal_received": true,
+      "natural_eof": false,
+      "persisted": 0,
+      "live": 0,
+      "inflight": 0
+    },
+    {
+      "terminal_received": false,
+      "natural_eof": true,
+      "persisted": 1,
+      "live": 1,
+      "inflight": 0
+    }
+  ],
+  "wheel": "a4b5b14152689bb6f213516013d2c367a4898efc73e595cb09b636b9cf3a9df0",
+  "source_commit": "e83d6ff1ef39034afb4dd074032f093bb6854840",
+  "scope": "Uvicorn HTTP loopback, deterministic backend, two independent observations of state"
+}
