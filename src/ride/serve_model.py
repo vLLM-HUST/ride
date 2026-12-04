@@ -64,6 +64,23 @@ class Adapter:
         return shlex.join(["python3", "-m", "ride.serve_model", spec["configuration"], spec["configuration_sha256"]])
 
     @classmethod
+    def probe_runtime(cls, spec, dashboard):
+        import os
+        from ride.sdk import PeerClient
+        config, _ = cls.load(spec)
+        peer = PeerClient(dashboard, token=os.environ.get("RAY_AUTH_TOKEN"), timeout=3)
+        applications = peer.get("/api/serve/applications/")["applications"]
+        matches = [a for name, a in applications.items()
+                   if a["route_prefix"] == "/" + config["id"] and name.startswith(config["id"] + "-")]
+        if len(matches) != 1 or matches[0]["status"] != "RUNNING":
+            return {"model_ready": False}
+        deployments = matches[0]["deployments"]
+        if not deployments or any(d["status"] != "HEALTHY" or
+                not any(r["state"] == "RUNNING" for r in d["replicas"]) for d in deployments.values()):
+            return {"model_ready": False}
+        return cls.probe(spec)
+
+    @classmethod
     def probe(cls, spec):
         config, ids = cls.load(spec)
         with urlopen(config["endpoint"]+"/v1/models", timeout=2) as response:

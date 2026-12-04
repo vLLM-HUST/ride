@@ -249,7 +249,8 @@ class Runtime:
             if adapter is not None:
                 if record['job_status']=='RUNNING':
                     try:
-                        observed=adapter.probe(spec)
+                        observed=(adapter.probe_runtime(spec,self.config["ray_address"])
+                                  if hasattr(adapter,"probe_runtime") else adapter.probe(spec))
                         record['ready']=observed.get('model_ready') is True
                         for field in ('health','identity','status'):
                             if field in observed:record[field]=observed[field]

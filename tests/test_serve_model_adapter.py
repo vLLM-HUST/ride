@@ -96,3 +96,17 @@ def test_external_writer_requires_fixed_ingress_and_models(tmp_path):
     cfg["autoscaling_policy"]={"policy_function":"module.scale"}
     with pytest.raises(ValueError,match="conflicts"):
         load()
+
+
+def test_runtime_readiness_waits_for_engine_before_catalog(tmp_path):
+    spec=sample(tmp_path)
+    app={"route_prefix":"/"+spec["id"],"status":"RUNNING","deployments":{
+        "OpenAiIngress":{"status":"HEALTHY","replicas":[{"state":"RUNNING"}]},
+        "LLMServer:qwen":{"status":"UPDATING","replicas":[{"state":"STARTING"}]}}}
+    with patch("ride.sdk.PeerClient") as peer, patch.object(Adapter,"probe") as catalog:
+        peer.return_value.get.return_value={"applications":{spec["id"]+"-01000000":app}}
+        assert Adapter.probe_runtime(spec,"http://head:8265")=={"model_ready":False}
+        catalog.assert_not_called()
+        app["deployments"]["LLMServer:qwen"]={"status":"HEALTHY","replicas":[{"state":"RUNNING"}]}
+        Adapter.probe_runtime(spec,"http://head:8265")
+        catalog.assert_called_once_with(spec)
