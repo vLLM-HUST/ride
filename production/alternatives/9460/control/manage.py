@@ -271,7 +271,7 @@ def manage(action, a, jobs, scope):
                 workspace=WORKSPACE,observer_job=job.submission_id,observer=mod["identity"],observation=mod["status"],
                 managed_models=[{"id":m["id"],"job_id":m["job_id"]} for m in status["model_services"]],
                 independently_listed_serve_applications=apps,unauthorized_write=denied.status_code,
-                installed_mod_kinds=locked_install(),dashboard_readbacks=evidence)
+                installed_mod_kinds=locked_install(),installed_wheels=data(HERE/"packages.json"),dashboard_readbacks=evidence)
 
 
 def main():
