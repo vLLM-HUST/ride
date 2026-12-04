@@ -1,0 +1,9 @@
+ray[default,serve]==2.60.0
+transformers==5.14.1
+pyarrow==20.0.0
+fastokens==0.2.0
+boto3==1.44.12
+azure-identity==1.27.0
+azure-storage-blob==12.31.0
+jsonref==1.1.0
+mmh3==5.3.1

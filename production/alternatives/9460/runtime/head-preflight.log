@@ -1,0 +1,29 @@
+ray-admin-myc-ride-prod-260-head-vxcw8
+aarch64
+Python 3.12.13
+Filesystem                                              Size  Used Avail Use% Mounted on
+10.108.44.97:/pvc-086a6cff-c1e8-4099-ab07-a6d277891b41   20G  1.0M   20G   1% /workspace/home
+overlay                                                 439G  309G  113G  74% /
+192.168.0.4:/var/lib/npc-tohk/nfs/upload                439G  338G   83G  81% /data/shared_upload
+ray 2.48.0
+vllm 0.23.0+empty
+vllm-ascend 0.23.0.post1
+torch 2.10.0+cpu
+torch-npu 2.10.0.post4
+transformers 5.5.4
+pyarrow 20.0.0
+fastokens ABSENT
+boto3 ABSENT
+azure-identity ABSENT
+azure-storage-blob ABSENT
+jsonref 1.1.0
+mmh3 ABSENT
+grpcio 1.84.0
+grpcio-reflection ABSENT
+ray-haproxy ABSENT
+aiohttp-cors 0.8.1
+opencensus 0.11.4
+/dev/davinci0
+/dev/davinci_manager
+/usr/local/Ascend/ascend-toolkit/set_env.sh
+pypi_status=200

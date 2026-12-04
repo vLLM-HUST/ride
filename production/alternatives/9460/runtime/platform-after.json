@@ -1,0 +1,8 @@
+{
+  "ray": "2.48.0",
+  "owner_job": "ride-9460-private-f8d1164420b0",
+  "job_status": "RUNNING",
+  "total": 4.0,
+  "available_NPU": 0,
+  "nodes": 4
+}

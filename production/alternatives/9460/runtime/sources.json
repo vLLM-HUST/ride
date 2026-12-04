@@ -1,0 +1,21 @@
+{
+  "source": "deploy/raycluster260/template/runtime",
+  "hashes": {
+    "requirements.txt": "9daca1d7e389154be97a715ad2509a47b5e386d624b4c117d66df96238cfb8f7",
+    "sitecustomize.py": "e962583d7f792ad62103b1fc4d0965db86dd99746b4802ad5ad54ad918a28b12",
+    "ray_serve_compat023.py": "ec5a17ba316bcc41583838439eb81dfd74c337292430df4db788c1b1ea966ee0"
+  },
+  "ray_2_60_0_arm64_pypi": "https://pypi.org/pypi/ray/2.60.0/json",
+  "wheel_sha256": "0f08c7af063583b68be55feab90dd056255d4d689a37e67bc94fcad79800a29e",
+  "model_ingress_sha256": "dc4f40398b565c7af98c82f8a41c3ad3c58b310730a6c8b0c776b2ea62472a10",
+  "source_checkout_head": "ff58b96a56e67968fbfd433cda35655d5e7afd2a",
+  "committed_in_source_checkout": false,
+  "published_template": "ray260-vllm023-20261128",
+  "published_artifact_provenance": {
+    "base": "active 2.48 template exported from target site",
+    "base_sha256": "955f4067306c4b146a44152f17eb0284a2546d9ab2c724edcc0aeb6e2f587ec2",
+    "published_version": "ray260-vllm023-20261128",
+    "published_main_tf_sha256": "8afec02aa6925f1144182956446f702df9ce236fdbf2e9577c14f956af4fb3e6",
+    "portable_source_delta": "Private site URLs and base image parameterized; inline ConfigMap content extracted verbatim to template/runtime."
+  }
+}

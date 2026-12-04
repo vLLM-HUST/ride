@@ -1,0 +1,157 @@
+
+Authorized users only. All activities may be monitored and reported.
+Switching private installer to verified local wheels 1245
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Processing ./home/ride-production-260/wheelhouse/azure_identity-1.27.0-py3-none-any.whl
+Processing ./home/ride-production-260/wheelhouse/boto3-1.44.12-py3-none-any.whl
+Processing ./home/ride-production-260/wheelhouse/botocore-1.44.12-py3-none-any.whl
+Processing ./home/ride-production-260/wheelhouse/fastokens-0.2.0-cp39-abi3-manylinux_2_28_aarch64.whl
+Processing ./home/ride-production-260/wheelhouse/ray-2.60.0-cp312-cp312-manylinux2014_aarch64.whl
+Processing ./home/ride-production-260/wheelhouse/transformers-5.14.1-py3-none-any.whl
+Requirement already satisfied: pyarrow==20.0.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from -r /workspace/home/ride-production-260/source/requirements.txt (line 3)) (20.0.0)
+Collecting azure-storage-blob==12.31.0 (from -r /workspace/home/ride-production-260/source/requirements.txt (line 7))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/9b/57/d1f45fbccc0dfbe6b6db7e5fa06199e35219c712f3743677bec1b4e7d78b/azure_storage_blob-12.31.0-py3-none-any.whl (455 kB)
+Requirement already satisfied: jsonref==1.1.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from -r /workspace/home/ride-production-260/source/requirements.txt (line 8)) (1.1.0)
+Collecting mmh3==5.3.1 (from -r /workspace/home/ride-production-260/source/requirements.txt (line 9))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/d4/c3/00480ddfd4e00213089c4a50801b685e344086948d8d0075e6533dd81979/mmh3-5.3.1-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (106 kB)
+Collecting azure-core>=1.31.0 (from azure-identity==1.27.0)
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/5b/db/325c6d7312d2200251c52323878281045aaffcb5586612296484e4280eaa/azure_core-1.41.0-py3-none-any.whl (220 kB)
+Requirement already satisfied: cryptography>=2.5 in /usr/local/python3.12.13/lib/python3.12/site-packages (from azure-identity==1.27.0) (50.0.1)
+Collecting msal>=1.39.0 (from azure-identity==1.27.0)
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/a4/32/178457385925ce301c7b3232bd85665d4df57da39568b62dcfc74031873f/msal-1.39.0-py3-none-any.whl (131 kB)
+Collecting msal-extensions>=1.2.0 (from azure-identity==1.27.0)
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/5e/75/bd9b7bb966668920f06b200e84454c8f3566b102183bc55c5473d96cb2b9/msal_extensions-1.3.1-py3-none-any.whl (20 kB)
+Requirement already satisfied: typing-extensions>=4.0.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from azure-identity==1.27.0) (4.16.0)
+Requirement already satisfied: jmespath<2.0.0,>=0.7.1 in /usr/local/python3.12.13/lib/python3.12/site-packages (from boto3==1.44.12) (1.1.0)
+Collecting s3transfer<0.20.0,>=0.19.0 (from boto3==1.44.12)
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/e2/a4/88f9e10498759121060b8050a1554753dfc04df39bbbcc7aad9ecc8d9440/s3transfer-0.19.3-py3-none-any.whl (90 kB)
+Requirement already satisfied: click>=7.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from ray==2.60.0) (8.5.0)
+Requirement already satisfied: filelock in /usr/local/python3.12.13/lib/python3.12/site-packages (from ray==2.60.0) (4.0.1)
+Requirement already satisfied: jsonschema in /usr/local/python3.12.13/lib/python3.12/site-packages (from ray==2.60.0) (4.26.0)
+Requirement already satisfied: msgpack<2.0.0,>=1.0.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from ray==2.60.0) (1.2.2)
+Requirement already satisfied: packaging>=24.2 in /usr/local/python3.12.13/lib/python3.12/site-packages (from ray==2.60.0) (26.3)
+Requirement already satisfied: protobuf>=3.20.3 in /usr/local/python3.12.13/lib/python3.12/site-packages (from ray==2.60.0) (7.36.2)
+Requirement already satisfied: pyyaml in /usr/local/python3.12.13/lib/python3.12/site-packages (from ray==2.60.0) (6.0.3)
+Requirement already satisfied: requests in /usr/local/python3.12.13/lib/python3.12/site-packages (from ray==2.60.0) (2.34.2)
+Requirement already satisfied: huggingface-hub<2.0,>=1.5.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from transformers==5.14.1) (1.32.0)
+Requirement already satisfied: numpy>=1.17 in /usr/local/python3.12.13/lib/python3.12/site-packages (from transformers==5.14.1) (1.26.4)
+Requirement already satisfied: regex>=2025.10.22 in /usr/local/python3.12.13/lib/python3.12/site-packages (from transformers==5.14.1) (2026.9.10)
+Requirement already satisfied: tokenizers<=0.23.0,>=0.22.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from transformers==5.14.1) (0.22.2)
+Requirement already satisfied: typer in /usr/local/python3.12.13/lib/python3.12/site-packages (from transformers==5.14.1) (0.27.2)
+Requirement already satisfied: safetensors>=0.8.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from transformers==5.14.1) (0.8.0)
+Requirement already satisfied: tqdm>=4.60 in /usr/local/python3.12.13/lib/python3.12/site-packages (from transformers==5.14.1) (4.70.1)
+Collecting isodate>=0.6.1 (from azure-storage-blob==12.31.0->-r /workspace/home/ride-production-260/source/requirements.txt (line 7))
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/15/aa/0aca39a37d3c7eb941ba736ede56d689e7be91cab5d9ca846bde3999eba6/isodate-0.7.2-py3-none-any.whl (22 kB)
+Collecting aiohttp>=3.14.4 (from ray==2.60.0)
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/22/ff/c6615806c14aab34f82b9424ccde8ce6e417315fd57ce1c5b4d4747888e1/aiohttp-3.14.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (1.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 37.4 MB/s eta 0:00:00
+Requirement already satisfied: aiohttp_cors in /usr/local/python3.12.13/lib/python3.12/site-packages (from ray==2.60.0) (0.8.1)
+Requirement already satisfied: colorful in /usr/local/python3.12.13/lib/python3.12/site-packages (from ray==2.60.0) (0.5.8)
+Requirement already satisfied: py-spy>=0.4.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from ray==2.60.0) (0.4.3)
+Requirement already satisfied: grpcio>=1.42.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from ray==2.60.0) (1.84.0)
+Requirement already satisfied: opencensus in /usr/local/python3.12.13/lib/python3.12/site-packages (from ray==2.60.0) (0.11.4)
+Requirement already satisfied: opentelemetry-sdk>=1.30.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from ray==2.60.0) (1.44.0)
+Requirement already satisfied: opentelemetry-exporter-prometheus in /usr/local/python3.12.13/lib/python3.12/site-packages (from ray==2.60.0) (0.65b0)
+Requirement already satisfied: opentelemetry-proto in /usr/local/python3.12.13/lib/python3.12/site-packages (from ray==2.60.0) (1.44.0)
+Requirement already satisfied: pydantic<3,>=2.5.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from ray==2.60.0) (2.13.5)
+Requirement already satisfied: prometheus_client>=0.7.1 in /usr/local/python3.12.13/lib/python3.12/site-packages (from ray==2.60.0) (0.26.0)
+Requirement already satisfied: smart_open in /usr/local/python3.12.13/lib/python3.12/site-packages (from ray==2.60.0) (9.0.2)
+Requirement already satisfied: virtualenv!=20.21.1,>=20.0.24 in /usr/local/python3.12.13/lib/python3.12/site-packages (from ray==2.60.0) (21.15.6)
+Collecting ray-haproxy<2.9.0,>=2.8.25 (from ray==2.60.0)
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/31/78/4cdca49514f94ced71525c5662e0b62fc64d625f4536910304dc71c680e9/ray_haproxy-2.8.25-py3-none-manylinux_2_17_aarch64.whl (4.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 42.3 MB/s eta 0:00:00
+Collecting starlette>=1.0.1 (from ray==2.60.0)
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/88/2e/947cfe02def9371c07cd5bf5b6b61c829e9aecb9904db02a66cfafbc1eec/starlette-1.10.0-py3-none-any.whl (80 kB)
+Requirement already satisfied: jinja2 in /usr/local/python3.12.13/lib/python3.12/site-packages (from ray==2.60.0) (3.1.6)
+Collecting grpcio-reflection (from ray==2.60.0)
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/de/35/3e73012368b5056e5efbffbeff6c47e7609ac7ff0c5ce050ea7ea2abda1a/grpcio_reflection-1.86.0-py3-none-any.whl (22 kB)
+Requirement already satisfied: uvicorn>=0.26.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from uvicorn[standard]>=0.26.0; extra == "serve"->ray==2.60.0) (0.53.0)
+Requirement already satisfied: watchfiles in /usr/local/python3.12.13/lib/python3.12/site-packages (from ray==2.60.0) (1.3.0)
+Collecting fastapi>=0.133.0 (from ray==2.60.0)
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/5f/f7/7b5ee0a6b83e48196f2b7c7f407c917dbaa5996f37e91aa29e4c0f258fe7/fastapi-0.165.1-py3-none-any.whl (159 kB)
+Requirement already satisfied: python-dateutil<3.0.0,>=2.1 in /usr/local/python3.12.13/lib/python3.12/site-packages (from botocore==1.44.12) (2.9.0.post0)
+Requirement already satisfied: urllib3!=2.2.0,<3,>=1.25.4 in /usr/local/python3.12.13/lib/python3.12/site-packages (from botocore==1.44.12) (2.7.0)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from aiohttp>=3.14.4->ray==2.60.0) (2.7.1)
+Requirement already satisfied: aiosignal>=1.4.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from aiohttp>=3.14.4->ray==2.60.0) (1.4.0)
+Requirement already satisfied: attrs>=17.3.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from aiohttp>=3.14.4->ray==2.60.0) (24.2.0)
+Requirement already satisfied: frozenlist>=1.1.1 in /usr/local/python3.12.13/lib/python3.12/site-packages (from aiohttp>=3.14.4->ray==2.60.0) (1.8.0)
+Requirement already satisfied: multidict<8.0,>=4.5 in /usr/local/python3.12.13/lib/python3.12/site-packages (from aiohttp>=3.14.4->ray==2.60.0) (6.9.1)
+Requirement already satisfied: propcache>=0.2.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from aiohttp>=3.14.4->ray==2.60.0) (0.5.4)
+Requirement already satisfied: yarl<2.0,>=1.25.1 in /usr/local/python3.12.13/lib/python3.12/site-packages (from aiohttp>=3.14.4->ray==2.60.0) (1.25.1)
+Requirement already satisfied: cffi>=2.0.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from cryptography>=2.5->azure-identity==1.27.0) (2.1.0)
+Requirement already satisfied: anyio>=4.1.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from fastapi>=0.133.0->ray==2.60.0) (4.15.1)
+Requirement already satisfied: typing-inspection>=0.4.2 in /usr/local/python3.12.13/lib/python3.12/site-packages (from fastapi>=0.133.0->ray==2.60.0) (0.4.4)
+Requirement already satisfied: annotated-doc>=0.0.2 in /usr/local/python3.12.13/lib/python3.12/site-packages (from fastapi>=0.133.0->ray==2.60.0) (0.0.5)
+Requirement already satisfied: opentelemetry-api>=1.44.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from fastapi>=0.133.0->ray==2.60.0) (1.44.0)
+Requirement already satisfied: fsspec>=2023.5.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from huggingface-hub<2.0,>=1.5.0->transformers==5.14.1) (2026.9.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.5.2 in /usr/local/python3.12.13/lib/python3.12/site-packages (from huggingface-hub<2.0,>=1.5.0->transformers==5.14.1) (1.6.0)
+Requirement already satisfied: httpx<1,>=0.23.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from huggingface-hub<2.0,>=1.5.0->transformers==5.14.1) (0.28.1)
+Requirement already satisfied: PyJWT<3,>=1.0.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from PyJWT[crypto]<3,>=1.0.0->msal>=1.39.0->azure-identity==1.27.0) (2.14.0)
+Requirement already satisfied: opentelemetry-semantic-conventions==0.65b0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from opentelemetry-sdk>=1.30.0->ray==2.60.0) (0.65b0)
+Requirement already satisfied: annotated-types>=0.6.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from pydantic<3,>=2.5.0->ray==2.60.0) (0.8.0)
+Requirement already satisfied: pydantic-core==2.46.5 in /usr/local/python3.12.13/lib/python3.12/site-packages (from pydantic<3,>=2.5.0->ray==2.60.0) (2.46.5)
+Requirement already satisfied: six>=1.5 in /usr/local/python3.12.13/lib/python3.12/site-packages (from python-dateutil<3.0.0,>=2.1->botocore==1.44.12) (1.17.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/python3.12.13/lib/python3.12/site-packages (from requests->ray==2.60.0) (3.4.9)
+Requirement already satisfied: idna<4,>=2.5 in /usr/local/python3.12.13/lib/python3.12/site-packages (from requests->ray==2.60.0) (3.18)
+Requirement already satisfied: certifi>=2023.5.7 in /usr/local/python3.12.13/lib/python3.12/site-packages (from requests->ray==2.60.0) (2026.7.22)
+Requirement already satisfied: h11>=0.8 in /usr/local/python3.12.13/lib/python3.12/site-packages (from uvicorn>=0.26.0->uvicorn[standard]>=0.26.0; extra == "serve"->ray==2.60.0) (0.16.0)
+Requirement already satisfied: httptools>=0.8.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from uvicorn[standard]>=0.26.0; extra == "serve"->ray==2.60.0) (0.8.0)
+Requirement already satisfied: python-dotenv>=0.13 in /usr/local/python3.12.13/lib/python3.12/site-packages (from uvicorn[standard]>=0.26.0; extra == "serve"->ray==2.60.0) (1.2.3)
+Requirement already satisfied: uvloop>=0.15.1 in /usr/local/python3.12.13/lib/python3.12/site-packages (from uvicorn[standard]>=0.26.0; extra == "serve"->ray==2.60.0) (0.22.1)
+Requirement already satisfied: websockets>=13.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from uvicorn[standard]>=0.26.0; extra == "serve"->ray==2.60.0) (17.1)
+Requirement already satisfied: distlib<1,>=0.4.3 in /usr/local/python3.12.13/lib/python3.12/site-packages (from virtualenv!=20.21.1,>=20.0.24->ray==2.60.0) (0.4.4)
+Requirement already satisfied: platformdirs<5,>=4.4 in /usr/local/python3.12.13/lib/python3.12/site-packages (from virtualenv!=20.21.1,>=20.0.24->ray==2.60.0) (4.14.5)
+Requirement already satisfied: python-discovery>=1.6.1 in /usr/local/python3.12.13/lib/python3.12/site-packages (from virtualenv!=20.21.1,>=20.0.24->ray==2.60.0) (1.9.5)
+Collecting grpcio>=1.42.0 (from ray==2.60.0)
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/45/d5/6975308be1bd2358556e7afc64f76e4fcb4d7cef7732e536a69cf29d4d3d/grpcio-1.86.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (7.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.2/7.2 MB 41.3 MB/s eta 0:00:00
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from jinja2->ray==2.60.0) (3.0.3)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in /usr/local/python3.12.13/lib/python3.12/site-packages (from jsonschema->ray==2.60.0) (2025.9.1)
+Requirement already satisfied: referencing>=0.28.4 in /usr/local/python3.12.13/lib/python3.12/site-packages (from jsonschema->ray==2.60.0) (0.37.0)
+Requirement already satisfied: rpds-py>=0.25.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from jsonschema->ray==2.60.0) (2026.6.3)
+Requirement already satisfied: opencensus-context>=0.1.3 in /usr/local/python3.12.13/lib/python3.12/site-packages (from opencensus->ray==2.60.0) (0.1.3)
+Requirement already satisfied: google-api-core<3.0.0,>=1.0.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from opencensus->ray==2.60.0) (2.44.0)
+Requirement already satisfied: wrapt in /usr/local/python3.12.13/lib/python3.12/site-packages (from smart_open->ray==2.60.0) (2.5.2)
+Requirement already satisfied: shellingham>=1.3.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from typer->transformers==5.14.1) (1.5.4)
+Requirement already satisfied: rich>=13.8.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from typer->transformers==5.14.1) (15.0.0)
+Requirement already satisfied: pycparser in /usr/local/python3.12.13/lib/python3.12/site-packages (from cffi>=2.0.0->cryptography>=2.5->azure-identity==1.27.0) (3.0)
+Requirement already satisfied: googleapis-common-protos<2.0.0,>=1.69.2 in /usr/local/python3.12.13/lib/python3.12/site-packages (from google-api-core<3.0.0,>=1.0.0->opencensus->ray==2.60.0) (1.75.3)
+Requirement already satisfied: proto-plus<2.0.0,>=1.26.1 in /usr/local/python3.12.13/lib/python3.12/site-packages (from google-api-core<3.0.0,>=1.0.0->opencensus->ray==2.60.0) (1.29.0)
+Requirement already satisfied: google-auth<3.0.0,>=2.14.1 in /usr/local/python3.12.13/lib/python3.12/site-packages (from google-api-core<3.0.0,>=1.0.0->opencensus->ray==2.60.0) (2.62.1)
+Requirement already satisfied: httpcore==1.* in /usr/local/python3.12.13/lib/python3.12/site-packages (from httpx<1,>=0.23.0->huggingface-hub<2.0,>=1.5.0->transformers==5.14.1) (1.0.9)
+Requirement already satisfied: markdown-it-py>=2.2.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from rich>=13.8.0->typer->transformers==5.14.1) (4.2.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in /usr/local/python3.12.13/lib/python3.12/site-packages (from rich>=13.8.0->typer->transformers==5.14.1) (2.21.0)
+Requirement already satisfied: pyasn1-modules>=0.2.1 in /usr/local/python3.12.13/lib/python3.12/site-packages (from google-auth<3.0.0,>=2.14.1->google-api-core<3.0.0,>=1.0.0->opencensus->ray==2.60.0) (0.4.2)
+Requirement already satisfied: mdurl~=0.1 in /usr/local/python3.12.13/lib/python3.12/site-packages (from markdown-it-py>=2.2.0->rich>=13.8.0->typer->transformers==5.14.1) (0.1.2)
+Requirement already satisfied: pyasn1<0.7.0,>=0.6.1 in /usr/local/python3.12.13/lib/python3.12/site-packages (from pyasn1-modules>=0.2.1->google-auth<3.0.0,>=2.14.1->google-api-core<3.0.0,>=1.0.0->opencensus->ray==2.60.0) (0.6.5)
+Installing collected packages: ray-haproxy, mmh3, isodate, grpcio, fastokens, starlette, grpcio-reflection, botocore, azure-core, aiohttp, s3transfer, fastapi, azure-storage-blob, ray, msal, boto3, transformers, msal-extensions, azure-identity
+  Attempting uninstall: grpcio
+    Found existing installation: grpcio 1.84.0
+    Not uninstalling grpcio at /usr/local/python3.12.13/lib/python3.12/site-packages, outside environment /workspace/home/ride-production-260/venv
+    Can't uninstall 'grpcio'. No files were found to uninstall.
+  Attempting uninstall: starlette
+    Found existing installation: starlette 0.50.0
+    Not uninstalling starlette at /usr/local/python3.12.13/lib/python3.12/site-packages, outside environment /workspace/home/ride-production-260/venv
+    Can't uninstall 'starlette'. No files were found to uninstall.
+  Attempting uninstall: aiohttp
+    Found existing installation: aiohttp 3.14.3
+    Not uninstalling aiohttp at /usr/local/python3.12.13/lib/python3.12/site-packages, outside environment /workspace/home/ride-production-260/venv
+    Can't uninstall 'aiohttp'. No files were found to uninstall.
+  Attempting uninstall: fastapi
+    Found existing installation: fastapi 0.123.10
+    Not uninstalling fastapi at /usr/local/python3.12.13/lib/python3.12/site-packages, outside environment /workspace/home/ride-production-260/venv
+    Can't uninstall 'fastapi'. No files were found to uninstall.
+  Attempting uninstall: ray
+    Found existing installation: ray 2.48.0
+    Not uninstalling ray at /usr/local/python3.12.13/lib/python3.12/site-packages, outside environment /workspace/home/ride-production-260/venv
+    Can't uninstall 'ray'. No files were found to uninstall.
+  Attempting uninstall: transformers
+    Found existing installation: transformers 5.5.4
+    Not uninstalling transformers at /usr/local/python3.12.13/lib/python3.12/site-packages, outside environment /workspace/home/ride-production-260/venv
+    Can't uninstall 'transformers'. No files were found to uninstall.
+Successfully installed aiohttp-3.14.5 azure-core-1.41.0 azure-identity-1.27.0 azure-storage-blob-12.31.0 boto3-1.44.12 botocore-1.44.12 fastapi-0.165.1 fastokens-0.2.0 grpcio-1.86.0 grpcio-reflection-1.86.0 isodate-0.7.2 mmh3-5.3.1 msal-1.39.0 msal-extensions-1.3.1 ray-2.60.0 ray-haproxy-2.8.25 s3transfer-0.19.3 starlette-1.10.0 transformers-5.14.1
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+vllm-ascend 0.23.0.post1 requires fastapi<0.124.0, but you have fastapi 0.165.1 which is incompatible.
+vllm-ascend 0.23.0.post1 requires transformers==5.5.4, but you have transformers 5.14.1 which is incompatible.
+vllm 0.23.0+empty requires fastapi[standard]<0.137,>=0.115.0, but you have fastapi 0.165.1 which is incompatible.
+VERSIONS {'ray': '2.60.0', 'vllm': '0.23.0+empty', 'vllm-ascend': '0.23.0.post1', 'torch': '2.10.0+cpu', 'torch-npu': '2.10.0.post4', 'transformers': '5.14.1'}

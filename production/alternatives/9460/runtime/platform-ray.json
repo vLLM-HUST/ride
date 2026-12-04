@@ -1,0 +1,70 @@
+{
+  "version": "2.48.0",
+  "nodes": [
+    {
+      "NodeManagerAddress": "10.244.2.25",
+      "NodeID": "d9bcd60da2177f089201eb454037cb351dad1df495def088f3c6836a",
+      "Resources": {
+        "NPU": 1.0,
+        "memory": 137438953472.0,
+        "accelerator_type:Ascend910B2": 1.0,
+        "node:10.244.2.25": 1.0,
+        "object_store_memory": 41174974464.0,
+        "CPU": 16.0
+      },
+      "Alive": true
+    },
+    {
+      "NodeManagerAddress": "10.244.2.26",
+      "NodeID": "098aa558a74dd0f4f1d9ca4fddda45b8cf2fea582cb3fcb8298ca4ce",
+      "Resources": {
+        "NPU": 1.0,
+        "node:__internal_head__": 1.0,
+        "accelerator_type:Ascend910B2": 1.0,
+        "object_store_memory": 39814228377.0,
+        "memory": 137438953472.0,
+        "node:10.244.2.26": 1.0,
+        "CPU": 16.0
+      },
+      "Alive": true
+    },
+    {
+      "NodeManagerAddress": "10.244.2.27",
+      "NodeID": "35dc3a558b08fa5c3ba0b55d33c6545c54b81afba98d48b14cfb6dcf",
+      "Resources": {
+        "NPU": 1.0,
+        "memory": 137438953472.0,
+        "CPU": 16.0,
+        "accelerator_type:Ascend910B2": 1.0,
+        "object_store_memory": 41174920396.0,
+        "node:10.244.2.27": 1.0
+      },
+      "Alive": true
+    },
+    {
+      "NodeManagerAddress": "10.244.2.28",
+      "NodeID": "d0074af134d022f80bae0fa92fe36dc6331e5ec5c278be1dd5aacd2a",
+      "Resources": {
+        "memory": 137438953472.0,
+        "accelerator_type:Ascend910B2": 1.0,
+        "object_store_memory": 41174790144.0,
+        "NPU": 1.0,
+        "node:10.244.2.28": 1.0,
+        "CPU": 16.0
+      },
+      "Alive": true
+    }
+  ],
+  "available": {
+    "NPU": 4.0,
+    "memory": 549755813888.0,
+    "object_store_memory": 163338913381.0,
+    "accelerator_type:Ascend910B2": 4.0,
+    "CPU": 64.0,
+    "node:10.244.2.27": 1.0,
+    "node:10.244.2.25": 1.0,
+    "node:10.244.2.26": 1.0,
+    "node:__internal_head__": 1.0,
+    "node:10.244.2.28": 1.0
+  }
+}

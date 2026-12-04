@@ -1,0 +1,191 @@
+[
+  {
+    "name": "ray-admin-myc-ride-prod-260-head-vxcw8",
+    "uid": "8359ddbf-089c-4193-9440-741cc3ef8a32",
+    "container": [
+      {
+        "name": "ray-head",
+        "image": "192.168.0.4:5050/vllm-ascend-rayfull@sha256:6fcc1089cdf359b477edc14e8603b0d60b438cdbf049519ec7952e7678b8a558",
+        "limits": {
+          "cpu": "16",
+          "huawei.com/Ascend910": "1",
+          "memory": "128Gi"
+        },
+        "mounts": [
+          "/usr/local/Ascend/driver",
+          "/usr/local/dcmi",
+          "/usr/local/sbin/npu-smi",
+          "/etc/ascend_install.info",
+          "/workspace/home",
+          "/models",
+          "/data/shared_models",
+          "/data/shared_datasets",
+          "/dev/shm",
+          "/root",
+          "/tmp/ray",
+          "/data/shared_upload",
+          "/local_models",
+          "/var/run/secrets/kubernetes.io/serviceaccount"
+        ]
+      },
+      {
+        "name": "coder-agent",
+        "image": "192.168.0.4:5050/vllm-ascend-rayfull@sha256:6fcc1089cdf359b477edc14e8603b0d60b438cdbf049519ec7952e7678b8a558",
+        "limits": {
+          "cpu": "4",
+          "memory": "16Gi"
+        },
+        "mounts": [
+          "/usr/local/Ascend/driver",
+          "/usr/local/dcmi",
+          "/usr/local/sbin/npu-smi",
+          "/etc/ascend_install.info",
+          "/workspace/home",
+          "/models",
+          "/data/shared_models",
+          "/data/shared_datasets",
+          "/dev/shm",
+          "/root",
+          "/tmp/ray",
+          "/data/shared_upload",
+          "/local_models",
+          "/var/run/secrets/kubernetes.io/serviceaccount"
+        ]
+      }
+    ],
+    "phase": "Pending",
+    "ip": null,
+    "waiting": [
+      {
+        "waiting": {
+          "reason": "PodInitializing"
+        }
+      },
+      {
+        "waiting": {
+          "reason": "PodInitializing"
+        }
+      }
+    ]
+  },
+  {
+    "name": "ray-admin-myc-ride-prod-260-npu-worker-worker-2rkzz",
+    "uid": "efcd0ecd-27a6-4c85-9159-2c150bb6249b",
+    "container": [
+      {
+        "name": "ray-worker",
+        "image": "192.168.0.4:5050/vllm-ascend-rayfull@sha256:6fcc1089cdf359b477edc14e8603b0d60b438cdbf049519ec7952e7678b8a558",
+        "limits": {
+          "cpu": "16",
+          "huawei.com/Ascend910": "1",
+          "memory": "128Gi"
+        },
+        "mounts": [
+          "/usr/local/Ascend/driver",
+          "/usr/local/dcmi",
+          "/usr/local/sbin/npu-smi",
+          "/etc/ascend_install.info",
+          "/workspace/home",
+          "/models",
+          "/data/shared_models",
+          "/data/shared_datasets",
+          "/dev/shm",
+          "/root",
+          "/tmp/ray",
+          "/data/shared_upload",
+          "/local_models",
+          "/var/run/secrets/kubernetes.io/serviceaccount"
+        ]
+      }
+    ],
+    "phase": "Pending",
+    "ip": null,
+    "waiting": [
+      {
+        "waiting": {
+          "reason": "PodInitializing"
+        }
+      }
+    ]
+  },
+  {
+    "name": "ray-admin-myc-ride-prod-260-npu-worker-worker-9sxcs",
+    "uid": "bca471e6-3561-4b68-8165-92de124311b3",
+    "container": [
+      {
+        "name": "ray-worker",
+        "image": "192.168.0.4:5050/vllm-ascend-rayfull@sha256:6fcc1089cdf359b477edc14e8603b0d60b438cdbf049519ec7952e7678b8a558",
+        "limits": {
+          "cpu": "16",
+          "huawei.com/Ascend910": "1",
+          "memory": "128Gi"
+        },
+        "mounts": [
+          "/usr/local/Ascend/driver",
+          "/usr/local/dcmi",
+          "/usr/local/sbin/npu-smi",
+          "/etc/ascend_install.info",
+          "/workspace/home",
+          "/models",
+          "/data/shared_models",
+          "/data/shared_datasets",
+          "/dev/shm",
+          "/root",
+          "/tmp/ray",
+          "/data/shared_upload",
+          "/local_models",
+          "/var/run/secrets/kubernetes.io/serviceaccount"
+        ]
+      }
+    ],
+    "phase": "Pending",
+    "ip": null,
+    "waiting": [
+      {
+        "waiting": {
+          "reason": "PodInitializing"
+        }
+      }
+    ]
+  },
+  {
+    "name": "ray-admin-myc-ride-prod-260-npu-worker-worker-lgdnk",
+    "uid": "9e64ef46-2a4c-4075-831d-13c8deb2f5d4",
+    "container": [
+      {
+        "name": "ray-worker",
+        "image": "192.168.0.4:5050/vllm-ascend-rayfull@sha256:6fcc1089cdf359b477edc14e8603b0d60b438cdbf049519ec7952e7678b8a558",
+        "limits": {
+          "cpu": "16",
+          "huawei.com/Ascend910": "1",
+          "memory": "128Gi"
+        },
+        "mounts": [
+          "/usr/local/Ascend/driver",
+          "/usr/local/dcmi",
+          "/usr/local/sbin/npu-smi",
+          "/etc/ascend_install.info",
+          "/workspace/home",
+          "/models",
+          "/data/shared_models",
+          "/data/shared_datasets",
+          "/dev/shm",
+          "/root",
+          "/tmp/ray",
+          "/data/shared_upload",
+          "/local_models",
+          "/var/run/secrets/kubernetes.io/serviceaccount"
+        ]
+      }
+    ],
+    "phase": "Pending",
+    "ip": null,
+    "waiting": [
+      {
+        "waiting": {
+          "reason": "PodInitializing"
+        }
+      }
+    ]
+  }
+]

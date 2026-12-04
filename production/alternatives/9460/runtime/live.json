@@ -1,0 +1,117 @@
+{
+  "workspace": "myc-ride-prod-260",
+  "ray": "2.60.0",
+  "dashboard": {
+    "version": "4",
+    "ray_version": "2.60.0",
+    "ray_commit": "b7f4259e944bf6959f721b106adc366ddfa0c356",
+    "session_name": "session_2026-12-04_12-07-41_951471_3824"
+  },
+  "anonymous_http": 401,
+  "release": {
+    "run": "ride-9460-private-f8d1164420b0",
+    "scope": "/workspace/home/ride-production-260/runs/ride-9460-private-f8d1164420b0",
+    "outer_job": "ride-9460-private-f8d1164420b0",
+    "driver_sha256": "e4df141c60943f8ada22345cb229aba18e3f837b8ec8be1aa95b4aac77b6c0b8",
+    "head": "10.244.2.26",
+    "gcs": "10.244.2.26:18379",
+    "dashboard": "http://127.0.0.1:18675",
+    "token_file": "/workspace/home/ride-production-260/management/ray.token",
+    "python": "/workspace/home/ride-production-260/venv/bin/python",
+    "resource": "NPU",
+    "owner_resource": "ride9460"
+  },
+  "nodes": [
+    {
+      "node": "a41d605631af07ebd3ac465031cb8eb2de755c18bd07d6aee5a2929d",
+      "ip": "10.244.2.25",
+      "resources": {
+        "NPU": 1.0,
+        "CPU": 8.0,
+        "ride9460": 1.0,
+        "memory": 64000000000.0,
+        "node:10.244.2.25": 1.0,
+        "accelerator_type:Ascend910B2": 1.0,
+        "object_store_memory": 268435456.0
+      }
+    },
+    {
+      "node": "26ddd87c104ad86d871886171697ed852d522cb465f82c4c06e22fc4",
+      "ip": "10.244.2.26",
+      "resources": {
+        "NPU": 1.0,
+        "node:10.244.2.26": 1.0,
+        "node:__internal_head__": 1.0,
+        "CPU": 8.0,
+        "memory": 64000000000.0,
+        "ride9460": 1.0,
+        "accelerator_type:Ascend910B2": 1.0,
+        "object_store_memory": 268435456.0
+      }
+    },
+    {
+      "node": "5cb5ba1c20ce0ebbcd15263f3539d7d9f74e521db171e50d81519442",
+      "ip": "10.244.2.27",
+      "resources": {
+        "NPU": 1.0,
+        "CPU": 8.0,
+        "ride9460": 1.0,
+        "memory": 64000000000.0,
+        "node:10.244.2.27": 1.0,
+        "accelerator_type:Ascend910B2": 1.0,
+        "object_store_memory": 268435456.0
+      }
+    },
+    {
+      "node": "2ab1b64cba46b31ca3122495ab41bda1a0e31767e558bc7c871a31f7",
+      "ip": "10.244.2.28",
+      "resources": {
+        "CPU": 8.0,
+        "ride9460": 1.0,
+        "memory": 64000000000.0,
+        "accelerator_type:Ascend910B2": 1.0,
+        "object_store_memory": 268435456.0,
+        "NPU": 1.0,
+        "node:10.244.2.28": 1.0
+      }
+    }
+  ],
+  "physical": [
+    {
+      "ip": "10.244.2.25",
+      "pod": "ray-admin-myc-ride-prod-260-npu-worker-worker-lgdnk",
+      "device": "/dev/davinci4",
+      "outer_npu": [
+        "0"
+      ],
+      "private_gcs": "10.244.2.26:18379"
+    },
+    {
+      "ip": "10.244.2.26",
+      "pod": "ray-admin-myc-ride-prod-260-head-vxcw8",
+      "device": "/dev/davinci0",
+      "outer_npu": [
+        "0"
+      ],
+      "private_gcs": "10.244.2.26:18379"
+    },
+    {
+      "ip": "10.244.2.27",
+      "pod": "ray-admin-myc-ride-prod-260-npu-worker-worker-9sxcs",
+      "device": "/dev/davinci5",
+      "outer_npu": [
+        "0"
+      ],
+      "private_gcs": "10.244.2.26:18379"
+    },
+    {
+      "ip": "10.244.2.28",
+      "pod": "ray-admin-myc-ride-prod-260-npu-worker-worker-2rkzz",
+      "device": "/dev/davinci6",
+      "outer_npu": [
+        "0"
+      ],
+      "private_gcs": "10.244.2.26:18379"
+    }
+  ]
+}
