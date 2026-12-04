@@ -12,6 +12,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("generation", "runtime", "model-service", "model-job", "operation", "capsule"):
         parser.add_argument("--" + key, required=True)
+    parser.add_argument("--test-uninstall", action="store_true", help="Remove the stopped Mod from its owned install target and probe the real model")
     args = parser.parse_args()
     if not re.fullmatch(r"[a-z0-9-]{2,35}", args.operation):
         parser.error("expected a new bounded operation label")
@@ -52,6 +53,12 @@ print(json.dumps({'generation':generation,'runtime':runtime,'model_job':job,'wor
         "PYTHONPATH="+BASE+"/control/releases/"+args.capsule+"/plugins",
         BASE+"/venv/bin/python", "-c", script, args.generation, args.runtime, args.model_service,
         args.model_job, args.operation, hashlib.sha256(source).hexdigest()]
+    if args.test_uninstall:
+        verifier = (ROOT.parents[3]/"production/review/uninstall_check.py").read_text()
+        command = command[:command.index("-c", command.index("--"))+1] + [
+            (ROOT/"sdk_remove.py").read_text(), args.generation, args.runtime, args.model_job,
+            args.operation, args.capsule, verifier]
+        source = b""
     result = invoke(command, source)
     print(result.stdout.decode().splitlines()[-1])
 
