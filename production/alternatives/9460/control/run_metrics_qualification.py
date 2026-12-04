@@ -68,8 +68,17 @@ def main():
     if checked["result"]["run"]!=frozen["result"]["run"]:raise ValueError("Study changed before freeze")
     phase("run",["--manifest-sha256",seal],required=False)
     phase("audit",["--manifest-sha256",seal],required=False)
-    print(json.dumps(dict(study=checked["result"]["run"],model_job=job,service=service,seal=seal,
-                          actions="preserve model for independent audit, selective cleanup and cancellation probe")))
+    study=checked["result"]["run"]
+    # Export the frozen evidence before removing any component. The independent verifier
+    # reads only these files and has no access to the implementation or its API returns.
+    subprocess.run([sys.executable,str(ROOT/"export_mixed.py"),"--run",args.generation,"--study",study,
+                    "--model-job",job,str(output/"completed-workload")],check=True)
+    verifier=ROOT.parent/"study/inspect_mixed.py"
+    with (output/"independent-workload.json").open("xb") as out:
+        independent=subprocess.run([sys.executable,str(verifier),str(output/"completed-workload"),
+                                    "--manifest-sha256",seal],stdout=out)
+    print(json.dumps(dict(study=study,model_job=job,service=service,seal=seal,independent_exit=independent.returncode,
+                          actions="preserve model for selective cleanup and cancellation probe")))
 
 
 if __name__=="__main__":
