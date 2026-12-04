@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ride-p1-journal-probe"
+version = "0.1.1"
+dependencies = ["ride-control-plane==0.3.5rc2"]
+
+[project.entry-points."ride.controllers"]
+p1-journal-probe = "p1_journal_probe:Adapter"
+
+[tool.setuptools]
+py-modules = ["p1_journal_probe"]

@@ -1,0 +1,27 @@
+{
+  "sha256": "8f321afd4c10d2f03d22485b3bb10657e560c7a45e9b70bf1c8630817f299ce5",
+  "version": "0.3.5rc2",
+  "installed_files": {
+    "ride/__init__.py": "6eabb81bb22cfbc59eadefa1322f92b6111a94bed05be3c06ca58667da5507a5",
+    "ride/__main__.py": "705a01184d910511273a24d5d1b512cc49f388bc56a4b8b16799caa7decf9860",
+    "ride/acceptance.py": "d5abb206e718fdd23656c2c6f8d313ff64672b1e387f011251aa62f6476a62b5",
+    "ride/deployment.py": "a5f9e3f990769994db212ce8ae2e60b29a0d7fadb7a08c181cdff123b87998ae",
+    "ride/index.html": "d1ac66937005635be52639e957ad52e7408a9ae7a12b2d0154c328962c7bdfb3",
+    "ride/local_process.py": "a04659b19ba82330dfa8df0b5574dc67137ea3758458b2cda6862df8b829acdd",
+    "ride/mock_vllm.py": "5a03782ef0e6b950c45576f9b271358ea90f5ac476f2f1f66f7125d0f8c9152a",
+    "ride/registry.py": "9f666b10f2d642b13055ea494631129cc9200e05abd73f2472158b909b614280",
+    "ride/runtime.py": "2762c469d166366c05d4fac0c9ed9465cbbc7b9455f324b4fe72662545b7f6f4",
+    "ride/scoped_actions.py": "3e15acf9d0e773c760f32af7c1f32ca6b6bbd9175ef5a9f7aed31bdf986e3bf5",
+    "ride/serve_model.py": "820106c7ebcf5c044c34628e138623afd21ee2d72796d8c941f8bb16cf0a3f2a",
+    "ride/server.py": "377690722ee80f2dc2dc2a38f10a829c0d61fe0a03ddd75659159a524c59ef83",
+    "ride/sdk/__init__.py": "830b85cbb83061c5964d596c4f5935ffb5ff6304886c444fd49df884589e91c7",
+    "ride/sdk/adapter.py": "33f7609466fd3e9fcf0640a97daecdc31065787beefaecbe899d7be954dd6758",
+    "ride/sdk/client.py": "a095d7503ab1e59ce626174c1adf0d6184590cb8d7c9620c616fac203ed1fb47",
+    "ride/sdk/external_actions.py": "a5e2d48d7895527815c359758e2ff5bf7a6477d8e320dd4f41d1c103b7e9088a",
+    "ride/sdk/journal.py": "be8efd098b2ca96e367bab1d1ded713c5e454f4818908cce1bf28ccf710fb388",
+    "ride/sdk/objects.py": "1032e85175e17f26b151df1d036842c0595da259d6b7e9950a4978a61e405ae0",
+    "ride/sdk/serve.py": "38fe7a45fc5741429dd5e55a3ef60fb8f327cec1c5f1328ee9685e51f08b7dc9",
+    "ride/sdk/serve_capacity.py": "ebee37d0ef2d9bbcfd4b8cf4d8ccf4dc67a820e9be2fb8ba9840e35764cb83c4",
+    "ride/sdk/testing.py": "b8f111e63bdaf9bb7fe80054f4e8ffa17bddef57287f13a86ba6abc19a44cb8d"
+  }
+}

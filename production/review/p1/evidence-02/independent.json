@@ -1,0 +1,20 @@
+{
+  "rejected": {
+    "unauthorized-management": 403,
+    "unauthorized-action": 403,
+    "wrong-job": 409,
+    "foreign-owner": 409,
+    "stale-version": 409,
+    "conflicting-operation": 409,
+    "uncertain-replay-after-fault": 409
+  },
+  "committed": 1,
+  "unknown": 1,
+  "physical_effects": 2,
+  "completed_replayed_without_effect": true,
+  "unknown_replayed_without_effect": true,
+  "ray_namespace": "p1-0a91d1c5dbdb4e2392ff24f60923074e",
+  "initial_job": "ride-controller-p1-0a91d1c5dbdb4e2392ff24f60923074e-407059ec9c7d413fac91acd4d9693842-b64659f7",
+  "replacement_job": "ride-controller-p1-0a91d1c5dbdb4e2392ff24f60923074e-407059ec9c7d413fac91acd4d9693842-88da10e3",
+  "physical_scope": "dedicated CPU filesystem, no inference or accelerator"
+}
