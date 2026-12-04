@@ -1,0 +1,195 @@
+{
+  "utc_unix": 1796401171.6714845,
+  "finished_program_or_chat_rows": 358,
+  "failed_releases": [
+    {
+      "program": "mixed-94319-95",
+      "rounds_expected": 3,
+      "rounds_done": 3,
+      "recorded_status": 409,
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "turns": [
+        {
+          "id": "mixed-94319-95-0",
+          "turn": 0,
+          "outcome": "ok",
+          "completion_tokens": 64
+        },
+        {
+          "id": "mixed-94319-95-1",
+          "turn": 1,
+          "outcome": "ok",
+          "completion_tokens": 64
+        },
+        {
+          "id": "mixed-94319-95-2",
+          "turn": 2,
+          "outcome": "ok",
+          "completion_tokens": 64
+        }
+      ]
+    },
+    {
+      "program": "mixed-94319-115",
+      "rounds_expected": 3,
+      "rounds_done": 3,
+      "recorded_status": 409,
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "turns": [
+        {
+          "id": "mixed-94319-115-0",
+          "turn": 0,
+          "outcome": "ok",
+          "completion_tokens": 64
+        },
+        {
+          "id": "mixed-94319-115-1",
+          "turn": 1,
+          "outcome": "ok",
+          "completion_tokens": 64
+        },
+        {
+          "id": "mixed-94319-115-2",
+          "turn": 2,
+          "outcome": "ok",
+          "completion_tokens": 64
+        }
+      ]
+    },
+    {
+      "program": "mixed-94319-129",
+      "rounds_expected": 3,
+      "rounds_done": 3,
+      "recorded_status": 409,
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "turns": [
+        {
+          "id": "mixed-94319-129-0",
+          "turn": 0,
+          "outcome": "ok",
+          "completion_tokens": 64
+        },
+        {
+          "id": "mixed-94319-129-1",
+          "turn": 1,
+          "outcome": "ok",
+          "completion_tokens": 64
+        },
+        {
+          "id": "mixed-94319-129-2",
+          "turn": 2,
+          "outcome": "ok",
+          "completion_tokens": 64
+        }
+      ]
+    },
+    {
+      "program": "mixed-94319-173",
+      "rounds_expected": 3,
+      "rounds_done": 3,
+      "recorded_status": 409,
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "turns": [
+        {
+          "id": "mixed-94319-173-0",
+          "turn": 0,
+          "outcome": "ok",
+          "completion_tokens": 64
+        },
+        {
+          "id": "mixed-94319-173-1",
+          "turn": 1,
+          "outcome": "ok",
+          "completion_tokens": 64
+        },
+        {
+          "id": "mixed-94319-173-2",
+          "turn": 2,
+          "outcome": "ok",
+          "completion_tokens": 64
+        }
+      ]
+    },
+    {
+      "program": "mixed-94319-215",
+      "rounds_expected": 3,
+      "rounds_done": 3,
+      "recorded_status": 409,
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "turns": [
+        {
+          "id": "mixed-94319-215-0",
+          "turn": 0,
+          "outcome": "ok",
+          "completion_tokens": 64
+        },
+        {
+          "id": "mixed-94319-215-1",
+          "turn": 1,
+          "outcome": "ok",
+          "completion_tokens": 64
+        },
+        {
+          "id": "mixed-94319-215-2",
+          "turn": 2,
+          "outcome": "ok",
+          "completion_tokens": 64
+        }
+      ]
+    },
+    {
+      "program": "mixed-94319-279",
+      "rounds_expected": 3,
+      "rounds_done": 3,
+      "recorded_status": 409,
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "turns": [
+        {
+          "id": "mixed-94319-279-0",
+          "turn": 0,
+          "outcome": "ok",
+          "completion_tokens": 64
+        },
+        {
+          "id": "mixed-94319-279-1",
+          "turn": 1,
+          "outcome": "ok",
+          "completion_tokens": 64
+        },
+        {
+          "id": "mixed-94319-279-2",
+          "turn": 2,
+          "outcome": "ok",
+          "completion_tokens": 64
+        }
+      ]
+    },
+    {
+      "program": "mixed-94319-291",
+      "rounds_expected": 3,
+      "rounds_done": 3,
+      "recorded_status": 409,
+      "error": " release: Client error '409 Conflict' for url 'http://127.0.0.1:18701/programs/release'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Stat",
+      "turns": [
+        {
+          "id": "mixed-94319-291-0",
+          "turn": 0,
+          "outcome": "ok",
+          "completion_tokens": 64
+        },
+        {
+          "id": "mixed-94319-291-1",
+          "turn": 1,
+          "outcome": "ok",
+          "completion_tokens": 64
+        },
+        {
+          "id": "mixed-94319-291-2",
+          "turn": 2,
+          "outcome": "ok",
+          "completion_tokens": 64
+        }
+      ]
+    }
+  ]
+}
