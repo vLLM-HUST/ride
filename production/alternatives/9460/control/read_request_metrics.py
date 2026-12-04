@@ -12,6 +12,7 @@ def main():
     parser.add_argument("--expected-run",required=True)
     parser.add_argument("--service",required=True)
     parser.add_argument("--model-job",required=True)
+    parser.add_argument("--engine-sampler",action="store_true")
     parser.add_argument("--engine-geometry",action="store_true")
     args=parser.parse_args()
     base=Path("/workspace/home/ride-production-260")
@@ -30,6 +31,10 @@ def main():
                 if json.loads(p.read_bytes())["job"]==args.model_job]
         owner,=states
         binding["geometry_dir"]=str(owner.parent/"engine-geometry")
+    if args.engine_sampler:
+        if not args.engine_geometry:raise ValueError("missing engine geometry")
+        binding["engine_sampler"]="replica-registry"
+        overlay=base/"control/request-overlays"/"f6c885d39c6b22dc4223664aac42c4c5c4675544225f51dd41bd6a086b1983bd"
     sys.path.insert(0,str(overlay))
     import requests
     from thunderagent_controller_mod.ride_managed.ray_metrics import RayServeMetricsClient

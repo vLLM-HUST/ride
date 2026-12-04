@@ -79,7 +79,10 @@ def runtime_pythonpath():
 GEOMETRY_OVERLAY=BASE/"control/request-overlays"/"e34165e3f5a485ad45896c103c690ed8ef7195d773ca1c1759d28068aa1a5400"
 
 
-def configuration(paths,profile="dual",credential=None,revision=None,request_metrics=False,geometry=None):
+SAMPLER_OVERLAY=BASE/"control/request-overlays"/"f6c885d39c6b22dc4223664aac42c4c5c4675544225f51dd41bd6a086b1983bd"
+
+
+def configuration(paths,profile="dual",credential=None,revision=None,request_metrics=False,geometry=None,engine_sampler=False):
     # The same validated compatibility hook and Ray 2.60 placement layout as the single-model test.
     env={"PYTHONPATH":runtime_pythonpath(),"HF_HUB_OFFLINE":"1","TRANSFORMERS_OFFLINE":"1",
          "RAY_SERVE_VLLM023_COMPAT":"1","RAY_SERVE_LLM_ENABLE_DIRECT_STREAMING":"0"}
@@ -95,12 +98,14 @@ def configuration(paths,profile="dual",credential=None,revision=None,request_met
     if request_metrics:
         check(profile=="three-mod" and revision,"request telemetry requires a separately named qualification binding")
         traffic=next(row for row in models if row["model_loading_config"]["model_id"]=="qwen-7b")
-        traffic["log_engine_metrics"]=True
+        check(not engine_sampler or geometry,"replica registry sampler requires initialized engine geometry")
+        overlay=SAMPLER_OVERLAY if engine_sampler else GEOMETRY_OVERLAY
+        traffic["log_engine_metrics"]=not engine_sampler
         traffic["engine_kwargs"]["disable_log_stats"]=False
         if geometry is not None:
             traffic["server_cls"]="thunderagent_controller_mod.ride_managed.geometry_server.LLMServer"
             traffic["runtime_env"]={**runtime,"env_vars":{**env,"RIDE_KV_GEOMETRY_DIR":str(geometry),
-                "PYTHONPATH":str(GEOMETRY_OVERLAY)+os.pathsep+env["PYTHONPATH"]}}
+                "PYTHONPATH":str(overlay)+os.pathsep+env["PYTHONPATH"]}}
     if profile=="three-mod":
         check(credential and Path(credential).is_absolute(),"qualification needs an absolute private KV credential file")
         guarded=next(r for r in models if r["model_loading_config"]["model_id"]=="qwen-0.5b")
@@ -242,12 +247,14 @@ def command(args, locked):
     storage=scope/service;storage.mkdir(mode=0o700,exist_ok=True)
     attempt=deployment_attempt(storage,args.release,args.previous_job)
     writer=storage/"kv-writer.token"
+    check(not args.engine_sampler or args.engine_geometry,"replica registry sampler requires scoped geometry")
+    overlay=SAMPLER_OVERLAY if args.engine_sampler else GEOMETRY_OVERLAY
     geometry=storage/"engine-geometry" if args.engine_geometry else None
     if geometry:
         check(args.request_metrics and args.binding_revision,"durable geometry requires a fresh instrumented qualification binding")
         if args.action in ("start","preflight"):geometry.mkdir(mode=0o700,exist_ok=True)
         check(geometry.is_dir() and not geometry.is_symlink() and not geometry.stat().st_mode&0o077,"missing private geometry directory")
-    config=configuration(paths,args.profile,writer,args.binding_revision,args.request_metrics,geometry)
+    config=configuration(paths,args.profile,writer,args.binding_revision,args.request_metrics,geometry,args.engine_sampler)
 
     cfg_file=storage/"dual.json"
     with requests.Session() as http:
@@ -295,7 +302,7 @@ def command(args, locked):
             spec=dict(id=service,type="ray-serve-llm",model="qwen-0.5b",endpoint=endpoint,executor="ray",num_cpus=0,
                       configuration=str(cfg_file),configuration_sha256=sha_file(cfg_file),resources={"node:__internal_head__":0.001},
                       runtime_env={"env_vars":{"PATH":str(BASE/"venv/bin")+os.pathsep+os.environ["PATH"],
-                          "PYTHONPATH":(str(GEOMETRY_OVERLAY)+os.pathsep if geometry else "")+runtime_pythonpath(),"RAY_SERVE_VLLM023_COMPAT":"1",
+                          "PYTHONPATH":(str(overlay)+os.pathsep if geometry else "")+runtime_pythonpath(),"RAY_SERVE_VLLM023_COMPAT":"1",
                           "RAY_SERVE_LLM_ENABLE_DIRECT_STREAMING":"0","RAY_SERVE_LLM_ROUTER_HTTP_TIMEOUT":"-1"}})
             Adapter.load(spec)
             # The source module is sent by the operator as __main__, so its functions are cloudpickled by value.
@@ -444,6 +451,7 @@ def main():
     cli.add_argument("action",choices=["mod-lifecycle","handoff-check","preflight","retire-observer","start","status","stop"])
     cli.add_argument("--expected-runtime",required=True);cli.add_argument("--expected-generation",required=True)
     cli.add_argument("--binding-revision",help="new immutable service binding when the deployment configuration changes")
+    cli.add_argument("--engine-sampler",action="store_true",help="read the real per-process vLLM registry and export fresh Ray samples")
     cli.add_argument("--engine-geometry",action="store_true",help="capture initialized engine geometry for each actual replica identity")
     cli.add_argument("--request-metrics",action="store_true",help="export traffic-model vLLM metrics to its native Ray node exporter")
     cli.add_argument("--release",default="first",help="immutable deployment operation label")

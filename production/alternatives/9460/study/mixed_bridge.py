@@ -40,9 +40,13 @@ REQUEST_WHEEL="a2d95e8a9f7b575c4aa738b0a119646e6569888c3bed4fb996dac13c01b255c2"
 REQUEST_MODULE="d63323ef4fc59a909c609b5ab172231687ece76e3502eb343a3e0b5f4c1140c7"
 
 
-def request_binding(cfg,active,application,targets,required=False,geometry_required=False):
+def request_binding(cfg,active,application,targets,required=False,geometry_required=False,sampler_required=False):
     traffic,=[r for r in cfg["args"]["llm_configs"] if r["model_loading_config"]["model_id"]=="qwen-7b"]
-    if traffic.get("log_engine_metrics") is not True:
+    environment=traffic.get("runtime_env",{}).get("env_vars",{})
+    sampler=(traffic.get("log_engine_metrics") is False and traffic.get("server_cls")=="thunderagent_controller_mod.ride_managed.geometry_server.LLMServer"
+             and environment.get("PYTHONPATH","").split(os.pathsep)[0]==str(BASE/"control/request-overlays"/"f6c885d39c6b22dc4223664aac42c4c5c4675544225f51dd41bd6a086b1983bd"))
+    check(not sampler_required or sampler,"missing bound replica registry sampler")
+    if traffic.get("log_engine_metrics") is not True and not sampler:
         check(not (required or geometry_required),"explicit Request metrics qualification requires the traffic engine exporter")
         return {}
     check(traffic["engine_kwargs"].get("disable_log_stats") is False,"traffic engine metrics are disabled")
@@ -57,12 +61,17 @@ def request_binding(cfg,active,application,targets,required=False,geometry_requi
               "invalid engine geometry location")
         wheel="e34165e3f5a485ad45896c103c690ed8ef7195d773ca1c1759d28068aa1a5400"
         module_hash="f7f526a3169b6f8dcc5dc319d2b79867cc525ceebeb4c01ebb50b66fd9bc9866"
+    if sampler:
+        check(geometry and traffic["engine_kwargs"].get("disable_log_stats") is False,"replica registry sampler needs live engine stats")
+        wheel="f6c885d39c6b22dc4223664aac42c4c5c4675544225f51dd41bd6a086b1983bd"
+        module_hash="4d89072e442218839e64dc648858530bdde84422d4a6dd1186f49c8dd2451c13"
     overlay=BASE/"control/request-overlays"/wheel
     module=overlay/"thunderagent_controller_mod/ride_managed/ray_metrics.py"
     check(module.is_file() and sha(module)==module_hash,"wrong Request metrics overlay")
     binding=dict(type="ray-serve-vllm",dashboard=active["dashboard"],gcs=active["gcs"],
                  application=application,deployment=targets["qwen-7b"],model="qwen-7b")
     if geometry:binding["geometry_dir"]=geometry
+    if sampler:binding["engine_sampler"]="replica-registry"
     return dict(request_metrics=binding,request_overlay=str(overlay),request_wheel_sha256=wheel)
 
 
@@ -109,7 +118,7 @@ def bind(args,active,token):
     keep(run/"mixed-model-lock.json",lock)
     keep(run/"ready.json",dict(run=generation,private_run=active["run"],job=job,models=list(targets),management=MGMT,dashboard=active["dashboard"],
                                application=actual,endpoint=endpoint,deployments=targets,epoch=apps[actual]["last_deployed_time_s"],
-                               **request_binding(cfg,active,actual,targets,args.require_request_metrics,args.require_geometry)))
+                               **request_binding(cfg,active,actual,targets,args.require_request_metrics,args.require_geometry,args.require_engine_sampler)))
     capability(scope/"management.token",run/"management.token");capability(storage/"kv-writer.token",run/"kv-writer.token")
     os.environ.update(RIDE_RUN_DIR=str(run),RIDE_CAMPAIGN_DIR=str(campaign),RIDE_HARDWARE_PROFILE="9460-ascend",
                       RIDE_SHAPE="mixed",RIDE_MODEL_URL=endpoint,RIDE_DASHBOARD_URL=active["dashboard"],RIDE_APPLICATION=actual)
@@ -156,7 +165,7 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("action",choices=("check","calibrate","setup","freeze","run","audit","remove","cancel"));p.add_argument("--submit",action="store_true")
     for k in ("expected-run","expected-runtime","expected-model-job","operation"):p.add_argument("--"+k,required=True)
-    p.add_argument("--manifest-sha256");p.add_argument("--require-request-metrics",action="store_true");p.add_argument("--require-geometry",action="store_true");args=p.parse_args()
+    p.add_argument("--manifest-sha256");p.add_argument("--require-request-metrics",action="store_true");p.add_argument("--require-geometry",action="store_true");p.add_argument("--require-engine-sampler",action="store_true");args=p.parse_args()
     active,token=current(args.expected_run)
     if not args.submit:execute(args,active,token);return
     import requests

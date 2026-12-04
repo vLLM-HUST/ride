@@ -31,6 +31,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ("generation","runtime","revision","model-7b","out"):
         parser.add_argument("--"+name,required=True)
+    parser.add_argument("--engine-sampler",action="store_true")
     parser.add_argument("--engine-geometry",action="store_true")
     args=parser.parse_args()
     output=Path(args.out)
@@ -38,6 +39,7 @@ def main():
     dual=["--expected-runtime",args.runtime,"--expected-generation",args.generation,
           "--model-7b",args.model_7b,"--profile","three-mod","--binding-revision",args.revision,"--request-metrics"]
     geometry=["--engine-geometry"] if args.engine_geometry else []
+    if args.engine_sampler:geometry.append("--engine-sampler")
     dual+=geometry
     started=capture(output,"operate_dual",["start",*dual])
     job,service=started["job_id"],started["id"]
@@ -61,6 +63,7 @@ def main():
             if time.monotonic()>=deadline:raise ValueError("Missing engine telemetry before calibration")
             time.sleep(4)
     common=["--expected-run",args.generation,"--expected-runtime",args.runtime,"--expected-model-job",job,"--require-request-metrics"]
+    if args.engine_sampler:common.append("--require-engine-sampler")
     if args.engine_geometry:common.append("--require-geometry")
     def phase(action,flags=(),required=True):
         return capture(output,"operate_mixed",[action,*common,"--operation",args.revision+"-"+action,*flags],required=required)
