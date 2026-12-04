@@ -66,7 +66,9 @@ def file_hash(path):
 def model_config(resource, runtime, max_length=2048):
     # Native Serve bundles contain CPU for engine startup. The replica actor itself reserves
     # one NPU, whose device visibility is inherited by the vLLM multiprocessing worker.
-    return dict(ingress_deployment_config={"ray_actor_options":{"runtime_env":runtime}},llm_configs=[dict(runtime_env=runtime,log_engine_metrics=CANDIDATE.exists(),model_loading_config=dict(model_id=MODEL,model_source=str(MODEL_DIR)),
+    descriptor=json.loads(CANDIDATE.read_bytes()) if CANDIDATE.exists() else {}
+    observed={"server_cls":descriptor["server_class"]} if descriptor.get("server_class") else {}
+    return dict(ingress_deployment_config={"ray_actor_options":{"runtime_env":runtime}},llm_configs=[dict(**observed,runtime_env=runtime,log_engine_metrics=CANDIDATE.exists(),model_loading_config=dict(model_id=MODEL,model_source=str(MODEL_DIR)),
                 placement_group_config={"bundles":[{"CPU":1}],"strategy":"STRICT_PACK"},
                 deployment_config={"num_replicas":1,"ray_actor_options":{"num_cpus":1,"resources":{resource:1}}},
                 engine_kwargs={**({"disable_log_stats":False} if CANDIDATE.exists() else {}),"dtype":"float16","max_model_len":max_length,"max_num_seqs":8,
@@ -116,6 +118,11 @@ def serve_model(args):
     os.environ.update(RAY_ADDRESS=args.gcs,RAY_AUTH_MODE="token",RAY_AUTH_TOKEN=(SCOPE/"management/ray.token").read_text().strip())
     source = SCOPE/"source"
     sys.path.insert(0, str(source))
+    observer=None
+    if CANDIDATE.exists() and json.loads(CANDIDATE.read_bytes()).get("server_class"):
+        observer=RECEIPTS.parent/"packages"
+        if not observer.is_dir():raise ValueError("no installed geometry observer")
+        sys.path.insert(0,str(observer))
     from ray_serve_compat023 import install
     install()
     import ray
@@ -126,6 +133,11 @@ def serve_model(args):
     check(args.gcs.endswith(":18379"), "dedicated GCS required")
     path = ":".join([str(source), "/vllm-workspace/vllm", os.environ.get("PYTHONPATH", "")])
     env = {"PYTHONPATH":path,"HF_HUB_OFFLINE":"1","TRANSFORMERS_OFFLINE":"1"}
+    if observer is not None:
+        geometry=RECEIPTS.parent/"geometry"/active_runtime(args.gcs)["run"]/APP/"smoke"
+        geometry.mkdir(parents=True,mode=0o700,exist_ok=True)
+        check(not geometry.is_symlink() and geometry.stat().st_uid==os.getuid() and not geometry.stat().st_mode&0o077,"unowned geometry directory")
+        env.update(RIDE_KV_GEOMETRY_DIR=str(geometry),PYTHONPATH=str(observer)+os.pathsep+path)
     ray.init(address=args.gcs, namespace=APP)
     check(ray.get_runtime_context().gcs_address == args.gcs, "wrong Ray cluster")
     state = {k:{"node":r["NodeID"],"resources":r["Resources"]} for k,r in enumerate(ray.nodes()) if r["Alive"]}

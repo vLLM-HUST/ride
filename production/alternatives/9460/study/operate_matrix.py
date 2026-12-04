@@ -3,7 +3,7 @@ import sys
 from operate import DEPLOY,HERE,K,REPO,call,install
 
 if __name__=="__main__":
-    source={name:HERE/name for name in ("supervisor.py","formal.py","shape.py","devices.py")}
+    source={name:HERE/name for name in ("supervisor.py","formal.py","shape.py","devices.py","proxy_mode.py")}
     source["native.py"]=REPO/"production/deployment/native.py"
     head,target=install(source)
     call([*K,"exec",head,"-c","ray-head","--",DEPLOY+"/venv/bin/python",target+"/supervisor.py",*sys.argv[1:]])

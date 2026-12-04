@@ -77,6 +77,10 @@ def run(active,token,runtime,home):
         check(any(line.startswith("RIDE_9460_READY ") for line in logs.splitlines()),"native stream and chat have not completed")
         return owner
     wait(ready)
+    if read(CANDIDATE).get("server_class"):
+        from proxy_mode import attest,attest_server
+        keep(home/"native-proxy-readback.json",attest(active,token,0,APP))
+        keep(home/"native-server-class.json",attest_server(active,token,APP,False))
     raw=invoke("bridge","bind","--expected-run",active["run"])
     bound=json.loads(next(l[len("RIDE_STUDY "):] for l in raw.splitlines() if l.startswith("RIDE_STUDY ")))
     seal=bound["binding_sha256"]
@@ -96,6 +100,10 @@ def run(active,token,runtime,home):
         ready=read(scope/"ready.json")
         env=dict(os.environ,RIDE_RUN_DIR=str(scope),RIDE_CAMPAIGN_DIR=str(campaign),RIDE_SHAPE="capacity",
                  RIDE_DASHBOARD_URL=active["dashboard"],RIDE_MODEL_URL=ready["endpoint"],RIDE_APPLICATION=ready["application"])
+        descriptor=read(CANDIDATE)
+        if descriptor.get("server_class"):
+            from late_geometry import delayed,replacement
+            original=delayed(active,token,ready,home/"late-attach")
         cli=[sys.executable,str(TOOLS/"capacity_arm.py")]
         arguments=[str(root),"--scope",str(scope),"--key","request-preflight"]
         try:
@@ -106,6 +114,13 @@ def run(active,token,runtime,home):
             with build_opener(ProxyHandler({})).open(req,timeout=None) as reply:chat=json.load(reply)
             check(chat["usage"]["completion_tokens"]>0 and chat["choices"][0]["message"]["content"],"Request preflight failed")
             keep(home/"request-chat.json",chat)
+            if descriptor.get("server_class"):
+                _,state,_=manager(active,token)
+                selected,=[m for m in state["model_services"] if m["ready"] and m["job_id"]==ready["job"]]
+                replacement(active,token,ready,root,home,original,selected)
+                with build_opener(ProxyHandler({})).open(req,timeout=None) as reply:second=json.load(reply)
+                check(second["usage"]["completion_tokens"]>0 and second["choices"][0]["message"]["content"],"replacement failed real Chat")
+                keep(home/"replacement-chat.json",second)
         finally:
             if (root/"setup-request-preflight").is_dir():subprocess.run([*cli,"remove",*arguments],env=env,check=True)
     finally:
@@ -132,6 +147,7 @@ def main():
     if args.action=="stage":
         print(json.dumps(stage()));return
     if args.action=="handoff":
+        check(not (home/"retirement-intent.json").exists(),"candidate retired")
         idle(active,token,args.expected_runtime)
         keep(home/"handoff.json",dict(run=active["run"],runtime=args.expected_runtime,variant=VARIANT));return
     from ray.job_submission import JobSubmissionClient

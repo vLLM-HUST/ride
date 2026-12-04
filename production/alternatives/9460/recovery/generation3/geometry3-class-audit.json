@@ -1,0 +1,12 @@
+{
+  "wheel_sha256": "e34165e3f5a485ad45896c103c690ed8ef7195d773ca1c1759d28068aa1a5400",
+  "source_commit": "ccf8b2b262b6ba259e15bbbc991abca15f691a18",
+  "file": "thunderagent_controller_mod/ride_managed/geometry_server.py",
+  "source_sha256": "de391aa07046866fc0931ad52f3db78dd07a052b8493df0716c2f5a02119b5af",
+  "class_name": "LLMServer",
+  "base": "RayLLMServer",
+  "declared_methods": [
+    "__init__"
+  ],
+  "source": "\"\"\"Ray Serve LLM server_cls that exports one immutable read-only engine geometry record at startup.\"\"\"\nimport logging\nimport os\n\nimport ray\nfrom ray import serve\nfrom ray.llm._internal.serve.core.server.llm_server import LLMServer as RayLLMServer\n\nfrom .geometry import immutable_geometry\n\n\nclass LLMServer(RayLLMServer):\n    async def __init__(self,llm_config,**kwargs):\n        await super().__init__(llm_config,**kwargs)\n        try:\n            replica=serve.get_replica_context().replica_id\n            ctx=ray.get_runtime_context()\n            identity=dict(application=replica.deployment_id.app_name,deployment=replica.deployment_id.name,\n                          model=llm_config.model_loading_config.model_id,replica_id=replica.unique_id,\n                          actor_id=ctx.get_actor_id(),worker_id=ctx.get_worker_id(),node_id=ctx.get_node_id(),pid=os.getpid())\n            cfg=self.engine._engine_client.vllm_config.cache_config\n            immutable_geometry(os.environ[\"RIDE_KV_GEOMETRY_DIR\"],identity,(cfg.block_size,cfg.num_gpu_blocks))\n        except Exception:\n            # Inference still serves. The external Request Mod will refuse an unverifiable geometry.\n            logging.getLogger(__name__).exception(\"Could not record this replica's initialized cache geometry\")\n"
+}

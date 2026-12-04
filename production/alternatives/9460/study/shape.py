@@ -9,22 +9,28 @@ import shlex
 import sys
 import time
 
-from bridge import BASE, HERE, MGMT, NAME, STUDY, check, current, get, keep, object_hash, private, read, release_versions, sha
+from bridge import ARTIFACT,BASE,CANDIDATE,HERE,MGMT,NAME,STUDY,VARIANT, check, current, get, keep, object_hash, private, read, release_versions, sha
 
 
-def arm_configuration(source, mode, operation):
+def arm_configuration(source, mode, operation, service="ride-v01-9460-p6"):
     check(mode in {"native", "capacity"} and re.fullmatch(r"[a-z0-9-]{1,36}",operation),"invalid mode or operation")
     grammar=source["args"]["llm_configs"]
     check(len(grammar)==1 and grammar[0]["model_loading_config"]["model_id"]==NAME,"one calibrated model required")
     model=dict(grammar[0])
     check(model["deployment_config"]["num_replicas"]==1 and not model["deployment_config"].get("autoscaling_config"),
           "expected fixed calibration geometry")
-    service="ride-v01-9460-p6"
     cann=[i for i in os.environ.get("PYTHONPATH","").split(os.pathsep)
           if i.startswith("/usr/local/Ascend/") and ".." not in Path(i).parts]
     pythonpath=os.pathsep.join(dict.fromkeys([str(BASE/"source"),"/vllm-workspace/vllm",*cann]))
     env={"PYTHONPATH":pythonpath,"RAY_SERVE_VLLM023_COMPAT":"1",
          "RAY_SERVE_LLM_ENABLE_DIRECT_STREAMING":"0","HF_HUB_OFFLINE":"1","TRANSFORMERS_OFFLINE":"1"}
+    descriptor=read(CANDIDATE) if VARIANT else {}
+    if descriptor.get("server_class"):
+        check(model.get("server_cls")==descriptor["server_class"] and re.fullmatch("[a-z0-9-]{1,50}",service),
+              "different geometry instrumentation or service")
+        generation=read(BASE/"active.json")["run"]
+        geometry=private(ARTIFACT/"geometry"/generation/service/operation)
+        env.update(RIDE_KV_GEOMETRY_DIR=str(geometry),PYTHONPATH=str(ARTIFACT/"packages")+os.pathsep+pythonpath)
     runtime={"env_vars":env,"worker_process_setup_hook":"ray_serve_compat023.install"}
     model["runtime_env"]=runtime
     return dict(id=service,endpoint="http://127.0.0.1:18671/"+service,external_scaler_enabled=True,
@@ -179,9 +185,16 @@ def action(args):
             record=snapshot()
             check(release_versions()==read(baseline/"versions.json"),"candidate or image drift since calibration")
             check(read(HERE/"npu-pods.json")==read(baseline/"npu-pods.json"),"physical workspace changed since calibration")
+            if VARIANT and read(CANDIDATE).get("server_class"):
+                from proxy_mode import attest,attest_server
+                proof=attest(active,token,0,record["application"])
+                if not (scope/"proxy-readback.json").exists():keep(scope/"proxy-readback.json",proof)
+                if not (scope/"server-class.json").exists():
+                    keep(scope/"server-class.json",attest_server(active,token,record["application"],False))
             keep(scope/"ready.json",dict(run=generation,job=record["job"],models={NAME:NAME},
                  versions=read(baseline/"versions.json"),endpoint=config["endpoint"],management=MGMT,
                  application=record["application"],routing_env={"RAY_SERVE_PROXY_PREFER_LOCAL_NODE_ROUTING":"0"},
+                 request_geometry_dir=config["args"]["llm_configs"][0]["runtime_env"]["env_vars"].get("RIDE_KV_GEOMETRY_DIR"),
                  private_run=active["run"]))
             for name in ("models.json","versions.json","head.json","npu-pods.json"):
                 keep(scope/name,read(baseline/name))

@@ -185,6 +185,11 @@ def prepare(scope,root,manifest_sha,key,preflight=False):
         if candidate:
             service["metrics"]=dict(type=candidate["metrics_type"],gcs=gcs,dashboard=dashboard,application=actual,
                                     deployment=dep,model=next(iter(ready["models"])))
+            if candidate.get("server_class"):
+                path=Path(ready["request_geometry_dir"])
+                check(path.is_dir() and not path.is_symlink() and path.stat().st_uid==os.getuid() and
+                      not path.stat().st_mode&0o077,"invalid scoped read-only engine geometry")
+                service["metrics"]["geometry_dir"]=str(path)
         start("request","request-throttling-managed",dict(role="requests",endpoint=endpoint,ride_endpoint=ready["management"],
                   control_token_file=str(request_token),observer_token_file=str(observer),scheduler_interval_seconds=1,
                   metrics_interval_seconds=1,model_services={model["id"]:service}))

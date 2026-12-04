@@ -47,8 +47,8 @@ def execute(active,token,runtime,out,attempt):
     check(not any(d["processes"] for d in initial),"external device process still alive")
     keep(out/"physical-before.json",initial)
     keep(out/"versions.json",release_versions())
-    cfg=arm_configuration(dict(args=src.model_config("NPU",{})),"capacity","mechanism")
     name="ride-v01-9460-p4-"+attempt
+    cfg=arm_configuration(dict(args=src.model_config("NPU",{})),"capacity","mechanism",service=name)
     endpoint="http://127.0.0.1:18671/"+name
     cfg.update(id=name,endpoint=endpoint)
     model=cfg["args"]["llm_configs"][0]
@@ -160,6 +160,7 @@ def main():
     facts=dict(run=active["run"],runtime=args.expected_runtime,variant=VARIANT,attempt=args.attempt)
     marker=out/"handoff.json"
     if args.action=="handoff":
+        check(not (home/"retirement-intent.json").exists(),"candidate retired")
         idle(active,token,args.expected_runtime)
         keep(marker,facts);return
     if args.action=="run":
