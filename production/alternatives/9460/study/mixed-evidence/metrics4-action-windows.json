@@ -1,0 +1,177 @@
+{
+  "manifest_sha256": "3bda08594437d72e70bd16bc40ba8546e294aa62a3b5f49d8b82c8d18afc0f4e",
+  "actions": [
+    {
+      "action": "request.hold_and_release",
+      "elapsed_start": 3.013998031616211,
+      "elapsed_end": 4.186193466186523,
+      "application_client_lifetimes": 2,
+      "positive_token_streams": 0,
+      "first_overlap": null,
+      "previous_completed": null,
+      "first_subsequent": {
+        "program_id": "mixed-94319-2",
+        "round": 0,
+        "client_request": "mixed-94319-2-0",
+        "response_sse_id": null,
+        "first_token": 9.28677213494666,
+        "last_token": 13.09549934300594
+      }
+    },
+    {
+      "action": "capacity.up",
+      "elapsed_start": 330.000465631485,
+      "elapsed_end": 466.5411443710327,
+      "application_client_lifetimes": 227,
+      "positive_token_streams": 224,
+      "first_overlap": {
+        "program_id": "mixed-94319-111",
+        "round": 0,
+        "client_request": "mixed-94319-111-0",
+        "response_sse_id": null,
+        "first_token": 326.4987742770463,
+        "last_token": 330.63444106909446
+      },
+      "previous_completed": {
+        "program_id": "mixed-94319-101",
+        "round": 2,
+        "client_request": "mixed-94319-101-2",
+        "response_sse_id": null,
+        "first_token": 325.85725503508,
+        "last_token": 329.9101767090615
+      },
+      "first_subsequent": {
+        "program_id": "mixed-94319-221",
+        "round": 1,
+        "client_request": "mixed-94319-221-1",
+        "response_sse_id": null,
+        "first_token": 468.92623841110617,
+        "last_token": 472.47910994500853
+      }
+    },
+    {
+      "action": "kv.reset",
+      "elapsed_start": 930.000962972641,
+      "elapsed_end": 935.9576241970062,
+      "application_client_lifetimes": 16,
+      "positive_token_streams": 16,
+      "first_overlap": {
+        "program_id": "mixed-94319-437",
+        "round": 1,
+        "client_request": "mixed-94319-437-1",
+        "response_sse_id": null,
+        "first_token": 926.356721050106,
+        "last_token": 930.0566152969841
+      },
+      "previous_completed": {
+        "program_id": "mixed-94319-431",
+        "round": 2,
+        "client_request": "mixed-94319-431-2",
+        "response_sse_id": null,
+        "first_token": 925.7970039879438,
+        "last_token": 929.4705898200627
+      },
+      "first_subsequent": {
+        "program_id": "mixed-94319-441",
+        "round": 2,
+        "client_request": "mixed-94319-441-2",
+        "response_sse_id": null,
+        "first_token": 936.2198347870726,
+        "last_token": 939.8904849349055
+      }
+    },
+    {
+      "action": "mod.restart",
+      "elapsed_start": 1470.0018677711487,
+      "elapsed_end": 1481.1369166374207,
+      "application_client_lifetimes": 10,
+      "positive_token_streams": 10,
+      "first_overlap": {
+        "program_id": "mixed-94319-740",
+        "round": 0,
+        "client_request": "mixed-94319-740-0",
+        "response_sse_id": null,
+        "first_token": 1466.8054049890488,
+        "last_token": 1470.3728541031014
+      },
+      "previous_completed": {
+        "program_id": "mixed-94319-739",
+        "round": 0,
+        "client_request": "mixed-94319-739-0",
+        "response_sse_id": null,
+        "first_token": 1463.5536275000777,
+        "last_token": 1466.9858199639712
+      },
+      "first_subsequent": {
+        "program_id": "mixed-94319-741",
+        "round": 2,
+        "client_request": "mixed-94319-741-2",
+        "response_sse_id": null,
+        "first_token": 1481.9367099679075,
+        "last_token": 1485.4846655419096
+      }
+    },
+    {
+      "action": "replica.replace",
+      "elapsed_start": 2100.000842809677,
+      "elapsed_end": 2255.3974783420563,
+      "application_client_lifetimes": 240,
+      "positive_token_streams": 240,
+      "first_overlap": {
+        "program_id": "mixed-94319-1075",
+        "round": 2,
+        "client_request": "mixed-94319-1075-2",
+        "response_sse_id": null,
+        "first_token": 2096.390379067976,
+        "last_token": 2100.1172523389105
+      },
+      "previous_completed": {
+        "program_id": "mixed-94319-1073",
+        "round": 2,
+        "client_request": "mixed-94319-1073-2",
+        "response_sse_id": null,
+        "first_token": 2094.620854618959,
+        "last_token": 2098.218356587924
+      },
+      "first_subsequent": {
+        "program_id": "mixed-94319-1199",
+        "round": 1,
+        "client_request": "mixed-94319-1199-1",
+        "response_sse_id": null,
+        "first_token": 2255.825883533107,
+        "last_token": 2259.787552543916
+      }
+    },
+    {
+      "action": "capacity.down",
+      "elapsed_start": 2820.0005044937134,
+      "elapsed_end": 2825.3376898765564,
+      "application_client_lifetimes": 14,
+      "positive_token_streams": 14,
+      "first_overlap": {
+        "program_id": "mixed-94319-1502",
+        "round": 0,
+        "client_request": "mixed-94319-1502-0",
+        "response_sse_id": null,
+        "first_token": 2817.3935755330604,
+        "last_token": 2821.242853133008
+      },
+      "previous_completed": {
+        "program_id": "mixed-94319-1501",
+        "round": 0,
+        "client_request": "mixed-94319-1501-0",
+        "response_sse_id": null,
+        "first_token": 2816.0712026369292,
+        "last_token": 2819.9397550479043
+      },
+      "first_subsequent": {
+        "program_id": "mixed-94319-1501",
+        "round": 2,
+        "client_request": "mixed-94319-1501-2",
+        "response_sse_id": null,
+        "first_token": 2825.71876178612,
+        "last_token": 2829.6022222989704
+      }
+    }
+  ]
+}
