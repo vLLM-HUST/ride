@@ -1,0 +1,37 @@
+{
+  "scope": "/workspace/home/ride-production-260/control/request-overlays/a2d95e8a9f7b575c4aa738b0a119646e6569888c3bed4fb996dac13c01b255c2",
+  "rows": [
+    {
+      "pod": "ray-admin-myc-ride-prod-260-head-vxcw8",
+      "uid": "8359ddbf-089c-4193-9440-741cc3ef8a32",
+      "host": "host-192-168-0-5",
+      "version": "0.1.5+ridev01.2",
+      "source_sha256": "d63323ef4fc59a909c609b5ab172231687ece76e3502eb343a3e0b5f4c1140c7",
+      "run": "ride-9460-private-aaf2ac4617c8"
+    },
+    {
+      "pod": "ray-admin-myc-ride-prod-260-npu-worker-worker-9sxcs",
+      "uid": "bca471e6-3561-4b68-8165-92de124311b3",
+      "host": "host-192-168-0-5",
+      "version": "0.1.5+ridev01.2",
+      "source_sha256": "d63323ef4fc59a909c609b5ab172231687ece76e3502eb343a3e0b5f4c1140c7",
+      "run": "ride-9460-private-aaf2ac4617c8"
+    },
+    {
+      "pod": "ray-admin-myc-ride-prod-260-ride-npu-peer-worker-9mwg8",
+      "uid": "12253675-09b7-4c79-85de-df86ab364ecf",
+      "host": "host-192-168-0-4",
+      "version": "0.1.5+ridev01.2",
+      "source_sha256": "d63323ef4fc59a909c609b5ab172231687ece76e3502eb343a3e0b5f4c1140c7",
+      "run": "ride-9460-private-aaf2ac4617c8"
+    },
+    {
+      "pod": "ray-admin-myc-ride-prod-260-ride-npu-peer-worker-mnbj4",
+      "uid": "954ff73c-2403-4cad-8456-79be1a8091c2",
+      "host": "host-192-168-0-4",
+      "version": "0.1.5+ridev01.2",
+      "source_sha256": "d63323ef4fc59a909c609b5ab172231687ece76e3502eb343a3e0b5f4c1140c7",
+      "run": "ride-9460-private-aaf2ac4617c8"
+    }
+  ]
+}
