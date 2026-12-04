@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -44,12 +45,22 @@ def main():
     head,=[i["metadata"]["name"] for i in pods["items"] if i["status"]["phase"]=="Running"]
     data=json.loads(invoke(KUBE+["exec","-i",head,"-c","ray-head","--","python","-","--worker",args.generation,args.scope,args.model_job],
                            Path(__file__).read_bytes()).stdout)
-    args.output.mkdir(parents=True,exist_ok=False)
-    for name,text in data.pop("raw").items():
-        raw=text.encode()
-        if hashlib.sha256(raw).hexdigest()!=data["sha256"][name]:raise ValueError("transport digest mismatch")
-        dest=args.output/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
-    (args.output/"manifest.json").write_text(json.dumps(data,indent=2)+"\n")
+    args.output.mkdir(parents=True,exist_ok=True)
+    if args.output.is_symlink() or args.output.stat().st_uid!=os.getuid():
+        raise ValueError("unexpected local export directory")
+    raw_files=data.pop("raw")
+    for name in [*raw_files,"manifest.json"]:
+        raw=(raw_files[name] if name in raw_files else json.dumps(data,indent=2)+"\n").encode()
+        if name in raw_files and hashlib.sha256(raw).hexdigest()!=data["sha256"][name]:
+            raise ValueError("transport digest mismatch")
+        dest=args.output/name
+        if dest.is_symlink() or dest.parent.resolve()!=args.output.resolve()/Path(name).parent:
+            raise ValueError("unexpected local artifact path")
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        if dest.exists():
+            if dest.read_bytes()!=raw:raise ValueError("refusing to replace a different receipt: "+name)
+        else:
+            with dest.open("xb") as stream:stream.write(raw)
     raise SystemExit(2 if data["missing"] else 0)
 
 
