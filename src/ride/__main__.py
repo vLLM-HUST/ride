@@ -57,6 +57,12 @@ def main(argv=None):
             if a.command=='serve' and a.resource:p.error('serve accepts control-plane configuration only')
             config=json.loads(Path(a.config).read_text()) if a.config else {'name':'RIDE','deployment':a.executor or 'ray','workspace':a.workspace,'state_file':a.state_file,'ray_address':a.ray_address,'controllers':[],'model_services':[]}
             if config.get('deployment') not in ('ray','local'):raise ValueError('Unsupported process deployment')
+            host,port=a.listen.rsplit(':',1)
+            if config.get("production_writes") or "management_token_file" in config:
+                from .server import management_credential
+                management_credential(config)
+                if host not in ("127.0.0.1", "localhost") or config.get("deployment") != "ray":
+                    raise ValueError("Production management requires loopback and Ray")
             from .runtime import Runtime
             runtime=Runtime(config)
             try:

@@ -24,9 +24,12 @@ class PeerClient:
             raise ValueError('Absolute API path required')
         if self.transport is not None:return self.transport(method,path,body)
         headers={'Content-Type':'application/json'}
-        if self.token:headers['Authorization']='Bearer '+self.token
+
         request=Request(self.endpoint+path,method=method,headers=headers,
             data=None if body is None else json.dumps(body,allow_nan=False).encode())
+        if self.token:
+            # urllib must not replay credentials after an HTTP redirect.
+            request.add_unredirected_header('Authorization', 'Bearer '+self.token)
         try:
             with urlopen(request,timeout=self.timeout) as response:return json.load(response)
         except HTTPError as error:

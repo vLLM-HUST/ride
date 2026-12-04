@@ -1,10 +1,38 @@
 """Management HTTP API shared by CLI and workspace UI."""
+import hmac
 import json
+import os
+import stat
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler
 from urllib.parse import urlsplit, unquote
 
+def management_credential(config):
+    """Read one owner-only operator credential at startup."""
+    enabled = config.get("production_writes", False)
+    if type(enabled) is not bool:
+        raise ValueError("production_writes must be a boolean")
+    if not enabled:
+        if "management_token_file" in config:
+            raise ValueError("management_token_file requires production_writes")
+        return None
+    path = config.get("management_token_file")
+    if not path or not Path(path).is_absolute():
+        raise ValueError("Absolute management_token_file required")
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, "rb") as stream:
+        meta = os.fstat(fd)
+        if not stat.S_ISREG(meta.st_mode) or meta.st_uid != os.geteuid() or meta.st_mode & 0o077 or meta.st_size > 514:
+            raise ValueError("Expected owner-only credential file")
+        key = stream.read(514).strip()
+    if not 32 <= len(key) <= 512 or any(c < 33 or c > 126 for c in key):
+        raise ValueError("Invalid management credential")
+    return b"Bearer " + key
+
+
 def handler(config, runtime=None):
+    settings = {**config, **getattr(runtime, "config", {})}
+    writer = management_credential(settings)
     class Handler(BaseHTTPRequestHandler):
         def reply(self, value, status=200):
             body=json.dumps(value).encode();self.send_response(status)
@@ -33,6 +61,11 @@ def handler(config, runtime=None):
             except Exception as e:self.reply({'error':type(e).__name__},503)
         def do_POST(self):
             if not runtime:self.send_error(405);return
+            if writer is not None:
+                values = self.headers.get_all("Authorization") or []
+                if len(values) != 1 or not hmac.compare_digest(values[0].encode(), writer):
+                    self.reply({"error": "Operator credential required"}, 403)
+                    return
             if self.headers.get('Content-Type')!='application/json':self.send_error(403);return
             origin=self.headers.get('Origin')
             if origin and urlsplit(origin).netloc!=self.headers.get('Host'):self.send_error(403);return
@@ -45,6 +78,12 @@ def handler(config, runtime=None):
                 changes=json.loads(self.rfile.read(length) or b'{}')
                 if not isinstance(changes,dict):raise ValueError('Configuration must be an object')
                 kind=parts[2].replace('-','_');name=parts[3]
+                if writer is not None:
+                    required = {"expected_job_id"} if parts[4] == "stop" else {"spec", "operation_id", "expected_job_id"}
+                    if set(changes) != required:
+                        raise ValueError("Production mutations require explicit lifecycle preconditions")
+                    if parts[4] == "stop" and not (isinstance(changes["expected_job_id"], str) and changes["expected_job_id"]):
+                        raise ValueError("Exact Job identity required")
                 if parts[4]=='start':
                     # Old predeclared Controller endpoint stays compatible.
                     if set(changes)&{'spec','operation_id','expected_job_id'}:
