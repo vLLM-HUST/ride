@@ -153,7 +153,7 @@ def main():
 <h2>通过 Coder 入口采集的模型响应</h2><pre>{reply}</pre><p><a href="serve-timeline.jsonl">Serve 副本时间线</a> · <a href="verified-model-pods-two-hosts.json">四 Pod 模型字节读回</a> · <a href="runtime/cross-node/live.json">Ray 身份及设备</a></p>
 <p><a href="serving/smoke-summary.json">流式与非流式请求对应副本日志及 NPU 进程</a> · <a href="control/evidence/audited-cross-node.json">管理 Runtime 独立核查</a> · <a href="serving/real-ingress-ab-with-compat.log">HTTP 400 的版本对照</a></p>
 <h2>四卡扩缩机制</h2><p>Serve 的 Ready 副本数依次为 1、2、4、1。16 条流各生成 512 个 token，四个副本分别收到 5、3、5、3 条。缩容时三个待退出副本上仍有 5 条流，全部收到终止标记；最终四张物理卡驱动进程表均为空。<a href="recovery/generation3/metrics6-p4-observation/independent.json">副本、请求与物理卡核对</a> · <a href="audit/official-mods.json">四项官方 Mod 断言</a> · <a href="audit/adjudication.json">架构、服务与观测断言</a></p>
-<h2>原生单副本校准</h2><p>最低档每秒 0.5 个请求，512 个输入 token、128 个输出 token。三条原生路径各完成 60/60，均为 0/60 满足 5 秒。端到端 P95 分别为默认路由 7.310 秒、调优路由 7.174 秒、带指标采集的原生路由 7.053 秒。eager 模式未取得可持续基准速率，正式窗口 0/324、附加窗口 0/162。<a href="recovery/generation3/metrics6-unbracketed-release.json">三组完整分母及核销</a></p>
+<h2>原生单副本校准</h2><img style="max-width:100%" alt="三种原生配置的全部到达与 5 秒期限" src="recovery/generation3/metrics6-qualification/eager-calibration.png"><p>最低档每秒 0.5 个请求，512 个输入 token、128 个输出 token。三条原生路径各完成 60/60，均为 0/60 满足 5 秒。端到端 P95 分别为默认路由 7.310 秒、调优路由 7.174 秒、带指标采集的原生路由 7.053 秒。eager 模式未取得可持续基准速率，正式窗口 0/324、附加窗口 0/162。<a href="recovery/generation3/metrics6-unbracketed-release.json">三组完整分母及核销</a></p>
 <h2>原合同的完整门槛</h2><table><tr><th>门槛</th><th>完整验收</th><th>第一项断言</th></tr>{rows}</table><p><a href="summary.json">全部逐项断言和实测机器信息</a> · <a href="qualification/README.md">硬件映射及 NPU 成本口径</a> · <a href="../../ACCEPTANCE.yaml">冻结合同</a></p></html>""")
 
 
