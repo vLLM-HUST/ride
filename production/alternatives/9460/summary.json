@@ -718,7 +718,25 @@
         "control/evidence/audited-cross-node.json",
         "control/evidence/qualification-acl1-independent.json",
         "study/mixed-evidence/metrics6cross-final-join.json"
-      ]
+      ],
+      "clauses": {
+        "P1.1": {
+          "status": "PASS",
+          "source": "audit/adjudication.json"
+        },
+        "P1.2": {
+          "status": "PASS",
+          "source": "audit/adjudication.json"
+        },
+        "P1.3": {
+          "status": "PASS",
+          "source": "audit/adjudication.json"
+        },
+        "P1.4": {
+          "status": "NOT RUN",
+          "source": "audit/adjudication.json"
+        }
+      }
     },
     "P2": {
       "status": "BLOCKED",
@@ -748,10 +766,28 @@
         "client-from-mac.json",
         "control/evidence/qualification-acl1-readback.json",
         "study/mixed-evidence/metrics6cross-final-join.json"
-      ]
+      ],
+      "clauses": {
+        "P3.1": {
+          "status": "PASS",
+          "source": "audit/adjudication.json"
+        },
+        "P3.2": {
+          "status": "NOT RUN",
+          "source": "audit/official-mods.json"
+        },
+        "P3.3": {
+          "status": "PASS",
+          "source": "audit/adjudication.json"
+        },
+        "P3.4": {
+          "status": "NOT RUN",
+          "source": "audit/adjudication.json"
+        }
+      }
     },
     "P4": {
-      "status": "NOT RUN",
+      "status": "BLOCKED",
       "assertions": [
         "real queued Program released only after accepted action",
         "real KV action with independent engine counters and measured elapsed and cold refill cost; unsafe live reset rejected or isolated",
@@ -761,7 +797,25 @@
       "partial_evidence": [
         "control/evidence/qualification-acl1-readback.json",
         "study/mixed-evidence/metrics6cross-final-join.json"
-      ]
+      ],
+      "clauses": {
+        "P4.1": {
+          "status": "BLOCKED",
+          "source": "audit/official-mods.json"
+        },
+        "P4.2": {
+          "status": "PASS",
+          "source": "audit/official-mods.json"
+        },
+        "P4.3": {
+          "status": "PASS",
+          "source": "audit/official-mods.json"
+        },
+        "P4.4": {
+          "status": "PASS",
+          "source": "audit/official-mods.json"
+        }
+      }
     },
     "P5": {
       "status": "FAIL",
@@ -777,7 +831,25 @@
         "study/mixed-evidence/first-formal-audit.json",
         "study/mixed-evidence/metrics4-final-independent.json",
         "study/mixed-evidence/metrics6cross-final-independent.json"
-      ]
+      ],
+      "clauses": {
+        "P5.1": {
+          "status": "PASS",
+          "source": "audit/official-mods.json"
+        },
+        "P5.2": {
+          "status": "PASS",
+          "source": "audit/official-mods.json"
+        },
+        "P5.3": {
+          "status": "PASS",
+          "source": "audit/official-mods.json"
+        },
+        "P5.4": {
+          "status": "FAIL",
+          "source": "audit/official-mods.json"
+        }
+      }
     },
     "P6": {
       "status": "NOT RUN",
@@ -801,7 +873,21 @@
         "recovery/inspector-during-outage.json",
         "recovery/generation3/inspector-dual.json",
         "control/evidence/recovered-9460/metrics6cross/p7-mixed-inspector.jsonl"
-      ]
+      ],
+      "clauses": {
+        "P7.1": {
+          "status": "NOT RUN",
+          "source": "audit/adjudication.json"
+        },
+        "P7.2": {
+          "status": "NOT RUN",
+          "source": "audit/adjudication.json"
+        },
+        "P7.3": {
+          "status": "PASS",
+          "source": "audit/adjudication.json"
+        }
+      }
     },
     "P8": {
       "status": "PASS",

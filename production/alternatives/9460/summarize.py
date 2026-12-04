@@ -105,6 +105,22 @@ def main():
     gates['P8']['assessment_scope']='Third-party wheel, including physical uninstall, on the .6 mixed model Job'
     for key in ('P1','P2','P3','P4'):
         gates[key]['partial_evidence'].append(joined_path)
+    clauses={}
+    for source in ('audit/adjudication.json','audit/official-mods.json'):
+        audit=read(HERE/source)
+        if audit['runtime']!=joined['runtime']:
+            raise ValueError('Clause audit belongs to another Runtime')
+        for clause,item in audit['checks'].items():
+            if clause in clauses and clauses[clause]['status']!=item['status']:
+                raise ValueError('Independent auditors disagree on '+clause)
+            clauses[clause]=dict(status=item['status'],source=source)
+    for gate in ('P1','P3','P4','P5','P7'):
+        subset={name:item for name,item in clauses.items() if name.startswith(gate+'.')}
+        if len(subset)!=len(gates[gate]['assertions']):
+            raise ValueError('Missing frozen assertion for '+gate)
+        gates[gate]['clauses']=subset
+        statuses={v['status'] for v in subset.values()}
+        gates[gate]['status']=next(x for x in ('FAIL','BLOCKED','NOT RUN','PASS') if x in statuses)
     out=dict(same_job_closure=joined,current_formal_mixed=current,revised_formal_mixed=revised_mixed,first_formal_mixed=mixed,restored_dual=restored,recovered_hardware=recovery,independent_sdk=sdk,archived_dual_readback=dual, target='9460',contract_sha256=digest,policy='Original gate criteria and numerical thresholds retained',
              release='INCOMPLETE',runtime=runtime['dashboard'],instance=runtime['release']['run'],verified_model=model['repository'],
              physical_hosts=sorted({p['node'] for p in gpu_reads}),latest_serve_state=last,client_inference=inference,gates=gates)
@@ -115,7 +131,7 @@ def main():
     (HERE/'report.html').write_text(f"""<!doctype html><html lang="zh"><meta charset="utf-8"><title>9460 RIDE 实机验收</title>
 <style>body{{font:16px/1.65 system-ui;max-width:980px;margin:3rem auto;padding:0 1rem;color:#162536}}table{{border-collapse:collapse}}td,th{{border-bottom:1px solid #ced7de;padding:.4rem;text-align:left}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f5;padding:1rem}}a{{color:#125d83}}</style>
 <h1>9460 · RIDE 实机验收</h1><p><strong>INCOMPLETE</strong>　用户授权在 9460 执行原 P1–P9。冻结合同 SHA-256 <code>{digest}</code>。本页保存按代际归档的真实读回，各项正式门槛按原协议判定。</p>
-<p>工作区 <code>admin/myc-ride-prod-260</code>。外层为模板 Ray 2.48，内层 Ray {esc(runtime['ray'])} 已在 4 个 NPU Pod 启动。初始四个 Pod 位于同一台物理机。定向释放首轮资源后，此次部署跨 {len(out['physical_hosts'])} 台物理机，每台两张卡。单副本已实际完成跨物理机推理。1、2、4 副本分流与容量仍待验。vLLM 0.23.0+empty 与 vLLM Ascend 0.23.0.post1 使用 9450 的兼容代码；正式测量需固定所有对照的软件和硬件。</p>
+<p>工作区 <code>admin/myc-ride-prod-260</code>。外层为模板 Ray 2.48，内层 Ray {esc(runtime['ray'])} 已在 4 个 NPU Pod 启动。初始四个 Pod 位于同一台物理机。定向释放首轮资源后，此次部署跨 {len(out['physical_hosts'])} 台物理机，每台两张卡。单副本已实际完成跨物理机推理。独立扩缩专项已向四个副本分流，容量增量由 P6 单独测量。vLLM 0.23.0+empty 与 vLLM Ascend 0.23.0.post1 使用 9450 的兼容代码；正式测量需固定所有对照的软件和硬件。</p>
 <h2>双模型和 Controller</h2>
 <p>同一 Serve 应用上，0.5B 和 7B 各自完成流式与非流式调用。三个官方 Controller 依次通过独立启停。旧代际 KV 计数读取返回 UNSUPPORTED。之后 host-4 驱逐两个 worker，旧代际停止服务。下列响应均为当时实测。<a href="control/evidence/qualification-acl1-readback.json">模型回执</a> · <a href="control/evidence/qualification-acl1-independent.json">Controller 独立读回</a> · <a href="recovery/disk-pressure.log">节点驱逐依据</a></p>
 <h2>第三代工作区恢复</h2>
@@ -128,6 +144,7 @@ def main():
 <h2>.6 同负载复测</h2><img style="max-width:100%" src="study/mixed-evidence/metrics4-6-paired.svg" alt="按同一 Program 和轮次核对两版限流层的完成情况"><p>Chat 完成 999/999，Program 完成 997/998。3,991 次实际发出的请求有 3,990 次完整生成。一个 Program 在第一轮收到部分 token 后失去副本，余下两轮没有发出。客户端和同一请求的 Serve 日志定位到故障注入杀死的 Actor，限流层漏记了这次截断。六项动作均与成功生成重叠，严格门槛 FAIL。</p><p><a href="study/mixed-evidence/metrics6cross-final-independent.json">独立核查</a> · <a href="study/mixed-evidence/metrics4-6-paired.json">按原 trace 对齐</a> · <a href="study/mixed-evidence/metrics6cross-victim-matched.json">请求和副本追踪</a></p>
 <h2>通过 Coder 入口采集的模型响应</h2><pre>{reply}</pre><p><a href="serve-timeline.jsonl">Serve 副本时间线</a> · <a href="verified-model-pods-two-hosts.json">四 Pod 模型字节读回</a> · <a href="runtime/cross-node/live.json">Ray 身份及设备</a></p>
 <p><a href="serving/smoke-summary.json">流式与非流式请求对应副本日志及 NPU 进程</a> · <a href="control/evidence/audited-cross-node.json">管理 Runtime 独立核查</a> · <a href="serving/real-ingress-ab-with-compat.log">HTTP 400 的版本对照</a></p>
+<h2>四卡扩缩机制</h2><p>Serve 的 Ready 副本数依次为 1、2、4、1。16 条流各生成 512 个 token，四个副本分别收到 5、3、5、3 条。缩容时三个待退出副本上仍有 5 条流，全部收到终止标记；最终四张物理卡驱动进程表均为空。<a href="recovery/generation3/metrics6-p4-observation/independent.json">副本、请求与物理卡核对</a> · <a href="audit/official-mods.json">四项官方 Mod 断言</a> · <a href="audit/adjudication.json">架构、服务与观测断言</a></p>
 <h2>原合同的完整门槛</h2><table><tr><th>门槛</th><th>完整验收</th><th>第一项断言</th></tr>{rows}</table><p><a href="summary.json">全部逐项断言和实测机器信息</a> · <a href="qualification/README.md">硬件映射及 NPU 成本口径</a> · <a href="../../ACCEPTANCE.yaml">冻结合同</a></p></html>""")
 
 

@@ -276,6 +276,7 @@
     "production/review/evidence/instance-regression.log": "ef30f316ed947ebb54e5e2f9236f758de9dbd95172b37b1a865df3b16ba811ce",
     "production/review/evidence/management-timeout/management.log": "10a8d93608b95ae6a5b9a5b514c7f8490230fdad5eb9da4388b43b0bcdab306d",
     "production/review/evidence/management-timeout/run.log": "e9394e85b75d3ccd1833ff0d8b0f72ae2d1590790a801fef845ee73832d66c0c",
+    "production/review/evidence/mb0-and-eof-audit.json": "aabb56288542ceb5047ba697362e5acfe7e6dcdd0cdfcf091267615de8db0482",
     "production/review/evidence/p3-cancel-tests.log": "f01dc7d448d12b098ad4ba70c0d11a228a879e9af0460af941c5aa3468a4c3c8",
     "production/review/evidence/prior-recomputed.json": "0bc9ae583e6778e32ca054247b41a179ebcc9b0c4c54811a2a8a5ca2ebfd2af9",
     "production/review/evidence/ray-auth-initialization/run.log": "23cc66eb631cd126d0e0ce7c8a6f9b37ef565b32b4ffced8a638c249c51ea0d0",
@@ -321,7 +322,7 @@
     "production/serving/historical.json": "deb8090b33c415c3d2c06ed412478b456727d37609e50ec04f54f8e47127da06",
     "production/serving/mixed-calibration.json": "090012bdb36e28ed1c5d0353c1a7bf23fa7d8d865940918bad50348541fb79b9",
     "production/serving/protocol.json": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
-    "production/alternatives/9460/summary.json": "8dd73f3bb6c596da17ba37ba26f0f493affcd69f5314bd460dfc1cb910a53134",
+    "production/alternatives/9460/summary.json": "a611aa60d825886f1f61ab30bac9d4099d511252e9fe55e3a32fab5d82520771",
     "production/alternatives/9460/study/mixed-evidence/first-formal-audit.json": "f4e90f03867601fe8b39000905e314b18e17b06025c135bcac9f4ad9ea0ddf3f",
     "production/alternatives/9460/study/mixed-evidence/metrics4-final-independent.json": "c31133b017cb3311f314fe04a796b313d22bed04281f8d4022730494c1a364bf",
     "production/alternatives/9460/study/mixed-evidence/metrics4-final-turns.json": "d6c0af07934a96479d419cd95978fe8003ce181ce3bd788ca0ea056d389fa546",
@@ -335,7 +336,10 @@
     "production/alternatives/9460/study/mixed-evidence/metrics4-6-paired.svg": "726aad4b580590b5c00b43b3b0857655d3294a29c40b08fd86f7824acfb2f616",
     "production/alternatives/9460/study/mixed-evidence/metrics6cross-victim-matched.json": "bd555312b237f6af7ad0f762c6593446ed8e86a74d4d240c90ba0427f64ac902",
     "production/alternatives/9460/control/evidence/recovered-9460/metrics6cross/p7-mixed-inspector.jsonl": "b63baaa7513f5cb5f79c13f37a54dbcfbb5d12234c269a854bba8e82fa116e1a",
-    "production/alternatives/9460/study/mixed-evidence/metrics6cross-final-join.json": "e26b0b5260ccbe85ed7234697f2f0b408d824be64d87b75ebc5c4e9404c132c3"
+    "production/alternatives/9460/study/mixed-evidence/metrics6cross-final-join.json": "e26b0b5260ccbe85ed7234697f2f0b408d824be64d87b75ebc5c4e9404c132c3",
+    "production/alternatives/9460/audit/adjudication.json": "f86e150e43527746ece70776e011b9d6d719a2c720e5913f296d7e5612c71121",
+    "production/alternatives/9460/audit/official-mods.json": "95c7015def606aa453a10a03acf2d23e120911cbded667fc058d0f3304406170",
+    "production/alternatives/9460/recovery/generation3/metrics6-p4-observation/independent.json": "e8e5e50d988ef024a1312247692cee932d4819ddffbb7e495b6f36df33f2758a"
   },
   "decisions": {
     "Framework Production Readiness": "BLOCKED",
@@ -398,7 +402,25 @@
           "control/evidence/audited-cross-node.json",
           "control/evidence/qualification-acl1-independent.json",
           "study/mixed-evidence/metrics6cross-final-join.json"
-        ]
+        ],
+        "clauses": {
+          "P1.1": {
+            "status": "PASS",
+            "source": "audit/adjudication.json"
+          },
+          "P1.2": {
+            "status": "PASS",
+            "source": "audit/adjudication.json"
+          },
+          "P1.3": {
+            "status": "PASS",
+            "source": "audit/adjudication.json"
+          },
+          "P1.4": {
+            "status": "NOT RUN",
+            "source": "audit/adjudication.json"
+          }
+        }
       },
       "P2": {
         "status": "BLOCKED",
@@ -428,10 +450,28 @@
           "client-from-mac.json",
           "control/evidence/qualification-acl1-readback.json",
           "study/mixed-evidence/metrics6cross-final-join.json"
-        ]
+        ],
+        "clauses": {
+          "P3.1": {
+            "status": "PASS",
+            "source": "audit/adjudication.json"
+          },
+          "P3.2": {
+            "status": "NOT RUN",
+            "source": "audit/official-mods.json"
+          },
+          "P3.3": {
+            "status": "PASS",
+            "source": "audit/adjudication.json"
+          },
+          "P3.4": {
+            "status": "NOT RUN",
+            "source": "audit/adjudication.json"
+          }
+        }
       },
       "P4": {
-        "status": "NOT RUN",
+        "status": "BLOCKED",
         "assertions": [
           "real queued Program released only after accepted action",
           "real KV action with independent engine counters and measured elapsed and cold refill cost; unsafe live reset rejected or isolated",
@@ -441,7 +481,25 @@
         "partial_evidence": [
           "control/evidence/qualification-acl1-readback.json",
           "study/mixed-evidence/metrics6cross-final-join.json"
-        ]
+        ],
+        "clauses": {
+          "P4.1": {
+            "status": "BLOCKED",
+            "source": "audit/official-mods.json"
+          },
+          "P4.2": {
+            "status": "PASS",
+            "source": "audit/official-mods.json"
+          },
+          "P4.3": {
+            "status": "PASS",
+            "source": "audit/official-mods.json"
+          },
+          "P4.4": {
+            "status": "PASS",
+            "source": "audit/official-mods.json"
+          }
+        }
       },
       "P5": {
         "status": "FAIL",
@@ -457,7 +515,25 @@
           "study/mixed-evidence/first-formal-audit.json",
           "study/mixed-evidence/metrics4-final-independent.json",
           "study/mixed-evidence/metrics6cross-final-independent.json"
-        ]
+        ],
+        "clauses": {
+          "P5.1": {
+            "status": "PASS",
+            "source": "audit/official-mods.json"
+          },
+          "P5.2": {
+            "status": "PASS",
+            "source": "audit/official-mods.json"
+          },
+          "P5.3": {
+            "status": "PASS",
+            "source": "audit/official-mods.json"
+          },
+          "P5.4": {
+            "status": "FAIL",
+            "source": "audit/official-mods.json"
+          }
+        }
       },
       "P6": {
         "status": "NOT RUN",
@@ -481,7 +557,21 @@
           "recovery/inspector-during-outage.json",
           "recovery/generation3/inspector-dual.json",
           "control/evidence/recovered-9460/metrics6cross/p7-mixed-inspector.jsonl"
-        ]
+        ],
+        "clauses": {
+          "P7.1": {
+            "status": "NOT RUN",
+            "source": "audit/adjudication.json"
+          },
+          "P7.2": {
+            "status": "NOT RUN",
+            "source": "audit/adjudication.json"
+          },
+          "P7.3": {
+            "status": "PASS",
+            "source": "audit/adjudication.json"
+          }
+        }
       },
       "P8": {
         "status": "PASS",
