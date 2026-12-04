@@ -39,3 +39,7 @@ python3 production/review/audit_guard.py
 Ray 2.60.0 的 LLMServer.chat 经 _run_request 获取 engine.chat 异步生成器，可选 Batcher 在 _run_request 创建。rc3 禁用该 Batcher，在 Guard 内把每个 SSE 字符串封装为单元素列表以适配 ingress。VLLMEngine.chat 内部又通过 async for 消费 OpenAI serving 返回的 chat_response。代码没有在这个循环中显式 await 子生成器的 aclose，也没有等待独立的 vLLM RPC 终止回执；因此只有实际引擎状态读回能判定 GPU 上请求是否已经排空。两次取消的负例定位到 Python 上层资源生命周期。其 GPU 影响待实测。
 
 单独安装锁定的 KVController 0.1.4、Core 0.3.5rc2 与 Mod 0.1.2rc3。Wire fixture 只替代 LMCache HTTP 对端，PrefixCopy、LMCacheProvider、KVController 和 Journal 均执行发布 wheel 中的实现。正例核验复制前目标覆盖为零、源保留与目标增加到 256 tokens。两次假回执分别遗漏目标和清除源，均留下 UNKNOWN、无已完成操作。另三项分别让目标 Actor 更换、源覆盖不足或 worker 不健康，三者均没有调用 move。六项测试通过。[命令和逐项结果](evidence/rc3-prefix-tests.log) · [测试源码](../operations/test_prefix_backend.py)。首次 fixture 把路径对象直接写进本应为 JSON 的配置，已改为字符串，旧失败记录保留。此项软件验证不提供 P2P 传输或 GPU 性能证据；若目标在操作前已经完全覆盖，不能用后续相等的命中数证明新增容量。
+
+## rc4 对 rc3 反例的复核
+
+安装锁定 wheel 0.1.2rc4（SHA256 07bc92f4da675cb2064db0074a9d8d42fd85af0b799fad8b071d8e08f1f36d3e），从同一独立解释器运行 `python production/review/audit_rc4_fence.py`。上版的双取消反例中，底层 fixture 清理仍被打断，active 最终为零，但本次 reset 被拒绝。正常穷尽、主动提前关闭、迭代异常、打开流异常四条路径也分别核验。后三条均保持拒绝 reset，随后健康流依然能正常完成，成功推理后仍不能解除该限制。新建 Guard 对象允许维护。本次核验属于 Python 流边界的软件级安全测试；真实 Serve 替换、GPU 服务持续性和 RPC 排空仍需正式环境读回。[原始逐项读数](evidence/rc4-fence.json) · [rc4 复制回归](evidence/rc4-prefix-tests.log)
