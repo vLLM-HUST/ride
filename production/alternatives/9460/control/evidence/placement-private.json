@@ -1,0 +1,50 @@
+{
+  "http://127.0.0.1:18675": {
+    "version": {
+      "version": "4",
+      "ray_version": "2.60.0",
+      "ray_commit": "b7f4259e944bf6959f721b106adc366ddfa0c356",
+      "session_name": "session_2026-12-04_12-07-41_951471_3824"
+    },
+    "jobs": {
+      "ride-9460-control-1b2865f36ba38f354b82": {
+        "http": 200,
+        "submission_id": "ride-9460-control-1b2865f36ba38f354b82",
+        "status": "RUNNING",
+        "job_id": "0d000000",
+        "driver_node_id": "26ddd87c104ad86d871886171697ed852d522cb465f82c4c06e22fc4"
+      },
+      "ride-controller-admin-myc-ride-prod-260-5ea81d2849f54ef6a8eedd1eb5442aad-f74d3df8": {
+        "http": 200,
+        "submission_id": "ride-controller-admin-myc-ride-prod-260-5ea81d2849f54ef6a8eedd1eb5442aad-f74d3df8",
+        "status": "RUNNING",
+        "job_id": null,
+        "driver_node_id": "26ddd87c104ad86d871886171697ed852d522cb465f82c4c06e22fc4"
+      }
+    }
+  },
+  "http://127.0.0.1:8265": {
+    "version": {
+      "version": "4",
+      "ray_version": "2.48.0",
+      "ray_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
+      "session_name": "session_2026-12-04_11-59-35_664794_7"
+    },
+    "jobs": {
+      "ride-9460-control-1b2865f36ba38f354b82": {
+        "http": 404,
+        "submission_id": null,
+        "status": null,
+        "job_id": null,
+        "driver_node_id": null
+      },
+      "ride-controller-admin-myc-ride-prod-260-5ea81d2849f54ef6a8eedd1eb5442aad-f74d3df8": {
+        "http": 404,
+        "submission_id": null,
+        "status": null,
+        "job_id": null,
+        "driver_node_id": null
+      }
+    }
+  }
+}

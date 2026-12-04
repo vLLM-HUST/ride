@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ride-runtime-observer"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["ride-control-plane==0.3.5rc2"]
+
+[project.entry-points."ride.controllers"]
+runtime-observer = "ride_runtime_observer:Adapter"
+
+[tool.setuptools.packages.find]
+where = ["src"]

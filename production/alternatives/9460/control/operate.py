@@ -1,0 +1,65 @@
+"""Stage and run the frozen 9460 control capsule in the target head, through approved kubectl access."""
+import argparse
+import hashlib
+import io
+import json
+from pathlib import Path
+import shlex
+import subprocess
+import tarfile
+
+ROOT=Path(__file__).resolve().parent
+BASE="/workspace/home/ride-production-260"
+KUBE=["kubectl","-n","coder-workspaces"]
+SSH=["ssh","-o","BatchMode=yes","-o","ConnectTimeout=8","npc-tohk-209"]
+
+
+def invoke(args, raw=None):
+    return subprocess.run(SSH+[shlex.join(args)],input=raw,check=True,capture_output=True)
+
+
+def main():
+    c=argparse.ArgumentParser(description=__doc__)
+    c.add_argument("action",choices=["start","status","stop"])
+    c.add_argument("--expected-run",required=True)
+    args=c.parse_args()
+    pods=json.loads(invoke(KUBE+["get","pod","-l","ray.io/cluster=ray-admin-myc-ride-prod-260","-o","json"]).stdout)
+    names=[p["metadata"]["name"] for p in pods["items"] if p["status"]["phase"]=="Running"
+           and p["metadata"]["name"].startswith("ray-admin-myc-ride-prod-260-head-")]
+    if len(names)!=1:raise ValueError("Expected one live owned head")
+    files=[ROOT/"manage.py",ROOT/"packages.json",next((ROOT/"wheels").glob("*.whl"))]
+    manifest={str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest() for f in files}
+    release=BASE+"/control/releases/"+hashlib.sha256(json.dumps(manifest,sort_keys=True).encode()).hexdigest()[:20]
+    bundle=io.BytesIO()
+    with tarfile.open(fileobj=bundle,mode="w:gz") as tar:
+        for f in files:tar.add(f,arcname=f.relative_to(ROOT))
+    remote=KUBE+["exec","-i",names[0],"-c","ray-head","--"]
+    script="""import fcntl,hashlib,json,os,subprocess,sys,tarfile,tempfile
+from pathlib import Path
+root=Path(sys.argv[1]);manifest=json.loads(sys.argv[2]);root.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+lock=(root.parent/'stage.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX)
+if not root.exists():
+    stage=Path(tempfile.mkdtemp(dir=root.parent))
+    with tarfile.open(fileobj=sys.stdin.buffer,mode='r|gz') as archive:
+        for member in archive:
+            if member.name not in manifest or not member.isfile():raise ValueError('unexpected capsule member')
+            dest=stage/member.name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(archive.extractfile(member).read())
+    for n,h in manifest.items():
+        if hashlib.sha256((stage/n).read_bytes()).hexdigest()!=h:raise ValueError('capsule mismatch')
+    subprocess.run([sys.executable,'-m','pip','--disable-pip-version-check','install','--no-index','--no-deps','--target',str(stage/'plugins'),str(next((stage/'wheels').glob('*.whl')))],check=True,stdout=sys.stderr)
+    stage.rename(root)
+for n,h in manifest.items():
+    if hashlib.sha256((root/n).read_bytes()).hexdigest()!=h:raise ValueError('capsule mismatch')
+"""
+    try:
+        if args.action=="start":
+            invoke(remote+[BASE+"/venv/bin/python","-c",script,release,json.dumps(manifest)],bundle.getvalue())
+        result=invoke(remote+["env","PYTHONPATH="+release+"/plugins",BASE+"/venv/bin/python",release+"/manage.py",
+                              args.action,"--expected-run",args.expected_run])
+        print(result.stdout.decode(),end="")
+    except subprocess.CalledProcessError as error:
+        raise SystemExit(error.stderr.decode(errors="replace"))
+
+
+if __name__=="__main__":
+    main()

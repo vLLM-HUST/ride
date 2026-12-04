@@ -1,0 +1,63 @@
+{
+  "private_generation": "ride-9460-private-f8d1164420b0",
+  "management": "http://127.0.0.1:18676",
+  "management_job": "ride-9460-control-1b2865f36ba38f354b82",
+  "runtime": "5ea81d2849f54ef6a8eedd1eb5442aad",
+  "workspace": "admin/myc-ride-prod-260",
+  "observer_job": "ride-controller-admin-myc-ride-prod-260-5ea81d2849f54ef6a8eedd1eb5442aad-f74d3df8",
+  "observer": {
+    "id": "system-observer",
+    "role": "runtime-observer",
+    "configuration_sha256": "c21c3756eec977f86f4dbdf9ea2be125ce232512ddd2e42b5c407f8cb3fad7c6",
+    "protocol_version": "1"
+  },
+  "observation": {
+    "status": "ok",
+    "observed_at": 1796386390.7916179,
+    "runtime": "http://127.0.0.1:18676",
+    "capabilities": {
+      "protocol_version": "1",
+      "conditional_start": true,
+      "conditional_stop": true,
+      "single_writer": true,
+      "start_deadline": true,
+      "model_service_plugins": true,
+      "inspect": true,
+      "start_controller": true,
+      "start_model_service": true,
+      "mutate": true
+    }
+  },
+  "managed_models": [],
+  "independently_listed_serve_applications": {
+    "myc-ride-9460-qwen": {
+      "status": "DEPLOYING",
+      "route": "/myc-ride-9460-qwen"
+    }
+  },
+  "unauthorized_write": 403,
+  "installed_mod_kinds": [
+    "instance-scaling",
+    "instance-serve-scaling",
+    "kv-control",
+    "request-throttling-managed",
+    "runtime-observer",
+    "serve-kv"
+  ],
+  "dashboard_readbacks": {
+    "http://127.0.0.1:18675": {
+      "version": "2.60.0",
+      "jobs": {
+        "ride-9460-control-1b2865f36ba38f354b82": 200,
+        "ride-controller-admin-myc-ride-prod-260-5ea81d2849f54ef6a8eedd1eb5442aad-f74d3df8": 200
+      }
+    },
+    "http://127.0.0.1:8265": {
+      "version": "2.48.0",
+      "jobs": {
+        "ride-9460-control-1b2865f36ba38f354b82": 404,
+        "ride-controller-admin-myc-ride-prod-260-5ea81d2849f54ef6a8eedd1eb5442aad-f74d3df8": 404
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "private_generation": "ride-9460-private-f8d1164420b0",
+  "management": "http://127.0.0.1:18676",
+  "management_job": "ride-9460-control-3aea9f7c34da0fc3c1d7",
+  "runtime": "91143f8b94174d6fa38b4e4cb2f5b410",
+  "workspace": "admin/myc-ride-prod-260",
+  "observer_job": "ride-controller-admin-myc-ride-prod-260-91143f8b94174d6fa38b4e4cb2f5b410-db689c7a",
+  "observer": {
+    "id": "system-observer",
+    "role": "runtime-observer",
+    "configuration_sha256": "eb234819fc471b6b437053f052b0ec766cd94a474de378f3e3d5ab853fb0b046",
+    "protocol_version": "1"
+  },
+  "observation": {
+    "status": "ok",
+    "observed_at": 1796386252.2270346,
+    "runtime": "http://127.0.0.1:18676",
+    "capabilities": {
+      "protocol_version": "1",
+      "conditional_start": true,
+      "conditional_stop": true,
+      "single_writer": true,
+      "start_deadline": true,
+      "model_service_plugins": true,
+      "inspect": true,
+      "start_controller": true,
+      "start_model_service": true,
+      "mutate": true
+    }
+  },
+  "managed_models": [],
+  "independently_listed_serve_applications": {},
+  "unauthorized_write": 403,
+  "installed_mod_kinds": [
+    "instance-scaling",
+    "instance-serve-scaling",
+    "kv-control",
+    "request-throttling-managed",
+    "runtime-observer",
+    "serve-kv"
+  ]
+}

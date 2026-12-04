@@ -1,0 +1,13 @@
+
+Authorized users only. All activities may be monitored and reported.
+Traceback (most recent call last):
+  File "/workspace/home/ride-production-260/control/releases/7eeabb8e6644de314c17/manage.py", line 271, in <module>
+    main()
+  File "/workspace/home/ride-production-260/control/releases/7eeabb8e6644de314c17/manage.py", line 267, in main
+    print(json.dumps(manage(args.action,a,jobs,scope),indent=2))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/home/ride-production-260/control/releases/7eeabb8e6644de314c17/manage.py", line 174, in manage
+    probe.bind(("127.0.0.1",18676))
+OSError: [Errno 98] Address already in use
+command terminated with exit code 1
+
