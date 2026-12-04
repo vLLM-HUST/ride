@@ -65,6 +65,9 @@ def run(active,token,runtime,home):
     check(read(handoff)==dict(run=active["run"],runtime=runtime,variant=VARIANT),"wrong handoff")
     stage()
     idle(active,token,runtime)
+    if read(CANDIDATE).get("engine_profile"):
+        from graph_probe import run as stock_graph_probe
+        stock_graph_probe(active,token,runtime,home)
     native=[sys.executable,str(NATIVE_SOURCE/"job.py")]
     def smoke(action):
         subprocess.run([*native,action,"--gcs",active["gcs"]],check=True)

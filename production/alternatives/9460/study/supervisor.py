@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 
 from bridge import current as active_generation
-from bridge import HERE,STUDY,check,keep,object_hash,private,read,sha
+from bridge import HERE,STUDY,check,keep,shape_generation,private,read,sha
 
 
 def parse():
@@ -114,7 +114,7 @@ def main():
         if not current:
             op="window-"+str(index)
             if mode=="native" and index==0:op="calibrated-native"
-            identity="prod-"+object_hash([active["run"],mode,op])[:16]
+            identity=shape_generation(active["run"],a.expected_runtime,mode,op)
             current=dict(mode=mode,operation=op,scope=identity)
             save("STARTING_SHAPE",owner=current)
         argv=[*common,"--mode",mode,"--operation",current["operation"],"--calibration-scope",a.calibration_scope]

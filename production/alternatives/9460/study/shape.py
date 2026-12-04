@@ -9,7 +9,7 @@ import shlex
 import sys
 import time
 
-from bridge import ARTIFACT,BASE,CANDIDATE,HERE,MGMT,NAME,STUDY,VARIANT, check, current, get, keep, object_hash, private, read, release_versions, sha
+from bridge import ARTIFACT,BASE,CANDIDATE,HERE,MGMT,NAME,STUDY,VARIANT, check, current, get, keep, object_hash, shape_generation, private, read, release_versions, sha
 
 
 def arm_configuration(source, mode, operation, service="ride-v01-9460-p6"):
@@ -90,7 +90,7 @@ def action(args):
     check(status["run_id"]==args.expected_runtime,"wrong scope")
     config=arm_configuration(reference,args.mode,args.operation)
     service=config["id"]
-    generation="prod-"+object_hash([active["run"],args.mode,args.operation])[:16]
+    generation=shape_generation(active["run"],args.expected_runtime,args.mode,args.operation)
     scope=private(campaign/"generations"/generation)
     cfg=scope/"config.json"
     keep(cfg,config)

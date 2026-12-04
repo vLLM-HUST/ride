@@ -36,6 +36,13 @@ def object_hash(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(",",":")).encode()).hexdigest()
 
 
+def shape_generation(run,runtime,mode,operation):
+    parts=[run,mode,operation]
+    if CANDIDATE.exists() and read(CANDIDATE).get("engine_profile"):
+        parts.extend([runtime,VARIANT])
+    return "prod-"+object_hash(parts)[:16]
+
+
 def sha(path):
     with path.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 
