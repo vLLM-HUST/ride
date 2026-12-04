@@ -31,6 +31,7 @@ def inspect(root,samples):
     start=json.loads((traffic/"run.json").read_bytes())["started_unix"]
     effects=lines(root/"mixed-run/effects.jsonl")
     good=[r for r in requests if r["outcome"]=="ok" and programs[r["program_id"]]["kind"]=="chat"]
+    chat_requests={r["program_id"]:r for r in requests if programs[r["program_id"]]["kind"]=="chat"}
     summary=[]
     for name in ("capacity.up","replica.replace","capacity.down"):
         matching=[r for r in effects if r["operation"]==name]
@@ -49,7 +50,7 @@ def inspect(root,samples):
             if at<t0-5 or at>t1+30:continue
             before=[r for r in rows if 0<=at-r["offset"]<=2]
             after=[r for r in rows if 0<=r["offset"]-at<=2]
-            failed.append(dict(program=p["program_id"],arrived=p["arrived_at"],http_500_at=at,
+            failed.append(dict(program=p["program_id"],request_id=chat_requests[p["program_id"]]["request_id"],arrived=p["arrived_at"],http_500_at=at,
                                before=state(before[-1]) if before else None,after=state(after[0]) if after else None))
         summary.append(dict(operation=name,start=t0,end=t1,successful_action="effect" in event and "error" not in event,
                             samples=len(rows),unknown_observations=sum("observation_error" in r for r in rows),
