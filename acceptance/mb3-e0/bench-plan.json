@@ -1,0 +1,71 @@
+{
+  "scope": "two A6000; two-burst synthetic three-turn Program; request-level drain only",
+  "arrival": 36,
+  "drain": 34,
+  "deadline": 30,
+  "calibration_seed": 82200,
+  "seeds": [
+    82211,
+    82212,
+    82213
+  ],
+  "orders": [
+    [
+      "fixed1",
+      "native",
+      "ride",
+      "fixed2"
+    ],
+    [
+      "ride",
+      "fixed2",
+      "fixed1",
+      "native"
+    ],
+    [
+      "native",
+      "fixed1",
+      "fixed2",
+      "ride"
+    ]
+  ],
+  "calibration_grid": [
+    [
+      1,
+      5
+    ],
+    [
+      1,
+      20
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      20
+    ],
+    [
+      8,
+      5
+    ],
+    [
+      8,
+      20
+    ]
+  ],
+  "selection": "maximize on-time count, then minimize reserved GPU seconds, then minimize program P95",
+  "slo_denominator_seconds": 70,
+  "mod": {
+    "target": 4,
+    "up_delay": 0,
+    "down_delay": 15
+  },
+  "trace_hashes": {
+    "82200": "d473f7879095efdb2a29fbf3e6b9f77ce1c06b6ebb87036950962f837b4b223d",
+    "82211": "816f20a2b1ee49f605b90e3d9533708697bfee37da2f382cc855b4d08805453a",
+    "82212": "9d3b72ae9f500ed2233e7bb51bce71b8430874c22de6c774def48303c5c4e8b8",
+    "82213": "279924ebb90fe29cde4d69e913ce472d691da7ae628deaaff3166af0b2e33074"
+  }
+}

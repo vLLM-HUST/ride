@@ -1,0 +1,48 @@
+2026-12-04 02:19:57,031	INFO job_manager.py:583 -- Runtime env is setting up.
+2026-12-04 02:19:58,726	INFO worker.py:1683 -- Using address 10.72.0.169:6379 set in the environment variable RAY_ADDRESS
+2026-12-04 02:19:58,733	INFO worker.py:1833 -- Connecting to existing Ray cluster at address: 10.72.0.169:6379...
+2026-12-04 02:19:58,768	INFO worker.py:2015 -- Connected to Ray cluster. View the dashboard at [1m[32mhttp://10.72.0.169:8265 [39m[22m
+[36m(run pid=24246, ip=10.72.0.168)[0m WORKER ray-4010838d-df3c-4fca-bfac-86e1abd0c2b0-workers-worker-25tnt None 12
+[36m(run pid=24246, ip=10.72.0.168)[0m 2026-12-04 02:20:13,117	INFO worker.py:2029 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:18792 [39m[22m
+[36m(run pid=24246, ip=10.72.0.168)[0m E0 modules {'ray.serve._private.deployment_scheduler': '2c4d0ea0ede37d70307f586141e06359de4ad0fd68aadc546a4e07ac123caaf0', 'ray.serve._private.replica': '77af08eed4ea7cb2f1cdb62454a65c0b90f2bdfaa4e9c528dcaf5717b
+[36m(run pid=24246, ip=10.72.0.168)[0m [36m(ProxyActor pid=25132)[0m INFO 2026-12-04 02:20:15,638 proxy 10.72.0.168 -- Proxy starting on node e99e895bf83234383fe27d15d6f1f8873fa9a46a60ec5232fa26c84b (HTTP port: 18793).
+[36m(run pid=24246, ip=10.72.0.168)[0m INFO 2026-12-04 02:20:15,715 serve 24354 -- Started Serve in namespace "serve".
+[36m(run pid=24246, ip=10.72.0.168)[0m [36m(ProxyActor pid=25132)[0m INFO 2026-12-04 02:20:15,706 proxy 10.72.0.168 -- Got updated endpoints: {}.
+[36m(run pid=24246, ip=10.72.0.168)[0m [36m(ServeController pid=25131)[0m INFO 2026-12-04 02:20:16,596 controller 25131 -- Deploying new app 'policy-deployment'.
+[36m(run pid=24246, ip=10.72.0.168)[0m [36m(ServeController pid=25131)[0m INFO 2026-12-04 02:20:16,597 controller 25131 -- Importing and building app 'policy-deployment'.
+[36m(run pid=24246, ip=10.72.0.168)[0m Traceback (most recent call last):
+[36m(run pid=24246, ip=10.72.0.168)[0m   File "<string>", line 30, in <module>
+[36m(run pid=24246, ip=10.72.0.168)[0m   File "/tmp/ride-rc-exfw61qy/site/ride/sdk/client.py", line 31, in call
+[36m(run pid=24246, ip=10.72.0.168)[0m     with urlopen(request,timeout=self.timeout) as response:return json.load(response)
+[36m(run pid=24246, ip=10.72.0.168)[0m                                                                   ^^^^^^^^^^^^^^^^^^^
+[36m(run pid=24246, ip=10.72.0.168)[0m   File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+[36m(run pid=24246, ip=10.72.0.168)[0m     return loads(fp.read(),
+[36m(run pid=24246, ip=10.72.0.168)[0m            ^^^^^^^^^^^^^^^^
+[36m(run pid=24246, ip=10.72.0.168)[0m   File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+[36m(run pid=24246, ip=10.72.0.168)[0m     return _default_decoder.decode(s)
+[36m(run pid=24246, ip=10.72.0.168)[0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(run pid=24246, ip=10.72.0.168)[0m   File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+[36m(run pid=24246, ip=10.72.0.168)[0m     obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+[36m(run pid=24246, ip=10.72.0.168)[0m                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[36m(run pid=24246, ip=10.72.0.168)[0m   File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+[36m(run pid=24246, ip=10.72.0.168)[0m     raise JSONDecodeError("Expecting value", s, err.value) from None
+[36m(run pid=24246, ip=10.72.0.168)[0m json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "ride-v01-e0policy01", line 39, in <module>
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/auto_init_hook.py", line 22, in auto_init_wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/client_mode_hook.py", line 110, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/worker.py", line 2968, in get
+    values, debugger_breakpoint = worker.get_objects(
+                                  ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/worker.py", line 1050, in get_objects
+    raise value.as_instanceof_cause()
+ray.exceptions.RayTaskError(CalledProcessError): [36mray::run()[39m (pid=24246, ip=10.72.0.168)
+  File "ride-v01-e0policy01", line 35, in run
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-u', '-c', 'import os,time,json,hashlib,inspect\nfrom pathlib import Path\nimport ray\nfrom ray import serve\nfrom ride.sdk import PeerClient\nfrom ray.serve._private import deployment_scheduler,replica,autoscaling_state\nfrom ray.dashboard.modules.serve import serve_head\nfrom ray.serve import schema,config\n\nout=Path("/data/shared_upload/myc-ride-v01-4010838d")/"e0policy01"\nout.mkdir(exist_ok=False)\nrecords=[]\ndef log(event,value):\n    records.append(dict(event=event,value=value))\n    (out/"effects.jsonl").write_text("".join(json.dumps(r)+"\\n" for r in records))\n    print("E0",event,str(value)[:200],flush=True)\ninfo=ray.init(address="local",num_cpus=2,num_gpus=0,include_dashboard=True,dashboard_host="127.0.0.1",dashboard_port=18792,object_store_memory=134217728,_temp_dir=os.environ["TMPDIR"]+"/r")\npeer=PeerClient("http://127.0.0.1:18792",timeout=10,token=os.environ.get("RAY_AUTH_TOKEN"))\ntry:\n    log("modules",{m.__name__:hashlib.sha256(Path(inspect.getfile(m)).read_bytes()).hexdigest() for m in (deployment_scheduler,replica,autoscaling_state,serve_head,schema,config)})\n    serve.start(http_options={"host":"127.0.0.1","port":18793,"request_timeout_s":None})\n    for scope in ("deployment","application"):\n        name="policy-"+scope\n        cfg=dict(min_replicas=1,max_replicas=2,initial_replicas=1,upscale_delay_s=0,downscale_delay_s=0,metrics_interval_s=1)\n        app=dict(import_path="mb3_probe.app",name=name,route_prefix="/"+name)\n        policy=dict(policy_function="mb3_probe."+scope+"_policy")\n        if scope=="deployment":cfg["policy"]=policy\n        else:app["autoscaling_policy"]=policy\n        app["deployments"]=[dict(name="Probe",autoscaling_config=cfg)]\n        peer.call("PUT","/api/serve/applications/",{"applications":[app]})\n        end=time.monotonic()+100\n        while time.monotonic()<end:\n            row=peer.get("/api/serve/applications/")["applications"].get(name,{})\n            dep=row.get("deployments",{}).get("Probe",{})\n            ready=[r["replica_id"] for r in dep.get("replicas",[]) if r["state"]=="RUNNING"]\n            if len(ready)==2:break\n            time.sleep(1)\n        else:raise RuntimeError(str(row.get("message"))[-1200:])\n        log(scope,dict(target=dep["target_num_replicas"],ready=ready,policy=app))\nfinally:ray.shutdown()\n']' returned non-zero exit status 1.

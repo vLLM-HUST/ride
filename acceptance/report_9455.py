@@ -38,6 +38,12 @@ if (D/"mb0-audit.json").is_file():
     measured=all_ok and max(low)<=5 and min(high)>=-5
     mb["MB0"]=("实测性能阈值通过。" if measured else "实测性能阈值未通过。")+"独立容量校准、三卡交错重复、流式和非流式各两个负载点；完整正确性还需结合 G1。"
     gates["G4"]=["BLOCKED","普通聊天 MB0 实验和 MB1 子实验已执行，正式 MB1–MB4 矩阵不完整。","mb0-audit.json"]
+e0=A/"mb3-e0"
+elasticity=json.loads((e0/"e0scale02/audit.json").read_text())
+study_file=e0/"mb3bench01/audit.json"
+elastic_study=json.loads(study_file.read_text()) if study_file.exists() else None
+gates["G3"]=["BLOCKED","限流排队与恢复已有实机记录。实例 Mod 外部容量动作、请求排空和 GPU 释放通过；主动 KV 复制和 Program 级安全排空仍缺。","controller-capabilities.json"]
+mb["MB3"]="MB3-E0 双卡机制通过。两波多轮子实验对调优 Ray 的 goodput 持平，配对 GPU 秒增幅中位数 89.6%；完整 S1–S4 未验收。" if elastic_study else "MB3-E0 双卡机制通过。正式对照尚未复核。"
 perf={}
 for count in (4,12):
     for arm in arms:
@@ -48,6 +54,7 @@ for count in (4,12):
             item[field]=dict(median=median(vals),min=min(vals),max=max(vals),values=vals) if vals else None
         perf[f"{count}/{arm}"]=item
 summary=dict(classification="admission-only engineering preview",release=False,workload="open-loop three-turn bursts",source_commit="8eb363ba67559d3f672b64872931eb55a9d50de5",provider_commit="8475b05783f59ffe85c7faec7511b0b0d900f4af",workspace="admin/myc-ride-v01-four",application_url_during_run="http://127.0.0.1:18671/ride-v01-dual",application_state="removed",functional_gates=gates,performance_gates=mb,substudy=perf,ordinary_chat=mb0,**result)
+summary.update(classification="Ray-native control plane engineering preview",instance_controller=dict(implementation_sha="8373135b4776d0f410c470c4041fa420692031ee",plugin_sha="696f6659683f7e0ad2a5e1a100a7f340aafbb918",wheel_fault_isolation=json.loads((e0/"actorsmoke05/audit.json").read_text()),mechanism=elasticity,performance=elastic_study,architecture="mb3-e0/architecture.svg",evidence="mb3-e0/e0scale02/effects.jsonl"))
 (A/"summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n")
 fig,axes=plt.subplots(1,2,figsize=(8.7,3.4),layout="constrained")
 for ax,field,ylabel in zip(axes,("makespan","ttft_p95"),("Batch makespan (s)","Time to first token, P95 (s)")):
@@ -67,6 +74,7 @@ def table(headers,rows):
     return "<table><tr>"+"".join("<th>"+h+"</th>" for h in headers)+"</tr>"+"".join("<tr>"+"".join("<td>"+str(t)+"</td>" for t in row)+"</tr>" for row in rows)+"</table>"
 def section(title,body):return "<h2>"+title+"</h2>"+body
 page=['<!DOCTYPE html><html lang="zh"><meta charset="utf-8"><title>9455 · RIDE v0.1 实机验收</title><style>body{font:16px/1.55 system-ui;color:#182830;max-width:1120px;margin:40px auto;padding:0 16px}h2{margin-top:2em}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;border-bottom:1px solid #ccd6dc;padding:6px}a{color:#145a86}img{max-width:100%}</style><h1>RIDE v0.1 实机验收 · 9455</h1><p>独立 Mod 能改变真实请求的放行行为。12 个 program 的子实验中，限流层三次均提高缓存命中并延长整批耗时。当前交付为工程预览。</p>']
+page.append(section("Ray-native Instance Controller", "<img src='mb3-e0/architecture.svg' alt='控制面与推理数据流'><p>真实 Qwen 副本从 1 到 2 再回到 1。8 条流式请求分到两个副本，各生成 512 token。释放的 GPU 从 42,040 MiB 回到 1 MiB。两种 Ray 自定义策略分别通过 CPU 机制验证。</p><a href='mb3-e0/report.html'>两卡实验、性能图、故障隔离与原始记录</a> · <a href='mb3-e0/README.md'>SDK 与复部署</a>"))
 page.append(section("实际运行路径", "<p>管理端 → RIDE Runtime → Ray Jobs → 模型应用与独立 Mod。双模型应用经 Ray Serve OpenAI ingress 调用两个 LLMServer。第三方 Mod 读取队列并提议 activate，执行器校验权限，限流层写入状态并返回回执。模型权重由 vLLM 加载。性能实验单独通过 Serve 应用 builder 构造四条对照路径。</p>"+link("wheel-lock.json","运行包 SHA256")+" · "+link("ride-v01-images-live.log","镜像摘要")+" · "+link("ride-v01-models.log","模型清单")+" · "+link("ride-v01-gpu-ids.log","GPU UUID")))
 page.append(section("功能与性能门槛",table(["阶段","判定","证据与剩余项"],[(k,v[0],v[1]+" "+link(v[2],"原始记录")) for k,v in gates.items()])+table(["性能门槛","执行范围"],mb.items())))
 page.append(section("可复部署的工作区入口","<p>见 <a href='../docs/guides/RIDE_V01.md'>部署说明</a>。双模型地址在作业内为 <code>http://127.0.0.1:18671/ride-v01-dual</code>。该应用已经卸载。</p>"+" · ".join(link("lifecycle-1204rc01-"+a+".json",a) for a in ["deploy","accept","remove"])))

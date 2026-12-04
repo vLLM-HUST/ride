@@ -1,0 +1,40 @@
+2026-12-04 02:21:36,000	INFO job_manager.py:583 -- Runtime env is setting up.
+2026-12-04 02:21:37,716	INFO worker.py:1683 -- Using address 10.72.0.169:6379 set in the environment variable RAY_ADDRESS
+2026-12-04 02:21:37,722	INFO worker.py:1833 -- Connecting to existing Ray cluster at address: 10.72.0.169:6379...
+2026-12-04 02:21:37,759	INFO worker.py:2015 -- Connected to Ray cluster. View the dashboard at [1m[32mhttp://10.72.0.169:8265 [39m[22m
+[36m(run pid=25337, ip=10.72.0.168)[0m WORKER ray-4010838d-df3c-4fca-bfac-86e1abd0c2b0-workers-worker-25tnt None 12
+[36m(run pid=25337, ip=10.72.0.168)[0m 2026-12-04 02:21:52,062	INFO worker.py:2029 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:18792 [39m[22m
+[36m(run pid=25337, ip=10.72.0.168)[0m E0 modules {'ray.serve._private.deployment_scheduler': '2c4d0ea0ede37d70307f586141e06359de4ad0fd68aadc546a4e07ac123caaf0', 'ray.serve._private.replica': '77af08eed4ea7cb2f1cdb62454a65c0b90f2bdfaa4e9c528dcaf5717b
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ProxyActor pid=26220)[0m INFO 2026-12-04 02:21:54,726 proxy 10.72.0.168 -- Proxy starting on node dc47c6f976823e5610ec088557f9e3afbaf26b74c6c00095e514d059 (HTTP port: 18793).
+[36m(run pid=25337, ip=10.72.0.168)[0m INFO 2026-12-04 02:21:54,807 serve 25443 -- Started Serve in namespace "serve".
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ProxyActor pid=26220)[0m INFO 2026-12-04 02:21:54,797 proxy 10.72.0.168 -- Got updated endpoints: {}.
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ServeController pid=26221)[0m INFO 2026-12-04 02:21:55,588 controller 26221 -- Deploying new app 'policy-deployment'.
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ServeController pid=26221)[0m INFO 2026-12-04 02:21:55,588 controller 26221 -- Importing and building app 'policy-deployment'.
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ServeController pid=26221)[0m INFO 2026-12-04 02:21:56,983 controller 26221 -- Imported and built app 'policy-deployment' successfully.
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(build_serve_application pid=26410)[0m INFO 2026-12-04 02:21:56,898 controller build_policy-deployment_26410 -- Importing application 'policy-deployment'.
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ServeController pid=26221)[0m INFO 2026-12-04 02:21:57,019 controller 26221 -- Registering autoscaling state for deployment Deployment(name='Probe', app='policy-deployment')
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ServeController pid=26221)[0m INFO 2026-12-04 02:21:57,021 controller 26221 -- Using custom autoscaling policy 'mb3_probe.deployment_policy' for deployment 'Deployment(name='Probe', app='policy-deployment')'.
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ServeController pid=26221)[0m INFO 2026-12-04 02:21:57,024 controller 26221 -- Deploying new version of Deployment(name='Probe', app='policy-deployment') (initial target replicas: 1).
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ProxyActor pid=26220)[0m INFO 2026-12-04 02:21:57,039 proxy 10.72.0.168 -- Got updated endpoints: {Deployment(name='Probe', app='policy-deployment'): EndpointInfo(route='/policy-deployment', app_is_cross_language=False, route_patterns=None)}.
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ProxyActor pid=26220)[0m INFO 2026-12-04 02:21:57,066 proxy 10.72.0.168 -- Started <ray.serve._private.router.SharedRouterLongPollClient object at 0x78934403f8f0>.
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ServeController pid=26221)[0m INFO 2026-12-04 02:21:57,142 controller 26221 -- Adding 1 replica to Deployment(name='Probe', app='policy-deployment').
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ServeController pid=26221)[0m INFO 2026-12-04 02:21:57,340 controller 26221 -- Adding 1 replica to Deployment(name='Probe', app='policy-deployment').
+[36m(run pid=25337, ip=10.72.0.168)[0m E0 deployment {'target': 2, 'ready': ['p8c8fam9', 'g1awevpn'], 'policy': {'import_path': 'mb3_probe.app', 'name': 'policy-deployment', 'route_prefix': '/policy-deployment', 'deployments': [{'name': 'Probe', 'autosc
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ServeController pid=26221)[0m INFO 2026-12-04 02:21:59,931 controller 26221 -- Deploying new app 'policy-application'.
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ServeController pid=26221)[0m INFO 2026-12-04 02:21:59,931 controller 26221 -- Importing and building app 'policy-application'.
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ProxyActor pid=26220)[0m INFO 2026-12-04 02:21:59,981 proxy 10.72.0.168 -- Got updated endpoints: {}.
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ServeController pid=26221)[0m INFO 2026-12-04 02:22:00,086 controller 26221 -- Removing 2 replicas from Deployment(name='Probe', app='policy-deployment').
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(build_serve_application pid=26637)[0m INFO 2026-12-04 02:22:01,177 controller build_policy-application_26637 -- Importing application 'policy-application'.
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ServeController pid=26221)[0m INFO 2026-12-04 02:22:01,302 controller 26221 -- Imported and built app 'policy-application' successfully.
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ServeController pid=26221)[0m INFO 2026-12-04 02:22:01,330 controller 26221 -- Registering autoscaling state for application policy-application
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ServeController pid=26221)[0m INFO 2026-12-04 02:22:01,331 controller 26221 -- Using custom autoscaling policy 'mb3_probe.application_policy' for application 'policy-application'.
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ServeController pid=26221)[0m INFO 2026-12-04 02:22:01,336 controller 26221 -- Registering autoscaling state for deployment Deployment(name='Probe', app='policy-application')
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ServeController pid=26221)[0m INFO 2026-12-04 02:22:01,337 controller 26221 -- Deploying new version of Deployment(name='Probe', app='policy-application') (initial target replicas: 1).
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ProxyActor pid=26220)[0m INFO 2026-12-04 02:22:01,353 proxy 10.72.0.168 -- Got updated endpoints: {Deployment(name='Probe', app='policy-application'): EndpointInfo(route='/policy-application', app_is_cross_language=False, route_patterns=None)}.
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ServeController pid=26221)[0m INFO 2026-12-04 02:22:01,459 controller 26221 -- Adding 1 replica to Deployment(name='Probe', app='policy-application').
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ServeController pid=26221)[0m INFO 2026-12-04 02:22:01,667 controller 26221 -- Adding 1 replica to Deployment(name='Probe', app='policy-application').
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ServeController pid=26221)[0m INFO 2026-12-04 02:22:02,204 controller 26221 -- Replica(id='p8c8fam9', deployment='Probe', app='policy-deployment') is stopped.
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ServeController pid=26221)[0m INFO 2026-12-04 02:22:02,206 controller 26221 -- Replica(id='g1awevpn', deployment='Probe', app='policy-deployment') is stopped.
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ServeController pid=26221)[0m INFO 2026-12-04 02:22:02,209 controller 26221 -- Deregistering autoscaling state for deployment Deployment(name='Probe', app='policy-deployment')
+[36m(run pid=25337, ip=10.72.0.168)[0m [36m(ServeController pid=26221)[0m INFO 2026-12-04 02:22:02,214 controller 26221 -- Deregistering autoscaling state for application policy-deployment
+[36m(run pid=25337, ip=10.72.0.168)[0m E0 application {'target': 2, 'ready': ['uz82bu6k', 'qommeyhj'], 'policy': {'import_path': 'mb3_probe.app', 'name': 'policy-application', 'route_prefix': '/policy-application', 'autoscaling_policy': {'policy_function

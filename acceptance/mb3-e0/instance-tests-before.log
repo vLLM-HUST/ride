@@ -1,0 +1,23 @@
+/Users/myc/workspace/request-throttling-controller/.venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+........................................................................ [ 34%]
+..............................................................F......... [ 69%]
+................................................................         [100%]
+=================================== FAILURES ===================================
+_______________________ test_frozen_sdk_adapter_command ________________________
+
+tmp_path = PosixPath('/private/var/folders/4t/ds5wvh553_n15g9lvt9dkvnh0000gn/T/pytest-of-myc/pytest-87/test_frozen_sdk_adapter_comman0')
+
+    def test_frozen_sdk_adapter_command(tmp_path):
+        c=config(tmp_path);p=tmp_path/'config.json';p.write_text(json.dumps(c));spec={'id':c['id'],'endpoint':c['endpoint'],'configuration':str(p),'configuration_sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
+>       assert 'python -m instance_controller' in Adapter.command(spec)
+E       AssertionError: assert 'python -m instance_controller' in 'python3 -m instance_controller --configuration /private/var/folders/4t/ds5wvh553_n15g9lvt9dkvnh0000gn/T/pytest-of-myc...dk_adapter_comman0/config.json --configuration-sha256 45b5ec1ffca3025ca778926085d2517bc818d534b1ff9ebf92d4b73234b6eaf6'
+E        +  where 'python3 -m instance_controller --configuration /private/var/folders/4t/ds5wvh553_n15g9lvt9dkvnh0000gn/T/pytest-of-myc...dk_adapter_comman0/config.json --configuration-sha256 45b5ec1ffca3025ca778926085d2517bc818d534b1ff9ebf92d4b73234b6eaf6' = command({'id': 'fixture-instance', 'endpoint': 'http://controller.invalid:19083', 'configuration': '/private/var/folders/4t/ds...apter_comman0/config.json', 'configuration_sha256': '45b5ec1ffca3025ca778926085d2517bc818d534b1ff9ebf92d4b73234b6eaf6'})
+E        +    where command = Adapter.command
+
+tests/test_service.py:21: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_service.py::test_frozen_sdk_adapter_command - AssertionErro...
+1 failed, 207 passed in 2.61s

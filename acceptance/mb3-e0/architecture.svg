@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1030 455" role="img" aria-labelledby="title desc">
+<title id="title">RIDE Instance Controller 与 Ray Serve LLM</title>
+<desc id="desc">两个独立 Job 分别托管模型应用和容量决策 Actor。扩缩容动作送往 Ray Dashboard，Serve Controller 决定副本并排空请求。客户端请求经推理端口到达 GPU。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#b1c4d8"/></marker></defs>
+<style>text{fill:#e8f0fc;font:16px system-ui,sans-serif}.s{fill:#b6c8d9;font-size:13px}.h{fill:#73e2cf;font-size:18px;font-weight:600}.box{fill:#122333;stroke:#4e8197}.control{fill:#103036;stroke:#59bdab}.link{fill:none;stroke:#b1c4d8;stroke-width:2;marker-end:url(#arrow)}.boundary{fill:none;stroke:#658099;stroke-dasharray:7 5}</style>
+<rect width="1030" height="455" rx="14" fill="#0b1724"/>
+<rect class="boundary" x="21" y="49" width="988" height="175" rx="12"/>
+<rect class="boundary" x="21" y="255" width="988" height="176" rx="12"/>
+<text class="h" x="34" y="36">控制路径 · Ray Jobs / RIDE SDK</text><text class="h" x="34" y="246">请求路径 · Ray Serve LLM</text>
+<g class="link"><path d="M225 109H275"/><path d="M470 109H523"/><path d="M738 109H797"/><path d="M896 148V275"/><path d="M225 321H275"/><path d="M470 321H523"/><path d="M738 321H797"/></g>
+<g class="control"><rect x="42" y="77" width="183" height="70" rx="7"/><rect x="278" y="77" width="192" height="70" rx="7"/><rect x="526" y="77" width="212" height="70" rx="7"/><rect x="800" y="77" width="186" height="70" rx="7"/></g>
+<g class="box"><rect x="42" y="286" width="183" height="70" rx="7"/><rect x="278" y="286" width="192" height="70" rx="7"/><rect x="526" y="286" width="212" height="70" rx="7"/><rect x="800" y="277" width="186" height="88" rx="7"/></g>
+<g text-anchor="middle"><text x="133" y="106">RIDE 管理服务</text><text class="s" x="133" y="129">注册插件 · 提交 Ray Job</text>
+<text x="374" y="106">Instance Controller</text><text class="s" x="374" y="129">独立 Job 持有具名 Actor</text>
+<text x="632" y="106">SDK · ServeCapacity</text><text class="s" x="632" y="129">读取实际 ID · 提交目标数</text>
+<text x="893" y="106">Ray Serve 管理端</text><text class="s" x="893" y="129">Dashboard → Serve Controller</text>
+<text x="133" y="315">Program 客户端</text><text class="s" x="133" y="338">多轮历史 · 异步 Act</text>
+<text x="374" y="315">Serve HTTP Proxy</text><text class="s" x="374" y="338">推理端口 18671</text>
+<text x="632" y="315">OpenAI Ingress</text><text class="s" x="632" y="338">Ray Serve 路由到模型副本</text>
+<text x="893" y="307">LLMServer × 1–2</text><text class="s" x="893" y="332">每副本一个 vLLM 引擎</text><text class="s" x="893" y="351">每副本一张 A6000</text></g>
+<text class="s" x="45" y="178">管理端口 18675 · GET /api/serve/applications/</text><text class="s" x="45" y="202">POST /api/v1/applications/{application}/deployments/{deployment}/scale → ACCEPTED → 轮询 Ready</text>
+<text class="s" x="907" y="192">创建</text><text class="s" x="907" y="213">排空</text><text class="s" x="907" y="234">释放</text>
+<text class="s" x="45" y="389">模型 Job 部署独立 Serve Application。Mod Job 退出后模型继续接收请求。</text>
+<text class="s" x="45" y="411">vLLM-HUST 实验工具保存 trace、token 和动作证据。模型生成由实际安装的 vLLM 执行。</text></svg>

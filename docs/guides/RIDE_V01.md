@@ -1,5 +1,7 @@
 # RIDE v0.1 工作区工程预览
 
+[Ray-native Instance Controller 的架构、SDK、实机扩缩容证据与复部署命令](../../acceptance/mb3-e0/README.md)
+
 2026-12-04 在 9455 完成真实模型部署、第三方 Mod 状态变更和限流层三组交错实验。门槛、功能、失败记录、逐批耗时和原始请求见[实机验收报告](../../acceptance/report.html)与[机器可读结果](../../acceptance/summary.json)。当前版本可用于复核单工作区控制路径。
 
 ## 工作区、资源与兼容性

@@ -1,0 +1,84 @@
+{
+  "tag": "ray-2.60.0",
+  "tag_commit": "ad7245ffb7d4c289e0d14cb2fd8c02af3c09433d",
+  "files": {
+    "python/ray/serve/_private/deployment_scheduler.py": {
+      "installed": "2c4d0ea0ede37d70307f586141e06359de4ad0fd68aadc546a4e07ac123caaf0",
+      "tag": "2c4d0ea0ede37d70307f586141e06359de4ad0fd68aadc546a4e07ac123caaf0",
+      "matches": true
+    },
+    "python/ray/serve/_private/replica.py": {
+      "installed": "77af08eed4ea7cb2f1cdb62454a65c0b90f2bdfaa4e9c528dcaf5717b9967be2",
+      "tag": "77af08eed4ea7cb2f1cdb62454a65c0b90f2bdfaa4e9c528dcaf5717b9967be2",
+      "matches": true
+    },
+    "python/ray/serve/_private/autoscaling_state.py": {
+      "installed": "e138825f17e20248a86b5691beb3516742e29ad1c13f756e728a802100cfb5d3",
+      "tag": "e138825f17e20248a86b5691beb3516742e29ad1c13f756e728a802100cfb5d3",
+      "matches": true
+    },
+    "python/ray/dashboard/modules/serve/serve_head.py": {
+      "installed": "5d9205c3971b0ea14d3d21189c946d757da435b08beba22026265c4dc5c23446",
+      "tag": "5d9205c3971b0ea14d3d21189c946d757da435b08beba22026265c4dc5c23446",
+      "matches": true
+    },
+    "python/ray/serve/schema.py": {
+      "installed": "7de8868685bd3d102a7337992daf2cd2ce5e12102f5ba48f3a2eca2af9348f09",
+      "tag": "7de8868685bd3d102a7337992daf2cd2ce5e12102f5ba48f3a2eca2af9348f09",
+      "matches": true
+    },
+    "python/ray/serve/config.py": {
+      "installed": "9ff12bdc0a9ad3eed5fadd9399ff92a5fbe0bf90f7d6f99049fa93e8e914f751",
+      "tag": "9ff12bdc0a9ad3eed5fadd9399ff92a5fbe0bf90f7d6f99049fa93e8e914f751",
+      "matches": true
+    }
+  },
+  "jobs": {
+    "e0scale02": {
+      "submission": "ride-v01-e0scale02",
+      "source_sha256": "02dbd4df439a649e672c14f4ceb4c10da8d88a1077eb90d361a0596915457ba2",
+      "driver_sha256": "3f2a6fe67f11cc01998295ada4cba33d7b628d1141835cba86caa9bed09424ae",
+      "modules": {
+        "ride/sdk/serve_capacity.py": "83545d233a4d31903f65090cf2d2b9bc05a55a85435b4ff5d67e5d6c1379aa32",
+        "instance_controller/serve_actor.py": "b7f70388d98edca801fa4960e68c1653be3b67455abaadffbcf144470d1edb73"
+      }
+    },
+    "mb3bench01": {
+      "submission": "ride-v01-mb3bench01",
+      "source_sha256": "a46b1f7af2067a90608ba3937f8c58c2db07812e2ed0c4bc4a656d2bb4beb47d",
+      "driver_sha256": "fc22b467839d9e90f8f4530c8c001c84add713e34128dced954fd4a8e87753e9",
+      "modules": {
+        "ride/sdk/serve_capacity.py": "83545d233a4d31903f65090cf2d2b9bc05a55a85435b4ff5d67e5d6c1379aa32",
+        "instance_controller/serve_actor.py": "b084a4864e5e5a714118808656b61abb6f3c415335c5c1bee1a61a4a488f4bfa",
+        "instance_controller/policy.py": "5abdaf00d3b1213d54054827504fdcf9a4da5faf6382e657d2d8af81b7542adf",
+        "instance_controller/serve_demand.py": "6e48dc048e12e78891b22471d95a1b9270eca840b6517d7a08c6a1e2749a5d4f",
+        "mb3_programs.py": "1aa2ec2b42feb011232ee98035ee19094d7d0c1d334b7b2d1e01dca790597ebc"
+      }
+    },
+    "actorsmoke01": {
+      "submission": "ride-v01-actorsmoke01",
+      "source_sha256": "2a3ec26d0ced2b7c2c7b796316487c1b1162d70370cf7589bd17612ed0e76db5",
+      "driver_sha256": "e60b4efadc0fc15be628b41f1202898ac211b349ecab8841167c104a05fc1f67"
+    },
+    "actorsmoke02": {
+      "submission": "ride-v01-actorsmoke02",
+      "source_sha256": "59595fa079d564479e277ff570cd9e6d9bb6592942f5621a36b3a5e69e98e4a6",
+      "driver_sha256": "98e1f259c5495f47c3e7b2ebbb89a4b7f9b5efab5aca977b2589153db06f4464"
+    },
+    "actorsmoke03": {
+      "submission": "ride-v01-actorsmoke03",
+      "source_sha256": "08c6a650ac8d1551788cfbcca2a7bd2d441f330e5f2c03c43dae52c525a1df62",
+      "driver_sha256": "818168444b85c824577c15072af425ccd5750a8f767f51fe86a8ceee28beb727"
+    },
+    "actorsmoke04": {
+      "submission": "ride-v01-actorsmoke04",
+      "source_sha256": "34c100c674f171e0d66c13c10a8561f3512817c2ab11a613a2d8e165287a0523",
+      "driver_sha256": "783c00f70651a9df79126a11a87f4f6faa7903601be3c47c1d6133cb4c7a2bcd"
+    },
+    "actorsmoke05": {
+      "submission": "ride-v01-actorsmoke05",
+      "source_sha256": "61564543b3643b16d1ae53529279a9a793f4507a80565ec5336e7b96922f2c89",
+      "driver_sha256": "461cfffba9c75495178adc89e8244eede747f56bf49b1a7a539f459e7c04087a"
+    }
+  }
+}

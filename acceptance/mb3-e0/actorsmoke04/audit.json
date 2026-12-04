@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "model": "ride-model-myc-ride-v01-four-ac3b1afe6f4d4bc5ab161f9a1f87100b-76fdf7fc",
+  "replica": "328plpif",
+  "chat_request_ids": [
+    "6b7a4d7c-e505-4d41-8709-7f82f4f21343",
+    "88c3f5e8-48e5-4110-828f-a5c85075ba5c",
+    "c0da8ad0-8a2a-4646-a26d-189d4113c2c7"
+  ],
+  "failed_job": "ride-controller-myc-ride-v01-four-ac3b1afe6f4d4bc5ab161f9a1f87100b-368a4a28",
+  "stopped_job": "ride-controller-myc-ride-v01-four-ac3b1afe6f4d4bc5ab161f9a1f87100b-d7527ab3"
+}

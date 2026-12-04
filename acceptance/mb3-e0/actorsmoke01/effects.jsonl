@@ -1,0 +1,2 @@
+{"t": 1796351445.7237012, "event": "model", "data": {"application": "ride-v01-actorsmoke01-03000000", "deployment": "LLMServer:qwen", "replicas": [], "job": "ride-model-myc-ride-v01-four-f7beac7fe7664d5bb545040d27b03851-f357a951", "usage": {"prompt_tokens": 33, "total_tokens": 49, "completion_tokens": 16, "prompt_tokens_details": null, "completion_tokens_details": null}}}
+{"t": 1796351458.2588928, "event": "cleanup", "data": []}

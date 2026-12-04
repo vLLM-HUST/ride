@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "target_ready": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "access_log_pairs": [
+    [
+      "bdvhqddl",
+      "e0-stream-0"
+    ],
+    [
+      "bdvhqddl",
+      "e0-stream-1"
+    ],
+    [
+      "bdvhqddl",
+      "e0-stream-4"
+    ],
+    [
+      "bdvhqddl",
+      "e0-stream-7"
+    ],
+    [
+      "tyc47sab",
+      "e0-stream-2"
+    ],
+    [
+      "tyc47sab",
+      "e0-stream-3"
+    ],
+    [
+      "tyc47sab",
+      "e0-stream-5"
+    ],
+    [
+      "tyc47sab",
+      "e0-stream-6"
+    ]
+  ],
+  "completed_streams": 8,
+  "victim_gpu": "GPU-bd39cf18-24d2-f0ea-f260-77ec997a76a6",
+  "vram_mib": [
+    1,
+    42040,
+    1
+  ],
+  "writer": {
+    "job": "raysubmit_mJfjPGG3QKKkYhQT",
+    "actor": "instance-7a9df69b2fa7567e946ac131d6808233f79e11f3be08203a11409b2fd70e2fa4"
+  },
+  "up_to_ready_s": 45.03751873970032,
+  "after_exit": {
+    "request": "e0-stream-999",
+    "usage": {
+      "prompt_tokens": 33,
+      "total_tokens": 49,
+      "completion_tokens": 16
+    },
+    "end": 1796350845.201681
+  }
+}

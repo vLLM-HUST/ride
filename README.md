@@ -1,5 +1,7 @@
 # RIDE
 
+[Ray-native Instance Controller 的架构、SDK、实机扩缩容证据与复部署命令](acceptance/mb3-e0/README.md)
+
 [RIDE v0.1 工程预览、部署方法与验收边界](docs/guides/RIDE_V01.md) · [本轮报告](acceptance/report.html)
 
 RIDE is the inference **Control Plane**. Request Throttling is one Controller type.
@@ -17,7 +19,7 @@ RIDE 提供两部分：供各个 Controller 导入的轻量 `ride.sdk` 库，以
 | 项目 | 自己负责什么 | 交给 RIDE 什么 |
 |---|---|---|
 | [Request Throttling](https://github.com/vLLM-HUST/request-throttling-controller/tree/codex/independent-request-controller) | 请求限流、多轮任务归属、请求排空 | 独立进程托管、状态与日志 |
-| [Instance Controller](https://github.com/yancanmao/instance-controller) | 何时扩缩容、Ready 后激活、请求和 KV 双排空 | 通过 SDK 启停准确的模型 Job |
+| [Instance Controller](https://github.com/yancanmao/instance-controller) | Ray Serve 模式下决定目标副本数 | 独立 Ray Job 托管，SDK 调用 Serve External Scaling API |
 | [KV Controller](https://github.com/yancanmao/kv-controller) | KV 能力查询、动作验证和排空保护 | 进程托管、配置身份与日志 |
 
 Controller 只导入公共 `ride.sdk`，不导入彼此的策略实现。导入 SDK 不加载 Ray、Torch 或 vLLM，不启动服务。插件通过 `ride.controllers` 注册，遵守统一配置、身份与健康接口；策略循环由独立包运行。
@@ -112,7 +114,7 @@ High availability, authentication inside the management listener, and a general
 cross-Controller policy arbiter are not implemented. Restrict the listener to the
 workspace and use owner-only Coder access. A trusted owner can provide runtime
 environments and model arguments. Generic stop can interrupt in-flight requests;
-the Instance Controller explicitly coordinates request/KV drain before model stop.
+the standalone Instance Controller coordinates model Jobs. In Ray Serve mode, Instance Controller submits a replica target and Serve owns request draining. Program-level drain and KV safety remain open.
 
 The unvalidated extension-manager Bundle draft remains excluded from the wheel.
 See [design](docs/reference/FRAMEWORK_SPEC.md), [refactor acceptance](docs/archive/PLATFORM_ENTRY_REFACTOR_20261010.md)
