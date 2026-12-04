@@ -6,7 +6,7 @@
 |---|---|---|
 | .1 | 三个 Controller 同时运行，六个真实动作；1997 个到达全部进入统计，真实请求均未成功。 | [旧轮原件](evidence/recovered-9460/mixed-final-raw/manifest.json) |
 | .2 | 短时能取到容量，Ray exporter 淘汰初始化指标后迟挂载失败；双模型实机取消有 vLLM 回执。 | [取消原件](evidence/recovered-9460/metrics2/completed-qualification/cancel-probe/events.jsonl) |
-| .3 | 仅做软件回归，动态信号仍有同样缺口。 | [版本 wheel](../../../wheels/9460-request-metrics3.json) |
+| .3 | 仅做软件回归，动态信号仍有同样缺口。 | [版本 wheel](../../../wheels/vllm_hust_thunderagent_controller-0.1.5+ridev01.3-py3-none-any.whl) |
 | .4 | 61 分钟、1997/1997、1964 完成、33 失败、3982/3990 有效推理请求。六个动作机制与成功请求重叠均通过，最终综合资格失败。25 个 release HTTP 409、6 个普通 Chat HTTP 500、2 个流输出截断。P3 成功，四卡回收。 | [正式](evidence/recovered-9460/metrics4/completed-workload/manifest.json) · [独立结果](evidence/recovered-9460/metrics4/independent-workload.json) · [根因](evidence/recovered-9460/metrics4/replica-handoff-diagnosis.md) |
 | .5 | 资格专测真实 Chat/Program、两轮 drain、正确核销自然完成和提前断流、首次 release 5/5 成功。慢上游本地 TCP 的五次 409 反例保留。没有正式 61 分钟结果。四卡已回收。 | [原件](evidence/recovered-9460/metrics5/precheck-evidence/manifest.json) · [物理核销](evidence/recovered-9460/metrics5/released-drivers.json) |
 | .6 | 候选 a4b5b141… 已在专属工作区安装。真实 61 分钟综合资格及同版本四卡容量曲线尚待独立验收。 | [包锁](../../../wheels/9460-request-metrics6.json) · [实机安装](evidence/recovered-9460/metrics4/staged-successor-verified.json) |
