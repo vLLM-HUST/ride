@@ -1,0 +1,51 @@
+527         if enforce_eager:
+528             logger.info("Compilation disabled, using eager mode by default")
+529             compilation_config.mode = CompilationMode.NONE
+530             if compilation_config.splitting_ops is None:
+531                 compilation_config.splitting_ops = []
+532 
+533         compilation_config.cudagraph_num_of_warmups = 1
+534 
+535         if compilation_config.mode not in [CompilationMode.NONE, CompilationMode.VLLM_COMPILE]:
+536             logger.warning(
+537                 "NPU does not support compilation mode. mode=%s, action: setting CUDAGraphMode to NONE.",
+538                 compilation_config.mode,
+539             )
+540             compilation_config.cudagraph_mode = CUDAGraphMode.NONE
+541 
+542         # Recompute cudagraph sizes after Ascend-specific compatibility updates.
+543         # The platform default max is injected earlier via
+544         # `apply_config_platform_defaults`, so this late pass should only honor
+545         # the current max / size inputs after the mode adjustments above.
+546         vllm_config._set_cudagraph_sizes()
+547         # TODO delete graph size update here when compilation_config.pass_config.enable_sp
+548         # is supported by vllm-ascend.
+549         if (
+550             vllm_config.parallel_config.tensor_parallel_size > 1
+643             vllm_config.additional_config["ascend_compilation_config"]["enable_static_kernel"] = False
+644 
+645         # TODO: Remove this check when ACL Graph supports ASCEND_LAUNCH_BLOCKING=1
+646         # Then, we will have to discuss the error handling strategy and user experience
+647         if (
+648             compilation_config.cudagraph_mode != CUDAGraphMode.NONE
+649             and os.environ.get("ASCEND_LAUNCH_BLOCKING", "0") == "1"
+650         ):
+651             raise ValueError(
+652                 "ACL graph is incompatible with ASCEND_LAUNCH_BLOCKING=1. "
+653                 "Please unset ASCEND_LAUNCH_BLOCKING or set it to 0. If you "
+654                 "need ASCEND_LAUNCH_BLOCKING for debugging, consider other methods — "
+655                 "for example, check the plog files (default: $HOME/ascend/log/debug) "
+656                 "for more information about runtime errors."
+657             )
+vllm_ascend/worker/model_runner_v1.py 666  | def _use_aclgraph(self) -> bool: | return ( | self.compilation_config.cudagraph_mode != CUDAGraphMode.NONE | and self.compilation_config.mode == CompilationMode.VLLM_COMPILE
+vllm_ascend/worker/model_runner_v1.py 3502 SEQ_LEN_WITH_MAX_PA_WORKSPACE | if is_graph_capturing and using_paged_attention(num_tokens, self.vllm_config) | else max_query_len | )  # type: ignore[assignment] | 
+vllm_ascend/worker/model_runner_v1.py 5101  | def capture_model(self) -> int: | """Capture NPU graphs and return actual graph pool memory bytes consumed.""" | parent_module_name = _get_gpu_model_runner_module_name(self) | with _torch_cuda_wrapper(), _replace_gpu_model_runner_function_wrapper(parent_module_name):
+vllm_ascend/compilation/acl_graph.py 66 class ACLGraphWrapper: | """Wraps a runnable to add acl graph capturing and replaying ability. And | provide attribute access to the underlying `runnable` via `__getattr__`. |  | The workflow of this wrapper in the aclgraph dispatching is as follows:
+vllm_ascend/compilation/acl_graph.py 164 # piecewise mode. | logger.debug("Capturing a aclgraph on (%s,%s)", self.runtime_mode.name, entry.batch_descriptor) | # validate that aclgraph capturing is legal at this point. | validate_cudagraph_capturing_enabled() | 
+vllm_ascend/compilation/acl_graph.py 165 logger.debug("Capturing a aclgraph on (%s,%s)", self.runtime_mode.name, entry.batch_descriptor) | # validate that aclgraph capturing is legal at this point. | validate_cudagraph_capturing_enabled() |  | input_addresses = [x.data_ptr() for x in args if isinstance(x, torch.Tensor)]
+vllm_ascend/compilation/acl_graph.py 192 try: | with torch.npu.graph(aclgraph, pool=self.graph_pool): | # `output` is managed by pytorch's aclgraph pool | output = self.runnable(*args, **kwargs) | # Join offloader's copy stream after forward to avoid
+vllm_ascend/compilation/acl_graph.py 227  | compilation_counter.num_cudagraph_captured += 1 |  | # important: we need to return the output, rather than | # the weak ref of the output, so that pytorch can correctly
+vllm_ascend/compilation/acl_graph.py 257 torch.npu.current_stream().synchronize() | entry.aclgraph.replay() | return entry.output |  | 
+same-source examples
+docs/source/user_guide/release_notes.md ['30:- **Graph and speculative execution**: Added `FULL_AND_PIECEWISE` graph mode, which is enabled by default and requires no manual c', '634:- **DFlash Attention Backend**: Added DFlash attention backend with FULL_DECODE_ONLY support for improved inference performance ([', '671:- **Qwen3-Next Hybrid Attention**: Support Qwen3-next hybrid attention in piecewise & full_decode_only modes ([#7422](https://gith', '1129:- **Full Decode Only Mode**: Added support for Qwen3-Next and DeepSeekv32 in full_decode_only mode with bug fixes. [#3949](https:/', '1426:- [Experimental] Full decode only graph mode is supported now. Although it is not enabled by default, we suggest to enable it by `', "1458:- DeepSeek 3/3.1 and Qwen3 doesn't work with FULL_DECODE_ONLY graph mode. We'll fix it in next release. [#4990](https://github.com", '1533:- [Experimental] Graph mode `FULL_DECODE_ONLY` is supported now! And `FULL` will be landing in the next few weeks. [#2128](https:/']
+docs/source/developer_guide/performance_and_debug/msprobe_guide.md ['120:vllm serve Qwen/Qwen2.5-0.5B-Instruct \\', '139:vllm serve Qwen/Qwen2.5-0.5B-Instruct \\', '154:"model": "Qwen/Qwen2.5-0.5B-Instruct",']

@@ -1,0 +1,126 @@
+versions [('torch', '2.10.0+cpu'), ('torch-npu', '2.10.0.post4'), ('vllm', '0.23.0+empty'), ('vllm-ascend', '0.23.0.post1')]
+CANN /usr/local/Ascend/driver/version.info ['Version=26.1.1', 'ascendhal_version=7.35.23', 'aicpu_version=1.0']
+CANN /usr/local/Ascend/nnal/asdsip/9.1.0/version.info ['    Ascend-cann-asdsip : 9.1.0', '    Ascend-cann-asdsip Version : 9.1.0.B150', '    Platform : aarch64']
+CANN /usr/local/Ascend/nnal/atb/9.1.0/version.info ['    Ascend-cann-atb : 9.1.0', '    Ascend-cann-atb Version : 9.1.0.B150', '    Platform : aarch64']
+CANN /usr/local/Ascend/cann-9.1.0/opp/version.info ['Version=9.1.0', 'version_dir=cann', 'required_package_runtime_version=">=8.5"']
+CANN /usr/local/Ascend/cann-9.1.0/compiler/version.info ['Version=9.1.0', 'version_dir=cann', 'required_package_runtime_version="9.1"']
+/vllm-workspace/vllm-ascend/vllm_ascend/platform.py 30c75952f784c4d047d7202dd7f68c8fc7c22bb975853a5048fb51ffcbe1f2a8
+510                 vars(ascend_fusion_config) if not isinstance(ascend_fusion_config, dict) else ascend_fusion_config
+511             )
+512 
+513         enforce_eager = getattr(model_config, "enforce_eager", False)
+514 
+515         from vllm.config.compilation import CUDAGraphMode
+516 
+517         if ascend_config.xlite_graph_config.enabled:
+518             if ascend_config.xlite_graph_config.full_mode and vllm_config.speculative_config is None:
+519                 logger.info("ACLGraph has been disabled when speculation is disabled in xlite full mode")
+520                 enforce_eager = True
+521                 model_config.enforce_eager = True
+522                 compilation_config.cudagraph_mode = CUDAGraphMode.NONE
+523             else:
+524                 logger.info("Falling back to FULL_DECODE_ONLY under xlite decode-only mode")
+525                 compilation_config.cudagraph_mode = CUDAGraphMode.FULL_DECODE_ONLY
+526 
+527         if enforce_eager:
+528             logger.info("Compilation disabled, using eager mode by default")
+529             compilation_config.mode = CompilationMode.NONE
+530             if compilation_config.splitting_ops is None:
+531                 compilation_config.splitting_ops = []
+532 
+533         compilation_config.cudagraph_num_of_warmups = 1
+534 
+535         if compilation_config.mode not in [CompilationMode.NONE, CompilationMode.VLLM_COMPILE]:
+536             logger.warning(
+537                 "NPU does not support compilation mode. mode=%s, action: setting CUDAGraphMode to NONE.",
+538                 compilation_config.mode,
+539             )
+540             compilation_config.cudagraph_mode = CUDAGraphMode.NONE
+541 
+542         # Recompute cudagraph sizes after Ascend-specific compatibility updates.
+543         # The platform default max is injected earlier via
+544         # `apply_config_platform_defaults`, so this late pass should only honor
+545         # the current max / size inputs after the mode adjustments above.
+/vllm-workspace/vllm-ascend/vllm_ascend/platform.py 30c75952f784c4d047d7202dd7f68c8fc7c22bb975853a5048fb51ffcbe1f2a8
+570         # Encoder-decoder models currently only support PIECEWISE mode
+571         # TODO(Jian Li): Confirm this behavior and explain why
+572         if (
+573             model_config
+574             and model_config.is_encoder_decoder
+575             and compilation_config.cudagraph_mode not in (CUDAGraphMode.NONE, CUDAGraphMode.PIECEWISE)
+576         ):
+577             cudagraph_mode = (
+578                 CUDAGraphMode.PIECEWISE
+579                 if compilation_config.mode == CompilationMode.VLLM_COMPILE
+580                 else CUDAGraphMode.NONE
+581             )
+582             logger.info_once(
+583                 "Encoder-decoder models don't support %s, fallback to %s.",
+584                 compilation_config.cudagraph_mode,
+585                 cudagraph_mode,
+586             )
+587             compilation_config.cudagraph_mode = cudagraph_mode
+588 
+589         # get custom compile backend for graph fusion
+590         compilation_config.oot_compiler = cls.get_compile_backend()
+591 
+592         compilation_config.use_inductor = False
+593         if compilation_config.cudagraph_mode == CUDAGraphMode.NONE:
+594             compilation_config.mode = CompilationMode.NONE
+595             ascend_config.ascend_compilation_config.enable_npugraph_ex = False
+596             ascend_config.ascend_compilation_config.enable_static_kernel = False
+597             vllm_config.additional_config["ascend_compilation_config"]["enable_npugraph_ex"] = False
+598             vllm_config.additional_config["ascend_compilation_config"]["enable_static_kernel"] = False
+599         elif compilation_config.cudagraph_mode.requires_piecewise_compilation():
+600             # Our is_cuda_alike is False so we cannot reuse the assertion of upstream
+601             assert compilation_config.mode == CompilationMode.VLLM_COMPILE, (
+602                 "Compilation mode should be CompilationMode.VLLM_COMPILE "
+603                 "when cudagraph_mode piecewise cudagraphs is used, "
+604                 "cudagraph_mode=%s",
+605                 compilation_config.cudagraph_mode,
+606             )
+607             compilation_config.set_splitting_ops_for_v1(
+608                 all2all_backend=vllm_config.parallel_config.all2all_backend,
+609                 data_parallel_size=vllm_config.parallel_config.data_parallel_size,
+610             )
+611             # NOTE: Theoretically, we should also add this in the attention ops.
+612             # Since the process is created in the spawn mode, the value of the class attribute
+613             # attention ops transmitted is still the one before modification, so it has not been modified.
+614             # This will cause in scenarios where both piecewise and splitting ops are configured simultaneously,
+615             # If splitting ops does not contain the this value, this configuration issue will
+616             # not be detected in advance assert.
+617             compilation_config.splitting_ops.extend(
+618                 [
+619                     "vllm::mla_forward",
+620                     "vllm::dsa_forward",
+621                 ]
+622             )
+623             # TODO(2026/7/15): Delete the reduced gear after the new driver is released.
+624             if get_ascend_device_type() == AscendDeviceType.A5:
+625                 prune_capture_sizes_for_950(vllm_config)
+626             ascend_config.ascend_compilation_config.enable_npugraph_ex = False
+627             ascend_config.ascend_compilation_config.enable_static_kernel = False
+628             vllm_config.additional_config["ascend_compilation_config"]["enable_npugraph_ex"] = False
+629             vllm_config.additional_config["ascend_compilation_config"]["enable_static_kernel"] = False
+630         elif compilation_config.cudagraph_mode.has_full_cudagraphs():
+631             # We don't want to have our FX graph split for the sake of static kernel feature,
+632             # because it will compile multiple times, so we set splitting_ops to empty manually.
+633             compilation_config.splitting_ops = []
+634         else:
+635             logger.info(
+636                 "%s cudagraph_mode is not support on NPU. falling back to NONE", compilation_config.cudagraph_mode
+637             )
+638             compilation_config.cudagraph_mode = CUDAGraphMode.NONE
+639             compilation_config.mode = CompilationMode.NONE
+640             ascend_config.ascend_compilation_config.enable_npugraph_ex = False
+641             ascend_config.ascend_compilation_config.enable_static_kernel = False
+642             vllm_config.additional_config["ascend_compilation_config"]["enable_npugraph_ex"] = False
+643             vllm_config.additional_config["ascend_compilation_config"]["enable_static_kernel"] = False
+644 
+645         # TODO: Remove this check when ACL Graph supports ASCEND_LAUNCH_BLOCKING=1
+/vllm-workspace/vllm-ascend/vllm_ascend/compilation/acl_graph.py 27f3b838f223dec86113649625f65b158969a30ce0265271d6a3ce1403db2491
+257         entry.aclgraph.replay()
+/vllm-workspace/vllm-ascend/vllm_ascend/worker/model_runner_v1.py 60b10f97333df49c4bb2a6b5673d13d2d3b964056564c50681984b16fd84d049
+/vllm-workspace/vllm/vllm/v1/worker/gpu_model_runner.py 6250ca0670c4593aa2f7c4567c9c71d6cb3d8182624a985d4d4e33d5bf054666
+6586             "Graph capturing finished in %.0f secs, took %.2f GiB",
+6647                 desc="Capturing CUDA graphs ({}, {})".format(
