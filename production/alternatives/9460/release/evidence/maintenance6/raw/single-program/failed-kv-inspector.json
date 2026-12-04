@@ -1,0 +1,154 @@
+{
+  "schema": "ride.operations/v1",
+  "application": "ride-v01-9460-dual-qualification-maintsix-b4000000",
+  "workspace": "admin/myc-ride-prod-260",
+  "run_id": "4855e2cb7ec241b782705245643ef335",
+  "jobs": [
+    {
+      "kind": "controllers",
+      "id": "prod-2c70d11c47644f33-mixed-instance",
+      "job_id": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-42133293",
+      "job_status": "RUNNING",
+      "type": "instance-serve-scaling",
+      "ready": true
+    },
+    {
+      "kind": "controllers",
+      "id": "prod-2c70d11c47644f33-mixed-kv",
+      "job_id": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-444c8092",
+      "job_status": "FAILED",
+      "type": "serve-kv",
+      "ready": false
+    },
+    {
+      "kind": "controllers",
+      "id": "prod-2c70d11c47644f33-mixed-request",
+      "job_id": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-ae811696",
+      "job_status": "RUNNING",
+      "type": "request-throttling-managed",
+      "ready": true
+    },
+    {
+      "kind": "model_services",
+      "id": "ride-v01-9460-dual-qualification-maintsix",
+      "job_id": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-8bfccbe7",
+      "job_status": "RUNNING",
+      "type": "ray-serve-llm",
+      "ready": true
+    }
+  ],
+  "operations": [
+    {
+      "at": "2026-12-04T19:41:38.965018+00:00",
+      "action": "start-intent",
+      "target": "model-service/ride-v01-9460-dual-qualification-maintsix"
+    },
+    {
+      "at": "2026-12-04T19:41:39.001148+00:00",
+      "action": "start",
+      "target": "model-service/ride-v01-9460-dual-qualification-maintsix"
+    },
+    {
+      "at": "2026-12-04T19:46:07.780480+00:00",
+      "action": "start-intent",
+      "target": "prod-2c70d11c47644f33-mixed-request"
+    },
+    {
+      "at": "2026-12-04T19:46:07.814670+00:00",
+      "action": "start",
+      "target": "prod-2c70d11c47644f33-mixed-request"
+    },
+    {
+      "at": "2026-12-04T19:46:13.582884+00:00",
+      "action": "start-intent",
+      "target": "prod-2c70d11c47644f33-mixed-kv"
+    },
+    {
+      "at": "2026-12-04T19:46:13.617494+00:00",
+      "action": "start",
+      "target": "prod-2c70d11c47644f33-mixed-kv"
+    },
+    {
+      "at": "2026-12-04T19:46:19.589846+00:00",
+      "action": "start-intent",
+      "target": "prod-2c70d11c47644f33-mixed-instance"
+    },
+    {
+      "at": "2026-12-04T19:46:19.626457+00:00",
+      "action": "start",
+      "target": "prod-2c70d11c47644f33-mixed-instance"
+    }
+  ],
+  "deployments": {
+    "LLMServer:qwen-7b": {
+      "target": 1,
+      "ready": 1,
+      "replicas": [
+        {
+          "replica_id": "4kx3rh5u",
+          "state": "RUNNING",
+          "node_id": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+          "node_ip": "10.244.0.32",
+          "actor_id": "b4ca40c3f68ec606f5f9ddbb7a000000",
+          "pid": 68723
+        }
+      ]
+    },
+    "LLMServer:qwen-0_5b": {
+      "target": 1,
+      "ready": 1,
+      "replicas": [
+        {
+          "replica_id": "a3z4jdq5",
+          "state": "RUNNING",
+          "node_id": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+          "node_ip": "10.244.2.27",
+          "actor_id": "c174437be9afafd3b77809657a000000",
+          "pid": 90125
+        }
+      ]
+    }
+  },
+  "resources": [
+    {
+      "node_id": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+      "node_ip": "10.244.2.27",
+      "capacity": {
+        "NPU": 1.0,
+        "accelerator_type:Ascend910B2": 1.0
+      }
+    },
+    {
+      "node_id": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+      "node_ip": "10.244.0.32",
+      "capacity": {
+        "NPU": 1.0,
+        "accelerator_type:Ascend910B2": 1.0
+      }
+    }
+  ],
+  "programs": {
+    "active_programs": 0,
+    "active_requests": 0,
+    "waiting_requests": 0,
+    "unknown_requests": 0
+  },
+  "program_objects": [],
+  "request_actions": [
+    {
+      "operation_id": "prod-2c70d11c47644f33-mixed-activate",
+      "actor_id": "prod-2c70d11c47644f33-mixed",
+      "owner_id": "prod-2c70d11c47644f33-mixed-request",
+      "resource_version": "182288c522c8407dbf4a18e973c9c080:1",
+      "action": "activate",
+      "recorded_at": 1796413598.087405
+    }
+  ],
+  "sampled_at": 1796413613.7839258,
+  "alerts": [
+    {
+      "alert": "job_unready",
+      "resource": "prod-2c70d11c47644f33-mixed-kv"
+    }
+  ]
+}

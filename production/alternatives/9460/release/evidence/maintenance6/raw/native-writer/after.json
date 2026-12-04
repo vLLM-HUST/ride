@@ -1,0 +1,37 @@
+{
+  "application": "ride-v01-single-writer-prod-2c70d11c47644f33-c6000000",
+  "deployment": "LLMServer:qwen-0_5b",
+  "epoch": 1796413698.080699,
+  "native": {
+    "min_replicas": 1,
+    "initial_replicas": 1,
+    "max_replicas": 2,
+    "target_ongoing_requests": 2.0,
+    "metrics_interval_s": 10.0,
+    "look_back_period_s": 30.0,
+    "smoothing_factor": 1.0,
+    "upscale_smoothing_factor": null,
+    "downscale_smoothing_factor": null,
+    "upscaling_factor": null,
+    "downscaling_factor": null,
+    "downscale_delay_s": 120.0,
+    "downscale_to_zero_delay_s": null,
+    "upscale_delay_s": 120.0,
+    "aggregation_function": "mean",
+    "policy": {
+      "policy_function": "ray.serve.autoscaling_policy:default_autoscaling_policy",
+      "policy_kwargs": {}
+    }
+  },
+  "external_writer": false,
+  "replicas": [
+    {
+      "replica_id": "vvq8p9vz",
+      "actor_id": "949259ed42dfe2e8b13ba6a47a000000",
+      "node_id": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+      "pid": 291614,
+      "state": "RUNNING"
+    }
+  ],
+  "target": 1
+}

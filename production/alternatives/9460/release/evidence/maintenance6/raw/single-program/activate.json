@@ -1,0 +1,73 @@
+{
+  "before": {
+    "schema": "ride.object/v1",
+    "object": {
+      "kind": "Instance",
+      "name": "ride-v01-9460-dual-qualification-maintsix",
+      "uid": null
+    },
+    "owner_id": "prod-2c70d11c47644f33-mixed-request",
+    "owner_uid": "182288c522c8407dbf4a18e973c9c080",
+    "resource_version": "182288c522c8407dbf4a18e973c9c080:0",
+    "observed_at": 1796413597.9958522,
+    "state": {
+      "phase": "inactive",
+      "job_id": null
+    },
+    "observations": {
+      "drained": false,
+      "remaining_programs": 0,
+      "inflight_requests": 0,
+      "unknown_requests": 0
+    }
+  },
+  "receipt": {
+    "schema": "ride.action-result/v1",
+    "operation_id": "prod-2c70d11c47644f33-mixed-activate",
+    "actor_id": "prod-2c70d11c47644f33-mixed",
+    "owner_id": "prod-2c70d11c47644f33-mixed-request",
+    "owner_uid": "182288c522c8407dbf4a18e973c9c080",
+    "action": "activate",
+    "target": {
+      "kind": "Instance",
+      "name": "ride-v01-9460-dual-qualification-maintsix",
+      "uid": null
+    },
+    "object": {
+      "kind": "Instance",
+      "name": "ride-v01-9460-dual-qualification-maintsix",
+      "uid": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-8bfccbe7"
+    },
+    "resource_version": "182288c522c8407dbf4a18e973c9c080:1",
+    "recorded_at": 1796413598.087405,
+    "before_resource_version": "182288c522c8407dbf4a18e973c9c080:0",
+    "request_sha256": "b0330bf24d86dbe3ed0616449d39886cc4be077f2be8052124839806e20109bd",
+    "result": {
+      "replica": "ride-v01-9460-dual-qualification-maintsix",
+      "job_id": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-8bfccbe7",
+      "activated": true
+    }
+  },
+  "after": {
+    "schema": "ride.object/v1",
+    "object": {
+      "kind": "Instance",
+      "name": "ride-v01-9460-dual-qualification-maintsix",
+      "uid": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-8bfccbe7"
+    },
+    "owner_id": "prod-2c70d11c47644f33-mixed-request",
+    "owner_uid": "182288c522c8407dbf4a18e973c9c080",
+    "resource_version": "182288c522c8407dbf4a18e973c9c080:1",
+    "observed_at": 1796413598.11941,
+    "state": {
+      "phase": "active",
+      "job_id": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-8bfccbe7"
+    },
+    "observations": {
+      "drained": false,
+      "remaining_programs": 1,
+      "inflight_requests": 1,
+      "unknown_requests": 0
+    }
+  }
+}

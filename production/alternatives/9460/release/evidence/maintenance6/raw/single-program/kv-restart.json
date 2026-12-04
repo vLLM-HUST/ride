@@ -1,0 +1,144 @@
+{
+  "before": {
+    "schema": "ride.object/v1",
+    "object": {
+      "kind": "KVState",
+      "name": "LLMServer:qwen-0_5b",
+      "uid": "1796413346.383966"
+    },
+    "owner_id": "prod-2c70d11c47644f33-mixed-kv",
+    "owner_uid": "3a2698b7c4d53e11d7bd91f4c915983365fe7688320c8117f1486a4c6064692f",
+    "resource_version": "1",
+    "observed_at": 1796413605.709673,
+    "state": {
+      "revision": 1
+    },
+    "observations": {
+      "application": "ride-v01-9460-dual-qualification-maintsix-b4000000",
+      "deployment": "LLMServer:qwen-0_5b",
+      "deployed_at": 1796413346.383966,
+      "route_prefix": "/ride-v01-9460-dual-qualification-maintsix",
+      "healthy": true,
+      "target": 1,
+      "replicas": [
+        {
+          "replica_id": "a3z4jdq5",
+          "actor_id": "c174437be9afafd3b77809657a000000",
+          "state": "RUNNING"
+        }
+      ],
+      "enabled_action": "reset_prefix_cache"
+    }
+  },
+  "exited": {
+    "id": "prod-2c70d11c47644f33-mixed-kv",
+    "type": "serve-kv",
+    "kind": "controllers",
+    "executor": "ray",
+    "endpoint": "http://127.0.0.1:18675",
+    "job_id": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-444c8092",
+    "job_status": "FAILED",
+    "ready": false
+  },
+  "restarted": {
+    "id": "prod-2c70d11c47644f33-mixed-kv",
+    "type": "serve-kv",
+    "kind": "controllers",
+    "executor": "ray",
+    "endpoint": "http://127.0.0.1:18675",
+    "job_id": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-db9a168b",
+    "job_status": "RUNNING",
+    "ready": true,
+    "controller_ready": true,
+    "status": {
+      "schema": "ride.object/v1",
+      "object": {
+        "kind": "KVState",
+        "name": "LLMServer:qwen-0_5b",
+        "uid": "1796413346.383966"
+      },
+      "owner_id": "prod-2c70d11c47644f33-mixed-kv",
+      "owner_uid": "3a2698b7c4d53e11d7bd91f4c915983365fe7688320c8117f1486a4c6064692f",
+      "resource_version": "1",
+      "observed_at": 1796413619.7523935,
+      "state": {
+        "revision": 1
+      },
+      "observations": {
+        "application": "ride-v01-9460-dual-qualification-maintsix-b4000000",
+        "deployment": "LLMServer:qwen-0_5b",
+        "deployed_at": 1796413346.383966,
+        "route_prefix": "/ride-v01-9460-dual-qualification-maintsix",
+        "healthy": true,
+        "target": 1,
+        "replicas": [
+          {
+            "replica_id": "a3z4jdq5",
+            "actor_id": "c174437be9afafd3b77809657a000000",
+            "state": "RUNNING"
+          }
+        ],
+        "enabled_action": "reset_prefix_cache"
+      }
+    }
+  },
+  "after": {
+    "schema": "ride.object/v1",
+    "object": {
+      "kind": "KVState",
+      "name": "LLMServer:qwen-0_5b",
+      "uid": "1796413346.383966"
+    },
+    "owner_id": "prod-2c70d11c47644f33-mixed-kv",
+    "owner_uid": "3a2698b7c4d53e11d7bd91f4c915983365fe7688320c8117f1486a4c6064692f",
+    "resource_version": "1",
+    "observed_at": 1796413619.771492,
+    "state": {
+      "revision": 1
+    },
+    "observations": {
+      "application": "ride-v01-9460-dual-qualification-maintsix-b4000000",
+      "deployment": "LLMServer:qwen-0_5b",
+      "deployed_at": 1796413346.383966,
+      "route_prefix": "/ride-v01-9460-dual-qualification-maintsix",
+      "healthy": true,
+      "target": 1,
+      "replicas": [
+        {
+          "replica_id": "a3z4jdq5",
+          "actor_id": "c174437be9afafd3b77809657a000000",
+          "state": "RUNNING"
+        }
+      ],
+      "enabled_action": "reset_prefix_cache"
+    }
+  },
+  "replayed": {
+    "action": "reset_prefix_cache",
+    "actor_id": "prod-2c70d11c47644f33-mixed",
+    "before_resource_version": "0",
+    "object": {
+      "kind": "KVState",
+      "name": "LLMServer:qwen-0_5b",
+      "uid": "1796413346.383966"
+    },
+    "operation_id": "prod-2c70d11c47644f33-mixed-cache-reset",
+    "owner_id": "prod-2c70d11c47644f33-mixed-kv",
+    "owner_uid": "3a2698b7c4d53e11d7bd91f4c915983365fe7688320c8117f1486a4c6064692f",
+    "recorded_at": 1796413605.1309202,
+    "request_sha256": "4944f849e84c6b91659386bf5f9493e7b7fd8399548dcb9e5d18aaa51b73f81d",
+    "resource_version": "1",
+    "result": {
+      "elapsed_s": 1.6865888719912618,
+      "guarded": true,
+      "replica": "a3z4jdq5",
+      "status": "ENGINE_RETURNED"
+    },
+    "schema": "ride.action-result/v1",
+    "target": {
+      "kind": "KVState",
+      "name": "LLMServer:qwen-0_5b",
+      "uid": "1796413346.383966"
+    }
+  }
+}

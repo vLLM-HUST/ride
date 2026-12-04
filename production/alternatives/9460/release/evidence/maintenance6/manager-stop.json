@@ -1,0 +1,228 @@
+{
+  "job": "ride-9460-control-4d79cf4d139d84935836",
+  "observer": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-b8dea152",
+  "management_status": "STOPPED",
+  "observer_status": "STOPPED",
+  "terminal_resources": [
+    {
+      "id": "ride-v01-9460-dual-qualification-prefix1",
+      "job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-dbab99d9",
+      "status": "STOPPED"
+    },
+    {
+      "id": "ride-v01-9460-dual-qualification-metrics2",
+      "job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-1dfe875d",
+      "status": "STOPPED"
+    },
+    {
+      "id": "ride-v01-9460-dual-qualification-metrics4",
+      "job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-ea84466a",
+      "status": "STOPPED"
+    },
+    {
+      "id": "ride-v01-9460-dual-qualification-metrics5",
+      "job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-84941531",
+      "status": "STOPPED"
+    },
+    {
+      "id": "ride-v01-9460-dual-qualification-metrics6",
+      "job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-23cdfe1e",
+      "status": "STOPPED"
+    },
+    {
+      "id": "ride-v01-9460-dual-qualification-metrics6cross",
+      "job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-ca94231d",
+      "status": "STOPPED"
+    },
+    {
+      "id": "ride-v01-9460-p4-metrics6",
+      "job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-8bed4bac",
+      "status": "STOPPED"
+    },
+    {
+      "id": "ride-v01-9460-p6",
+      "job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-5e735bf8",
+      "status": "STOPPED"
+    },
+    {
+      "id": "ride-v01-9460-dual-qualification-maintsix",
+      "job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-8bfccbe7",
+      "status": "STOPPED"
+    },
+    {
+      "id": "ride-v01-single-writer-prod-2c70d11c47644f33",
+      "job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-863655d4",
+      "status": "STOPPED"
+    },
+    {
+      "id": "review-candidate-g3",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-b69ccde4",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-eb4d433c66fc6d29-mixed-request",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-3212b2bf",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-eb4d433c66fc6d29-mixed-kv",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-a462d7b5",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-eb4d433c66fc6d29-mixed-instance",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-30d6bbce",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-91e4947e38341c1c-mixed-precheck",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-91bfe374",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-5db72cb3b1243119-mixed-precheck",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-7c4c8c90",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-5db72cb3b1243119-mixed-request",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-97ab21a8",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-5db72cb3b1243119-mixed-kv",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-6b03baba",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-5db72cb3b1243119-mixed-instance",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-dd353ab3",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-326c51004fd79990-mixed-precheck",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-bc734a94",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-326c51004fd79990-mixed-precheck-cancel",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-109e8afe",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-990d1677e693a1b0-handoff-mixed-precheck",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-a7e0b714",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-990d1677e693a1b0-handoff-mixed-precheck-cancel",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-a8636605",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-990d1677e693a1b0-handoff-mixed-request",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-4bfd3dd5",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-990d1677e693a1b0-handoff-mixed-kv",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-0fe3cc57",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-990d1677e693a1b0-handoff-mixed-instance",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-8429ee7c",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-663df79269d35a5a-handoff-mixed-precheck",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-f6504c3d",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-663df79269d35a5a-handoff-mixed-precheck-cancel",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-961ba47d",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-663df79269d35a5a-handoff-mixed-request",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-8d6bf534",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-663df79269d35a5a-handoff-mixed-kv",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-1cd9e92c",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-663df79269d35a5a-handoff-mixed-instance",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-c4206614",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-663df79269d35a5a-mixed-precheck",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-542e1e69",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-663df79269d35a5a-mixed-precheck-cancel",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-8e9cec4a",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-663df79269d35a5a-mixed-request",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-31dd8eeb",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-663df79269d35a5a-mixed-kv",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-6626a4d4",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-663df79269d35a5a-mixed-instance",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-15dddc61",
+      "status": "STOPPED"
+    },
+    {
+      "id": "review-metrics6cross-p8",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-5688ea8d",
+      "status": "STOPPED"
+    },
+    {
+      "id": "ride-v01-9460-p4-metrics6-instance",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-2e3cb2cb",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-10be848429fad5a4-perf-request",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-c35b0ed6",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-2c70d11c47644f33-mixed-precheck",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-c88232c1",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-2c70d11c47644f33-mixed-precheck-cancel",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-eb9d491d",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-2c70d11c47644f33-mixed-request",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-8fe2b6a7",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-2c70d11c47644f33-mixed-kv",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-db9a168b",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-2c70d11c47644f33-mixed-instance",
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-42133293",
+      "status": "STOPPED"
+    }
+  ]
+}

@@ -109,7 +109,7 @@
     },
     "P1.4": {
       "contract": "native autoscaling conflicts refused; exact Job precondition enforced for stop; independent model survives Controller failure",
-      "status": "NOT RUN",
+      "status": "PASS",
       "label": "stop precondition and controller failure isolation",
       "observed": {
         "rejected_job_ids": [
@@ -117,11 +117,38 @@
           "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-5688ea8d"
         ],
         "kv_failed": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-1476cf64",
-        "model_job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-ca94231d"
+        "model_job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-ca94231d",
+        "maintenance_application": "ride-v01-9460-dual-qualification-maintsix-b4000000",
+        "maintenance_job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-8bfccbe7",
+        "real_maintenance_observation": {
+          "status": "PASS",
+          "application": "ride-v01-single-writer-prod-2c70d11c47644f33-c6000000",
+          "native": {
+            "min_replicas": 1,
+            "initial_replicas": 1,
+            "max_replicas": 2,
+            "target_ongoing_requests": 2.0,
+            "metrics_interval_s": 10.0,
+            "look_back_period_s": 30.0,
+            "smoothing_factor": 1.0,
+            "upscale_smoothing_factor": null,
+            "downscale_smoothing_factor": null,
+            "upscaling_factor": null,
+            "downscaling_factor": null,
+            "downscale_delay_s": 120.0,
+            "downscale_to_zero_delay_s": null,
+            "upscale_delay_s": 120.0,
+            "aggregation_function": "mean",
+            "policy": {
+              "policy_function": "ray.serve.autoscaling_policy:default_autoscaling_policy",
+              "policy_kwargs": {}
+            }
+          },
+          "rejected": "Conflicting capacity writer",
+          "retired_job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-863655d4"
+        }
       },
-      "missing": [
-        "A deliberately conflicting native autoscaling configuration requires a rejected action and unchanged Serve configuration."
-      ]
+      "missing": []
     },
     "P3.1": {
       "contract": "two models correctly serve streaming and non-streaming at one URL; unknown model rejected",
@@ -220,13 +247,45 @@
         "node_id": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
         "replica_id": "tp75qal0",
         "actor_id": "1c90c6a6fcaabf5b12e6d4f97a000000",
-        "scope": "Independent P6 preflight of the same Request wheel on one real deployment; integrated dual-model snapshots are a different Job."
+        "scope": "Independent P6 preflight of the same Request wheel on one real deployment; integrated dual-model snapshots are a different Job.",
+        "dual_model_maintenance": {
+          "status": "PASS",
+          "program": {
+            "program_id": "prod-2c70d11c47644f33-mixed-sole-program",
+            "status": "acting",
+            "state": "active",
+            "step_count": 1
+          },
+          "resources": [
+            {
+              "node_id": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+              "node_ip": "10.244.2.27",
+              "capacity": {
+                "accelerator_type:Ascend910B2": 1.0,
+                "NPU": 1.0
+              }
+            },
+            {
+              "node_id": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+              "node_ip": "10.244.0.32",
+              "capacity": {
+                "accelerator_type:Ascend910B2": 1.0,
+                "NPU": 1.0
+              }
+            }
+          ],
+          "jobs": [
+            "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-42133293",
+            "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-444c8092",
+            "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-ae811696"
+          ]
+        }
       },
       "missing": []
     },
     "P7.2": {
       "contract": "system surfaces failed/stale controllers, unavailable telemetry and capacity divergence; alert clearance after recovery independently observed",
-      "status": "NOT RUN",
+      "status": "PASS",
       "label": "scoped alerts and clearance",
       "observed": {
         "cleared": [
@@ -254,12 +313,18 @@
             "raised": 1796408829.9135113,
             "clear": 1796409549.8907993
           }
-        ]
+        ],
+        "maintenance_application": "ride-v01-9460-dual-qualification-maintsix-b4000000",
+        "maintenance_job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-8bfccbe7",
+        "real_maintenance_observation": {
+          "status": "PASS",
+          "kv_failed": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-444c8092",
+          "kv_recovered": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-db9a168b",
+          "request_unavailable": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-ae811696",
+          "request_recovered": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-8fe2b6a7"
+        }
       },
-      "missing": [
-        "No failed or stale Controller was sampled and subsequently cleared within this candidate's 8 inspector snapshots.",
-        "No transition from unavailable to recovered telemetry was sampled within this candidate."
-      ]
+      "missing": []
     },
     "P7.3": {
       "contract": "logs can join request/Program IDs, action IDs and replica IDs without credentials being exported",
@@ -318,7 +383,8 @@
     "completed-workload/mixed-run/effects.jsonl": "05ea866b0c7a62cc6395ae19c7fbf8e96122a8a36e2deb174e9ccb0eab5ba5de",
     "after-teardown/cancel-probe/events.jsonl": "4e94d99576a40ed0f60504f75b9413df27241a20bbe66969693dbab43dd07757",
     "p8.json": "2feae8a17117602e7e28baecdf2dde5172c73a9fe8ad8e88ce16eee2bcef5de2",
-    "completed-workload/fixture/precheck-generations.json": "ef54a5f509fdde1573bca4f70a7a9b6ad28a3b5f476cef9fa9be46da69c2b356"
+    "completed-workload/fixture/precheck-generations.json": "ef54a5f509fdde1573bca4f70a7a9b6ad28a3b5f476cef9fa9be46da69c2b356",
+    "maintenance6/raw/manifest.json": "568482d91000b129de74f7591720ec188db74f2a4cb098d010a766aaecbb69a2"
   },
   "additional_inputs_sha256": {
     "events.jsonl": "63d69a8c7193c742b20ffa1c2975f93411329d77ac966468eedcd06b909a76d5",

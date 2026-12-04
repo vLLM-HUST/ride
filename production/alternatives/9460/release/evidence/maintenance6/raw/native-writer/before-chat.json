@@ -1,0 +1,12 @@
+{
+  "id": "chatcmpl-294fbc42-51f1-4c0d-9cc7-80e74f123f8b",
+  "model": "qwen-0.5b",
+  "output": "One of the planets in our solar system is Mercury. It is located in the",
+  "usage": {
+    "prompt_tokens": 33,
+    "total_tokens": 49,
+    "completion_tokens": 16,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": null
+  }
+}

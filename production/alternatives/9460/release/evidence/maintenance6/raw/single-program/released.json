@@ -1,0 +1,13 @@
+{
+  "unix": 1796413601.0600662,
+  "receipt": {
+    "program_id": "prod-2c70d11c47644f33-mixed-sole-program",
+    "released": true
+  },
+  "counts": {
+    "active_requests": 0,
+    "waiting_requests": 0,
+    "active_programs": 0,
+    "unknown_requests": 0
+  }
+}

@@ -161,6 +161,22 @@ def review(folder, audit_dir):
           dict(capacity_operation=joined["operation_id"],new_replica=joined["new_replica"]["replica_id"],
                completed_program_calls=joined["joins"],interrupted_http_id=victim["messages"][0]["matched_ids"][0],
                interrupted_replica=victim["victim"]["replica_id"]))
+    from verify_supplement import check_reports
+    supplement=audit_dir.parent/"release/evidence/maintenance6/raw"
+    maintenance=check_reports(supplement)
+    maintenance_manifest=load(supplement/"manifest.json")
+    require(maintenance_manifest["private_run"]==target["private_run"] and maintenance["model_job"]!=live["job"] and
+            installed["runtime"] in maintenance["model_job"],
+            "maintenance visit is not a separate qualification on the same dedicated Runtime")
+    extra=maintenance["checks"]
+    for key,supplemental in (("P1.4","P1.native-autoscaling-conflict"),("P7.2","P7.controller-and-telemetry-alerts")):
+        previous=out[key]
+        require(extra[supplemental]["status"]=="PASS","supplemental raw facts do not satisfy "+key)
+        entry(key,previous["label"],dict(**previous["observed"],maintenance_application=maintenance["application"],
+              maintenance_job=maintenance["model_job"],real_maintenance_observation=extra[supplemental]))
+    require(extra["P7.1"]["status"]=="PASS","dual-model Program and resource identity snapshot incomplete")
+    out["P7.1"]["observed"]["dual_model_maintenance"]=extra["P7.1"]
+    files["maintenance6/raw/manifest.json"]=hashlib.sha256((supplement/"manifest.json").read_bytes()).hexdigest()
     return dict(contract_sha256=hashlib.sha256((production/"ACCEPTANCE.yaml").read_bytes()).hexdigest(),artifact="9460 registered .6",
                 application=live["application"],model_job=live["job"],runtime=p8["runtime"],scope=target["scope"],checks=out,
                 inputs_sha256=files,additional_inputs_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [cpu/"events.jsonl",cpu/"effects.jsonl",cpu/"journal.sqlite",cpu/"installed-core.json", audit_dir/"capacity-request-joins.json",audit_dir/"mixed-jobs.json",audit_dir/"active-program-preflight.json",audit_dir/"active-program-outcomes.json"]})
