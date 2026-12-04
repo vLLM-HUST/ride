@@ -1,0 +1,39 @@
+/tmp/ride-p6-proxy-venv.FENLOz/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+.......HANDOFF_TCP_CLOSE {"before": {"policy": "least-inflight", "waiting_for_replica_metrics": 1, "scope": "Local forwarded ordinary requests, including streaming lifetime", "inflight": {"a": 0, "b": 0}, "selected": {"a": 0, "b": 0}}, "after": {"policy": "least-inflight", "waiting_for_replica_metrics": 0, "scope": "Local forwarded ordinary requests, including streaming lifetime", "inflight": {"a": 0, "b": 0}, "selected": {"a": 0, "b": 0}}, "active": 0, "unknown": 0}
+......SSE_CLOSE {"terminal_received": false, "persisted": 1, "live": 1, "inflight": 0}
+.SSE_CLOSE {"terminal_received": true, "persisted": 0, "live": 0, "inflight": 0}
+.............
+=============================== warnings summary ===============================
+../../../../workspace/ThunderAgent/ThunderAgent/app.py:254
+  /Users/myc/workspace/ThunderAgent/ThunderAgent/app.py:254: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+../../../../../../tmp/ride-p6-proxy-venv.FENLOz/lib/python3.12/site-packages/fastapi/applications.py:5039
+../../../../../../tmp/ride-p6-proxy-venv.FENLOz/lib/python3.12/site-packages/fastapi/applications.py:5039
+  /tmp/ride-p6-proxy-venv.FENLOz/lib/python3.12/site-packages/fastapi/applications.py:5039: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+../../../../workspace/ThunderAgent/ThunderAgent/app.py:259
+  /Users/myc/workspace/ThunderAgent/ThunderAgent/app.py:259: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("shutdown")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+27 passed, 4 warnings in 1.69s
