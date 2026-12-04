@@ -1,0 +1,64 @@
+[
+  {
+    "rate": 0.125,
+    "arrivals": 15,
+    "deadline_met": 15,
+    "task_outcomes": {
+      "completed": 15
+    },
+    "requests": 29,
+    "request_outcomes": {
+      "ok": 29
+    }
+  },
+  {
+    "rate": 0.25,
+    "arrivals": 30,
+    "deadline_met": 30,
+    "task_outcomes": {
+      "completed": 30
+    },
+    "requests": 60,
+    "request_outcomes": {
+      "ok": 60
+    }
+  },
+  {
+    "rate": 0.5,
+    "arrivals": 60,
+    "deadline_met": 60,
+    "task_outcomes": {
+      "completed": 60
+    },
+    "requests": 120,
+    "request_outcomes": {
+      "ok": 120
+    }
+  },
+  {
+    "rate": 1.0,
+    "arrivals": 120,
+    "deadline_met": 120,
+    "task_outcomes": {
+      "completed": 120
+    },
+    "requests": 240,
+    "request_outcomes": {
+      "ok": 240
+    }
+  },
+  {
+    "rate": 2.0,
+    "arrivals": 240,
+    "deadline_met": 85,
+    "task_outcomes": {
+      "completed": 157,
+      "window_expired": 83
+    },
+    "requests": 422,
+    "request_outcomes": {
+      "ok": 341,
+      "incomplete": 81
+    }
+  }
+]
