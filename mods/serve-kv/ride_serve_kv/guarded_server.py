@@ -22,15 +22,25 @@ class LLMServer(RayLLMServer):
         raise RuntimeError("Direct engine HTTP bypasses KV maintenance exclusion")
 
     async def _run_request(self, request, **kwargs):
-        async def tracked():
-            async with self._gate.generation():
-                stream = await super(LLMServer,self)._run_request(request, **kwargs)
-                try:
-                    async for item in stream:
-                        yield item
-                finally:
-                    await stream.aclose()
-        return tracked()
+        pack = bool(kwargs.get("batch_output_stream") and getattr(request, "stream", False))
+        kwargs["batch_output_stream"] = False
+        return self._gate.track(lambda: super(LLMServer, self)._run_request(request, **kwargs), pack)
+
+    async def prefix_cache_counters(self, replica_id):
+        from prometheus_client import REGISTRY
+        current = serve.get_replica_context().replica_id.unique_id
+        if replica_id != current:
+            raise RuntimeError("Replica binding changed")
+        names = {"vllm:prefix_cache_queries_total": "queries", "vllm:prefix_cache_hits_total": "hits"}
+        metrics = {}
+        for family in REGISTRY.collect():
+            for sample in family.samples:
+                key = names.get(sample.name)
+                if key:
+                    metrics[key] = metrics.get(key, 0) + sample.value
+        if set(metrics) != {"queries", "hits"}:
+            raise RuntimeError("UNSUPPORTED: replica-local vLLM prefix cache counters unavailable")
+        return dict(replica_id=current, **metrics)
 
     async def reset_prefix_cache(self):
         raise PermissionError("Use the authenticated idle-replica operation")

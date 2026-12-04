@@ -1,0 +1,11 @@
+2026-12-04 18:13:01,216	INFO worker.py:2029 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:53847 [39m[22m
+INFO 2026-12-04 18:13:03,414 serve 8985 -- Started Serve in namespace "serve".
+127.0.0.1 - - [04/Dec/2026 18:13:03] "GET /api/v1/status HTTP/1.1" 200 -
+INFO 2026-12-04 18:13:03,679 serve 8985 -- Connecting to existing Serve app in namespace "serve". New http_options/controller_options will not be applied.
+INFO 2026-12-04 18:13:05,799 serve 8985 -- Application 'p7-probe' is ready at http://127.0.0.1:53965/p7.
+INFO 2026-12-04 18:13:05,802 serve 8985 -- Started <ray.serve._private.router.SharedRouterLongPollClient object at 0x11987abd0>.
+127.0.0.1 - - [04/Dec/2026 18:13:05] "GET /api/v1/status HTTP/1.1" 200 -
+INFO 2026-12-04 18:13:05,819 serve 8985 -- Deleting app ['p7-probe']
+127.0.0.1 - - [04/Dec/2026 18:13:08] "GET /api/v1/status HTTP/1.1" 200 -
+[33m(raylet)[0m Task ServeController.listen_for_change failed. There are infinite retries remaining, so the task will be retried. Error: The actor is dead because it was killed by `ray.kill`.
+[33m(raylet)[0m Task ServeController.graceful_shutdown failed. There are infinite retries remaining, so the task will be retried. Error: The actor is dead because it was killed by `ray.kill`.

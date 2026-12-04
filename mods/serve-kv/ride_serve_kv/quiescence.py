@@ -19,6 +19,24 @@ class GenerationGate:
         finally:
             self.active -= 1
 
+    async def track(self, open_stream, pack):
+        # The native Batcher detaches its reader. Own the engine generator directly.
+        async with self.generation():
+            stream = await open_stream()
+            try:
+                async for item in stream:
+                    yield [item] if pack else item
+            finally:
+                cleanup = asyncio.ensure_future(stream.aclose())
+                # Retain a separate lease even if the outer task is cancelled again.
+                self.active += 1
+                def finished(task):
+                    if not task.cancelled() and task.exception() is None:
+                        self.active -= 1
+                    # Failed cleanup leaves the target unavailable for destructive reset.
+                cleanup.add_done_callback(finished)
+                await asyncio.shield(cleanup)
+
     @asynccontextmanager
     async def reset(self):
         if self.active or not self.open.is_set():

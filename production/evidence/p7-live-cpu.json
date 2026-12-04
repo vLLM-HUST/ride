@@ -1,0 +1,81 @@
+{
+  "scope": "private CPU real Ray Serve, Echo deployment",
+  "before": {
+    "schema": "ride.operations/v1",
+    "application": "p7-probe",
+    "workspace": "p7-cpu",
+    "run_id": "b264eef64fc543f68eeac566603a5475",
+    "jobs": [],
+    "operations": [],
+    "deployments": {
+      "Echo": {
+        "target": null,
+        "ready": 0,
+        "replicas": []
+      }
+    },
+    "sampled_at": 1796379183.677888,
+    "alerts": [
+      {
+        "alert": "application_unavailable",
+        "resource": "p7-probe"
+      },
+      {
+        "alert": "deployment_capacity_unhealthy",
+        "resource": "Echo"
+      }
+    ]
+  },
+  "ready": {
+    "schema": "ride.operations/v1",
+    "application": "p7-probe",
+    "workspace": "p7-cpu",
+    "run_id": "b264eef64fc543f68eeac566603a5475",
+    "jobs": [],
+    "operations": [],
+    "deployments": {
+      "Echo": {
+        "target": 1,
+        "ready": 1,
+        "replicas": [
+          {
+            "replica_id": "g49n9e15",
+            "state": "RUNNING",
+            "node_id": "244cf04c10866413641da788f7e1d793db7f2f022570a46f6df0f4f7",
+            "node_ip": "127.0.0.1",
+            "actor_id": "76877db1bccd152dd825ba7101000000",
+            "pid": 9069
+          }
+        ]
+      }
+    },
+    "sampled_at": 1796379185.8191628,
+    "alerts": []
+  },
+  "removed": {
+    "schema": "ride.operations/v1",
+    "application": "p7-probe",
+    "workspace": "p7-cpu",
+    "run_id": "b264eef64fc543f68eeac566603a5475",
+    "jobs": [],
+    "operations": [],
+    "deployments": {
+      "Echo": {
+        "target": null,
+        "ready": 0,
+        "replicas": []
+      }
+    },
+    "sampled_at": 1796379188.845796,
+    "alerts": [
+      {
+        "alert": "application_unavailable",
+        "resource": "p7-probe"
+      },
+      {
+        "alert": "deployment_capacity_unhealthy",
+        "resource": "Echo"
+      }
+    ]
+  }
+}

@@ -52,3 +52,37 @@ async def test_reset_excludes_concurrent_generation_and_recovers_on_error():
             raise ValueError("engine failure")
     await asyncio.wait_for(pending,1)
     assert entered.is_set() and gate.active==0
+
+
+@pytest.mark.asyncio
+async def test_stream_cancel_retains_lease_until_engine_cleanup():
+    import asyncio
+    from ride_serve_kv.quiescence import GenerationGate
+    gate = GenerationGate()
+    closing, release = asyncio.Event(), asyncio.Event()
+
+    async def engine():
+        try:
+            yield "token"
+        finally:
+            closing.set()
+            await release.wait()
+
+    async def open_stream():
+        return engine()
+
+    stream = gate.track(open_stream, True)
+    assert await anext(stream) == ["token"]
+    close = asyncio.create_task(stream.aclose())
+    await closing.wait()
+    close.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await close
+    with pytest.raises(RuntimeError):
+        async with gate.reset():
+            pytest.fail("reset during pending engine cleanup")
+    release.set()
+    for _ in range(3):
+        await asyncio.sleep(0)
+    async with gate.reset():
+        assert gate.active == 0
