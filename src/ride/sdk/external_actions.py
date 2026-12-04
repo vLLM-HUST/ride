@@ -30,12 +30,15 @@ class ExternalActionOwner:
                 or request["action"] != self.action):
             raise PermissionError("Action outside the configured grant")
 
-        def effect():
+        def prepare():
             before = self.snapshot(observe())
             if (request["target"] != before["object"] or request["owner_id"] != before["owner_id"]
                     or request["owner_uid"] != before["owner_uid"]
                     or request["expected_resource_version"] != before["resource_version"]):
                 raise ValueError("Resource identity or version changed")
+            return before
+
+        def effect(before):
             result = execute(request["parameters"], before["observations"])
             response = {k: request[k] for k in ("operation_id", "actor_id", "owner_id", "owner_uid", "target", "action")}
             response.update(schema=RESULT_SCHEMA, request_sha256=request_sha256(request),
@@ -47,4 +50,4 @@ class ExternalActionOwner:
         def advance(state, response):
             state["revision"] = int(response["resource_version"])
 
-        return self.journal.execute(request["operation_id"], request, effect, on_complete=advance)
+        return self.journal.execute(request["operation_id"], request, effect, on_complete=advance, prepare=prepare)

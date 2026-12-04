@@ -62,7 +62,7 @@ class Journal:
             row = self.connection.execute("SELECT value FROM metadata WHERE key='state'").fetchone()
             return json.loads(row[0]) if row else {}
 
-    def execute(self, identifier, payload, effect, *, on_complete=None, objects=()):
+    def execute(self, identifier, payload, effect, *, on_complete=None, objects=(), prepare=None):
         if not isinstance(identifier, str) or not 0 < len(identifier) <= 256:
             raise ValueError('Explicit bounded operation identifier required')
         serialized = canonical(payload)
@@ -75,11 +75,14 @@ class Journal:
                     if row[1] != 'COMPLETED':
                         raise UnknownOutcome('Operation outcome unknown; inspect original effect, do not resubmit')
                     return json.loads(row[2])
+                # Check deterministic preconditions after deduplication, before recording
+                # an uncertain external attempt. A rejected precondition has no effect.
+                context = prepare() if prepare is not None else None
                 db.execute('INSERT INTO operations VALUES (?,?,?,NULL,?)',
                            (identifier, serialized, 'UNKNOWN', time.time()))
             # Intent is committed before the external call. Even BaseException
             # or malformed responses leave an inspectable UNKNOWN record.
-            result = effect()
+            result = effect(context) if prepare is not None else effect()
             with self.transaction() as db:
                 if on_complete is not None:
                     row = db.execute("SELECT value FROM metadata WHERE key='state'").fetchone()

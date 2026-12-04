@@ -245,7 +245,11 @@ class Runtime:
         if kind == 'model_services':
             record['model'] = spec['model']
             record['evidence_type'] = 'mock' if spec.get('type')=='mock-vllm' else 'hardware'
-            adapter=model_service_adapter(record['type'])
+            try:
+                adapter=model_service_adapter(record['type'])
+            except Exception as error:
+                record["probe_error"]=type(error).__name__
+                return record
             if adapter is not None:
                 if record['job_status']=='RUNNING':
                     try:
@@ -255,12 +259,18 @@ class Runtime:
                         for field in ('health','identity','status'):
                             if field in observed:record[field]=observed[field]
                     except Exception as error:record['probe_error']=type(error).__name__
-            else:
+            elif record["type"] in ("vllm","mock-vllm"):
                 record['ready'] = record['job_status'] == 'RUNNING' and self.health(spec['endpoint'])
+            else:
+                record["probe_error"]="AdapterNotInstalled"
         else:
             if spec.get('backend') is not None:
                 record['backend'] = spec['backend']
-            adapter=controller_adapter(record['type']) if record['type']!='request-throttling' else None
+            try:
+                adapter=controller_adapter(record['type']) if record['type']!='request-throttling' else None
+            except Exception as error:
+                record["probe_error"]=type(error).__name__
+                return record
             if adapter is not None:
                 if record['job_status']=='RUNNING':
                     try:
@@ -270,6 +280,9 @@ class Runtime:
                             if field in observed:record[field]=observed[field]
                         record['ready']=record['controller_ready']
                     except Exception as error:record['probe_error']=type(error).__name__
+                return record
+            if record["type"]!="request-throttling":
+                record["probe_error"]="AdapterNotInstalled"
                 return record
             record['backend'] = spec['backend']
             record['engine_ready'] = self.health(spec['backend'])
