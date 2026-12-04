@@ -8,6 +8,12 @@
 export RIDE_P6_CANDIDATE_LOCK=production/wheels/9460-request-metrics6.json
 export RIDE_P6_ENGINE_PROFILE=production/alternatives/9460/study/ascend-decode-graph.json
 study=production/alternatives/9460/study
+# 仅在前一位操作者已交还空闲的专属四卡以后执行。generation 取本代际的实际 ID。
+generation=ride-9460-private-aaf2ac4617c8
+attempt=graphmetrics6a
+state="$HOME/.local/state/ride/9460/$attempt"
+python3 "$study/operate_graph_runtime.py" --expected-run "$generation" --release "$attempt" --state "$state"
+runtime=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["runtime"])' "$state/ready.json")
 python3 "$study/operate_variant.py" stage --expected-run "$generation" --expected-runtime "$runtime"
 python3 "$study/operate_variant.py" submit --expected-run "$generation" --expected-runtime "$runtime"
 python3 "$study/operate_shadow.py" submit --expected-run "$generation" --expected-runtime "$runtime"
