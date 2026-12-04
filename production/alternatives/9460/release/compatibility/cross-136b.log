@@ -1,0 +1,4 @@
+2026-12-04 22:01:39,224	INFO worker.py:2038 -- Started a local Ray instance.
+INFO 2026-12-04 22:01:48,055 serve 48077 -- Application 'compatibility' is ready at http://127.0.0.1:53395/.
+RESULT {"versions": {"ray": "2.60.0", "fastapi": "0.136.1", "starlette": "1.10.0", "pydantic": "2.14.4"}, "driver_pid": 48077, "http": 200, "response": {"model": "cpu-ingress-test", "pid": 48203, "replica": "n2vciw5y"}, "fresh_replica": true}
+[36m(ServeReplica:compatibility:Ingress pid=48203)[0m INFO 2026-12-04 22:01:48,070 compatibility_Ingress n2vciw5y 50812316-3cfc-4e27-be6a-dc4cc3de6632 -- GET /v1/models 200 2.9ms

@@ -1,0 +1,59 @@
+{
+  "ray": {
+    "version": "2.60.0",
+    "directory": "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ray-2.60.0.dist-info",
+    "metadata_sha256": "8e389df6110f741371e6fc390ff2ea1f0499d45592d6cf010e471cf4f6d660fd",
+    "web_requirements": [
+      "starlette>=1.0.1; extra == \"serve\"",
+      "fastapi>=0.133.0; extra == \"serve\"",
+      "starlette>=1.0.1; extra == \"serve-grpc\"",
+      "fastapi>=0.133.0; extra == \"serve-grpc\"",
+      "starlette>=1.0.1; extra == \"serve-async-inference\"",
+      "fastapi>=0.133.0; extra == \"serve-async-inference\"",
+      "starlette>=1.0.1; extra == \"air\"",
+      "fastapi>=0.133.0; extra == \"air\"",
+      "starlette>=1.0.1; extra == \"all\"",
+      "fastapi>=0.133.0; extra == \"all\"",
+      "starlette>=1.0.1; extra == \"all-cpp\"",
+      "fastapi>=0.133.0; extra == \"all-cpp\"",
+      "starlette>=1.0.1; extra == \"llm\"",
+      "fastapi>=0.133.0; extra == \"llm\""
+    ]
+  },
+  "vllm": {
+    "version": "0.23.0+empty",
+    "directory": "/usr/local/python3.12.13/lib/python3.12/site-packages/vllm-0.23.0+empty.dist-info",
+    "metadata_sha256": "14c5cd5860dba230010b3d6696b5652cadfbb292b1e93e6098442cac4f855aec",
+    "web_requirements": [
+      "fastapi[standard]<0.137,>=0.115.0"
+    ]
+  },
+  "vllm-ascend": {
+    "version": "0.23.0.post1",
+    "directory": "/usr/local/python3.12.13/lib/python3.12/site-packages/vllm_ascend-0.23.0.post1.dist-info",
+    "metadata_sha256": "849a8244ecd4c6f66ecd107fb5d697cd1ab6f827ef9532ab951baa8d802d4338",
+    "web_requirements": [
+      "fastapi<0.124.0"
+    ]
+  },
+  "fastapi": {
+    "version": "0.123.10",
+    "directory": "/usr/local/python3.12.13/lib/python3.12/site-packages/fastapi-0.123.10.dist-info",
+    "metadata_sha256": "d8214a3ea8467111d0adcb2abb4c371bb4eac76099850f14da2ec5299cf5beab",
+    "web_requirements": [
+      "starlette<0.51.0,>=0.40.0"
+    ]
+  },
+  "starlette": {
+    "version": "0.50.0",
+    "directory": "/usr/local/python3.12.13/lib/python3.12/site-packages/starlette-0.50.0.dist-info",
+    "metadata_sha256": "eec127ccc200ee42f40cb04a8196f5dab6eda9b51fa43ee699513adff7f3ed48",
+    "web_requirements": []
+  },
+  "pydantic": {
+    "version": "2.13.5",
+    "directory": "/usr/local/python3.12.13/lib/python3.12/site-packages/pydantic-2.13.5.dist-info",
+    "metadata_sha256": "0685830d13647bd6f3f05526043d32a8b2a221d86b53773053d6c52bb17a9c07",
+    "web_requirements": []
+  }
+}

@@ -1,0 +1,4 @@
+starlette>=1.0.1  # ray 2.60.0
+fastapi>=0.133.0  # ray 2.60.0
+fastapi<0.137,>=0.115.0  # vllm 0.23.0+empty
+fastapi<0.124.0  # vllm-ascend 0.23.0.post1
