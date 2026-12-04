@@ -33,3 +33,25 @@ mixed remove
 已部署的 `ride-v01-9460-dual-qualification-acl1-22000000` 完成真实生成，但守护副本的 `prefix_cache_counters` 返回 UNSUPPORTED。查看该环境实际安装源码，`log_engine_metrics=True` 使 Ray 传入 `RayPrometheusStatLogger`。vLLM 检测到该自定义 logger 后跳过默认 Prometheus logger，缓存命中与查询通过 `ray.util.metrics.Counter` 输出。守护副本读取的是该进程的 `prometheus_client.REGISTRY`，所以这两条路径没有接上。此前受控启动失败及资格模型的实机结果均保留。[部署读回](../control/evidence/qualification-acl1-readback.json) · [安装源码路径、摘要及行号](mixed-evidence/installed-kv-metrics.json)
 
 更新后的资格模型使用 `log_engine_metrics=False` 和 `engine_kwargs.disable_log_stats=False`。vLLM 在同一副本中注册原生前缀缓存命中与查询计数器。验收绑定实际 Model Job 唯一拥有的版本化服务，同时核对 Application ID、路由、模型和副本。必须在新部署中重新取到真实计数及 warm → reset → cold → warm 的变化，才能判定 KV 门槛通过。旧应用的 UNSUPPORTED 记录保留。
+
+### 从原始正式窗口独立复算
+
+以下命令从仓库根目录执行。前六项读取本地归档，绘图需要 Matplotlib。最后一项同时读取卸载前后归档、第三方 SDK 回执及四卡物理核销。归档应保留失败和中止任务。退出状态 2 表示相应审计发现不满足门槛的记录。
+
+```bash
+study=production/alternatives/9460/study
+evidence=production/alternatives/9460/control/evidence/recovered-9460
+previous="$evidence/metrics4/completed-workload"
+candidate="$evidence/metrics6cross/completed-workload"
+seal=$(jq -er .result.seal "$evidence/metrics6cross/operate_mixed-freeze.json")
+
+python3 "$study/inspect_turns.py" "$candidate" --manifest-sha256 "$seal"
+python3 "$study/inspect_stream_ids.py" "$candidate" --manifest-sha256 "$seal"
+python3 "$study/inspect_action_windows.py" "$candidate" "$seal"
+python3 "$study/inspect_mixed.py" "$candidate" --manifest-sha256 "$seal"
+python3 "$study/compare_mixed_reliability.py" "$previous" "$candidate"
+python3 "$study/plot_mixed_comparison.py" "$previous" "$candidate" /tmp/ride-paired-reliability.svg
+python3 "$study/join_final_identity.py" "$evidence/metrics6cross" production/wheels/9460-request-metrics6.json
+```
+
+同一轮内可以用返回的 HTTP ID 将客户端流、Serve Proxy 和推理入口日志关联起来。跨版本使用冻结的 Program ID 和轮次配对。两个窗口各运行一次，可回答同一工作负载发生了哪些不同的失败。策略的吞吐和成本收益另按 P6 的独立重复实验验收。
