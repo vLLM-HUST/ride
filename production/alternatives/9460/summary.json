@@ -1,4 +1,99 @@
 {
+  "eager_calibration": {
+    "instrumented": {
+      "key": "cal-0",
+      "phase": "calibration",
+      "rate": 0.5,
+      "seed": 74000,
+      "arm": "ray-default",
+      "replicas": 1,
+      "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+      "arrival_seconds": 120,
+      "drain_seconds": 45,
+      "arrivals": 60,
+      "completed": 60,
+      "failures": 0,
+      "on_time": 0,
+      "sustainable": false,
+      "goodput": 0.0,
+      "end_p95": 7.053016984835267,
+      "ttft_p95": 0.22623385302722454,
+      "tpot_p95": 0.053872598439645696,
+      "tokens": 7680,
+      "offered_rate": 0.5,
+      "start": 1796412884.2985423,
+      "endpoint": "http://127.0.0.1:18671/ride-v01-9460-p6",
+      "counts": {
+        "w6p43zia": 60
+      },
+      "npu_seconds": 164.99940276145935,
+      "observed_physical_hosts": [
+        "host-192-168-0-5"
+      ]
+    },
+    "stock-0": {
+      "key": "cal-0",
+      "phase": "calibration",
+      "rate": 0.5,
+      "seed": 74000,
+      "arm": "ray-default",
+      "replicas": 1,
+      "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+      "arrival_seconds": 120,
+      "drain_seconds": 45,
+      "arrivals": 60,
+      "completed": 60,
+      "failures": 0,
+      "on_time": 0,
+      "sustainable": false,
+      "goodput": 0.0,
+      "end_p95": 7.174253366887569,
+      "ttft_p95": 0.221757278079167,
+      "tpot_p95": 0.054894911330633275,
+      "tokens": 7680,
+      "offered_rate": 0.5,
+      "start": 1796411908.3282814,
+      "endpoint": "http://127.0.0.1:18671/ride-v01-9460-p6",
+      "counts": {
+        "d6jxym7e": 60
+      },
+      "npu_seconds": 165.00028038024902,
+      "observed_physical_hosts": [
+        "host-192-168-0-4"
+      ]
+    },
+    "stock-1": {
+      "key": "cal-0",
+      "phase": "calibration",
+      "rate": 0.5,
+      "seed": 74000,
+      "arm": "ray-default",
+      "replicas": 1,
+      "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+      "arrival_seconds": 120,
+      "drain_seconds": 45,
+      "arrivals": 60,
+      "completed": 60,
+      "failures": 0,
+      "on_time": 0,
+      "sustainable": false,
+      "goodput": 0.0,
+      "end_p95": 7.309719903860241,
+      "ttft_p95": 0.23147677700035274,
+      "tpot_p95": 0.05621815862053433,
+      "tokens": 7680,
+      "offered_rate": 0.5,
+      "start": 1796411541.2382734,
+      "endpoint": "http://127.0.0.1:18671/ride-v01-9460-p6",
+      "counts": {
+        "ts2nrkj2": 60
+      },
+      "npu_seconds": 164.9997684955597,
+      "observed_physical_hosts": [
+        "host-192-168-0-4"
+      ]
+    }
+  },
   "same_job_closure": {
     "model_job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-ca94231d",
     "application": "ride-v01-9460-dual-qualification-metrics6cross-5a000000",
@@ -852,14 +947,18 @@
       }
     },
     "P6": {
-      "status": "NOT RUN",
+      "status": "BLOCKED",
       "assertions": [
         "independent calibration split and source/config/trace hashes signed off before formal runs",
         "same-input same-hardware native Ray, all-off, no-op and actual Mod comparisons with >=3 interleaved repetitions",
         "TTFT TPOT E2E P95 deadline goodput sustained throughput and GPU seconds reported including non-success denominators",
         "all-off low-load median E2E P95 overhead <=5 percent and high-load median deadline goodput loss <=5 percent; separately report high-load streaming P95; no-op bound frozen before formal execution",
         "no claim of positive policy performance without a passing preregistered per-policy threshold and mechanism evidence"
-      ]
+      ],
+      "assessment_scope": "9460 eager: original calibration found no qualifying base rate",
+      "evidence": "recovery/generation3/metrics6-unbracketed-release.json",
+      "formal_windows": 0,
+      "stock_windows": 0
     },
     "P7": {
       "status": "NOT RUN",
@@ -876,7 +975,7 @@
       ],
       "clauses": {
         "P7.1": {
-          "status": "NOT RUN",
+          "status": "PASS",
           "source": "audit/adjudication.json"
         },
         "P7.2": {

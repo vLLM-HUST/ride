@@ -62,6 +62,7 @@ site_inputs = [
     "study/mixed-evidence/metrics4-6-paired.svg", "study/mixed-evidence/metrics6cross-victim-matched.json",
     "control/evidence/recovered-9460/metrics6cross/p7-mixed-inspector.jsonl",
     "study/mixed-evidence/metrics6cross-final-join.json",
+    "recovery/generation3/metrics6-unbracketed-release.json",
     "audit/adjudication.json","audit/official-mods.json","recovery/generation3/metrics6-p4-observation/independent.json",
 ]
 for item in site_inputs:
@@ -109,6 +110,7 @@ links="".join(f"<li>{anchor(str(Path(p).relative_to('production')))} <code>{h[:1
 {embedded_figure(site_inputs[4])}
 {embedded_figure(site_inputs[6])}
 <h2>四卡扩缩</h2><p>1→2→4→1 个 Ready 副本；16/16 条真实流各生成 512 个 token。分流为 5、3、5、3 条，三个待退副本上的 5 条流全部完成。四个设备驱动进程表确认释放。P6 单独测量 1、2、4 副本的可持续吞吐和尾延迟。</p>
+<h2>原生 eager 性能校准</h2><p>最低每秒 0.5 个请求，三种原生配置各自完成 60/60，达到 5 秒 SLO 的均为 0/60。默认、调优、带指标采集的原生配置的端到端 P95 分别为 7.310、7.174、7.053 秒。未取得基准速率，正式原合同对照尚无窗口。</p>
 <h2>9460 逐项判定</h2><table><tr><th>合同项</th><th>完整门槛</th></tr>{site_gates}</table>
 <p>第三方 Mod 已在同一 Runtime 通过重启、动作去重和物理卸载后的真实模型调用。生产依赖仍有冲突。当前候选、已完成的子项和原件见 {anchor('alternatives/9460/report.html')}。实验值按 NPU 秒与物理节点记录，9455 的 A6000 历史结果单列。</p>
 <h2>9455 历史资格快照</h2><p>以下状态对应旧候选及旧硬件。</p>
