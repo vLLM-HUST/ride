@@ -72,7 +72,7 @@ def main():
                            telemetry_error=state.get("error"),effective_replicas=[r["replica_id"] for r in observed.get("replicas",[])],
                            n_running=status["active_requests"],n_waiting=status["waiting_requests"],unknown=status["unknown_requests"],
                            replica_true_target=dep["target_num_replicas"])
-                replicas=[{k:r[k] for k in ("replica_id","actor_id","worker_id","node_id","node_ip","state","pid")} for r in dep["replicas"]]
+                replicas=[{k:r.get(k) for k in ("replica_id","actor_id","worker_id","node_id","node_ip","state","pid")} for r in dep["replicas"]]
                 row["dashboard"]=replicas
                 running=[r for r in replicas if r["state"]=="RUNNING"]
                 with ThreadPoolExecutor(max_workers=4) as pool:row["engine"]=list(pool.map(metrics,running))
