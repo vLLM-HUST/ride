@@ -1,0 +1,335 @@
+{
+  "model": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-ca94231d",
+  "study": "prod-663df79269d35a5a",
+  "victim": {
+    "replica_id": "h0p5khfj",
+    "state": "RUNNING",
+    "node_id": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+    "node_ip": "10.244.2.26",
+    "actor_id": "251e765d2391e50910fd1ca20b000000",
+    "pid": 186048
+  },
+  "requests": [
+    "89ad2c3b-46d3-4263-88cb-e15af48e547f",
+    "chatcmpl-89ad2c3b-46d3-4263-88cb-e15af48e547f",
+    "mixed-94319-1079-0"
+  ],
+  "readbacks": [
+    {
+      "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+      "scanned": [
+        "proxy_10.244.2.26.log"
+      ],
+      "records": [
+        {
+          "path": "proxy_10.244.2.26.log",
+          "start_line": 27066,
+          "lines": 96,
+          "ids": [
+            "89ad2c3b-46d3-4263-88cb-e15af48e547f"
+          ],
+          "markers": [
+            {
+              "line": 27066,
+              "ids": [
+                "89ad2c3b-46d3-4263-88cb-e15af48e547f"
+              ],
+              "injected_actor": false,
+              "injected_replica": false,
+              "actor_died": false
+            },
+            {
+              "line": 27154,
+              "ids": [],
+              "injected_actor": false,
+              "injected_replica": false,
+              "actor_died": true
+            },
+            {
+              "line": 27156,
+              "ids": [],
+              "injected_actor": true,
+              "injected_replica": false,
+              "actor_died": false
+            },
+            {
+              "line": 27158,
+              "ids": [],
+              "injected_actor": false,
+              "injected_replica": true,
+              "actor_died": false
+            }
+          ],
+          "ids_in_entry_header": [
+            "89ad2c3b-46d3-4263-88cb-e15af48e547f"
+          ],
+          "actor_in_same_entry": true,
+          "replica_in_same_entry": true,
+          "exception_types": [
+            "ActorDiedError"
+          ],
+          "line_sha256": "ed98108dc3ceaec77af86ecba482e9b5fcd31ffabb401ce40ac7b146d166c9d7"
+        },
+        {
+          "path": "proxy_10.244.2.26.log",
+          "start_line": 27162,
+          "lines": 1,
+          "ids": [
+            "89ad2c3b-46d3-4263-88cb-e15af48e547f"
+          ],
+          "markers": [
+            {
+              "line": 27162,
+              "ids": [
+                "89ad2c3b-46d3-4263-88cb-e15af48e547f"
+              ],
+              "injected_actor": false,
+              "injected_replica": false,
+              "actor_died": false
+            }
+          ],
+          "ids_in_entry_header": [
+            "89ad2c3b-46d3-4263-88cb-e15af48e547f"
+          ],
+          "actor_in_same_entry": false,
+          "replica_in_same_entry": false,
+          "exception_types": [],
+          "line_sha256": "faeb8bbc1060bcb655dcedf5aba49d420b09082c38550567791880307f4ea7be"
+        }
+      ]
+    },
+    {
+      "node": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+      "scanned": [],
+      "records": []
+    },
+    {
+      "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+      "scanned": [],
+      "records": []
+    },
+    {
+      "node": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+      "scanned": [
+        "replica_ride-v01-9460-dual-qualification-metrics6cross-5a000000_OpenAiIngress_m9h71pvd.log"
+      ],
+      "records": [
+        {
+          "path": "replica_ride-v01-9460-dual-qualification-metrics6cross-5a000000_OpenAiIngress_m9h71pvd.log",
+          "start_line": 2978,
+          "lines": 157,
+          "ids": [
+            "89ad2c3b-46d3-4263-88cb-e15af48e547f"
+          ],
+          "markers": [
+            {
+              "line": 2978,
+              "ids": [
+                "89ad2c3b-46d3-4263-88cb-e15af48e547f"
+              ],
+              "injected_actor": false,
+              "injected_replica": false,
+              "actor_died": false
+            },
+            {
+              "line": 3052,
+              "ids": [],
+              "injected_actor": false,
+              "injected_replica": false,
+              "actor_died": true
+            },
+            {
+              "line": 3054,
+              "ids": [],
+              "injected_actor": true,
+              "injected_replica": false,
+              "actor_died": false
+            },
+            {
+              "line": 3056,
+              "ids": [],
+              "injected_actor": false,
+              "injected_replica": true,
+              "actor_died": false
+            },
+            {
+              "line": 3127,
+              "ids": [],
+              "injected_actor": false,
+              "injected_replica": false,
+              "actor_died": true
+            },
+            {
+              "line": 3129,
+              "ids": [],
+              "injected_actor": true,
+              "injected_replica": false,
+              "actor_died": false
+            },
+            {
+              "line": 3131,
+              "ids": [],
+              "injected_actor": false,
+              "injected_replica": true,
+              "actor_died": false
+            }
+          ],
+          "ids_in_entry_header": [
+            "89ad2c3b-46d3-4263-88cb-e15af48e547f"
+          ],
+          "actor_in_same_entry": true,
+          "replica_in_same_entry": true,
+          "exception_types": [
+            "ActorDiedError"
+          ],
+          "line_sha256": "199125d06541c6b5b7d2a9d16c1a46ae0a69c62a23c86812ca34f204a463ffcd"
+        },
+        {
+          "path": "replica_ride-v01-9460-dual-qualification-metrics6cross-5a000000_OpenAiIngress_m9h71pvd.log",
+          "start_line": 3135,
+          "lines": 157,
+          "ids": [
+            "89ad2c3b-46d3-4263-88cb-e15af48e547f"
+          ],
+          "markers": [
+            {
+              "line": 3135,
+              "ids": [
+                "89ad2c3b-46d3-4263-88cb-e15af48e547f"
+              ],
+              "injected_actor": false,
+              "injected_replica": false,
+              "actor_died": false
+            },
+            {
+              "line": 3209,
+              "ids": [],
+              "injected_actor": false,
+              "injected_replica": false,
+              "actor_died": true
+            },
+            {
+              "line": 3211,
+              "ids": [],
+              "injected_actor": true,
+              "injected_replica": false,
+              "actor_died": false
+            },
+            {
+              "line": 3213,
+              "ids": [],
+              "injected_actor": false,
+              "injected_replica": true,
+              "actor_died": false
+            },
+            {
+              "line": 3284,
+              "ids": [],
+              "injected_actor": false,
+              "injected_replica": false,
+              "actor_died": true
+            },
+            {
+              "line": 3286,
+              "ids": [],
+              "injected_actor": true,
+              "injected_replica": false,
+              "actor_died": false
+            },
+            {
+              "line": 3288,
+              "ids": [],
+              "injected_actor": false,
+              "injected_replica": true,
+              "actor_died": false
+            }
+          ],
+          "ids_in_entry_header": [
+            "89ad2c3b-46d3-4263-88cb-e15af48e547f"
+          ],
+          "actor_in_same_entry": true,
+          "replica_in_same_entry": true,
+          "exception_types": [
+            "ActorDiedError"
+          ],
+          "line_sha256": "133bd9b4db211d4f87edb2b61b35e46eb488a639ced075cb76fabe15cce50565"
+        },
+        {
+          "path": "replica_ride-v01-9460-dual-qualification-metrics6cross-5a000000_OpenAiIngress_m9h71pvd.log",
+          "start_line": 3292,
+          "lines": 100,
+          "ids": [
+            "89ad2c3b-46d3-4263-88cb-e15af48e547f"
+          ],
+          "markers": [
+            {
+              "line": 3292,
+              "ids": [
+                "89ad2c3b-46d3-4263-88cb-e15af48e547f"
+              ],
+              "injected_actor": false,
+              "injected_replica": false,
+              "actor_died": false
+            },
+            {
+              "line": 3384,
+              "ids": [],
+              "injected_actor": false,
+              "injected_replica": false,
+              "actor_died": true
+            },
+            {
+              "line": 3386,
+              "ids": [],
+              "injected_actor": true,
+              "injected_replica": false,
+              "actor_died": false
+            },
+            {
+              "line": 3388,
+              "ids": [],
+              "injected_actor": false,
+              "injected_replica": true,
+              "actor_died": false
+            }
+          ],
+          "ids_in_entry_header": [
+            "89ad2c3b-46d3-4263-88cb-e15af48e547f"
+          ],
+          "actor_in_same_entry": true,
+          "replica_in_same_entry": true,
+          "exception_types": [
+            "ActorDiedError"
+          ],
+          "line_sha256": "c1f5398c9451793ccb69ecca423d2439baa21cc02929dc03e62236d755c506f5"
+        },
+        {
+          "path": "replica_ride-v01-9460-dual-qualification-metrics6cross-5a000000_OpenAiIngress_m9h71pvd.log",
+          "start_line": 3392,
+          "lines": 1,
+          "ids": [
+            "89ad2c3b-46d3-4263-88cb-e15af48e547f"
+          ],
+          "markers": [
+            {
+              "line": 3392,
+              "ids": [
+                "89ad2c3b-46d3-4263-88cb-e15af48e547f"
+              ],
+              "injected_actor": false,
+              "injected_replica": false,
+              "actor_died": false
+            }
+          ],
+          "ids_in_entry_header": [
+            "89ad2c3b-46d3-4263-88cb-e15af48e547f"
+          ],
+          "actor_in_same_entry": false,
+          "replica_in_same_entry": false,
+          "exception_types": [],
+          "line_sha256": "5b919ff4a989787a2ee16581fd14d705282ca75f2515d8ff184c7ca3e7e37b82"
+        }
+      ]
+    }
+  ]
+}
