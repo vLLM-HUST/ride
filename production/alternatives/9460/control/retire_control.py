@@ -1,5 +1,6 @@
 """Reconcile registered resources before stopping an exact RIDE Runtime."""
 import json
+import re
 from pathlib import Path
 
 TERMINAL = {"FAILED", "SUCCEEDED", "STOPPED"}
@@ -13,7 +14,7 @@ def reconciled(scope, status, dashboard_status, applications):
 
     for row in status["model_services"]:
         service = row["id"]
-        if service not in ("ride-v01-9460-dual", "ride-v01-9460-dual-qualification"):
+        if not re.fullmatch(r"ride-v01-9460-dual(?:-qualification)?(?:-[a-z][a-z0-9]{0,15})?",service):
             raise ValueError("Unrecognized registered model")
         root = scope/service
         files = [root/"owner.json", *root.glob("attempts/*/owner.json")]

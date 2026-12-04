@@ -48,9 +48,12 @@ def seal(path, value):
     check(path.read_bytes()==raw,"state differs: "+path.name)
 
 
-def target(profile):
+def target(profile,revision=None):
     check(profile in ("dual","three-mod"),"unknown deployment profile")
     name=SERVICE if profile=="dual" else SERVICE+"-qualification"
+    if revision:
+        check(re.fullmatch(r"[a-z][a-z0-9]{0,15}",revision),"invalid configuration revision")
+        name+="-"+revision
     return name,"http://127.0.0.1:18671/"+name
 
 
@@ -66,10 +69,16 @@ def kv_key(path):
           and path.stat().st_uid==os.getuid() and len(path.read_bytes())>=32, "unsafe KV-only credential")
 
 
-def configuration(paths,profile="dual",credential=None):
+def runtime_pythonpath():
+    original=os.environ.get("PYTHONPATH","").split(os.pathsep)
+    # Preserve the platform CANN ABI paths. Do not inherit relative or user-injected packages.
+    system=[p for p in original if p.startswith("/usr/local/Ascend/") and ".." not in Path(p).parts]
+    return os.pathsep.join(dict.fromkeys([str(BASE/"source"),"/vllm-workspace/vllm",*system]))
+
+
+def configuration(paths,profile="dual",credential=None,revision=None):
     # The same validated compatibility hook and Ray 2.60 placement layout as the single-model test.
-    source=str(BASE/"source")
-    env={"PYTHONPATH":source+":/vllm-workspace/vllm","HF_HUB_OFFLINE":"1","TRANSFORMERS_OFFLINE":"1",
+    env={"PYTHONPATH":runtime_pythonpath(),"HF_HUB_OFFLINE":"1","TRANSFORMERS_OFFLINE":"1",
          "RAY_SERVE_VLLM023_COMPAT":"1","RAY_SERVE_LLM_ENABLE_DIRECT_STREAMING":"0"}
     runtime={"env_vars":env,"worker_process_setup_hook":"ray_serve_compat023.install"}
     fixed={"num_replicas":1,"autoscaling_config":None}
@@ -86,7 +95,7 @@ def configuration(paths,profile="dual",credential=None):
         guarded["server_cls"]="ride_serve_kv.guarded_server.LLMServer"
         guarded["log_engine_metrics"]=True
         guarded["runtime_env"]={**runtime,"env_vars":{**env,"RIDE_KV_RESET_TOKEN_FILE":str(credential)}}
-    service,endpoint=target(profile)
+    service,endpoint=target(profile,revision)
     return dict(id=service,endpoint=endpoint,external_scaler_enabled=profile=="three-mod",
                 args=dict(llm_configs=models,ingress_deployment_config={**fixed,"ray_actor_options":{"runtime_env":runtime}}))
 
@@ -212,11 +221,11 @@ def command(args, locked):
     from ride.serve_model import Adapter
     from ray.util.scheduling_strategies import NodeAffinitySchedulingStrategy
     paths={"qwen-0.5b":Path(args.model_05),"qwen-7b":Path(args.model_7b)}
-    service,endpoint=target(args.profile)
+    service,endpoint=target(args.profile,args.binding_revision)
     storage=scope/service;storage.mkdir(mode=0o700,exist_ok=True)
     attempt=deployment_attempt(storage,args.release,args.previous_job)
     writer=storage/"kv-writer.token"
-    config=configuration(paths,args.profile,writer)
+    config=configuration(paths,args.profile,writer,args.binding_revision)
 
     cfg_file=storage/"dual.json"
     with requests.Session() as http:
@@ -264,7 +273,7 @@ def command(args, locked):
             spec=dict(id=service,type="ray-serve-llm",model="qwen-0.5b",endpoint=endpoint,executor="ray",num_cpus=0,
                       configuration=str(cfg_file),configuration_sha256=sha_file(cfg_file),resources={"node:__internal_head__":0.001},
                       runtime_env={"env_vars":{"PATH":str(BASE/"venv/bin")+os.pathsep+os.environ["PATH"],
-                          "PYTHONPATH":str(BASE/"source")+":/vllm-workspace/vllm","RAY_SERVE_VLLM023_COMPAT":"1",
+                          "PYTHONPATH":runtime_pythonpath(),"RAY_SERVE_VLLM023_COMPAT":"1",
                           "RAY_SERVE_LLM_ENABLE_DIRECT_STREAMING":"0","RAY_SERVE_LLM_ROUTER_HTTP_TIMEOUT":"-1"}})
             Adapter.load(spec)
             # The source module is sent by the operator as __main__, so its functions are cloudpickled by value.
@@ -412,6 +421,7 @@ def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("action",choices=["mod-lifecycle","handoff-check","preflight","retire-observer","start","status","stop"])
     cli.add_argument("--expected-runtime",required=True);cli.add_argument("--expected-generation",required=True)
+    cli.add_argument("--binding-revision",help="new immutable service binding when the deployment configuration changes")
     cli.add_argument("--release",default="first",help="immutable deployment operation label")
     cli.add_argument("--previous-job",help="exact predecessor for a subsequent model deployment")
     cli.add_argument("--profile",choices=["dual","three-mod"],default="dual")

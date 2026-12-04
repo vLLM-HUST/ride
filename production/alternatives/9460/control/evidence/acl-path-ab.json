@@ -1,0 +1,12 @@
+{
+  "original": {
+    "returncode": 1,
+    "pythonpath": "/workspace/home/ride-production-260/source:/vllm-workspace/vllm",
+    "result": "ModuleNotFoundError: No module named 'acl'"
+  },
+  "candidate": {
+    "returncode": 0,
+    "pythonpath": "/workspace/home/ride-production-260/source:/vllm-workspace/vllm:/usr/local/Ascend/ascend-toolkit/latest/python/site-packages:/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe:/usr/local/Ascend/cann-9.1.0/python/site-packages:/usr/local/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe",
+    "result": "/usr/local/Ascend/ascend-toolkit/latest/python/site-packages/acl.so"
+  }
+}

@@ -5,7 +5,7 @@ import sys
 import time
 import urllib.request
 
-job, generation = sys.argv[1:]
+job, generation, service = sys.argv[1:]
 base = Path("/workspace/home/ride-production-260")
 state=json.loads((base/"active.json").read_bytes())
 if state["run"]!=generation or state["dashboard"]!="http://127.0.0.1:18675":
@@ -22,7 +22,7 @@ def snapshot():
     row=get("/api/jobs/"+job)
     if row["submission_id"]!=job:raise ValueError("Job ID drift")
     apps=get("/api/serve/applications/")["applications"]
-    name="ride-v01-9460-dual-qualification-"+str(row.get("job_id"))
+    name=service+"-"+str(row.get("job_id"))
     app=apps.get(name,{})
     return dict(unix=time.time(),job=job,ray_job=row.get("job_id"),status=row["status"],app=name,
                 application_status=app.get("status"),preserved_smoke=apps.get("myc-ride-9460-qwen",{}).get("status"),

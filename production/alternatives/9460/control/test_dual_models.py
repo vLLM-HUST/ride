@@ -92,3 +92,12 @@ def test_management_retirement_requires_exact_terminal_job_and_no_serve_route(tm
         reconciled(tmp_path,state,lambda _: "STOPPED",{service+"-0a":{"route_prefix":"/"+service}})
     with pytest.raises(ValueError):
         reconciled(tmp_path,dict(state,model_services=[dict(row,job_id="foreign")]),lambda _: "STOPPED",{})
+
+
+def test_preserve_platform_pythonpath_and_immutable_application_revision(monkeypatch):
+    from dual_models import runtime_pythonpath, target
+    path="/usr/local/Ascend/ascend-toolkit/latest/python/site-packages"
+    monkeypatch.setenv("PYTHONPATH","/tmp/other:"+path+":"+path+":.:")
+    assert runtime_pythonpath().split(":")==["/workspace/home/ride-production-260/source","/vllm-workspace/vllm",path]
+    assert target("three-mod","acl1")[0].endswith("-qualification-acl1")
+    with pytest.raises(ValueError):target("three-mod","../")

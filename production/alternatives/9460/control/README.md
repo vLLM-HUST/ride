@@ -74,3 +74,5 @@ done
 ### 在同一 Ray 代际重新部署
 
 双模型重复提交同一 `--release` 返回同一 Job。需要重新部署时，先定向停止原模型并核销资源，再以新的 `--release second --previous-job "$OLD_MODEL_JOB"` 执行 preflight、start、status。旧 Job 须属于同一 Runtime 且处于终态，原 route 须已删除，原 owner 收据保留。清理整套管理服务时使用 `operate.py stop --expected-run "$GEN" --expected-management-job "$MANAGEMENT_JOB"`。该入口直接核对既有管理 Job 的部署源、实际 Dashboard、Runtime、模型和 Mod 终态，保留同一 Serve Proxy 中其他人的应用。管理面再次安装使用 `operate.py start --expected-run "$GEN" --release second`。查询既有管理服务可用 `operate.py status --expected-run "$GEN" --expected-management-job "$MANAGEMENT_JOB"`，包括观察器已按预期停止的情形。
+
+9460 第一次启动双模型时两个引擎导入 acl 失败。单模型在镜像 PYTHONPATH 后保留 CANN，首次双模型配置覆盖了该路径。同一环境的 Python import A/B 记录了实际动态库位置。定向卸载仅清理首次失败的模型 Job，确认回收两份 NPU 容量后，原 0.5B 又生成了 8 token。修订后的实机命令须在以上 args 数组中加入 `--binding-revision acl1`。不可变 RIDE 资源及其路由将附加 `-acl1`。[首次错误](evidence/qualification-model-errors.json) · [Python 导入 A/B](evidence/acl-path-ab.json) · [释放与原服务生成](evidence/qualification-acl-failed-release.json)
