@@ -58,7 +58,19 @@ def main():
                    for m in dual['models'].values())
             or set(independent['roles']) != {'request','kv','instance'}):
         raise ValueError('Dual-model evidence or Mod identity is incomplete')
-    out=dict(archived_dual_readback=dual, target='9460',contract_sha256=digest,policy='Original gate criteria and numerical thresholds retained',
+    recovery=read(HERE/'recovery/generation3/handoff-summary.json')
+    restored=read(HERE/'control/evidence/recovered-9460/model-ready.json')
+    sdk=read(HERE/'control/evidence/recovered-9460/p8-independent.json')
+    inspector=read(HERE/'recovery/generation3/inspector-dual.json')
+    if (restored['job'] not in {j.get('job_id') for j in inspector['jobs']} or inspector['alerts']
+            or sdk['runtime']!=inspector['run_id'] or recovery['four_ready_nodes']!=4):
+        raise ValueError('Recovered model and Runtime disagree')
+    for key in ('P2','P9'):
+        gates[key].update(status='BLOCKED', reason='Released Ray Serve and vLLM-Ascend wheels require disjoint FastAPI versions',
+                          dependency_evidence='release/compatibility/installed.json')
+    gates['P8']['partial_evidence']=['control/evidence/recovered-9460/p8-independent.json']
+    gates['P7']['partial_evidence']+=['recovery/inspector-during-outage.json','recovery/generation3/inspector-dual.json']
+    out=dict(restored_dual=restored,recovered_hardware=recovery,independent_sdk=sdk,archived_dual_readback=dual, target='9460',contract_sha256=digest,policy='Original gate criteria and numerical thresholds retained',
              release='INCOMPLETE',runtime=runtime['dashboard'],instance=runtime['release']['run'],verified_model=model['repository'],
              physical_hosts=sorted({p['node'] for p in gpu_reads}),latest_serve_state=last,client_inference=inference,gates=gates)
     (HERE/'summary.json').write_text(json.dumps(out,indent=2,ensure_ascii=False)+'\n')
@@ -69,7 +81,7 @@ def main():
 <style>body{{font:16px/1.65 system-ui;max-width:980px;margin:3rem auto;padding:0 1rem;color:#162536}}table{{border-collapse:collapse}}td,th{{border-bottom:1px solid #ced7de;padding:.4rem;text-align:left}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f5;padding:1rem}}a{{color:#125d83}}</style>
 <h1>9460 · RIDE 实机验收</h1><p><strong>INCOMPLETE</strong>　用户授权在 9460 执行原 P1–P9。冻结合同 SHA-256 <code>{digest}</code>。本页保存按代际归档的真实读回，各项正式门槛按原协议判定。</p>
 <p>工作区 <code>admin/myc-ride-prod-260</code>。外层为模板 Ray 2.48，内层 Ray {esc(runtime['ray'])} 已在 4 个 NPU Pod 启动。初始四个 Pod 位于同一台物理机。定向释放首轮资源后，此次部署跨 {len(out['physical_hosts'])} 台物理机，每台两张卡。单副本已实际完成跨物理机推理。1、2、4 副本分流与容量仍待验。vLLM 0.23.0+empty 与 vLLM Ascend 0.23.0.post1 使用 9450 的兼容代码；正式测量需固定所有对照的软件和硬件。</p>
-<h2>双模型和 Controller</h2><p>同一 Serve 应用上，0.5B 和 7B 各自完成流式与非流式调用。三个官方 Controller 依次通过独立启停。旧代际 KV 计数读取返回 UNSUPPORTED。之后 host-4 驱逐两个 worker，旧代际停止服务。下列响应均为当时实测。<a href="control/evidence/qualification-acl1-readback.json">模型回执</a> · <a href="control/evidence/qualification-acl1-independent.json">Controller 独立读回</a> · <a href="recovery/disk-pressure.log">节点驱逐依据</a></p><h2>通过 Coder 入口采集的模型响应</h2><pre>{reply}</pre><p><a href="serve-timeline.jsonl">Serve 副本时间线</a> · <a href="verified-model-pods-two-hosts.json">四 Pod 模型字节读回</a> · <a href="runtime/cross-node/live.json">Ray 身份及设备</a></p>
+<h2>双模型和 Controller</h2><p>同一 Serve 应用上，0.5B 和 7B 各自完成流式与非流式调用。三个官方 Controller 依次通过独立启停。旧代际 KV 计数读取返回 UNSUPPORTED。之后 host-4 驱逐两个 worker，旧代际停止服务。下列响应均为当时实测。<a href="control/evidence/qualification-acl1-readback.json">模型回执</a> · <a href="control/evidence/qualification-acl1-independent.json">Controller 独立读回</a> · <a href="recovery/disk-pressure.log">节点驱逐依据</a></p><h2>第三代工作区恢复</h2><p>新一代跨两台宿主机重新绑定四张 NPU。RIDE 双模型已重新通过四次独立 HTTP 生成，真实 0.5B replica 读到 prefix queries=66、hits=0。第三方 SDK Mod 的未授权写返回 403，重复操作及重启后得到同一回执；两次定向停止后 7B 仍有输出。生产检查器在故障现场识别到管理面不可达，双模型恢复后同一检查器的模型告警清零。</p><p><a href="recovery/generation3/handoff-summary.json">四卡新身份</a> · <a href="control/evidence/recovered-9460/model-ready.json">双模型与引擎计数</a> · <a href="control/evidence/recovered-9460/p8-independent.json">SDK 独立核查</a> · <a href="recovery/generation3/inspector-dual.json">恢复读回</a> · <a href="release/compatibility/README.md">生产依赖冲突</a></p><h2>通过 Coder 入口采集的模型响应</h2><pre>{reply}</pre><p><a href="serve-timeline.jsonl">Serve 副本时间线</a> · <a href="verified-model-pods-two-hosts.json">四 Pod 模型字节读回</a> · <a href="runtime/cross-node/live.json">Ray 身份及设备</a></p>
 <p><a href="serving/smoke-summary.json">流式与非流式请求对应副本日志及 NPU 进程</a> · <a href="control/evidence/audited-cross-node.json">管理 Runtime 独立核查</a> · <a href="serving/real-ingress-ab-with-compat.log">HTTP 400 的版本对照</a></p><h2>原合同的完整门槛</h2><table><tr><th>门槛</th><th>完整验收</th><th>第一项断言</th></tr>{rows}</table><p><a href="summary.json">全部逐项断言和实测机器信息</a> · <a href="qualification/README.md">硬件映射及 NPU 成本口径</a> · <a href="../../ACCEPTANCE.yaml">冻结合同</a></p></html>""")
 
 

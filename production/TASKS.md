@@ -25,3 +25,9 @@
 [逐项证据台账](EVIDENCE.json) 保留合同原文。软件检查可重复执行；已完成的正式窗口不得改写或用后来选择的负载替代。发布包命令为 `python3 production/package.py /path/to/internal-artifacts`，它从 Git 提交导出、解包后复跑 offline verifier，并输出 SHA-256。
 
 完成 mixed 长稳、第三方卸载与最后的断流后，使用 `python3 production/review_live.py --help` 中的入口，把容量目录、混跑目录、SDK workflow、断流 events.jsonl 和两个预先冻结的摘要交给独立审查者。该命令会重算容量、框架预算和 60 分钟事件，并核对 SDK、模型 Job、Serve Application 及引擎中止读回。断流检查在 guarded 模型发生异常后会对其持久封禁破坏性 KV 操作，故应在本代 mixed 维护动作完成后执行。最终重部署、运行中的服务身份、逐卡核销和发布标签另行实机核验。
+
+## 9460 恢复与正式验收
+
+当前核验目标为 9460。每个工作区代际独立取证。第二代双模型通过后，两台 worker 因 host-4 根盘压力被驱逐。第三代已重新核对四张物理 NPU 和两个真实模型。限流、KV、扩缩容的动作与性能仍需按原门槛判定。[最新实机报告](alternatives/9460/report.html)
+
+故障后的恢复顺序为专属四卡重新绑定、双模型、公开 SDK、无 Mod 混合校准、三 Mod 联合混跑及故障注入、定向释放、P6 四卡校准与 324 窗口、独立审计及最终干净发布。协调器通过工作区持久状态防止同时占用四卡。依赖可解性单列，Ray Serve 和 vLLM-Ascend 的现有 FastAPI 声明没有交集。完整门槛、适用模型与证据身份见[硬件变更记录](alternatives/9460/qualification/amendment.json)和[兼容性记录](alternatives/9460/release/compatibility/README.md)。

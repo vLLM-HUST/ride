@@ -1,4 +1,183 @@
 {
+  "restored_dual": {
+    "job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-dbab99d9",
+    "application": "ride-v01-9460-dual-qualification-prefix1-15000000",
+    "endpoint": "http://127.0.0.1:18671/ride-v01-9460-dual-qualification-prefix1",
+    "models": {
+      "qwen-0.5b": {
+        "replica": {
+          "actor_id": "f06f69572e4d813c09f4b5320b000000",
+          "replica_id": "gppy58j5",
+          "node_id": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+          "pid": 26511
+        },
+        "responses": [
+          {
+            "id": "chatcmpl-35c29d4d-92f3-4eaf-8c5e-de09a6040998",
+            "stream": false,
+            "text": "One of the planets in our solar system is Mercury. It is the closest and",
+            "usage": {
+              "prompt_tokens": 33,
+              "total_tokens": 49,
+              "completion_tokens": 16,
+              "prompt_tokens_details": null,
+              "completion_tokens_details": null
+            }
+          },
+          {
+            "id": "chatcmpl-fbff00a8-3c00-4b14-b3c3-26780f15094b",
+            "stream": true,
+            "text": "One of the planets in our solar system is Mercury. It is the closest and",
+            "usage": {
+              "prompt_tokens": 33,
+              "total_tokens": 49,
+              "completion_tokens": 16
+            }
+          }
+        ]
+      },
+      "qwen-7b": {
+        "replica": {
+          "actor_id": "891b7fe98410c75a0d994e890b000000",
+          "replica_id": "9rfo95u6",
+          "node_id": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+          "pid": 3282
+        },
+        "responses": [
+          {
+            "id": "chatcmpl-10c3738d-dca4-4477-a3ee-4ce6b892a143",
+            "stream": false,
+            "text": "One planet is Earth.",
+            "usage": {
+              "prompt_tokens": 33,
+              "total_tokens": 39,
+              "completion_tokens": 6,
+              "prompt_tokens_details": null,
+              "completion_tokens_details": null
+            }
+          },
+          {
+            "id": "chatcmpl-11c80ed1-c81b-4baa-82bf-55c5533dd29d",
+            "stream": true,
+            "text": "One planet is Earth.",
+            "usage": {
+              "prompt_tokens": 33,
+              "total_tokens": 39,
+              "completion_tokens": 6
+            }
+          }
+        ]
+      }
+    },
+    "active_mods": [],
+    "protected_smoke": null,
+    "smoke_response": null,
+    "available_npu": 2,
+    "profile": "three-mod",
+    "external_scaler_enabled": true,
+    "kv_counters": {
+      "status": "OBSERVED",
+      "readback": {
+        "replica_id": "gppy58j5",
+        "queries": 66.0,
+        "hits": 0.0
+      }
+    },
+    "allocated_npu": 2,
+    "outer_job_http": 404
+  },
+  "recovered_hardware": {
+    "previous": "ride-9460-private-b41fab4d4cc1",
+    "current": "ride-9460-private-aaf2ac4617c8",
+    "changed_binding_keys": [
+      "npu_devices"
+    ],
+    "four_ready_nodes": 4,
+    "native_checks": [
+      {
+        "id": "myc-9460-1796392897633221704",
+        "stream": false,
+        "duration": 0.4257111130282283,
+        "output": "The capital of France is Paris.",
+        "usage": {
+          "prompt_tokens": 41,
+          "total_tokens": 49,
+          "completion_tokens": 8,
+          "prompt_tokens_details": null,
+          "completion_tokens_details": null
+        },
+        "status": 200,
+        "model": "qwen-0.5b"
+      },
+      {
+        "id": "myc-9460-1796392898067526748",
+        "stream": true,
+        "duration": 0.4362868608441204,
+        "output": "The capital of France is Paris.",
+        "usage": {
+          "prompt_tokens": 41,
+          "total_tokens": 49,
+          "completion_tokens": 8
+        },
+        "status": 200,
+        "model": "qwen-0.5b"
+      }
+    ],
+    "verified_binding": "69dbdf046796580e8b8366b583028ebc6d9737beb092b3fa3a0df054c04caeec",
+    "calibration_scope": "prod-0396eedf421e9ef6",
+    "matrix_job": {
+      "completed": 0,
+      "job": "ride-p6-matrix-aaf2ac4617c8-initial",
+      "owner": null,
+      "phase": "WAITING_FOR_HANDOFF",
+      "study": {
+        "binding": "69dbdf046796580e8b8366b583028ebc6d9737beb092b3fa3a0df054c04caeec",
+        "calibration_scope": "prod-0396eedf421e9ef6",
+        "run": "ride-9460-private-aaf2ac4617c8",
+        "runtime": "4855e2cb7ec241b782705245643ef335"
+      },
+      "updated": 1796392979.0908337
+    },
+    "released_npu_process_counts": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "independent_sdk": {
+    "runtime": "4855e2cb7ec241b782705245643ef335",
+    "observations": [
+      {
+        "port": 18675,
+        "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-5a87a896",
+        "http": 200,
+        "status": "STOPPED"
+      },
+      {
+        "port": 8265,
+        "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-5a87a896",
+        "http": 404
+      },
+      {
+        "port": 18675,
+        "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-b69ccde4",
+        "http": 200,
+        "status": "STOPPED"
+      },
+      {
+        "port": 8265,
+        "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-b69ccde4",
+        "http": 404
+      }
+    ],
+    "real_model_request_ids": [
+      "a27f3ad675194f6d84cf1ebd3f7d5f7a",
+      "af22a75a87c8463aa1b145017182f455"
+    ],
+    "operation": "e061329efedc4c89b3c7eaa087ce7a58",
+    "physical_uninstall": "NOT RUN"
+  },
   "archived_dual_readback": {
     "job": "ride-model-admin-myc-ride-prod-260-e4664888790141459fd12126b13c8a55-82ed75ec",
     "application": "ride-v01-9460-dual-qualification-acl1-22000000",
@@ -192,7 +371,7 @@
       ]
     },
     "P2": {
-      "status": "NOT RUN",
+      "status": "BLOCKED",
       "assertions": [
         "clean installation verifies all wheel and dependency hashes",
         "one documented command deploys persistent service with all research optimizations disabled; normal client receives generated tokens",
@@ -201,7 +380,9 @@
       ],
       "partial_evidence": [
         "runtime/cross-node/live.json"
-      ]
+      ],
+      "reason": "Released Ray Serve and vLLM-Ascend wheels require disjoint FastAPI versions",
+      "dependency_evidence": "release/compatibility/installed.json"
     },
     "P3": {
       "status": "NOT RUN",
@@ -256,7 +437,9 @@
         "logs can join request/Program IDs, action IDs and replica IDs without credentials being exported"
       ],
       "partial_evidence": [
-        "qualification/physical-2/npu-pods.json"
+        "qualification/physical-2/npu-pods.json",
+        "recovery/inspector-during-outage.json",
+        "recovery/generation3/inspector-dual.json"
       ]
     },
     "P8": {
@@ -265,15 +448,20 @@
         "independent implementer builds an external wheel from public SDK and docs only",
         "clean environment installs wheel, discovers plugin, accepts authorized action, rejects unauthorized action, reads resulting state, uninstalls without Core edits",
         "on the same real candidate cluster the new Mod changes observable behavior; model remains usable after removing Mod"
+      ],
+      "partial_evidence": [
+        "control/evidence/recovered-9460/p8-independent.json"
       ]
     },
     "P9": {
-      "status": "NOT RUN",
+      "status": "BLOCKED",
       "assertions": [
         "signed-off support matrix, exact locked versions, deploy/upgrade/rollback/remove commands, SDK and independent review",
         "one final clean real release run joins P1–P8 by artifact and deployment identity in prescribed order",
         "release tag points to audited tree; after teardown a newly deployed authorized service is independently reachable and has a tested stop command"
-      ]
+      ],
+      "reason": "Released Ray Serve and vLLM-Ascend wheels require disjoint FastAPI versions",
+      "dependency_evidence": "release/compatibility/installed.json"
     }
   }
 }
