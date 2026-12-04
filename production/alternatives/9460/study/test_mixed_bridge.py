@@ -4,7 +4,14 @@ import json
 import tempfile
 
 import pytest
-from mixed_bridge import capability,confirm_artifacts
+from mixed_bridge import SERVICE,capability,confirm_artifacts,owned_service
+
+
+def test_immutable_revision_requires_unique_owned_job():
+    row={"job_id":"job-1","id":SERVICE+"-acl1"}
+    assert owned_service([row],"job-1")==row["id"]
+    for rows in ([],[row,row],[dict(row,id=SERVICE+"/other")],[dict(row,job_id="other")]):
+        with pytest.raises(ValueError):owned_service(rows,"job-1")
 
 
 def test_four_independent_artifact_receipts():

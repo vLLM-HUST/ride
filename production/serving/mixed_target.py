@@ -33,7 +33,8 @@ def npu_model(config,scope):
               dc["ray_actor_options"].get("resources")=={"NPU":1},"mixed target requires a fixed full NPU per replica")
         if row["model_loading_config"]["model_id"]==CACHE:
             key=Path(row["runtime_env"]["env_vars"]["RIDE_KV_RESET_TOKEN_FILE"])
-            check(row.get("server_cls")=="ride_serve_kv.guarded_server.LLMServer" and row.get("log_engine_metrics") is True
+            check(row.get("server_cls")=="ride_serve_kv.guarded_server.LLMServer" and row.get("log_engine_metrics") is False
+                  and row.get("engine_kwargs",{}).get("disable_log_stats") is False
                   and key.is_file() and not key.is_symlink() and key.samefile(scope/"kv-writer.token"),"missing guarded engine capability")
     # Only tokenizer files are read here. All weights were verified at deployment time.
     lock=read(scope/"mixed-model-lock.json")

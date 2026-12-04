@@ -27,3 +27,9 @@ mixed remove
 每个控制动作同时保留 Ray 可用 NPU 数量和两个模型全部 Ready 副本的 Actor 与节点身份。扩/缩容必须分别产生一张实际设备的预留/释放；模型副本故障必须发生真实 Actor 替换。观测被其他任务占用、设备成员变化或引擎计数器不可用，都使验收失败。整个 workload 的到达、期限、校准档位、3,660 秒混跑和六项操作沿用原冻结协议。A6000 独立使用已有 GPU 路径。
 
 [只读现场](mixed-evidence/readonly-snapshot.json) 记录了本次软件交付时的实际部署和四个 Ray 节点。该快照中三 Mod 资格版服务尚未创建，本次没有向模型发起压测、操作 Controller、注入故障或计入实机通过。
+
+### 资格模型的 KV 计数路径
+
+已部署的 `ride-v01-9460-dual-qualification-acl1-22000000` 完成真实生成，但守护副本的 `prefix_cache_counters` 返回 UNSUPPORTED。查看该环境实际安装源码，`log_engine_metrics=True` 使 Ray 传入 `RayPrometheusStatLogger`。vLLM 检测到该自定义 logger 后跳过默认 Prometheus logger，缓存命中与查询通过 `ray.util.metrics.Counter` 输出。守护副本读取的是该进程的 `prometheus_client.REGISTRY`，所以这两条路径没有接上。此前受控启动失败及资格模型的实机结果均保留。[部署读回](../control/evidence/qualification-acl1-readback.json) · [安装源码路径、摘要及行号](mixed-evidence/installed-kv-metrics.json)
+
+更新后的资格模型使用 `log_engine_metrics=False` 和 `engine_kwargs.disable_log_stats=False`。vLLM 在同一副本中注册原生前缀缓存命中与查询计数器。验收绑定实际 Model Job 唯一拥有的版本化服务，同时核对 Application ID、路由、模型和副本。必须在新部署中重新取到真实计数及 warm → reset → cold → warm 的变化，才能判定 KV 门槛通过。旧应用的 UNSUPPORTED 记录保留。

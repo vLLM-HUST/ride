@@ -62,7 +62,7 @@ class Targets(TestCase):
                 row=dict(model_loading_config={"model_id":name,"model_source":str(d)},
                          deployment_config={"num_replicas":1,"ray_actor_options":{"resources":{"NPU":1}}})
                 if name=="qwen-0.5b":
-                    row.update(server_cls="ride_serve_kv.guarded_server.LLMServer",log_engine_metrics=True,
+                    row.update(server_cls="ride_serve_kv.guarded_server.LLMServer",log_engine_metrics=False,engine_kwargs={"disable_log_stats":False},
                                runtime_env={"env_vars":{"RIDE_KV_RESET_TOKEN_FILE":str(key)}})
                 rows.append(row)
             cfg={"external_scaler_enabled":True,"args":{"llm_configs":rows}}
@@ -71,6 +71,9 @@ class Targets(TestCase):
             self.assertEqual(src["qwen-7b"],str(root/"qwen-7b"))
             with self.assertRaisesRegex(ValueError,"distinct mixed"):
                 model_sources({"args":{"llm_configs":rows[:1]}})
+            rows[0]["log_engine_metrics"]=True
+            with self.assertRaisesRegex(ValueError,"guarded engine"):npu_model(cfg,root)
+            rows[0]["log_engine_metrics"]=False
             (root/"qwen-7b"/"tokenizer.json").write_text("changed")
             with self.assertRaisesRegex(ValueError,"digest"):npu_model(cfg,root)
             with self.assertRaisesRegex(ValueError,"scaling"):npu_model(dict(cfg,external_scaler_enabled=False),root)

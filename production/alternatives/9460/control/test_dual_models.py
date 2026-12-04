@@ -55,7 +55,8 @@ def test_three_mod_profile_only_small_model_has_guard_and_scoped_key(tmp_path):
     assert cfg["id"]==target("three-mod")[0] and normal["id"]!=cfg["id"]
     assert all(e["deployment_config"]["autoscaling_config"] is None for e in entries.values())
     assert entries["qwen-0.5b"]["server_cls"]=="ride_serve_kv.guarded_server.LLMServer"
-    assert entries["qwen-0.5b"]["log_engine_metrics"] is True
+    assert entries["qwen-0.5b"]["log_engine_metrics"] is False
+    assert entries["qwen-0.5b"]["engine_kwargs"]["disable_log_stats"] is False
     assert entries["qwen-0.5b"]["runtime_env"]["env_vars"]["RIDE_KV_RESET_TOKEN_FILE"]==str(key)
     assert str(key) not in json.dumps(entries["qwen-7b"])
     assert str(key) not in json.dumps(cfg["args"]["ingress_deployment_config"])

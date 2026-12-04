@@ -93,7 +93,9 @@ def configuration(paths,profile="dual",credential=None,revision=None):
         check(credential and Path(credential).is_absolute(),"qualification needs an absolute private KV credential file")
         guarded=next(r for r in models if r["model_loading_config"]["model_id"]=="qwen-0.5b")
         guarded["server_cls"]="ride_serve_kv.guarded_server.LLMServer"
-        guarded["log_engine_metrics"]=True
+        # Ray 2.60 routes metrics to ray.util.metrics when enabled. The guard reads
+        # the native vLLM Prometheus counters inside this exact replica instead.
+        guarded["engine_kwargs"]["disable_log_stats"]=False
         guarded["runtime_env"]={**runtime,"env_vars":{**env,"RIDE_KV_RESET_TOKEN_FILE":str(credential)}}
     service,endpoint=target(profile,revision)
     return dict(id=service,endpoint=endpoint,external_scaler_enabled=profile=="three-mod",

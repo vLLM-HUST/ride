@@ -1,0 +1,165 @@
+{
+  "time": "2026-12-04T13:52:57.485770+00:00",
+  "pod": "ray-admin-myc-ride-prod-260-head-vxcw8",
+  "files": [
+    {
+      "path": "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ray/llm/_internal/serve/engines/vllm/vllm_engine.py",
+      "sha256": "7639e03755f217e3494f4f1524fce72b52818490d467e84909ea3fba323a0e78",
+      "excerpts": [
+        {
+          "first_line": 621,
+          "source": [
+            "        custom_stat_loggers = None",
+            "        if self.llm_config.log_engine_metrics:",
+            "            from vllm.v1.metrics.ray_wrappers import RayPrometheusStatLogger",
+            "",
+            "            # V1 AsyncLLM does not yet support add_logger: https://github.com/vllm-project/vllm/issues/17702",
+            "            # Use `disable_log_stats: False` and `log_engine_metrics: False` as",
+            "            # a workaround to enable PrometheusStatLogger instead.",
+            "            custom_stat_loggers = [RayPrometheusStatLogger]"
+          ]
+        },
+        {
+          "first_line": 644,
+          "source": [
+            "            log_requests=vllm_engine_args.enable_log_requests,",
+            "            log_stats=not vllm_engine_args.disable_log_stats,",
+            "            stat_loggers=custom_stat_loggers,"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/vllm-workspace/vllm/vllm/v1/metrics/loggers.py",
+      "sha256": "ce2a0535d2b2b69e4368f34b692dac081be764e8d0eadab4f791b1afdcf43df4",
+      "excerpts": [
+        {
+          "first_line": 404,
+          "source": [
+            "class PrometheusStatLogger(AggregateStatLoggerBase):",
+            "    _gauge_cls = Gauge",
+            "    _counter_cls = Counter",
+            "    _histogram_cls = Histogram",
+            "    _spec_decoding_cls = SpecDecodingProm",
+            "    _kv_connector_cls = KVConnectorProm",
+            "    _perf_metrics_cls = PerfMetricsProm"
+          ]
+        },
+        {
+          "first_line": 429,
+          "source": [
+            "        labelnames = [\"model_name\", \"engine\"]",
+            "        model_name = vllm_config.model_config.served_model_name",
+            "        max_model_len = vllm_config.model_config.max_model_len",
+            "",
+            "        self.per_engine_labelvalues: dict[int, list[object]] = {",
+            "            idx: [model_name, str(idx)] for idx in engine_indexes"
+          ]
+        },
+        {
+          "first_line": 542,
+          "source": [
+            "        counter_prefix_cache_queries = self._counter_cls(",
+            "            name=\"vllm:prefix_cache_queries\",",
+            "            documentation=(",
+            "                \"Prefix cache queries, in terms of number of queried tokens.\"",
+            "            ),",
+            "            labelnames=labelnames,",
+            "        )",
+            "        self.counter_prefix_cache_queries = create_metric_per_engine(",
+            "            counter_prefix_cache_queries, per_engine_labelvalues",
+            "        )",
+            "",
+            "        counter_prefix_cache_hits = self._counter_cls(",
+            "            name=\"vllm:prefix_cache_hits\",",
+            "            documentation=(\"Prefix cache hits, in terms of number of cached tokens.\"),",
+            "            labelnames=labelnames,",
+            "        )",
+            "        self.counter_prefix_cache_hits = create_metric_per_engine(",
+            "            counter_prefix_cache_hits, per_engine_labelvalues"
+          ]
+        },
+        {
+          "first_line": 1314,
+          "source": [
+            "                global_stat_logger = stat_logger_factory(",
+            "                    vllm_config=vllm_config,",
+            "                    engine_indexes=self.engine_indexes,",
+            "                )",
+            "                if isinstance(global_stat_logger, PrometheusStatLogger):",
+            "                    custom_prometheus_logger = True",
+            "            else:",
+            "                # per engine logger",
+            "                global_stat_logger = PerEngineStatLoggerAdapter(",
+            "                    vllm_config=vllm_config,",
+            "                    engine_indexes=self.engine_indexes,",
+            "                    per_engine_stat_logger_factory=stat_logger_factory,  # type: ignore[arg-type]",
+            "                )",
+            "            self.stat_loggers.append(global_stat_logger)",
+            "        if not custom_prometheus_logger:",
+            "            self.stat_loggers.append(",
+            "                PrometheusStatLogger(vllm_config, self.engine_indexes)",
+            "            )"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/vllm-workspace/vllm/vllm/v1/metrics/ray_wrappers.py",
+      "sha256": "fc5b5eeeb5ca480da86b5600682808cd19a4aa011880b7daae3bbe4f3f2ba19d",
+      "excerpts": [
+        {
+          "first_line": 19,
+          "source": [
+            "",
+            "",
+            "def _get_replica_id() -> str | None:",
+            "    \"\"\"Get the current Ray Serve replica ID, or None if not in a Serve context.\"\"\"",
+            "    if ray_serve is None:",
+            "        return None",
+            "    try:",
+            "        return ray_serve.get_replica_context().replica_id.unique_id",
+            "    except ray_serve.exceptions.RayServeException:",
+            "        return None"
+          ]
+        },
+        {
+          "first_line": 125,
+          "source": [
+            "        name: str,",
+            "        documentation: str | None = \"\",",
+            "        labelnames: list[str] | None = None,",
+            "    ):",
+            "        super().__init__()",
+            "        tag_keys = self._get_tag_keys(labelnames)",
+            "        name = self._get_sanitized_opentelemetry_name(name)",
+            "        self.metric = ray_metrics.Counter(",
+            "            name=name,",
+            "            description=documentation,",
+            "            tag_keys=tag_keys,",
+            "        )",
+            "",
+            "    def inc(self, value: int | float = 1.0):",
+            "        if value == 0:",
+            "            return",
+            "        return self.metric.inc(value, tags=self._tags)",
+            "",
+            ""
+          ]
+        },
+        {
+          "first_line": 203,
+          "source": [
+            "class RayPrometheusStatLogger(PrometheusStatLogger):",
+            "    \"\"\"RayPrometheusStatLogger uses Ray metrics instead.\"\"\"",
+            "",
+            "    _gauge_cls = RayGaugeWrapper",
+            "    _counter_cls = RayCounterWrapper",
+            "    _histogram_cls = RayHistogramWrapper",
+            "    _spec_decoding_cls = RaySpecDecodingProm"
+          ]
+        }
+      ]
+    }
+  ]
+}

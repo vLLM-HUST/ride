@@ -14,7 +14,10 @@ from urllib.parse import quote
 from bridge import BASE,HERE,MGMT,TOOLS,check,current,get,keep,object_hash,private,read,sha
 
 SERVICE="ride-v01-9460-dual-qualification"
-ENDPOINT="http://127.0.0.1:18671/"+SERVICE
+def owned_service(rows,job):
+    matches=[row["id"] for row in rows if row.get("job_id")==job]
+    check(len(matches)==1 and re.fullmatch(re.escape(SERVICE)+r"(?:-[a-z0-9]+)*",matches[0]),"model Job must own one qualification service")
+    return matches[0]
 
 
 def capability(source,destination):
@@ -42,21 +45,23 @@ def bind(args,active,token):
     owners=[f for f in state_dir.glob("*/runtime-owner.json") if read(f)["runtime"]==args.expected_runtime]
     check(len(owners)==1,"expected one owned runtime")
     scope=owners[0].parent
-    owner=read(owners[0]);storage=scope/SERVICE
+    owner=read(owners[0])
     check(owner["run"]==active["run"] and owner["workspace"]=="admin/myc-ride-prod-260","wrong runtime owner")
     client=RideClient(MGMT,token=(scope/"management.token").read_text().strip(),timeout=10)
-    state=client.status();model=client.models.describe(SERVICE)
+    state=client.status();service=owned_service(state["model_services"],args.expected_model_job)
+    storage=scope/service;endpoint="http://127.0.0.1:18671/"+service
+    model=client.models.describe(service)
     check(state["workspace"]==owner["workspace"] and state["run_id"]==owner["runtime"],"different live runtime")
     saved=read(storage/"owner.json");cfg=read(storage/"dual.json");job=args.expected_model_job
-    check(saved["runtime"]==args.expected_runtime and saved["job"]==model["job_id"]==job and model["ready"] and model["endpoint"]==ENDPOINT
+    check(saved["runtime"]==args.expected_runtime and saved["job"]==model["job_id"]==job and model["ready"] and model["endpoint"]==endpoint
           and saved["config"]==sha(storage/"dual.json"),"owned managed model is absent or configuration differs")
     observed=get(active["dashboard"]+"/api/jobs/"+quote(job,safe=""),token)
     check(observed["submission_id"]==job and observed["status"]=="RUNNING","managed model Job not live in private cluster")
-    actual=SERVICE+"-"+observed["job_id"]
+    actual=service+"-"+observed["job_id"]
     apps=get(active["dashboard"]+"/api/serve/applications/",token)["applications"]
     check(set(apps)=={actual} and apps[actual]["status"]=="RUNNING" and
           apps[actual]["external_scaler_enabled"] is True,"requires exclusive qualified application with external scaling")
-    targets=at_route(apps,actual,ENDPOINT,model_sources(cfg))
+    targets=at_route(apps,actual,endpoint,model_sources(cfg))
     for model_id,name in targets.items():
         dep=apps[actual]["deployments"][name]
         check(dep["status"]=="HEALTHY" and dep["deployment_config"]["ray_actor_options"]["resources"]=={"NPU":1}
@@ -73,10 +78,10 @@ def bind(args,active,token):
     keep(run/"head.json",active["gcs"]);keep(run/"models.json",cfg);keep(run/"npu-pods.json",pods)
     keep(run/"mixed-model-lock.json",lock)
     keep(run/"ready.json",dict(run=generation,private_run=active["run"],job=job,models=list(targets),management=MGMT,
-                               application=actual,endpoint=ENDPOINT,deployments=targets,epoch=apps[actual]["last_deployed_time_s"]))
+                               application=actual,endpoint=endpoint,deployments=targets,epoch=apps[actual]["last_deployed_time_s"]))
     capability(scope/"management.token",run/"management.token");capability(storage/"kv-writer.token",run/"kv-writer.token")
     os.environ.update(RIDE_RUN_DIR=str(run),RIDE_CAMPAIGN_DIR=str(campaign),RIDE_HARDWARE_PROFILE="9460-ascend",
-                      RIDE_SHAPE="mixed",RIDE_MODEL_URL=ENDPOINT,RIDE_DASHBOARD_URL=active["dashboard"],RIDE_APPLICATION=actual)
+                      RIDE_SHAPE="mixed",RIDE_MODEL_URL=endpoint,RIDE_DASHBOARD_URL=active["dashboard"],RIDE_APPLICATION=actual)
     return root,run
 
 
