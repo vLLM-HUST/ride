@@ -30,6 +30,9 @@ def inspect(root):
     original, doubled, prior, final = [members(state) for interval in physical for state in interval.values()]
     check(len(original)==len(final)==1 and len(doubled)==2 and original<doubled and prior==doubled and final<doubled,
           "scope changes did not form a physical 1-2-1")
+    node_hosts=json.loads((root/"mixed-target.json").read_bytes())["node_hosts"]
+    expanded_hosts={node_hosts[r["node_id"]] for r in physical[0]["after"]["replicas"] if r["state"]=="RUNNING"}
+    check(len(expanded_hosts)==2, "increased capacity did not span two physical hosts")
     check(len({s[k]["deployed_at"] for s in physical for k in ("before","after")})==1,"model application epoch changed")
     check(bool(requests) and [r["index"] for r in requests]==list(range(len(requests))),"lost or duplicated arrival")
     good=[r for r in requests if r["status"]==200 and r.get("done") and r.get("usage",{}).get("completion_tokens",0)>0
@@ -64,7 +67,7 @@ def inspect(root):
                       any(r["start"]<=s["offset"]<=r["first_token"] for s in waiting)]
     return dict(status="PASS" if ok else "FAIL",arms=report,positive_queue_samples=len(waiting),
                 successful_request_calls_overlapping_queue_before_first_token=waiting_requests,previous_actor=sorted(original),expanded_actors=sorted(doubled),
-                final_actor=sorted(final),scope_observations=len(telemetry),one_fresh_survivor_offsets=[s["offset"] for s in samples],
+                final_actor=sorted(final),expanded_hosts=sorted(expanded_hosts),scope_observations=len(telemetry),one_fresh_survivor_offsets=[s["offset"] for s in samples],
                 queue_state_samples=dict(Counter(r["engine"].get("telemetry_state") for r in samples)),
                 max_observed_queue=max((r["routing"].get("waiting_for_replica_metrics",0) for r in samples),default=0),
                 failed_indices=[r["index"] for r in requests if r not in good])
