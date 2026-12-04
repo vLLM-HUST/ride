@@ -16,3 +16,5 @@ python3 production/alternatives/9460/study/operate_shadow.py status \
 ```
 
 同一入口的 `submit` 只创建本候选的单次 Ray Job。没有完成的窗口仍为 NOT RUN。历史读回位于 `recovery/generation3/live-proxy-mode0.json`、`live-stock-server-class.json` 及 `registry4-class-audit.json`。
+
+完整结果可用 `collect_stock.py DESTINATION --expected-run "$generation" --expected-runtime "$runtime"` 复核并导出。该入口在服务器从原始请求、Serve access 和设备记录独立重算 162 个配对窗口，再在本地校验每个公开文件的 SHA-256，凭据与运行数据库排除在导出范围外。
