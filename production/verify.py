@@ -43,6 +43,12 @@ def verify():
         snapshot = cpu[phase]
         matches(snapshot["deployments"]["Echo"]["ready"], expected, phase)
         matches(bool(snapshot["alerts"]), expected == 0, phase + " alarms")
+    for flag, cardinality in [(0,2),(1,1)]:
+        trace=read(PROD / f"evidence/p3-cpu-{flag}.json")
+        rows=trace["rows"]
+        matches([r["index"] for r in rows],list(range(48)),"single-ingress arrivals")
+        matches(len({r["node"] for r in rows}),cardinality,"single-ingress node distribution")
+        matches(len({r["actor"] for r in rows}),cardinality,"single-ingress actor distribution")
     fence = read(PROD / "review/evidence/rc4-fence.json")["scenarios"]
     matches(fence["pending_read_cancel_twice"]["reset_allowed_during_unfinished_cleanup"],False,"pending engine cancellation")
     matches(fence["none"]["after"],"allowed","completed stream")

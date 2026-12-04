@@ -9,9 +9,11 @@
 - [部署工具](deployment/README.md)、[校准及正式 benchmark](serving/README.md)、[外部开发者](review/README.md)、[可观测性](operations/inspect_runtime.py) 和 [独立审查](review/FINDINGS.md) 可分别执行。
 - 真实 CPU Serve Echo 的 Ready 数 0→1→0、Actor/PID 及告警变化见 [状态原件](evidence/p7-live-cpu.json)。旧四卡结果和未通过项见 [原始数据重算](review/evidence/prior-recomputed.json)。
 
+- 两个独立的 Ray 2.60 CPU 节点共享一台 Mac。单入口顺序请求在开启本地优先时 48 次均到同一节点，[关闭后 24/24](evidence/p3-cpu-0.json)。这项对照只检查代理路径，不含 LLMServer 和 GPU。完整硬件矩阵使用 `python3 production/serving/campaign.py "$STATE" --expected-run "$INITIAL_NATIVE_RUN" --manifest-sha256 "$SEAL"`；校准和取 seal 见运行手册。
+
 ## 唯一获准的最终硬件环境
 
-9455 Coder workspace `admin/myc-ride-v01-four`。冻结 session、节点、四个物理 GPU UUID、管理及模型端口和模型目录见 [profile.json](deployment/profile.json)。目前存在独立于认证的入口故障。真实部署失败在 SSH banner exchange，未读到 Ray 版本，也未发出部署 [原始命令及退出码](deployment/evidence/deploy-attempt.log)。最小外部操作是恢复指定工作区的一条已授权入口，经该入口 GET Ray Dashboard 的 `/api/version` 能返回实际版本。如果重建导致 session 或硬件改变，先由操作员独立取证并审批新的目标身份。
+9455 Coder workspace `admin/myc-ride-v01-four`。冻结 session、节点、四个物理 GPU UUID、管理及模型端口和模型目录见 [profile.json](deployment/profile.json)。目前存在独立于认证的入口故障。真实部署失败在 SSH banner exchange，未读到 Ray 版本，也未发出部署 [原始命令及退出码](deployment/evidence/deploy-attempt.log)。直接登录跳板成功。跳板相应反向转发端口没有监听，且从跳板到校园 SSH 与目标 Dashboard 均超时，见 [跳板读回](evidence/gateway-readback.json) 与 [后端连通性](evidence/gateway-backend-readback.json)。节点内部根因未知。最小外部操作是恢复指定工作区的一条已授权入口，经该入口 GET Ray Dashboard 的 `/api/version` 能返回实际版本。如果重建导致 session 或硬件改变，先由操作员独立取证并审批新的目标身份。
 
 ## 恢复后的执行顺序
 

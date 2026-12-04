@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-04T10:22:39.149965+00:00",
+  "command": [
+    "ssh",
+    "-S",
+    "none",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=7",
+    "campus-via-91-jump",
+    "python3 - <<'END'\nimport socket,urllib.request,concurrent.futures\ndef check(dst):\n try:\n  if isinstance(dst,tuple):\n   with socket.create_connection(dst,4) as sock:\n    sock.settimeout(4)\n    print(dst,repr(sock.recv(100)))\n  else:\n   opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))\n   with opener.open(dst,timeout=5) as r: print(dst,r.status,r.read(250))\n except OSError as e:print(dst,type(e).__name__,str(e))\nwith concurrent.futures.ThreadPoolExecutor() as pool:list(pool.map(check,[('222.20.95.34',50032),'http://10.72.0.169:8265/api/version']))\nEND"
+  ],
+  "exit": 0,
+  "stdout": "('222.20.95.34', 50032) TimeoutError timed out\nhttp://10.72.0.169:8265/api/version URLError <urlopen error timed out>\n",
+  "stderr": ""
+}

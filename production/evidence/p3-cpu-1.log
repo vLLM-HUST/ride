@@ -1,0 +1,7 @@
+2026-12-04 18:23:39,886	INFO worker.py:1841 -- Connecting to existing Ray cluster at address: 127.0.0.1:58428...
+2026-12-04 18:23:39,913	INFO worker.py:2038 -- Connected to Ray cluster.
+INFO 2026-12-04 18:23:42,521 serve 11846 -- Started Serve in namespace "serve".
+INFO 2026-12-04 18:23:42,537 serve 11846 -- Connecting to existing Serve app in namespace "serve". New http_options/controller_options will not be applied.
+INFO 2026-12-04 18:23:44,662 serve 11846 -- Application 'ride-route-probe' is ready at http://127.0.0.1:58426/.
+{'266c4508b2824ec3a1e7f86d3f4ca4e9fb98a8eb5193caa5588b992e': 48}
+[33m(raylet)[0m Task ServeController.graceful_shutdown failed. There are infinite retries remaining, so the task will be retried. Error: The actor is dead because it was killed by `ray.kill`.

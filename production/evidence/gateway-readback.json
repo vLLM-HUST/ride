@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-04T10:22:19.841076+00:00",
+  "command": [
+    "ssh",
+    "-S",
+    "none",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "UpdateHostKeys=no",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=7",
+    "campus-via-91-jump",
+    "hostname; ss -H -ltn | awk '$4 ~ /:(9455|25007|25030|25031|25032|25033|25034)$/ {print $4}'; curl --noproxy '*' --max-time 4 -sf http://127.0.0.1:9455/api/v2/buildinfo -o /dev/null -w 'loopback-9455=%{http_code}\\n'"
+  ],
+  "exit": 7,
+  "stdout": "host-192-168-0-2\nloopback-9455=000\n",
+  "stderr": ""
+}
