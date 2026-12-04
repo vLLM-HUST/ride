@@ -29,3 +29,9 @@ python3 "$study/operate_variant.py" handoff --expected-run "$generation" --expec
 ```sh
 python3 "$study/collect_graph_probe.py" "$state/stock-graph-probe" --expected-run "$generation" --expected-runtime "$runtime"
 ```
+
+本机可独立读取已复制完成的窗口。以下命令核对每个窗口七个文件的哈希、实际到达、完成流、服务端分流与前后副本身份。JSON 分列校准、主对照和附加 stock 窗口；进行中的窗口在七个原件收齐后计入。最终容量、同种子配对性能和资源成本以正式审计为准。
+
+```sh
+python3.12 production/alternatives/9460/study/window_progress.py production/alternatives/9460/recovery/generation3/graph6/window-originals
+```
