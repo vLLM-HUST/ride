@@ -1,0 +1,123 @@
+{
+  "stderr": {
+    "binding.stderr": {
+      "size": 140,
+      "sha256": "047ea4b5ff244609ae8ef971132e1febe825f24e2fdf952f7d8caa54b708538d",
+      "raw": "\nAuthorized users only. All activities may be monitored and reported.\n\nAuthorized users only. All activities may be monitored and reported.\n"
+    },
+    "coder-client.stderr": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw": ""
+    },
+    "collection.stderr": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw": ""
+    },
+    "devices-after-release.stderr": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw": ""
+    },
+    "devices-before-release.stderr": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw": ""
+    },
+    "inventory.stderr": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw": ""
+    },
+    "manager-stop.stderr": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw": ""
+    },
+    "model-start.stderr": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw": ""
+    },
+    "model-stop.stderr": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw": ""
+    },
+    "native.stderr": {
+      "size": 140,
+      "sha256": "047ea4b5ff244609ae8ef971132e1febe825f24e2fdf952f7d8caa54b708538d",
+      "raw": "\nAuthorized users only. All activities may be monitored and reported.\n\nAuthorized users only. All activities may be monitored and reported.\n"
+    },
+    "ready-attempt-1.stderr": {
+      "size": 932,
+      "sha256": "efbbbca55dcc16183b57afa76f5d993d2eb94b15cbb3d91d3475c0b481002df9",
+      "raw": "\nAuthorized users only. All activities may be monitored and reported.\n\u001b[33m(raylet)\u001b[0m INFO 12-04 19:41:49 [__init__.py:44] Available plugins for group vllm.platform_plugins:\n\u001b[33m(raylet)\u001b[0m INFO 12-04 19:41:49 [__init__.py:46] - ascend -> vllm_ascend:register\n\u001b[33m(raylet)\u001b[0m INFO 12-04 19:41:49 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.\n\u001b[33m(raylet)\u001b[0m INFO 12-04 19:41:49 [__init__.py:238] Platform plugin ascend is activated\n\u001b[33m(raylet)\u001b[0m INFO 12-04 19:41:49 [platform.py:62] Breakable cudagraph is force disabled on Ascend because DeepSeek V4 PIECEWISE cudagraph is not supported yet.\nTraceback (most recent call last):\n  File \"<stdin>\", line 484, in <module>\n  File \"<stdin>\", line 480, in main\n  File \"<stdin>\", line 371, in command\n  File \"<stdin>\", line 29, in check\nValueError: owned model Job not Ready\ncommand terminated with exit code 1\n\n"
+    },
+    "ready-attempt-2.stderr": {
+      "size": 331,
+      "sha256": "c3df717d28daa7fafe5c477aab62a028f1adefa090a45fe22c5456cbed45fc53",
+      "raw": "\nAuthorized users only. All activities may be monitored and reported.\nTraceback (most recent call last):\n  File \"<stdin>\", line 484, in <module>\n  File \"<stdin>\", line 480, in main\n  File \"<stdin>\", line 371, in command\n  File \"<stdin>\", line 29, in check\nValueError: owned model Job not Ready\ncommand terminated with exit code 1\n\n"
+    },
+    "ready-attempt-3.stderr": {
+      "size": 331,
+      "sha256": "c3df717d28daa7fafe5c477aab62a028f1adefa090a45fe22c5456cbed45fc53",
+      "raw": "\nAuthorized users only. All activities may be monitored and reported.\nTraceback (most recent call last):\n  File \"<stdin>\", line 484, in <module>\n  File \"<stdin>\", line 480, in main\n  File \"<stdin>\", line 371, in command\n  File \"<stdin>\", line 29, in check\nValueError: owned model Job not Ready\ncommand terminated with exit code 1\n\n"
+    },
+    "ready-attempt-4.stderr": {
+      "size": 331,
+      "sha256": "c3df717d28daa7fafe5c477aab62a028f1adefa090a45fe22c5456cbed45fc53",
+      "raw": "\nAuthorized users only. All activities may be monitored and reported.\nTraceback (most recent call last):\n  File \"<stdin>\", line 484, in <module>\n  File \"<stdin>\", line 480, in main\n  File \"<stdin>\", line 371, in command\n  File \"<stdin>\", line 29, in check\nValueError: owned model Job not Ready\ncommand terminated with exit code 1\n\n"
+    },
+    "ready-attempt-5.stderr": {
+      "size": 657,
+      "sha256": "22107adb3bb94f25c3488a7ba8b9bb8f0eff7f8321335612da00620592a0ef4f",
+      "raw": "\nAuthorized users only. All activities may be monitored and reported.\n\u001b[33m(raylet, ip=10.244.2.27)\u001b[0m COMPAT023_INSTALLED 0.23.0 /vllm-workspace/vllm/vllm/__init__.py\n\u001b[33m(raylet, ip=10.244.2.27)\u001b[0m COMPAT023_BOOTSTRAP_PID 90295\n\u001b[33m(raylet, ip=10.244.2.27)\u001b[0m COMPAT023_BOOTSTRAP_PID 90296\nTraceback (most recent call last):\n  File \"<stdin>\", line 484, in <module>\n  File \"<stdin>\", line 480, in main\n  File \"<stdin>\", line 371, in command\n  File \"<stdin>\", line 29, in check\nValueError: owned model Job not Ready\n\u001b[33m(raylet, ip=10.244.2.27)\u001b[0m COMPAT023_INSTALLED 0.23.0 /vllm-workspace/vllm/vllm/__init__.py\ncommand terminated with exit code 1\n\n"
+    },
+    "ready-attempt-6.stderr": {
+      "size": 331,
+      "sha256": "c3df717d28daa7fafe5c477aab62a028f1adefa090a45fe22c5456cbed45fc53",
+      "raw": "\nAuthorized users only. All activities may be monitored and reported.\nTraceback (most recent call last):\n  File \"<stdin>\", line 484, in <module>\n  File \"<stdin>\", line 480, in main\n  File \"<stdin>\", line 371, in command\n  File \"<stdin>\", line 29, in check\nValueError: owned model Job not Ready\ncommand terminated with exit code 1\n\n"
+    },
+    "ready-attempt-7.stderr": {
+      "size": 331,
+      "sha256": "c3df717d28daa7fafe5c477aab62a028f1adefa090a45fe22c5456cbed45fc53",
+      "raw": "\nAuthorized users only. All activities may be monitored and reported.\nTraceback (most recent call last):\n  File \"<stdin>\", line 484, in <module>\n  File \"<stdin>\", line 480, in main\n  File \"<stdin>\", line 371, in command\n  File \"<stdin>\", line 29, in check\nValueError: owned model Job not Ready\ncommand terminated with exit code 1\n\n"
+    },
+    "ready-attempt-8.stderr": {
+      "size": 331,
+      "sha256": "c3df717d28daa7fafe5c477aab62a028f1adefa090a45fe22c5456cbed45fc53",
+      "raw": "\nAuthorized users only. All activities may be monitored and reported.\nTraceback (most recent call last):\n  File \"<stdin>\", line 484, in <module>\n  File \"<stdin>\", line 480, in main\n  File \"<stdin>\", line 371, in command\n  File \"<stdin>\", line 29, in check\nValueError: owned model Job not Ready\ncommand terminated with exit code 1\n\n"
+    },
+    "ready-attempt-9.stderr": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw": ""
+    },
+    "release-run.stderr": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw": ""
+    },
+    "release-status.stderr": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw": ""
+    },
+    "release-stop.stderr": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw": ""
+    },
+    "single.stderr": {
+      "size": 140,
+      "sha256": "047ea4b5ff244609ae8ef971132e1febe825f24e2fdf952f7d8caa54b708538d",
+      "raw": "\nAuthorized users only. All activities may be monitored and reported.\n\nAuthorized users only. All activities may be monitored and reported.\n"
+    }
+  },
+  "supplement_exit_codes": {
+    "single": 0,
+    "native": 0
+  }
+}
