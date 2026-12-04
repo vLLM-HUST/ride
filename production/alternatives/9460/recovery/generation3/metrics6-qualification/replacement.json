@@ -1,0 +1,31 @@
+{
+  "after": {
+    "actor_id": "1c90c6a6fcaabf5b12e6d4f97a000000",
+    "actor_name": "SERVE_REPLICA::ride-v01-9460-p6-8c000000#LLMServer:qwen-0_5b#tp75qal0",
+    "log_file_path": "/serve/replica_ride-v01-9460-p6-8c000000_LLMServer_qwen-0_5b_tp75qal0.log",
+    "node_id": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+    "node_instance_id": "",
+    "node_ip": "10.244.2.26",
+    "pid": 275957,
+    "replica_id": "tp75qal0",
+    "start_time_s": 1796412395.161098,
+    "state": "RUNNING",
+    "worker_id": "c07b73d71d7476b1ada01e23a9731e0cd8d9b3cb2eb27c13ab5bec33"
+  },
+  "application": "ride-v01-9460-p6-8c000000",
+  "before": {
+    "actor_id": "13287f695947608ec76e18b77a000000",
+    "actor_name": "SERVE_REPLICA::ride-v01-9460-p6-8c000000#LLMServer:qwen-0_5b#57yyw3lx",
+    "log_file_path": "/serve/replica_ride-v01-9460-p6-8c000000_LLMServer_qwen-0_5b_57yyw3lx.log",
+    "node_id": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+    "node_instance_id": "",
+    "node_ip": "10.244.0.32",
+    "pid": 63950,
+    "replica_id": "57yyw3lx",
+    "start_time_s": 1796412141.468055,
+    "state": "RUNNING",
+    "worker_id": "368ae72775969fb396b28fce0653da613fef3e205d3ce80fcd6147ea"
+  },
+  "deployment": "LLMServer:qwen-0_5b",
+  "epoch": 1796412141.3379025
+}
