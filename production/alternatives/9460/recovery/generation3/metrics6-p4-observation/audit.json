@@ -1,0 +1,62 @@
+{
+  "action_targets": [
+    2,
+    4,
+    1
+  ],
+  "hardware": {
+    "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da": [
+      "host-192-168-0-5",
+      "0000:41:00.0"
+    ],
+    "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6": [
+      "host-192-168-0-4",
+      "0000:c2:00.0"
+    ],
+    "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8": [
+      "host-192-168-0-5",
+      "0000:c1:00.0"
+    ],
+    "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816": [
+      "host-192-168-0-4",
+      "0000:01:00.0"
+    ]
+  },
+  "ready": [
+    1,
+    2,
+    4,
+    1
+  ],
+  "replica_requests": {
+    "ride-p4-metrics6-0": "mgdz7i8b",
+    "ride-p4-metrics6-1": "6gagiab6",
+    "ride-p4-metrics6-10": "qt21ux56",
+    "ride-p4-metrics6-11": "mgdz7i8b",
+    "ride-p4-metrics6-12": "6gagiab6",
+    "ride-p4-metrics6-13": "qt21ux56",
+    "ride-p4-metrics6-14": "mgdz7i8b",
+    "ride-p4-metrics6-15": "eb114hhd",
+    "ride-p4-metrics6-2": "mgdz7i8b",
+    "ride-p4-metrics6-3": "eb114hhd",
+    "ride-p4-metrics6-4": "eb114hhd",
+    "ride-p4-metrics6-5": "eb114hhd",
+    "ride-p4-metrics6-6": "qt21ux56",
+    "ride-p4-metrics6-7": "eb114hhd",
+    "ride-p4-metrics6-8": "mgdz7i8b",
+    "ride-p4-metrics6-9": "6gagiab6"
+  },
+  "retired_live_streams": [
+    "ride-p4-metrics6-5",
+    "ride-p4-metrics6-6",
+    "ride-p4-metrics6-10",
+    "ride-p4-metrics6-13",
+    "ride-p4-metrics6-14"
+  ],
+  "retired_replica_ids": [
+    "eb114hhd",
+    "mgdz7i8b",
+    "qt21ux56"
+  ],
+  "successful_streams": 16
+}

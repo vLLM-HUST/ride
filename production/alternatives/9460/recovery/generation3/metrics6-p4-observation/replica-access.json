@@ -1,0 +1,38 @@
+[
+  {
+    "logs": [
+      "INFO 2026-12-04 19:05:19,928 ride-v01-9460-p4-metrics6-78000000_LLMServer:qwen-0_5b mgdz7i8b ride-p4-metrics6-14 -- CALL chat OK 27624.5ms",
+      "INFO 2026-12-04 19:05:20,071 ride-v01-9460-p4-metrics6-78000000_LLMServer:qwen-0_5b mgdz7i8b ride-p4-metrics6-11 -- CALL chat OK 27631.4ms",
+      "INFO 2026-12-04 19:05:20,072 ride-v01-9460-p4-metrics6-78000000_LLMServer:qwen-0_5b mgdz7i8b ride-p4-metrics6-2 -- CALL chat OK 27600.2ms",
+      "INFO 2026-12-04 19:05:20,072 ride-v01-9460-p4-metrics6-78000000_LLMServer:qwen-0_5b mgdz7i8b ride-p4-metrics6-8 -- CALL chat OK 27616.2ms",
+      "INFO 2026-12-04 19:05:20,073 ride-v01-9460-p4-metrics6-78000000_LLMServer:qwen-0_5b mgdz7i8b ride-p4-metrics6-0 -- CALL chat OK 27590.8ms"
+    ],
+    "node": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da"
+  },
+  {
+    "logs": [
+      "INFO 2026-12-04 19:05:20,553 ride-v01-9460-p4-metrics6-78000000_LLMServer:qwen-0_5b 6gagiab6 ride-p4-metrics6-9 -- CALL chat OK 28266.7ms",
+      "INFO 2026-12-04 19:05:20,675 ride-v01-9460-p4-metrics6-78000000_LLMServer:qwen-0_5b 6gagiab6 ride-p4-metrics6-12 -- CALL chat OK 28316.7ms",
+      "INFO 2026-12-04 19:05:20,676 ride-v01-9460-p4-metrics6-78000000_LLMServer:qwen-0_5b 6gagiab6 ride-p4-metrics6-1 -- CALL chat OK 28223.4ms"
+    ],
+    "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8"
+  },
+  {
+    "logs": [
+      "INFO 2026-12-04 19:05:20,224 ride-v01-9460-p4-metrics6-78000000_LLMServer:qwen-0_5b eb114hhd ride-p4-metrics6-5 -- CALL chat OK 27852.2ms",
+      "INFO 2026-12-04 19:05:20,343 ride-v01-9460-p4-metrics6-78000000_LLMServer:qwen-0_5b eb114hhd ride-p4-metrics6-15 -- CALL chat OK 27930.5ms",
+      "INFO 2026-12-04 19:05:20,343 ride-v01-9460-p4-metrics6-78000000_LLMServer:qwen-0_5b eb114hhd ride-p4-metrics6-4 -- CALL chat OK 27892.1ms",
+      "INFO 2026-12-04 19:05:20,344 ride-v01-9460-p4-metrics6-78000000_LLMServer:qwen-0_5b eb114hhd ride-p4-metrics6-3 -- CALL chat OK 27887.1ms",
+      "INFO 2026-12-04 19:05:20,345 ride-v01-9460-p4-metrics6-78000000_LLMServer:qwen-0_5b eb114hhd ride-p4-metrics6-7 -- CALL chat OK 27860.6ms"
+    ],
+    "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816"
+  },
+  {
+    "logs": [
+      "INFO 2026-12-04 19:05:18,469 ride-v01-9460-p4-metrics6-78000000_LLMServer:qwen-0_5b qt21ux56 ride-p4-metrics6-10 -- CALL chat OK 26305.8ms",
+      "INFO 2026-12-04 19:05:18,597 ride-v01-9460-p4-metrics6-78000000_LLMServer:qwen-0_5b qt21ux56 ride-p4-metrics6-6 -- CALL chat OK 26155.7ms",
+      "INFO 2026-12-04 19:05:18,645 ride-v01-9460-p4-metrics6-78000000_LLMServer:qwen-0_5b qt21ux56 ride-p4-metrics6-13 -- CALL chat OK 26203.1ms"
+    ],
+    "node": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6"
+  }
+]

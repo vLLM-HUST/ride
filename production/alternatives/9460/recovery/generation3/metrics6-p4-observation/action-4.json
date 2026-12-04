@@ -1,0 +1,75 @@
+{
+  "acknowledged": 1796410976.1960778,
+  "action": {
+    "action": "set_capacity",
+    "actor_id": "ride-v01-9460-p4-metrics6-writer",
+    "expected_resource_version": "1",
+    "operation_id": "ride-v01-9460-p4-metrics6-scale-4",
+    "owner_id": "ride-v01-9460-p4-metrics6-instance",
+    "owner_uid": "eef9b2d946e0c5c52b19437cbe8f32bb8a21e01a05e440f46916c6780938503f",
+    "parameters": {
+      "target": 4
+    },
+    "schema": "ride.action/v1",
+    "target": {
+      "kind": "InstancePool",
+      "name": "LLMServer:qwen-0_5b",
+      "uid": "1796410727.9931052"
+    }
+  },
+  "receipt": {
+    "action": "set_capacity",
+    "actor_id": "ride-v01-9460-p4-metrics6-writer",
+    "before_resource_version": "1",
+    "object": {
+      "kind": "InstancePool",
+      "name": "LLMServer:qwen-0_5b",
+      "uid": "1796410727.9931052"
+    },
+    "operation_id": "ride-v01-9460-p4-metrics6-scale-4",
+    "owner_id": "ride-v01-9460-p4-metrics6-instance",
+    "owner_uid": "eef9b2d946e0c5c52b19437cbe8f32bb8a21e01a05e440f46916c6780938503f",
+    "recorded_at": 1796410976.1838052,
+    "request_sha256": "34672d5320d34226cb27e07d8d11d4bc8cd1c64215fa1b8bb1118f576ee3b6b2",
+    "resource_version": "2",
+    "result": {
+      "before": {
+        "application": "ride-v01-9460-p4-metrics6-78000000",
+        "deployed_at": 1796410727.9931052,
+        "deployment": "LLMServer:qwen-0_5b",
+        "ready": 2,
+        "replicas": [
+          {
+            "actor_id": "c7230cfc73579940aceae35e0b000000",
+            "node_id": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+            "node_ip": "10.244.2.27",
+            "pid": 80409,
+            "replica_id": "mgdz7i8b",
+            "state": "RUNNING"
+          },
+          {
+            "actor_id": "041a8ee37a4e354b8071210a0b000000",
+            "node_id": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+            "node_ip": "10.244.2.26",
+            "pid": 259128,
+            "replica_id": "6gagiab6",
+            "state": "RUNNING"
+          }
+        ],
+        "target": 2
+      },
+      "reply": {
+        "message": "Scaling request received. Deployment will get scaled asynchronously."
+      },
+      "status": "ACCEPTED",
+      "target": 4
+    },
+    "schema": "ride.action-result/v1",
+    "target": {
+      "kind": "InstancePool",
+      "name": "LLMServer:qwen-0_5b",
+      "uid": "1796410727.9931052"
+    }
+  },
+  "sent": 1796410976.145352
+}

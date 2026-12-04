@@ -1,0 +1,336 @@
+{
+  "requests": [
+    {
+      "content_chunks": 508,
+      "done": true,
+      "end": 1796411120.0831416,
+      "first": 1796411092.8906236,
+      "http": 200,
+      "request": "ride-p4-metrics6-0",
+      "submitted": 1796411091.1215732,
+      "tokens": {
+        "completion_tokens": 512,
+        "prompt_tokens": 38,
+        "total_tokens": 550
+      }
+    },
+    {
+      "content_chunks": 508,
+      "done": true,
+      "end": 1796411120.6798615,
+      "first": 1796411092.80853,
+      "http": 200,
+      "request": "ride-p4-metrics6-1",
+      "submitted": 1796411091.122665,
+      "tokens": {
+        "completion_tokens": 512,
+        "prompt_tokens": 38,
+        "total_tokens": 550
+      }
+    },
+    {
+      "content_chunks": 508,
+      "done": true,
+      "end": 1796411120.0815723,
+      "first": 1796411092.9289844,
+      "http": 200,
+      "request": "ride-p4-metrics6-2",
+      "submitted": 1796411091.1231172,
+      "tokens": {
+        "completion_tokens": 512,
+        "prompt_tokens": 38,
+        "total_tokens": 550
+      }
+    },
+    {
+      "content_chunks": 508,
+      "done": true,
+      "end": 1796411120.3496423,
+      "first": 1796411092.8628058,
+      "http": 200,
+      "request": "ride-p4-metrics6-3",
+      "submitted": 1796411091.12362,
+      "tokens": {
+        "completion_tokens": 512,
+        "prompt_tokens": 38,
+        "total_tokens": 550
+      }
+    },
+    {
+      "content_chunks": 508,
+      "done": true,
+      "end": 1796411120.3471272,
+      "first": 1796411092.907508,
+      "http": 200,
+      "request": "ride-p4-metrics6-4",
+      "submitted": 1796411091.1240048,
+      "tokens": {
+        "completion_tokens": 512,
+        "prompt_tokens": 38,
+        "total_tokens": 550
+      }
+    },
+    {
+      "content_chunks": 508,
+      "done": true,
+      "end": 1796411120.226039,
+      "first": 1796411092.7390976,
+      "http": 200,
+      "request": "ride-p4-metrics6-5",
+      "submitted": 1796411091.2291172,
+      "tokens": {
+        "completion_tokens": 512,
+        "prompt_tokens": 38,
+        "total_tokens": 550
+      }
+    },
+    {
+      "content_chunks": 508,
+      "done": true,
+      "end": 1796411118.6060169,
+      "first": 1796411092.6485627,
+      "http": 200,
+      "request": "ride-p4-metrics6-6",
+      "submitted": 1796411091.229621,
+      "tokens": {
+        "completion_tokens": 512,
+        "prompt_tokens": 38,
+        "total_tokens": 550
+      }
+    },
+    {
+      "content_chunks": 508,
+      "done": true,
+      "end": 1796411120.3498175,
+      "first": 1796411092.8933978,
+      "http": 200,
+      "request": "ride-p4-metrics6-7",
+      "submitted": 1796411091.230059,
+      "tokens": {
+        "completion_tokens": 512,
+        "prompt_tokens": 38,
+        "total_tokens": 550
+      }
+    },
+    {
+      "content_chunks": 508,
+      "done": true,
+      "end": 1796411120.0810673,
+      "first": 1796411092.9111476,
+      "http": 200,
+      "request": "ride-p4-metrics6-8",
+      "submitted": 1796411091.230738,
+      "tokens": {
+        "completion_tokens": 512,
+        "prompt_tokens": 38,
+        "total_tokens": 550
+      }
+    },
+    {
+      "content_chunks": 508,
+      "done": true,
+      "end": 1796411120.5551271,
+      "first": 1796411092.620476,
+      "http": 200,
+      "request": "ride-p4-metrics6-9",
+      "submitted": 1796411091.2313106,
+      "tokens": {
+        "completion_tokens": 512,
+        "prompt_tokens": 38,
+        "total_tokens": 550
+      }
+    },
+    {
+      "content_chunks": 508,
+      "done": true,
+      "end": 1796411118.471814,
+      "first": 1796411092.471217,
+      "http": 200,
+      "request": "ride-p4-metrics6-10",
+      "submitted": 1796411091.2320635,
+      "tokens": {
+        "completion_tokens": 512,
+        "prompt_tokens": 38,
+        "total_tokens": 550
+      }
+    },
+    {
+      "content_chunks": 508,
+      "done": true,
+      "end": 1796411120.0788963,
+      "first": 1796411092.8964555,
+      "http": 200,
+      "request": "ride-p4-metrics6-11",
+      "submitted": 1796411091.2327287,
+      "tokens": {
+        "completion_tokens": 512,
+        "prompt_tokens": 38,
+        "total_tokens": 550
+      }
+    },
+    {
+      "content_chunks": 508,
+      "done": true,
+      "end": 1796411120.6796398,
+      "first": 1796411092.8231304,
+      "http": 200,
+      "request": "ride-p4-metrics6-12",
+      "submitted": 1796411091.2332432,
+      "tokens": {
+        "completion_tokens": 512,
+        "prompt_tokens": 38,
+        "total_tokens": 550
+      }
+    },
+    {
+      "content_chunks": 508,
+      "done": true,
+      "end": 1796411118.6476,
+      "first": 1796411092.6990678,
+      "http": 200,
+      "request": "ride-p4-metrics6-13",
+      "submitted": 1796411091.2339985,
+      "tokens": {
+        "completion_tokens": 512,
+        "prompt_tokens": 38,
+        "total_tokens": 550
+      }
+    },
+    {
+      "content_chunks": 508,
+      "done": true,
+      "end": 1796411119.930139,
+      "first": 1796411092.7121413,
+      "http": 200,
+      "request": "ride-p4-metrics6-14",
+      "submitted": 1796411091.235322,
+      "tokens": {
+        "completion_tokens": 512,
+        "prompt_tokens": 38,
+        "total_tokens": 550
+      }
+    },
+    {
+      "content_chunks": 508,
+      "done": true,
+      "end": 1796411120.3449688,
+      "first": 1796411092.8927073,
+      "http": 200,
+      "request": "ride-p4-metrics6-15",
+      "submitted": 1796411091.2360063,
+      "tokens": {
+        "completion_tokens": 512,
+        "prompt_tokens": 38,
+        "total_tokens": 550
+      }
+    }
+  ],
+  "samples": {
+    "application": "ride-v01-9460-p4-metrics6-78000000",
+    "deployed_at": 1796410727.9931052,
+    "deployment": "LLMServer:qwen-0_5b",
+    "ready": 1,
+    "replicas": [
+      {
+        "actor_id": "041a8ee37a4e354b8071210a0b000000",
+        "node_id": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+        "node_ip": "10.244.2.26",
+        "pid": 259128,
+        "replica_id": "6gagiab6",
+        "state": "RUNNING"
+      }
+    ],
+    "target": 1
+  },
+  "transition": {
+    "acknowledged": 1796411092.900228,
+    "action": {
+      "action": "set_capacity",
+      "actor_id": "ride-v01-9460-p4-metrics6-writer",
+      "expected_resource_version": "2",
+      "operation_id": "ride-v01-9460-p4-metrics6-scale-1",
+      "owner_id": "ride-v01-9460-p4-metrics6-instance",
+      "owner_uid": "eef9b2d946e0c5c52b19437cbe8f32bb8a21e01a05e440f46916c6780938503f",
+      "parameters": {
+        "target": 1
+      },
+      "schema": "ride.action/v1",
+      "target": {
+        "kind": "InstancePool",
+        "name": "LLMServer:qwen-0_5b",
+        "uid": "1796410727.9931052"
+      }
+    },
+    "receipt": {
+      "action": "set_capacity",
+      "actor_id": "ride-v01-9460-p4-metrics6-writer",
+      "before_resource_version": "2",
+      "object": {
+        "kind": "InstancePool",
+        "name": "LLMServer:qwen-0_5b",
+        "uid": "1796410727.9931052"
+      },
+      "operation_id": "ride-v01-9460-p4-metrics6-scale-1",
+      "owner_id": "ride-v01-9460-p4-metrics6-instance",
+      "owner_uid": "eef9b2d946e0c5c52b19437cbe8f32bb8a21e01a05e440f46916c6780938503f",
+      "recorded_at": 1796411092.887235,
+      "request_sha256": "31e6255194782aa6ecc39e1ab1c3a70fd5d0a5210975af75b5f9881ebb9e7fb1",
+      "resource_version": "3",
+      "result": {
+        "before": {
+          "application": "ride-v01-9460-p4-metrics6-78000000",
+          "deployed_at": 1796410727.9931052,
+          "deployment": "LLMServer:qwen-0_5b",
+          "ready": 4,
+          "replicas": [
+            {
+              "actor_id": "c7230cfc73579940aceae35e0b000000",
+              "node_id": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+              "node_ip": "10.244.2.27",
+              "pid": 80409,
+              "replica_id": "mgdz7i8b",
+              "state": "RUNNING"
+            },
+            {
+              "actor_id": "041a8ee37a4e354b8071210a0b000000",
+              "node_id": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+              "node_ip": "10.244.2.26",
+              "pid": 259128,
+              "replica_id": "6gagiab6",
+              "state": "RUNNING"
+            },
+            {
+              "actor_id": "a1c94ac98722fd4a4bfb160d0b000000",
+              "node_id": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+              "node_ip": "10.244.0.32",
+              "pid": 58675,
+              "replica_id": "eb114hhd",
+              "state": "RUNNING"
+            },
+            {
+              "actor_id": "eba34a7eece5dd720e4bac070b000000",
+              "node_id": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+              "node_ip": "10.244.0.33",
+              "pid": 60115,
+              "replica_id": "qt21ux56",
+              "state": "RUNNING"
+            }
+          ],
+          "target": 4
+        },
+        "reply": {
+          "message": "Scaling request received. Deployment will get scaled asynchronously."
+        },
+        "status": "ACCEPTED",
+        "target": 1
+      },
+      "schema": "ride.action-result/v1",
+      "target": {
+        "kind": "InstancePool",
+        "name": "LLMServer:qwen-0_5b",
+        "uid": "1796410727.9931052"
+      }
+    },
+    "sent": 1796411092.8462677
+  }
+}

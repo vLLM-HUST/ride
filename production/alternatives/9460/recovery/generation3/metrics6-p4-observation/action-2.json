@@ -1,0 +1,67 @@
+{
+  "acknowledged": 1796410855.2822773,
+  "action": {
+    "action": "set_capacity",
+    "actor_id": "ride-v01-9460-p4-metrics6-writer",
+    "expected_resource_version": "0",
+    "operation_id": "ride-v01-9460-p4-metrics6-scale-2",
+    "owner_id": "ride-v01-9460-p4-metrics6-instance",
+    "owner_uid": "eef9b2d946e0c5c52b19437cbe8f32bb8a21e01a05e440f46916c6780938503f",
+    "parameters": {
+      "target": 2
+    },
+    "schema": "ride.action/v1",
+    "target": {
+      "kind": "InstancePool",
+      "name": "LLMServer:qwen-0_5b",
+      "uid": "1796410727.9931052"
+    }
+  },
+  "receipt": {
+    "action": "set_capacity",
+    "actor_id": "ride-v01-9460-p4-metrics6-writer",
+    "before_resource_version": "0",
+    "object": {
+      "kind": "InstancePool",
+      "name": "LLMServer:qwen-0_5b",
+      "uid": "1796410727.9931052"
+    },
+    "operation_id": "ride-v01-9460-p4-metrics6-scale-2",
+    "owner_id": "ride-v01-9460-p4-metrics6-instance",
+    "owner_uid": "eef9b2d946e0c5c52b19437cbe8f32bb8a21e01a05e440f46916c6780938503f",
+    "recorded_at": 1796410855.2697365,
+    "request_sha256": "bef1a53fcb7b68a6e0c1e4cfc3ce0c9f296ad18440331c75edbfb6579debf6d1",
+    "resource_version": "1",
+    "result": {
+      "before": {
+        "application": "ride-v01-9460-p4-metrics6-78000000",
+        "deployed_at": 1796410727.9931052,
+        "deployment": "LLMServer:qwen-0_5b",
+        "ready": 1,
+        "replicas": [
+          {
+            "actor_id": "c7230cfc73579940aceae35e0b000000",
+            "node_id": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+            "node_ip": "10.244.2.27",
+            "pid": 80409,
+            "replica_id": "mgdz7i8b",
+            "state": "RUNNING"
+          }
+        ],
+        "target": 1
+      },
+      "reply": {
+        "message": "Scaling request received. Deployment will get scaled asynchronously."
+      },
+      "status": "ACCEPTED",
+      "target": 2
+    },
+    "schema": "ride.action-result/v1",
+    "target": {
+      "kind": "InstancePool",
+      "name": "LLMServer:qwen-0_5b",
+      "uid": "1796410727.9931052"
+    }
+  },
+  "sent": 1796410855.230506
+}

@@ -1,0 +1,73 @@
+{
+  "args": {
+    "ingress_deployment_config": {
+      "autoscaling_config": null,
+      "num_replicas": 1,
+      "ray_actor_options": {
+        "runtime_env": {
+          "env_vars": {
+            "HF_HUB_OFFLINE": "1",
+            "PYTHONPATH": "/workspace/home/ride-production-260/p6-candidates/f8313715227845cca2e650e9e2613aee3de040ed0fb946b53c9b7f92ec1e3ed6/packages:/workspace/home/ride-production-260/source:/vllm-workspace/vllm:/usr/local/Ascend/cann-9.1.0/python/site-packages:/usr/local/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe:/usr/local/Ascend/ascend-toolkit/latest/python/site-packages:/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe",
+            "RAY_SERVE_LLM_ENABLE_DIRECT_STREAMING": "0",
+            "RAY_SERVE_VLLM023_COMPAT": "1",
+            "RIDE_KV_GEOMETRY_DIR": "/workspace/home/ride-production-260/p6-candidates/f8313715227845cca2e650e9e2613aee3de040ed0fb946b53c9b7f92ec1e3ed6/geometry/ride-9460-private-aaf2ac4617c8/ride-v01-9460-p4-metrics6/mechanism",
+            "TRANSFORMERS_OFFLINE": "1"
+          },
+          "worker_process_setup_hook": "ray_serve_compat023.install"
+        }
+      }
+    },
+    "llm_configs": [
+      {
+        "deployment_config": {
+          "graceful_shutdown_timeout_s": 180,
+          "graceful_shutdown_wait_loop_s": 1,
+          "num_replicas": 1,
+          "ray_actor_options": {
+            "num_cpus": 1,
+            "resources": {
+              "NPU": 1
+            }
+          }
+        },
+        "engine_kwargs": {
+          "disable_log_stats": false,
+          "dtype": "float16",
+          "enforce_eager": true,
+          "gpu_memory_utilization": 0.35,
+          "max_model_len": 2048,
+          "max_num_seqs": 8,
+          "tensor_parallel_size": 1
+        },
+        "log_engine_metrics": false,
+        "model_loading_config": {
+          "model_id": "qwen-0.5b",
+          "model_source": "/data/shared_upload/myc-ride-prod-260-assets/Qwen2.5-0.5B-Instruct"
+        },
+        "placement_group_config": {
+          "bundles": [
+            {
+              "CPU": 1
+            }
+          ],
+          "strategy": "STRICT_PACK"
+        },
+        "runtime_env": {
+          "env_vars": {
+            "HF_HUB_OFFLINE": "1",
+            "PYTHONPATH": "/workspace/home/ride-production-260/p6-candidates/f8313715227845cca2e650e9e2613aee3de040ed0fb946b53c9b7f92ec1e3ed6/packages:/workspace/home/ride-production-260/source:/vllm-workspace/vllm:/usr/local/Ascend/cann-9.1.0/python/site-packages:/usr/local/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe:/usr/local/Ascend/ascend-toolkit/latest/python/site-packages:/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe",
+            "RAY_SERVE_LLM_ENABLE_DIRECT_STREAMING": "0",
+            "RAY_SERVE_VLLM023_COMPAT": "1",
+            "RIDE_KV_GEOMETRY_DIR": "/workspace/home/ride-production-260/p6-candidates/f8313715227845cca2e650e9e2613aee3de040ed0fb946b53c9b7f92ec1e3ed6/geometry/ride-9460-private-aaf2ac4617c8/ride-v01-9460-p4-metrics6/mechanism",
+            "TRANSFORMERS_OFFLINE": "1"
+          },
+          "worker_process_setup_hook": "ray_serve_compat023.install"
+        },
+        "server_cls": "thunderagent_controller_mod.ride_managed.geometry_server.LLMServer"
+      }
+    ]
+  },
+  "endpoint": "http://127.0.0.1:18671/ride-v01-9460-p4-metrics6",
+  "external_scaler_enabled": true,
+  "id": "ride-v01-9460-p4-metrics6"
+}

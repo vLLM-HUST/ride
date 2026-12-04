@@ -1,0 +1,214 @@
+[
+  {
+    "key": [
+      1,
+      [
+        [
+          "6gagiab6",
+          "RUNNING"
+        ],
+        [
+          "eb114hhd",
+          "RUNNING"
+        ],
+        [
+          "mgdz7i8b",
+          "RUNNING"
+        ],
+        [
+          "qt21ux56",
+          "RUNNING"
+        ]
+      ]
+    ],
+    "serve": {
+      "application": "ride-v01-9460-p4-metrics6-78000000",
+      "deployed_at": 1796410727.9931052,
+      "deployment": "LLMServer:qwen-0_5b",
+      "ready": 4,
+      "replicas": [
+        {
+          "actor_id": "c7230cfc73579940aceae35e0b000000",
+          "node_id": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+          "node_ip": "10.244.2.27",
+          "pid": 80409,
+          "replica_id": "mgdz7i8b",
+          "state": "RUNNING"
+        },
+        {
+          "actor_id": "041a8ee37a4e354b8071210a0b000000",
+          "node_id": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+          "node_ip": "10.244.2.26",
+          "pid": 259128,
+          "replica_id": "6gagiab6",
+          "state": "RUNNING"
+        },
+        {
+          "actor_id": "a1c94ac98722fd4a4bfb160d0b000000",
+          "node_id": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+          "node_ip": "10.244.0.32",
+          "pid": 58675,
+          "replica_id": "eb114hhd",
+          "state": "RUNNING"
+        },
+        {
+          "actor_id": "eba34a7eece5dd720e4bac070b000000",
+          "node_id": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+          "node_ip": "10.244.0.33",
+          "pid": 60115,
+          "replica_id": "qt21ux56",
+          "state": "RUNNING"
+        }
+      ],
+      "target": 1
+    },
+    "t": 1796411092.9157827
+  },
+  {
+    "key": [
+      1,
+      [
+        [
+          "6gagiab6",
+          "RUNNING"
+        ],
+        [
+          "eb114hhd",
+          "STOPPING"
+        ],
+        [
+          "mgdz7i8b",
+          "STOPPING"
+        ],
+        [
+          "qt21ux56",
+          "STOPPING"
+        ]
+      ]
+    ],
+    "serve": {
+      "application": "ride-v01-9460-p4-metrics6-78000000",
+      "deployed_at": 1796410727.9931052,
+      "deployment": "LLMServer:qwen-0_5b",
+      "ready": 1,
+      "replicas": [
+        {
+          "actor_id": "c7230cfc73579940aceae35e0b000000",
+          "node_id": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+          "node_ip": "10.244.2.27",
+          "pid": 80409,
+          "replica_id": "mgdz7i8b",
+          "state": "STOPPING"
+        },
+        {
+          "actor_id": "a1c94ac98722fd4a4bfb160d0b000000",
+          "node_id": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+          "node_ip": "10.244.0.32",
+          "pid": 58675,
+          "replica_id": "eb114hhd",
+          "state": "STOPPING"
+        },
+        {
+          "actor_id": "eba34a7eece5dd720e4bac070b000000",
+          "node_id": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+          "node_ip": "10.244.0.33",
+          "pid": 60115,
+          "replica_id": "qt21ux56",
+          "state": "STOPPING"
+        },
+        {
+          "actor_id": "041a8ee37a4e354b8071210a0b000000",
+          "node_id": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+          "node_ip": "10.244.2.26",
+          "pid": 259128,
+          "replica_id": "6gagiab6",
+          "state": "RUNNING"
+        }
+      ],
+      "target": 1
+    },
+    "t": 1796411093.277479
+  },
+  {
+    "key": [
+      1,
+      [
+        [
+          "6gagiab6",
+          "RUNNING"
+        ],
+        [
+          "eb114hhd",
+          "STOPPING"
+        ],
+        [
+          "mgdz7i8b",
+          "STOPPING"
+        ]
+      ]
+    ],
+    "serve": {
+      "application": "ride-v01-9460-p4-metrics6-78000000",
+      "deployed_at": 1796410727.9931052,
+      "deployment": "LLMServer:qwen-0_5b",
+      "ready": 1,
+      "replicas": [
+        {
+          "actor_id": "c7230cfc73579940aceae35e0b000000",
+          "node_id": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+          "node_ip": "10.244.2.27",
+          "pid": 80409,
+          "replica_id": "mgdz7i8b",
+          "state": "STOPPING"
+        },
+        {
+          "actor_id": "a1c94ac98722fd4a4bfb160d0b000000",
+          "node_id": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+          "node_ip": "10.244.0.32",
+          "pid": 58675,
+          "replica_id": "eb114hhd",
+          "state": "STOPPING"
+        },
+        {
+          "actor_id": "041a8ee37a4e354b8071210a0b000000",
+          "node_id": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+          "node_ip": "10.244.2.26",
+          "pid": 259128,
+          "replica_id": "6gagiab6",
+          "state": "RUNNING"
+        }
+      ],
+      "target": 1
+    },
+    "t": 1796411119.3826332
+  },
+  {
+    "key": [
+      1,
+      [
+        [
+          "6gagiab6",
+          "RUNNING"
+        ]
+      ]
+    ],
+    "serve": {
+      "application": "ride-v01-9460-p4-metrics6-78000000",
+      "deployed_at": 1796410727.9931052,
+      "deployment": "LLMServer:qwen-0_5b",
+      "ready": 1,
+      "replicas": [
+        {
+          "actor_id": "041a8ee37a4e354b8071210a0b000000",
+          "node_id": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+          "node_ip": "10.244.2.26",
+          "pid": 259128,
+          "replica_id": "6gagiab6",
+          "state": "RUNNING"
+        }
+      ],
+      "target": 1
+    },
+    "t": 1796411121.241177
+  }
+]
