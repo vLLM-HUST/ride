@@ -1,0 +1,20 @@
+{
+  "application": "myc-ride-9460-p6-7ebc60815b45",
+  "entrypoint": "/workspace/home/ride-production-260/venv/bin/python -u /workspace/home/ride-production-260/p6-candidates/7ebc60815b451e519517674e29c2546989483217476470a4abcb77bd873ae7c3/native/serve_qwen.py deploy --gcs 10.244.2.26:18379",
+  "job": "myc-ride-9460-p6-7ebc60815b45-e37bab3e92a8",
+  "private_run": "ride-9460-private-aaf2ac4617c8",
+  "profile": {
+    "engine_kwargs": {
+      "compilation_config": {
+        "cudagraph_mode": "FULL_DECODE_ONLY"
+      },
+      "enforce_eager": false
+    },
+    "name": "ascend-full-decode-only",
+    "parent_request_lock_sha256": "d6be32e8c6177fa9e41ea1e0df5742dc4f6be9786f9221b1a853d80686376e1a",
+    "platform_source_sha256": "30c75952f784c4d047d7202dd7f68c8fc7c22bb975853a5048fb51ffcbe1f2a8",
+    "protocol_sha256": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12"
+  },
+  "runtime": "28a98815558048fb8d65e739b0646e4d",
+  "source": "e37bab3e92a8d735d89f253406cbddd03d56b903d676daea7b3a1d37c857efae"
+}

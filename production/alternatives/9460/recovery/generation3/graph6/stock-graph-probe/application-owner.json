@@ -1,0 +1,43 @@
+{
+  "application": "myc-ride-9460-p6-7ebc60815b45",
+  "configuration": {
+    "deployment_config": {
+      "num_replicas": 1,
+      "ray_actor_options": {
+        "num_cpus": 1,
+        "resources": {
+          "NPU": 1
+        }
+      }
+    },
+    "engine_kwargs": {
+      "compilation_config": {
+        "cudagraph_mode": "FULL_DECODE_ONLY"
+      },
+      "disable_log_stats": false,
+      "dtype": "float16",
+      "enforce_eager": false,
+      "gpu_memory_utilization": 0.35,
+      "max_model_len": 2048,
+      "max_num_seqs": 8,
+      "tensor_parallel_size": 1
+    },
+    "log_engine_metrics": false,
+    "model_loading_config": {
+      "model_id": "qwen-0.5b",
+      "model_source": "/data/shared_upload/myc-ride-prod-260-assets/Qwen2.5-0.5B-Instruct"
+    },
+    "placement_group_config": {
+      "bundles": [
+        {
+          "CPU": 1
+        }
+      ],
+      "strategy": "STRICT_PACK"
+    }
+  },
+  "driver": "37010000",
+  "epoch": 1796415321.9882796,
+  "job": "myc-ride-9460-p6-7ebc60815b45-e37bab3e92a8",
+  "source": "e37bab3e92a8d735d89f253406cbddd03d56b903d676daea7b3a1d37c857efae"
+}

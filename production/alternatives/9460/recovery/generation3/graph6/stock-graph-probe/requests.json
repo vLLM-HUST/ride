@@ -1,0 +1,30 @@
+[
+  {
+    "duration": 0.36156335612758994,
+    "id": "myc-9460-1796415458451403175",
+    "model": "qwen-0.5b",
+    "output": "The capital of France is Paris.",
+    "status": 200,
+    "stream": false,
+    "usage": {
+      "completion_tokens": 8,
+      "completion_tokens_details": null,
+      "prompt_tokens": 41,
+      "prompt_tokens_details": null,
+      "total_tokens": 49
+    }
+  },
+  {
+    "duration": 0.15045006899163127,
+    "id": "myc-9460-1796415458821754282",
+    "model": "qwen-0.5b",
+    "output": "The capital of France is Paris.",
+    "status": 200,
+    "stream": true,
+    "usage": {
+      "completion_tokens": 8,
+      "prompt_tokens": 41,
+      "total_tokens": 49
+    }
+  }
+]
