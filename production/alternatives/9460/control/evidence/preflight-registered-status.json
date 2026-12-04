@@ -1,0 +1,26 @@
+{
+  "runtime": "e4664888790141459fd12126b13c8a55",
+  "management_job": "ride-9460-control-8e4d5a2b904515b699ac",
+  "generation": "ride-9460-private-b41fab4d4cc1",
+  "registered": {
+    "model_services": [
+      {
+        "id": "ride-v01-9460-dual-qualification",
+        "job_id": "ride-model-admin-myc-ride-prod-260-e4664888790141459fd12126b13c8a55-feeef2e7",
+        "job_status": "PENDING",
+        "ready": false
+      }
+    ],
+    "controllers": [
+      {
+        "id": "system-observer",
+        "job_id": "ride-controller-admin-myc-ride-prod-260-e4664888790141459fd12126b13c8a55-158e00ab",
+        "job_status": "STOPPED",
+        "ready": false
+      }
+    ]
+  },
+  "applications": {
+    "myc-ride-9460-qwen": "RUNNING"
+  }
+}

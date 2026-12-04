@@ -1,0 +1,115 @@
+"""Reconcile registered resources before stopping an exact RIDE Runtime."""
+import json
+from pathlib import Path
+
+TERMINAL = {"FAILED", "SUCCEEDED", "STOPPED"}
+
+
+def reconciled(scope, status, dashboard_status, applications):
+    receipts = []
+    current = set(applications)
+    def load(path):
+        return json.loads(path.read_bytes())
+
+    for row in status["model_services"]:
+        service = row["id"]
+        if service not in ("ride-v01-9460-dual", "ride-v01-9460-dual-qualification"):
+            raise ValueError("Unrecognized registered model")
+        root = scope/service
+        files = [root/"owner.json", *root.glob("attempts/*/owner.json")]
+        matches = [load(f) for f in files if f.exists() and load(f)["job"] == row["job_id"]]
+        if len(matches) != 1 or matches[0]["runtime"] != status["run_id"]:
+            raise ValueError("Registered model missing its exact Runtime/Job receipt")
+        if any(app.startswith(service+"-") and applications[app].get("route_prefix") == "/"+service for app in current):
+            raise ValueError("Owned Serve application is still registered")
+        receipts.append(row)
+
+    for row in status["controllers"]:
+        if row["id"] == "system-observer":
+            continue
+        matches = [load(f) for f in scope.glob("ride-v01-9460-dual*/mods/*/stopped.json")
+                   if load(f).get("job_id") == row["job_id"]]
+        if len(matches) != 1 or row["id"] != "qualification-"+matches[0]["role"]:
+            raise ValueError("Controller lacks its scoped stop receipt")
+        receipts.append(row)
+
+    for row in receipts:
+        if row["job_status"] not in TERMINAL or dashboard_status(row["job_id"]) != row["job_status"]:
+            raise ValueError("Resource has not reached the same terminal state on both control planes")
+    return [{"id":r["id"], "job":r["job_id"], "status":r["job_status"]} for r in receipts]
+
+
+def inspect_or_stop(expected_run, expected_management_job, action):
+    if action not in ("status","stop"):raise ValueError("Unknown operation")
+    import fcntl, importlib.util, re, shlex
+    import requests
+    from ride.sdk import RideClient
+    root = Path("/workspace/home/ride-production-260")
+    if not re.fullmatch(r"ride-9460-private-[a-f0-9]{12}", expected_run) or not re.fullmatch(r"ride-9460-control-[a-f0-9]{20}", expected_management_job):
+        raise ValueError("Invalid generation or management Job")
+    scope = root/"control-state"/expected_run/expected_management_job
+    owner = json.loads((scope/"runtime-owner.json").read_bytes())
+    if owner["job"] != expected_management_job or owner["run"] != expected_run:
+        raise ValueError("Existing management owner mismatch")
+    # The cluster lookup and SDK resolution use the same checks as the installed management Job.
+    cfg = json.loads((root/"active.json").read_bytes())
+    if cfg["run"] != expected_run or cfg["dashboard"]!="http://127.0.0.1:18675":
+        raise ValueError("Private Ray generation changed")
+    auth=Path(cfg["token_file"]).read_text().strip()
+    with requests.Session() as http:
+        http.trust_env=False
+        def get(path):
+            r=http.get(cfg["dashboard"]+path,headers={"Authorization":"Bearer "+auth},timeout=10);r.raise_for_status();return r.json()
+        j=get("/api/jobs/"+expected_management_job)
+        argv=shlex.split(j["entrypoint"])
+        if (len(argv) not in (5,7) or argv[0]!=str(root/"venv/bin/python") or argv[2:5]!=["serve","--expected-run",expected_run] or
+                len(argv)==7 and (argv[5]!="--release" or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}",argv[6]))):
+            raise ValueError("Management entrypoint differs")
+        source=Path(argv[1]).resolve()
+        if (source.name!="manage.py" or source.parent.parent!=(root/"control/releases") or
+                not re.fullmatch(r"[a-f0-9]{20}",source.parent.name)):
+            raise ValueError("Unrecognized management release path")
+        spec=importlib.util.spec_from_file_location("installed_management",source)
+        management=importlib.util.module_from_spec(spec);spec.loader.exec_module(management)
+        if len(argv)==7:management.RELEASE=argv[6]
+        cfg,jobs=management.binding()
+        if management.management_job(cfg)!=expected_management_job:
+            raise ValueError("Management release byte identity drift")
+        with (scope/"operator.lock").open("a") as lock:
+            fcntl.flock(lock,fcntl.LOCK_EX)
+            end=scope/"stopped.json"
+            if end.exists():
+                previous=management.data(end)
+                if previous["job"]!=expected_management_job or not jobs.get_job_status(expected_management_job).is_terminal():
+                    raise ValueError("Management retirement mismatch")
+                return previous
+            sdk=RideClient(management.MGMT,token=management.token(scope/"management.token"),timeout=10)
+            status=sdk.status()
+            if status["run_id"]!=owner["runtime"] or status["workspace"]!=management.WORKSPACE:
+                raise ValueError("Unrelated RIDE Runtime")
+            apps=get(management.APPS)["applications"]
+            if action=="status":
+                return dict(runtime=owner["runtime"],management_job=expected_management_job,generation=expected_run,
+                            registered={k:[{n:row.get(n) for n in ("id","job_id","job_status","ready")} for row in status[k]]
+                                        for k in ("model_services","controllers")},
+                            applications={n:row.get("status") for n,row in apps.items()})
+            reconciled(scope,status,lambda i:get("/api/jobs/"+i)["status"],apps)
+            obs=management.data(scope/"observer-owner.json")
+            row=sdk.controllers.describe(management.NAME)
+            if row["job_id"]!=obs["job_id"]:
+                raise ValueError("Observer identity drift")
+            if row["job_status"] not in TERMINAL:
+                sdk.controllers.stop(management.NAME, expected_job_id=obs["job_id"])
+            management.wait(lambda:jobs.get_job_status(obs["job_id"]).is_terminal())
+            final=reconciled(scope,sdk.status(),lambda i:get("/api/jobs/"+i)["status"],get(management.APPS)["applications"])
+            jobs.stop_job(expected_management_job)
+            management.wait(lambda:jobs.get_job_status(expected_management_job).is_terminal())
+            result=dict(job=expected_management_job,observer=obs["job_id"],management_status=jobs.get_job_status(expected_management_job).value,
+                        observer_status=jobs.get_job_status(obs["job_id"]).value,terminal_resources=final)
+            management.put(end,result)
+            return result
+
+
+if __name__=="__main__":
+    import sys
+    print(json.dumps(inspect_or_stop(*sys.argv[1:]),indent=2))

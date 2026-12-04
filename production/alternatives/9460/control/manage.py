@@ -5,6 +5,7 @@ import hashlib
 import importlib.metadata as md
 import json
 import os
+import re
 from pathlib import Path
 import secrets
 import shlex
@@ -22,6 +23,7 @@ OBSERVER="http://127.0.0.1:18677"
 NAME="system-observer"
 WORKSPACE="admin/myc-ride-prod-260"
 APPS="/api/serve/applications/"
+RELEASE="first"
 
 
 def check(ok, reason):
@@ -125,7 +127,8 @@ def owner(active):
 
 
 def cmd(scope):
-    return shlex.join([str(PY),str(Path(__file__).resolve()),"serve", "--expected-run",scope.parent.name])
+    return shlex.join([str(PY),str(Path(__file__).resolve()),"serve", "--expected-run",scope.parent.name]
+                      + (["--release",RELEASE] if RELEASE!="first" else []))
 
 
 def get_job(client,name):
@@ -150,7 +153,8 @@ def service(a, jobs, scope):
 
 
 def management_job(a):
-    identity=hashlib.sha256((a["run"]+sha(Path(__file__))+sha(HERE/"packages.json")).encode()).hexdigest()
+    identity=hashlib.sha256((a["run"]+sha(Path(__file__))+sha(HERE/"packages.json")+
+                             ("" if RELEASE=="first" else ":"+RELEASE)).encode()).hexdigest()
     return "ride-9460-control-"+identity[:20]
 
 
@@ -218,14 +222,22 @@ def manage(action, a, jobs, scope):
         check(row["job_id"]==observed["job_id"],"unrelated observer")
         return row if row.get("ready") else None
     if action=="stop":
-        check(not status["model_services"] and all(c["id"]==NAME for c in status["controllers"]),
-              "other managed resources exist; drain those separately")
-        sdk.controllers.stop(NAME,expected_job_id=observed["job_id"])
+        from retire_control import reconciled
+        def terminal_bindings():
+            response=requests.get(a["dashboard"]+APPS,headers={"Authorization":"Bearer "+os.environ["RAY_AUTH_TOKEN"]},timeout=8)
+            response.raise_for_status()
+            return reconciled(scope,sdk.status(),lambda key:jobs.get_job_status(key).value,response.json()["applications"])
+        terminal_bindings()
+        observer=sdk.controllers.describe(NAME)
+        check(observer["job_id"]==observed["job_id"],"unrelated observer")
+        if observer["job_status"] not in ("FAILED","STOPPED","SUCCEEDED"):
+            sdk.controllers.stop(NAME,expected_job_id=observed["job_id"])
         wait(lambda:jobs.get_job_status(observed["job_id"]).is_terminal())
+        retired=terminal_bindings()
         jobs.stop_job(name)
         wait(lambda:jobs.get_job_status(name).is_terminal())
         row=dict(job=name,observer=observed["job_id"],management_status=jobs.get_job_status(name).value,
-                 observer_status=jobs.get_job_status(observed["job_id"]).value)
+                 observer_status=jobs.get_job_status(observed["job_id"]).value,terminal_resources=retired)
         put(scope/"stopped.json",row)
         return row
     mod=wait(ready)
@@ -262,10 +274,14 @@ def manage(action, a, jobs, scope):
 
 
 def main():
+    global RELEASE
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("action",choices=["start","status","stop","serve"])
     cli.add_argument("--expected-run",required=True)
+    cli.add_argument("--release",default="first")
     args=cli.parse_args()
+    check(re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}",args.release),"invalid management release label")
+    RELEASE=args.release
     a,jobs=binding()
     check(a["run"]==args.expected_run,"private generation changed")
     scope=owner(a)

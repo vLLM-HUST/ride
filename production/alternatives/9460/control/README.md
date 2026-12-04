@@ -70,3 +70,7 @@ done
 ```
 
 每次 Mod 生命周期检查读取真实 Job、Actor 或限流层身份，并在定向停止前后调用 7B。动作结果和性能收益须另行验收。若引擎明确不提供本地缓存计数器，状态读回报告 UNSUPPORTED。若调用发生其他异常，报告 READBACK_FAILED。停止资格应用时使用同一组身份参数调用 `stop`，预期释放两块 NPU，保留单模型，随后再做一次真实生成。
+
+### 在同一 Ray 代际重新部署
+
+双模型重复提交同一 `--release` 返回同一 Job。需要重新部署时，先定向停止原模型并核销资源，再以新的 `--release second --previous-job "$OLD_MODEL_JOB"` 执行 preflight、start、status。旧 Job 须属于同一 Runtime 且处于终态，原 route 须已删除，原 owner 收据保留。清理整套管理服务时使用 `operate.py stop --expected-run "$GEN" --expected-management-job "$MANAGEMENT_JOB"`。该入口直接核对既有管理 Job 的部署源、实际 Dashboard、Runtime、模型和 Mod 终态，保留同一 Serve Proxy 中其他人的应用。管理面再次安装使用 `operate.py start --expected-run "$GEN" --release second`。查询既有管理服务可用 `operate.py status --expected-run "$GEN" --expected-management-job "$MANAGEMENT_JOB"`，包括观察器已按预期停止的情形。

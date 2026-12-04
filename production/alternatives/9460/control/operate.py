@@ -22,12 +22,20 @@ def main():
     c=argparse.ArgumentParser(description=__doc__)
     c.add_argument("action",choices=["start","status","stop"])
     c.add_argument("--expected-run",required=True)
+    c.add_argument("--release",default="first",help="distinct management installation label")
+    c.add_argument("--expected-management-job",help="exact existing management Job for reconciled retirement")
     args=c.parse_args()
     pods=json.loads(invoke(KUBE+["get","pod","-l","ray.io/cluster=ray-admin-myc-ride-prod-260","-o","json"]).stdout)
     names=[p["metadata"]["name"] for p in pods["items"] if p["status"]["phase"]=="Running"
            and p["metadata"]["name"].startswith("ray-admin-myc-ride-prod-260-head-")]
     if len(names)!=1:raise ValueError("Expected one live owned head")
-    files=[ROOT/"manage.py",ROOT/"packages.json",next((ROOT/"wheels").glob("*.whl"))]
+    if args.expected_management_job:
+        if args.action not in ("stop","status"):raise ValueError("Expected existing management Job for status or stop")
+        result=invoke(KUBE+["exec","-i",names[0],"-c","ray-head","--",BASE+"/venv/bin/python","-",
+                            args.expected_run,args.expected_management_job,args.action],(ROOT/"retire_control.py").read_bytes())
+        print(result.stdout.decode(),end="")
+        return
+    files=[ROOT/"manage.py",ROOT/"retire_control.py",ROOT/"packages.json",next((ROOT/"wheels").glob("*.whl"))]
     manifest={str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest() for f in files}
     release=BASE+"/control/releases/"+hashlib.sha256(json.dumps(manifest,sort_keys=True).encode()).hexdigest()[:20]
     bundle=io.BytesIO()
@@ -55,7 +63,7 @@ for n,h in manifest.items():
         if args.action=="start":
             invoke(remote+[BASE+"/venv/bin/python","-c",script,release,json.dumps(manifest)],bundle.getvalue())
         result=invoke(remote+["env","PYTHONPATH="+release+"/plugins",BASE+"/venv/bin/python",release+"/manage.py",
-                              args.action,"--expected-run",args.expected_run])
+                              args.action,"--expected-run",args.expected_run,"--release",args.release])
         print(result.stdout.decode(),end="")
     except subprocess.CalledProcessError as error:
         raise SystemExit(error.stderr.decode(errors="replace"))

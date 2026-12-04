@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import time
 import socket
@@ -189,6 +190,20 @@ def bindings(args):
     return a,auth,sdk,scope,topology
 
 
+def deployment_attempt(storage, release, previous):
+    if release=="first":
+        check(previous is None,"initial release has no predecessor")
+        return storage
+    check(re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}",release) and previous,
+          "subsequent release requires a bounded label and exact previous model Job")
+    receipts=[f for f in [storage/"owner.json",*storage.glob("attempts/*/owner.json")] if f.exists() and read(f)["job"]==previous]
+    check(len(receipts)==1,"previous model Job is not owned by this service")
+    attempt=storage/"attempts"/release
+    attempt.mkdir(mode=0o700,parents=True,exist_ok=True)
+    seal(attempt/"predecessor.json",{"job":previous})
+    return attempt
+
+
 def command(args, locked):
     from urllib.parse import urlsplit
     a,token,sdk,scope,topology=bindings(args)
@@ -199,6 +214,7 @@ def command(args, locked):
     paths={"qwen-0.5b":Path(args.model_05),"qwen-7b":Path(args.model_7b)}
     service,endpoint=target(args.profile)
     storage=scope/service;storage.mkdir(mode=0o700,exist_ok=True)
+    attempt=deployment_attempt(storage,args.release,args.previous_job)
     writer=storage/"kv-writer.token"
     config=configuration(paths,args.profile,writer)
 
@@ -229,7 +245,12 @@ def command(args, locked):
         if args.action in ("preflight","start"):
             existing=[m for m in status["model_services"] if m["id"]==service]
             # A recorded Job may be retried without another deployment.
-            if not existing:
+            starting_fresh=not existing
+            if args.previous_job and not (attempt/"owner.json").exists():
+                check(len(existing)==1 and existing[0]["job_id"]==args.previous_job and
+                      existing[0]["job_status"] in ("STOPPED","SUCCEEDED","FAILED"),"predecessor is not terminal")
+                starting_fresh=True
+            if starting_fresh:
                 check(set(apps["applications"])==({SMOKE} if neighbor else set()),
                       "unrecognized existing Serve application")
                 check(ray.available_resources().get("NPU")==free_if_ours_absent,"reserved accelerators in use by another workload")
@@ -263,7 +284,7 @@ def command(args, locked):
             seal(storage/"files.json",rows)
             if args.action=="preflight":
                 print(json.dumps(dict(config_sha256=spec["configuration_sha256"],workers=rows)));return
-            if not existing:
+            if starting_fresh:
                 http_opts=apps.get("http_options") or {}
                 if http_opts:
                     check(http_opts["port"]==18671 and http_opts["host"]=="127.0.0.1" and
@@ -272,10 +293,11 @@ def command(args, locked):
                     check(http_opts and http_opts["port"]==18671,"protected smoke proxy is absent")
                 else:
                     serve.start(proxy_location="HeadOnly",http_options=dict(host="127.0.0.1",port=18671,request_timeout_s=-1))
-            ack=sdk.models.start(service,spec,expected_job_id=None,operation_id=service+"-start-"+a["run"])
-            seal(storage/"owner.json",dict(job=ack["job_id"],runtime=args.expected_runtime,config=spec["configuration_sha256"]))
+            op=service+"-start-"+a["run"]+("" if args.release=="first" else "-"+args.release)
+            ack=sdk.models.start(service,spec,expected_job_id=args.previous_job,operation_id=op)
+            seal(attempt/"owner.json",dict(job=ack["job_id"],runtime=args.expected_runtime,config=spec["configuration_sha256"]))
             print(json.dumps(ack));return
-        owned=read(storage/"owner.json");row=sdk.models.describe(service)
+        owned=read(attempt/"owner.json");row=sdk.models.describe(service)
         check(owned["runtime"]==args.expected_runtime and row["job_id"]==owned["job"],"unrelated model Job")
         if args.action=="stop":
             job=http.get(DASHBOARD+"/api/jobs/"+quote(owned["job"],safe=""),headers={"Authorization":"Bearer "+token},timeout=8)
@@ -390,6 +412,8 @@ def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("action",choices=["mod-lifecycle","handoff-check","preflight","retire-observer","start","status","stop"])
     cli.add_argument("--expected-runtime",required=True);cli.add_argument("--expected-generation",required=True)
+    cli.add_argument("--release",default="first",help="immutable deployment operation label")
+    cli.add_argument("--previous-job",help="exact predecessor for a subsequent model deployment")
     cli.add_argument("--profile",choices=["dual","three-mod"],default="dual")
     cli.add_argument("--role",choices=["request","kv","instance"])
     cli.add_argument("--preserve-smoke",action="store_true")

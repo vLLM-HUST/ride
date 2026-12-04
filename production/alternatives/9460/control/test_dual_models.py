@@ -63,3 +63,32 @@ def test_three_mod_profile_only_small_model_has_guard_and_scoped_key(tmp_path):
     path=tmp_path/"qual.json";path.write_text(json.dumps(cfg))
     assert Adapter.load(dict(configuration=str(path),configuration_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                              id=cfg["id"],endpoint=cfg["endpoint"],model="qwen-7b"))[1]==list(MODELS)
+
+
+def test_redeployment_keeps_first_owner_and_rejects_unowned_predecessor(tmp_path):
+    from dual_models import deployment_attempt, seal
+    assert deployment_attempt(tmp_path, "first", None) == tmp_path
+    seal(tmp_path/"owner.json", {"job":"model-a"})
+    p=deployment_attempt(tmp_path,"r2","model-a")
+    assert p==tmp_path/"attempts"/"r2"
+    assert deployment_attempt(tmp_path,"r2","model-a")==p
+    with pytest.raises(ValueError):
+        deployment_attempt(tmp_path,"r3","foreign")
+    with pytest.raises(ValueError):
+        deployment_attempt(tmp_path,"../../foreign","model-a")
+
+
+def test_management_retirement_requires_exact_terminal_job_and_no_serve_route(tmp_path):
+    from retire_control import reconciled
+    service="ride-v01-9460-dual-qualification"
+    p=tmp_path/service;p.mkdir()
+    (p/"owner.json").write_text(json.dumps(dict(job="registered",runtime="runtime")))
+    row=dict(id=service,job_id="registered",job_status="STOPPED")
+    state=dict(model_services=[row],controllers=[],run_id="runtime")
+    assert reconciled(tmp_path,state,lambda _: "STOPPED",{})[0]["job"]=="registered"
+    with pytest.raises(ValueError):
+        reconciled(tmp_path,state,lambda _: "RUNNING",{})
+    with pytest.raises(ValueError):
+        reconciled(tmp_path,state,lambda _: "STOPPED",{service+"-0a":{"route_prefix":"/"+service}})
+    with pytest.raises(ValueError):
+        reconciled(tmp_path,dict(state,model_services=[dict(row,job_id="foreign")]),lambda _: "STOPPED",{})
