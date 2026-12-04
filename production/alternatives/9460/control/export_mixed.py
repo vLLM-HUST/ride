@@ -19,13 +19,16 @@ def writer(base,run,study,job):
     if (metadata["run"],metadata["private_run"],metadata["job"])!=(study,run,job):
         raise ValueError("Wrong mixed qualification")
     folder=campaign/"study"
-    allowed=re.compile(r"(?:mixed(?:-target|-plan)?\.jsonl?|mixed-cal-[0-9]+/(?:trace\.jsonl|before\.json|after\.json|mixed-target\.json|traffic/(?:run\.json|requests\.jsonl|programs\.jsonl))|mixed-run/(?:effects\.jsonl|dynamic-audit\.json|traffic/(?:run\.json|requests\.jsonl|programs\.jsonl))|fixture/(?:instance|request|kv)-(?:job|removed|restarted-job)\.json)")
+    allowed=re.compile(r"(?:mixed(?:-target|-plan)?\.jsonl?|mixed-cal-[0-9]+/(?:trace\.jsonl|before\.json|after\.json|mixed-target\.json|traffic/(?:run\.json|requests\.jsonl|programs\.jsonl))|mixed-run/(?:effects\.jsonl|dynamic-audit\.json|traffic/(?:run\.json|requests\.jsonl|programs\.jsonl))|fixture/(?:instance|request|kv|precheck)-(?:job|removed|restarted-job)\.json)")
     digests={}
     with tarfile.open(fileobj=sys.stdout.buffer,mode="w|gz") as tar:
-        for source in sorted(folder.rglob("*")):
-            name=source.relative_to(folder).as_posix()
-            if not allowed.fullmatch(name):continue
-            if not source.is_file() or source.is_symlink() or source.resolve()!=folder.resolve()/name:
+        candidates=[(source, source.relative_to(folder).as_posix(),folder) for source in sorted(folder.rglob("*"))
+                    if allowed.fullmatch(source.relative_to(folder).as_posix())]
+        model_results=campaign/study/"results"
+        probe=model_results/"cancel-probe/events.jsonl"
+        if probe.is_file():candidates.append((probe,"cancel-probe/events.jsonl",model_results))
+        for source,name,source_root in candidates:
+            if not source.is_file() or source.is_symlink() or source.resolve()!=source_root.resolve()/name:
                 raise ValueError("Unexpected evidence file")
             info=source.stat()
             with source.open("rb") as f:

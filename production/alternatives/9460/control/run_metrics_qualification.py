@@ -1,0 +1,62 @@
+"""Run a newly bound, instrumented dual release after the preceding models are retired."""
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+from operate import BASE, KUBE, ROOT, invoke
+
+
+def capture(output, program, args, *, required=True):
+    """Persist each phase and its exit code, including unsuccessful formal runs."""
+    stdout=output/(program+"-"+args[0]+".json")
+    stderr=stdout.with_suffix(".stderr")
+    command=[sys.executable,str((ROOT if program=="operate_dual" else ROOT.parent/"study")/(program+".py")),*args]
+    if stdout.exists() or stderr.exists():
+        raise ValueError("Evidence path already used: "+str(stdout))
+    with stdout.open("xb") as out,stderr.open("xb") as err:
+        result=subprocess.run(command,stdout=out,stderr=err)
+    receipt=dict(command=command,exit_code=result.returncode)
+    with (output/"operations.jsonl").open("a") as events:
+        events.write(json.dumps(receipt)+"\n")
+    if result.returncode:
+        if required:raise RuntimeError("Review "+str(stderr))
+        return {}
+    return json.loads(stdout.read_bytes())
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    for name in ("generation","runtime","revision","model-7b","out"):
+        parser.add_argument("--"+name,required=True)
+    args=parser.parse_args()
+    output=Path(args.out)
+    output.mkdir(parents=True,mode=0o700,exist_ok=False)
+    dual=["--expected-runtime",args.runtime,"--expected-generation",args.generation,
+          "--model-7b",args.model_7b,"--profile","three-mod","--binding-revision",args.revision,"--request-metrics"]
+    started=capture(output,"operate_dual",["start",*dual])
+    job,service=started["job_id"],started["id"]
+    pods=json.loads(invoke([*KUBE,"get","pod","-l","ray.io/cluster=ray-admin-myc-ride-prod-260,ray.io/node-type=head","-o","json"]).stdout)
+    head,=[p["metadata"]["name"] for p in pods["items"] if not p["metadata"].get("deletionTimestamp") and p["status"]["phase"]=="Running"]
+    timeline=invoke([*KUBE,"exec","-i",head,"-c","ray-head","--",BASE+"/venv/bin/python","-",job,args.generation,service],
+                    (ROOT/"watch_model.py").read_bytes())
+    (output/"model-timeline.jsonl").write_bytes(timeline.stdout)
+    capture(output,"operate_dual",["status",*dual])
+    common=["--expected-run",args.generation,"--expected-runtime",args.runtime,"--expected-model-job",job]
+    def phase(action,flags=(),required=True):
+        return capture(output,"operate_mixed",[action,*common,"--operation",args.revision+"-"+action,*flags],required=required)
+    checked=phase("check")
+    phase("calibrate")
+    phase("setup")
+    frozen=phase("freeze")
+    seal=frozen["result"]["seal"]
+    if checked["result"]["run"]!=frozen["result"]["run"]:raise ValueError("Study changed before freeze")
+    phase("run",["--manifest-sha256",seal],required=False)
+    phase("audit",["--manifest-sha256",seal],required=False)
+    print(json.dumps(dict(study=checked["result"]["run"],model_job=job,service=service,seal=seal,
+                          actions="preserve model for independent audit, selective cleanup and cancellation probe")))
+
+
+if __name__=="__main__":
+    main()

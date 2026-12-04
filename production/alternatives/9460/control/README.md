@@ -86,3 +86,21 @@ python3 production/alternatives/9460/control/operate.py stage --expected-run "$G
 stage 已在工作区真实返回第三方入口及三个官方 Mod 的入口。[实际分发读回](evidence/p8-capsule-stage.json)
 
 2026-12-04 21:49 CST，首次准备联合维护时，目标 head 的外层 Ray 和 Dashboard 可连接，内层 GCS、Serve、私有 Dashboard 和 RIDE 全部拒绝连接；冒烟删除工具在第一步 Dashboard 查询即失败。两个目标 peer Pod 均 Pending，调度事件指向目标主机 disk-pressure。该次命令没有执行删除。旧成功部署证据保留，服务恢复后须在新 generation 重新验收。[端口读回](evidence/pressure-sockets.json) · [Pod](evidence/pressure-pods.txt) · [调度事件](evidence/pressure-event.txt)
+
+### 官方限流层通过 Ray 读取引擎指标
+
+原始资格部署通过原生 OpenAI ingress 转发生成。旧限流层在同一 URL 获取引擎指标时得到 HTTP 404，在正式混跑中将已激活模型判为不健康。该轮次保留了校准、失败请求、等待中的 Program 和其余 Controller 动作。
+
+修订资格部署开启 7B 的 `log_engine_metrics`，并保留 0.5B 的进程内前缀缓存计数器。限流层单独使用带哈希的 `0.1.5+ridev01.2` 安装目录，从当前 Ready Replica 对应的 Ray 节点抓取 `ray_vllm_*` 指标。每个样本匹配 Replica ID 与 Worker ID，同时检查 Application、Deployment、节点及前后两次成员集合。读不到队列、KV 缓存容量或使用率时健康状态保持 false。CPU 单测和包安装均不代替这四项指标的实机验收。
+
+在上一个带有独立所有权的模型与 Controller 已定向卸载后，操作员可运行以下命令。它需要现有私有控制面、四张空闲 NPU、两模型权重和明确的实机窗口。
+
+```sh
+python production/alternatives/9460/control/stage_request_metrics.py
+python production/alternatives/9460/control/run_metrics_qualification.py \
+  --generation "$RIDE_PRIVATE_GENERATION" --runtime "$RIDE_RUNTIME_ID" \
+  --revision metrics2 --model-7b /workspace/home/ride-production-260/models/Qwen2.5-7B-Instruct \
+  --out "$NEW_EVIDENCE_DIRECTORY"
+```
+
+上述入口从新应用开始，重新校准并冻结 trace，然后提交 3,660 秒正式混跑与独立审计。每次正式运行与审计均保留退出码。结果目录须为新路径。所有权标识随首次调用写入，可用于部分失败后的精准恢复或卸载。
