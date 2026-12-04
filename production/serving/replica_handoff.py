@@ -78,7 +78,7 @@ async def exercise(cfg, out):
                     status = await asyncio.to_thread(operator.peer.get,"/status")
                     row["member"] = status["members"][target]["phase"]
                     row["engine"] = status["engine_metrics"][target]
-                    row["routing"] = status.get("ordinary_routing")
+                    row["routing"] = status["ordinary_request_routing"]
                 except Exception as exc:
                     row["error"] = type(exc).__name__ + ": " + str(exc)[:200]
                 append(out/"telemetry.jsonl", row)
