@@ -8,7 +8,7 @@ contract = read(PROD / "ACCEPTANCE.yaml")
 old = read(PROD / "review/evidence/prior-recomputed.json")
 notes = {
     "P1":"真实 CPU Ray Jobs 验证了 Mod 重启、动作重放、错误写者与过期 Job ID；三类官方 Mod 在当前 GPU 候选上共存待验。",
-    "P2":"已提供带版本锁和所有权检查的操作入口。目标工作区未返回 Ray Dashboard 版本，持续服务、升级回滚及逐卡释放待验。",
+    "P2":"CPU 真实 Ray Job 已依次加载 Core rc1→rc2→rc1，独立 Job 全程存活。已提供带版本锁和所有权检查的操作入口。目标工作区未返回 Ray Dashboard 版本，持续服务、升级回滚及逐卡释放待验。",
     "P3":"历史单入口的 32 次请求全部落在同一副本。同机两个真实 Ray CPU 节点的 48 次单入口请求在关闭本地优先后分为 24/24。须用真实模型校准 1、2、4 副本容量。",
     "P4":"已有四卡实验证实请求放行、引擎清空和副本数变化。新版互斥、细粒度前缀复制和第三方 Mod 的同场实机执行均待验。",
     "P5":"历史长稳 3611 秒内有 225 个轮次，期间控制动作数为零。新的持续混跑与故障注入尚未执行。",
@@ -73,7 +73,14 @@ links="".join(f"<li>{anchor(str(Path(p).relative_to('production')))} <code>{h[:1
 {chart}<table><tr><th>负载</th><th>配对一</th><th>配对二</th><th>配对三</th><th>中位数</th></tr>{''.join(rows)}</table>
 <p>单入口 32 次全部到同一副本。分开访问四个节点代理时，每副本收到四次请求。历史 MB1 和 MB3 的 goodput 提升均为零，MB3 GPU 秒增加约 89.6%。历史压力、原始请求与指标见 {anchor('../acceptance/framework-v01/report.html')}。</p>
 <h2>软件验收与反例</h2><p>第三方插件经历两个真实 Ray Jobs、物理卸载与状态读回，错误动作凭据返回 403，过期的停止条件返回 409。模型使用 CPU fixture。旧版卸载复现了 503。KV 流式取消复现了后台任务存活，rc3 在等待下一个 token 时连续取消两次仍允许清空。rc4 对提前关闭或异常流永久封禁该副本的破坏性清空，普通请求仍可执行。真实设备上的中止完成和缓存计数仍待验证。独立发现见 {anchor('review/FINDINGS.md')}。</p>
-<h2>复部署及恢复入口</h2><p>先恢复授权路径至指定工作区并确认会话与四个 GPU UUID。操作员命令、版本、升降级及定向停止见 {anchor('deployment/README.md')}；完整检查点见 {anchor('TASKS.md')}。本次实际生产部署无成功回执。</p>
-<pre>python3 production/verify.py --offline
+<h2>复部署及恢复入口</h2><p>先恢复授权路径至指定工作区并确认会话与四个 GPU UUID。操作员命令、版本、升降级及定向停止见 {anchor('deployment/README.md')}；完整检查点见 {anchor('TASKS.md')}。目标跳板 SSH 已登录，反向转发端口未监听，从跳板到目标 Dashboard 的探测也超时。本次实际生产部署无成功回执。</p>
+<pre>export RIDE_PYTHON=python3.12
+state="$HOME/.local/state/ride-team-production"
+scripts/one-click.sh production-identify "$state"
+scripts/one-click.sh production-deploy "$state"
+scripts/one-click.sh production-status "$state"
+scripts/one-click.sh production-remove "$state" --expected-run "$RUN"
+
+python3 production/verify.py --offline
 python3 production/verify.py</pre><p>第一条重算历史原始数据、SDK 及告警回执，核验文件完整性。第二条在生产资格缺失时返回 3。</p>
 <h2>原始证据与软件版本</h2><p>{anchor('candidate-lock.json')} · {anchor('EVIDENCE.json')} · {anchor('review/README.md')} · {anchor('ACCEPTANCE.yaml')}</p><details><summary>查看证据清单及 SHA-256 前缀</summary><ul>{links}</ul></details></html>""")

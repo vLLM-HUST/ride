@@ -2,186 +2,367 @@
   "contract_sha256": "c17ec4ef3163af4364de49aa24ec92bfe9c6cbdfe94d597d719a1469c7a595d3",
   "gates": {
     "P1": {
-      "status": "NOT RUN",
+      "status": "BLOCKED",
+      "scope": "final qualification on locked hardware",
+      "explanation": "真实 CPU Ray Jobs 验证了 Mod 重启、动作重放、错误写者与过期 Job ID；三类官方 Mod 在当前 GPU 候选上共存待验。",
       "assertions": [
         {
           "criterion": "three installed Mod kinds are discovered from package metadata and managed as Ray Jobs under one Runtime",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/review/evidence/rc2-audit.json"
         },
         {
           "criterion": "actual object identity and owner version verified; unauthorized, stale and conflicting operations produce zero side effects",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/review/evidence/rc2-audit.json"
         },
         {
           "criterion": "duplicate operation across restart produces one effect; uncertain completion never blindly retries",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/review/evidence/rc2-audit.json"
         },
         {
           "criterion": "native autoscaling conflicts refused; exact Job precondition enforced for stop; independent model survives Controller failure",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/review/evidence/rc2-audit.json"
         }
       ]
     },
     "P2": {
-      "status": "NOT RUN",
+      "status": "BLOCKED",
+      "scope": "final qualification on locked hardware",
+      "explanation": "CPU 真实 Ray Job 已依次加载 Core rc1→rc2→rc1，独立 Job 全程存活。已提供带版本锁和所有权检查的操作入口。目标工作区未返回 Ray Dashboard 版本，持续服务、升级回滚及逐卡释放待验。",
       "assertions": [
         {
           "criterion": "clean installation verifies all wheel and dependency hashes",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/deployment/evidence/access-02.json"
         },
         {
           "criterion": "one documented command deploys persistent service with all research optimizations disabled; normal client receives generated tokens",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/deployment/evidence/access-02.json"
         },
         {
           "criterion": "upgrade and rollback use owned IDs and verified artifacts and each serves a real request",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/deployment/evidence/access-02.json"
         },
         {
           "criterion": "scoped removal leaves unrelated workloads and workspace intact and accounts for all reserved GPU slots",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/deployment/evidence/access-02.json"
         }
       ]
     },
     "P3": {
-      "status": "NOT RUN",
+      "status": "BLOCKED",
+      "scope": "final qualification on locked hardware",
+      "explanation": "历史单入口的 32 次请求全部落在同一副本。同机两个真实 Ray CPU 节点的 48 次单入口请求在关闭本地优先后分为 24/24。须用真实模型校准 1、2、4 副本容量。",
       "assertions": [
         {
           "criterion": "two models correctly serve streaming and non-streaming at one URL; unknown model rejected",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/review/evidence/prior-recomputed.json"
         },
         {
           "criterion": "one client ingress reaches all ready replicas at 1/2/4, joined by request IDs; offered-rate calibration measures sustained capacity at every width",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/review/evidence/prior-recomputed.json"
         },
         {
           "criterion": "cancelled stream stops model generation; next request completes; all three business waits unlimited",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/review/evidence/prior-recomputed.json"
         },
         {
           "criterion": "two and four replicas each increase sustainable goodput over the preceding width under calibrated saturating demand",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/review/evidence/prior-recomputed.json"
         }
       ]
     },
     "P4": {
-      "status": "NOT RUN",
+      "status": "BLOCKED",
+      "scope": "final qualification on locked hardware",
+      "explanation": "已有四卡实验证实请求放行、引擎清空和副本数变化。新版互斥、细粒度前缀复制和第三方 Mod 的同场实机执行均待验。",
       "assertions": [
         {
           "criterion": "real queued Program released only after accepted action",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/review/FINDINGS.md"
         },
         {
           "criterion": "real KV action with independent engine counters and measured elapsed and cold refill cost; unsafe live reset rejected or isolated",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/review/FINDINGS.md"
         },
         {
           "criterion": "Serve external capacity 1→2→4→1 with ready IDs, stream completion, drain, UUID and release",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/review/FINDINGS.md"
         },
         {
           "criterion": "third-party wheel independently registered, run, stopped and uninstalled without Core changes",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/review/FINDINGS.md"
         }
       ]
     },
     "P5": {
-      "status": "NOT RUN",
+      "status": "BLOCKED",
+      "scope": "final qualification on locked hardware",
+      "explanation": "历史长稳 3611 秒内有 225 个轮次，期间控制动作数为零。新的持续混跑与故障注入尚未执行。",
       "assertions": [
         {
           "criterion": "at least 3600 seconds of continuous mixed Chat and asynchronous three-turn Program traffic; retain all arrivals",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/review/evidence/prior-recomputed.json"
         },
         {
           "criterion": "admission, KV and expansion/contraction occur during live traffic; destructive KV must use demonstrably isolated/quiesced target while other traffic remains active",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/review/evidence/prior-recomputed.json"
         },
         {
           "criterion": "separately terminate a Controller and an owned replica during load; record outcomes, convergence, durable state and unaffected model",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/review/evidence/prior-recomputed.json"
         },
         {
           "criterion": "100 percent of arrivals accounted for including cancellations and injected failures, no duplicate effects or unexplained loss, no release leaks",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/review/evidence/prior-recomputed.json"
         }
       ]
     },
     "P6": {
       "status": "NOT RUN",
+      "scope": "final qualification on locked hardware",
+      "explanation": "当前候选没有真实饱和校准、冻结后的负载及正式交错对照。保留旧版本高负载流式退化。",
       "assertions": [
         {
           "criterion": "independent calibration split and source/config/trace hashes signed off before formal runs",
-          "status": "NOT RUN"
+          "status": "NOT RUN",
+          "evidence": "production/serving/protocol.json"
         },
         {
           "criterion": "same-input same-hardware native Ray, all-off, no-op and actual Mod comparisons with >=3 interleaved repetitions",
-          "status": "NOT RUN"
+          "status": "NOT RUN",
+          "evidence": "production/serving/protocol.json"
         },
         {
           "criterion": "TTFT TPOT E2E P95 deadline goodput sustained throughput and GPU seconds reported including non-success denominators",
-          "status": "NOT RUN"
+          "status": "NOT RUN",
+          "evidence": "production/serving/protocol.json"
         },
         {
           "criterion": "all-off low-load median E2E P95 overhead <=5 percent and high-load median deadline goodput loss <=5 percent; separately report high-load streaming P95; no-op bound frozen before formal execution",
-          "status": "NOT RUN"
+          "status": "NOT RUN",
+          "evidence": "production/serving/protocol.json"
         },
         {
           "criterion": "no claim of positive policy performance without a passing preregistered per-policy threshold and mechanism evidence",
-          "status": "NOT RUN"
+          "status": "NOT RUN",
+          "evidence": "production/serving/protocol.json"
         }
       ]
     },
     "P7": {
-      "status": "NOT RUN",
+      "status": "BLOCKED",
+      "scope": "final qualification on locked hardware",
+      "explanation": "在本机 Ray 2.60 上看到了真实 Serve Actor、PID、节点与告警恢复。GPU、Program、动作到真实模型日志的完整关联待验。",
       "assertions": [
         {
           "criterion": "read-only inspector obtains real model, deployment, replica, Controller, Program and resource identities plus last actions",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/evidence/p7-live-cpu.json"
         },
         {
           "criterion": "system surfaces failed/stale controllers, unavailable telemetry and capacity divergence; alert clearance after recovery independently observed",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/evidence/p7-live-cpu.json"
         },
         {
           "criterion": "logs can join request/Program IDs, action IDs and replica IDs without credentials being exported",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/evidence/p7-live-cpu.json"
         }
       ]
     },
     "P8": {
-      "status": "NOT RUN",
+      "status": "BLOCKED",
+      "scope": "final qualification on locked hardware",
+      "explanation": "第三方 wheel 在干净 CPU 环境中完成实际装卸、注册和重启。当前候选目标集群上的模型行为待验。",
       "assertions": [
         {
           "criterion": "independent implementer builds an external wheel from public SDK and docs only",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/review/evidence/rc2-uninstall/events.jsonl"
         },
         {
           "criterion": "clean environment installs wheel, discovers plugin, accepts authorized action, rejects unauthorized action, reads resulting state, uninstalls without Core edits",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/review/evidence/rc2-uninstall/events.jsonl"
         },
         {
           "criterion": "on the same real candidate cluster the new Mod changes observable behavior; model remains usable after removing Mod",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/review/evidence/rc2-uninstall/events.jsonl"
         }
       ]
     },
     "P9": {
-      "status": "NOT RUN",
+      "status": "BLOCKED",
+      "scope": "final qualification on locked hardware",
+      "explanation": "本地发布候选和复核材料可归档。生产标签、全链路清场及最终在线实例须在真实验收后完成。",
       "assertions": [
         {
           "criterion": "signed-off support matrix, exact locked versions, deploy/upgrade/rollback/remove commands, SDK and independent review",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/candidate-lock.json"
         },
         {
           "criterion": "one final clean real release run joins P1–P8 by artifact and deployment identity in prescribed order",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/candidate-lock.json"
         },
         {
           "criterion": "release tag points to audited tree; after teardown a newly deployed authorized service is independently reachable and has a tested stop command",
-          "status": "NOT RUN"
+          "status": "BLOCKED",
+          "evidence": "production/candidate-lock.json"
         }
       ]
     }
   },
-  "records": []
+  "release": "INCOMPLETE",
+  "files": {
+    "production/evidence/alternative-routes.json": "a41c6a4cbac5e3ed6f211d3f13e9a76c0e7ef3b1c24f801909f1608bae5878aa",
+    "production/evidence/core-rc2-build.log": "4a19a902bbe5aac6504b99314ab29ecf0995af0c94b180f164d989d6decee539",
+    "production/evidence/core-rc2-tests.log": "087913c291ffcf603b2ecda74afbc7846baae7e2657d96ef2edc4924e7c3f7c7",
+    "production/evidence/core-tests.log": "1e69497656d24f2df2715fdabc79ad163e1e195af7dbbf94ed1a437f4ab63adb",
+    "production/evidence/final-core.log": "ad167bf9e9363837e71604cf59e69159dfa993fcbd42a5cb37a3682c32a038a2",
+    "production/evidence/final-deployment.log": "808c481898d11db301ba0de5dd618e81ef2762e22dda6a70acdc365381ae7bf1",
+    "production/evidence/final-operations.log": "2288db4a3f0fa6ccdb5a6e72667ff6ab9201baef0025629b3effe8bbd2575f95",
+    "production/evidence/final-serving.log": "7b9c8433174e4857b9a9f8946ed3167e6fa2be51972ea80fef46638d9cd9376f",
+    "production/evidence/gateway-backend-readback.json": "6fce4d36ea0a4b07e2c284d66a25ef5643a5407d5156d312861093f51412b9fa",
+    "production/evidence/gateway-readback.json": "8c1277186ee90f8534b60c49e6345013557256adf833799376a29c6b3a59bf05",
+    "production/evidence/inventory.json": "a5457ed8b71ae8a0a264a8ae64a44258582b44d6fa1e385b2c02d2b703808a5d",
+    "production/evidence/kv-backend-build.log": "cc2837915e214b2610797b2fdb40800ff6df31d211d483d143816c7347378b8e",
+    "production/evidence/kv-contract-tests.log": "e8d8f35645fa4ca01a6768f7df9eaf082730d5cd1bc37f80ffaacc2371833ffe",
+    "production/evidence/kv-wheel-build.log": "cc3fbca68c843e8056639c843de62e5eb17c45497720e423b79cd264f295dbfa",
+    "production/evidence/model-identity-tests.log": "dbadee5b3bd24bfc12eb32213732754b6da2141a96fa7e0c9b1baeacb4783b5b",
+    "production/evidence/operations-rc3-tests.log": "9776eb5012aa5f357cc4428eebd9d4ac83b3fc544ea061eafbe2ac769acebe92",
+    "production/evidence/operations-rc4-tests.log": "2288db4a3f0fa6ccdb5a6e72667ff6ab9201baef0025629b3effe8bbd2575f95",
+    "production/evidence/operations-tests.log": "4bcefcc9f6c645923b9993ccf73ad92e6b400ca25458ea14e095857fc2131342",
+    "production/evidence/p3-cpu-0.json": "5b9490c83114c70fbe815581de81d5bfeb3cce05cfe9b3cc1067b7a6b04f8ed7",
+    "production/evidence/p3-cpu-0.log": "cfbe83daf5f00414946d68804fcb6cd2212c0dc005bd89bdf1de18197f11336d",
+    "production/evidence/p3-cpu-1.json": "8c48d553fb33c0a6c9f55e7609b6f37f82665549d8cb15443979f2a3634dd309",
+    "production/evidence/p3-cpu-1.log": "85f2111b7cb169e03bf8ecb2fbbc4f2b1e6368f82ce7657a7d3e0f7f3f7c2ee3",
+    "production/evidence/p3-cpu-socket-path-failure.log": "25c601661b9a96e4f85c9d69e97906574ecbf351e1b25134bbf9ca2060c71485",
+    "production/evidence/p7-install.log": "b54fd038e9421feb490de28f434e8fe66388f2f57ff105b21b01d75a70063aab",
+    "production/evidence/p7-live-cpu.json": "7cbd14bc6155b6ab430b27b500cfb49dff97f0cb5b27baa46b3d36bc7be7e8d6",
+    "production/evidence/p7-live-cpu.log": "e0f0fa77db36a8d7fa05e9039f0f111ad36fb1972125b2f0a6ae39e83b1f24ef",
+    "production/evidence/wheel-build.log": "2069b29937c384c7e1f548c9e4dab4d320af59d47acf51d247fe96597c28a294",
+    "production/review/evidence/baseline-dashboard-authorization/events.jsonl": "e2571d13207514f074f6c3661d6c8397859360ea31db93c1c2dd0bb2e35d2cb5",
+    "production/review/evidence/baseline-dashboard-authorization/management.log": "667f3165c4fb7331b2e2cf1bcbd3780bd9e1448e8851c7636b913f7237fe0a53",
+    "production/review/evidence/baseline-dashboard-authorization/run.log": "2641c2d66e3b9667fb41142f12639ac8a279dc975bb657c567a9f41bdc4b3a4d",
+    "production/review/evidence/batcher-lifetime.json": "7efe57beb4d45ab7d97a26008d270fb0af0ea8d90875c847004bb02a143c4225",
+    "production/review/evidence/build.log": "0504092db637423c30ea906971a3a4280ab54ca898884b05bfd55b9c2ea794cc",
+    "production/review/evidence/install.log": "ab1cdabfa41e983a6c0e04d9e2c07eaab2f274ad60b47f4035bfa17d01b80f5c",
+    "production/review/evidence/instance-actor-surface.json": "8daa15e009a5323a4f4cebe697fec3be19e1bd9b4b74c45e7f72d91cf61e51a8",
+    "production/review/evidence/instance-build.log": "4e2a02ddcdb8bcf4b13b1195774b07fd70be746baab3837559f13abea1c8bcf5",
+    "production/review/evidence/instance-regression-missing-pythonpath.log": "9a114e388fb12d6366f763bf1d7eb29c1400e8f775b5fb0e3b79aae634ab99fa",
+    "production/review/evidence/instance-regression.log": "ef30f316ed947ebb54e5e2f9236f758de9dbd95172b37b1a865df3b16ba811ce",
+    "production/review/evidence/management-timeout/management.log": "10a8d93608b95ae6a5b9a5b514c7f8490230fdad5eb9da4388b43b0bcdab306d",
+    "production/review/evidence/management-timeout/run.log": "e9394e85b75d3ccd1833ff0d8b0f72ae2d1590790a801fef845ee73832d66c0c",
+    "production/review/evidence/p3-cancel-tests.log": "f01dc7d448d12b098ad4ba70c0d11a228a879e9af0460af941c5aa3468a4c3c8",
+    "production/review/evidence/prior-recomputed.json": "0bc9ae583e6778e32ca054247b41a179ebcc9b0c4c54811a2a8a5ca2ebfd2af9",
+    "production/review/evidence/ray-auth-initialization/run.log": "23cc66eb631cd126d0e0ce7c8a6f9b37ef565b32b4ffced8a638c249c51ea0d0",
+    "production/review/evidence/rc1-lifecycle/events.jsonl": "722b537567c432061e9f482fc77421bce02a6af7698d413e0d6a4b07779628da",
+    "production/review/evidence/rc1-lifecycle/management.log": "e7d04a4309d042f50aff49cadf70e8e43a2602d719080bef78bf34dabe774585",
+    "production/review/evidence/rc1-lifecycle/run.log": "8ba85e2051a2cc6c958d20bfdef60b4c00935cf17e5b0338249dc8856d06233f",
+    "production/review/evidence/rc1-lifecycle/versions.json": "efae560a4b846ad1231784e3f64f12539e4d14fbfa4ecdabca084b1df74c298a",
+    "production/review/evidence/rc1-uninstall/events.jsonl": "bf0283a4d7593193afa8a133b6efa459f7905f31d8416008ce676058ab23e22a",
+    "production/review/evidence/rc1-uninstall/management.log": "0dd02df6c04d775a56025d0fd09810703a5105d7af6df5f42e3495da7ff1045c",
+    "production/review/evidence/rc1-uninstall/run.log": "157d3fac7bce33989ec0790c9984eacb27ff79384cf77adabd32f26c5ddd6a5e",
+    "production/review/evidence/rc1-uninstall/uninstall.json": "fd369ed95326d741e6a29f42e9520ea3de220a096c5c8b26ac1b136ac7bb1f5b",
+    "production/review/evidence/rc2-audit.json": "9785113fe4a9d1c6ab553ff2fc3d9ca73323a5363985207110816619d17da8e9",
+    "production/review/evidence/rc2-install.log": "c98486a591336bc3e5252cfbba5d2cde29cb32a5e71bd5ef899877059d07de80",
+    "production/review/evidence/rc2-uninstall/events.jsonl": "2c952926b3f3554128b1567db85a1660d914bfd5d9cec0ab503f1f2b02fbc204",
+    "production/review/evidence/rc2-uninstall/management.log": "fb217752f23efea8d882a0e78fbbbc2d93e327aac018a9f7f16f9bc43f95df82",
+    "production/review/evidence/rc2-uninstall/run.log": "66aa7d8760759b8c12de66ea2c64e533c2b6e6b4b749bbfcfb70e568fb7f79c1",
+    "production/review/evidence/rc2-uninstall/uninstall-readback.json": "cfe38a2139f3c4616b371e45c68813777a73847b0d2b262d9ec8b9c22b3c5dee",
+    "production/review/evidence/rc2-uninstall/uninstall.json": "7010b2c4b443a195ebd00d7749306ed9c58a96556e5fb65be2a3991f4f1b39c8",
+    "production/review/evidence/rc2-uninstall/versions.json": "29e205ad6661755ae1bbfbae5c12841f73590f1f002da4e1448fa64b78a4157f",
+    "production/review/evidence/rc3-cancellation.json": "002f8fc475829d82b87145ad388ead53237e40ccb531f6374a390a5dfdd6750d",
+    "production/review/evidence/rc3-prefix-nonjson-fixture.log": "397e89b8645b73fe14ca7686182c77dc3438233e0e6563cddf998cacec4d2008",
+    "production/review/evidence/rc3-prefix-tests.log": "3b5368231e6d7ccd1b666044cdda428cba26337fad700d1833a807b10df8dc83",
+    "production/review/evidence/rc4-fence.json": "49f56fc00eb26dbca49897664e9581a71cd1f93dbcd4a8cf729407e211c36df5",
+    "production/review/evidence/rc4-prefix-tests.log": "a4ce3c4d2d126cf54794b588fe0568dcf174b80e68913316f73e0da7b9f1c64b",
+    "production/deployment/evidence/access-01.json": "7d57990116725040e8166e16111700cf1897bf248fb7b0efe237e0bacb57eeb4",
+    "production/deployment/evidence/access-02.json": "485539f15787209f25440386bd220f6b6074224e0c908ea04ebe3427bbb982a4",
+    "production/deployment/evidence/alternate-access.json": "433de425569e9e9189033a00f474b8b9f8b3ce58464e7da4420944f3e64da226",
+    "production/deployment/evidence/capacity-plan.json": "2f330ccb83a86a032f51c0de0f53ef353a1028e0cc1c152e2c87d596395cf8f3",
+    "production/deployment/evidence/clean-install-venv-copy-failure.log": "ebcf51a64660108bbffac7c999ba1ca08a4fee3c681ff590ebf414c65bc95c2a",
+    "production/deployment/evidence/clean-install.log": "0bd680642be9a8ccfaad6c9fb32eadbd58112bd5caa0fbccecdede8ecc3b4572",
+    "production/deployment/evidence/commands.json": "e4e9b72274eecb224cb21642a1d1f307d86c054de2709c5753e70771ada5c7e8",
+    "production/deployment/evidence/cpu-jobs-staging.log": "54dd143e45e6a74001fc9778ca56ad9f9e4751cf9d0eec31e8f2a593c1ffc99d",
+    "production/deployment/evidence/cpu-jobs.log": "ce5fb6c060a01a9d13d8d69d6a8ce200a754e756cb1523943ef4672f4cbfbacc",
+    "production/deployment/evidence/cpu-wheel-upgrade.log": "f515b200198d0574d8d3286837f5a987aa01215b9937c9f26dc10aeb8a78f5d2",
+    "production/deployment/evidence/deploy-attempt.log": "7053387090c1d18f4a9de6cd97a4ec9631b2a504a0af08866a073c748942f1de",
+    "production/deployment/evidence/deploy-rc4.log": "0819dd4a068e9893a9ae024089e32d7e7e55d65ec95e5808faf5f7f4d8313826",
+    "production/deployment/evidence/dual-plan.json": "8755a8f49e92da9e29167ae7f1ecc7c42dc38cb8493a747a01335c4202895aea",
+    "production/deployment/evidence/mixed-plan.json": "4ee796cdb80e52a01405dbe6c011f0d7eccb8f7d692b1cc5ae8b8543da4cbfc5",
+    "production/deployment/evidence/native-plan.json": "076c801e1eaf7716f4d74a4fdd7067cd241a4f98f9ed6e8a7a017b6b74c76dc8",
+    "production/deployment/evidence/operator-tests.log": "cc4807afb636ef68b7345de5be65dd8d49165fb4a8a93a27fc51b4b6031f123b",
+    "production/serving/historical.json": "deb8090b33c415c3d2c06ed412478b456727d37609e50ec04f54f8e47127da06",
+    "production/serving/mixed-calibration.json": "090012bdb36e28ed1c5d0353c1a7bf23fa7d8d865940918bad50348541fb79b9",
+    "production/serving/protocol.json": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12"
+  },
+  "decisions": {
+    "Framework Production Readiness": "BLOCKED",
+    "Serving Reliability": "BLOCKED",
+    "Developer Experience": "CPU software lifecycle verified; real candidate cluster BLOCKED",
+    "Policy Performance": "NOT RUN on current candidate"
+  },
+  "live_service": null,
+  "software_observations": [
+    {
+      "check": "third_party_job_restart_physical_uninstall",
+      "status": "PASS",
+      "scope": "CPU Ray 2.60 and mock model",
+      "evidence": "production/review/evidence/rc2-uninstall/events.jsonl"
+    },
+    {
+      "check": "ready_and_clearance",
+      "status": "PASS",
+      "scope": "CPU Ray Serve Echo",
+      "evidence": "production/evidence/p7-live-cpu.json"
+    },
+    {
+      "check": "second_cancel_rc3",
+      "status": "FAIL",
+      "scope": "CPU synthetic stream on installed wheel",
+      "evidence": "production/review/evidence/rc3-cancellation.json"
+    },
+    {
+      "check": "second_cancel_rc4",
+      "status": "PASS",
+      "scope": "CPU synthetic stream on installed wheel",
+      "evidence": "production/review/evidence/rc4-fence.json"
+    },
+    {
+      "check": "prefix_copy_source_retention_and_target_lookup",
+      "status": "PASS",
+      "scope": "original KV backend with wire fixture",
+      "evidence": "production/review/evidence/rc4-prefix-tests.log"
+    },
+    {
+      "check": "candidate_target_deploy",
+      "status": "BLOCKED",
+      "scope": "target 9455",
+      "evidence": "production/deployment/evidence/deploy-attempt.log"
+    }
+  ]
 }
