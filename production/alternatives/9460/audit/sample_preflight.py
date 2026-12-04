@@ -53,11 +53,14 @@ def observe(inspector, run, runtime, variant):
     check(match and runtime in bound["job_id"],"unexpected actor owner")
     generation=campaign/"generations"/match[1]
     ready=read(generation/"ready.json")
-    check(ready["job"]==arm["model_job"]==action["target"]["uid"] and ready["application"]==arm["application"]
+    check(ready["job"]==arm["model_job"]==action["result"]["job_id"] and ready["application"]==arm["application"]
           and ready["versions"]["request_mod"]["sha256"]=="a4b5b14152689bb6f213516013d2c367a4898efc73e595cb09b636b9cf3a9df0","model or version differs")
     prefix="p6-sse-"+match[1]+"-"
-    if not (artifact/"sse-drain/before.json").exists():
-        return {"phase":"waiting_for_programs"}
+    wait_for_existing_work=time.monotonic()+20
+    while not (artifact/"sse-drain/before.json").exists():
+        if time.monotonic()>=wait_for_existing_work:
+            return {"phase":"waiting_for_programs"}
+        time.sleep(.15)
 
     cfg=dict(workspace=arm["workspace"],application=arm["application"],management={"endpoint":arm["runtime"]},
              dashboard={"endpoint":active["dashboard"],"token_file":str(base/"management/ray.token")},
