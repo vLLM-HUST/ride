@@ -38,7 +38,9 @@ def audit(out):
     work=read("workload.json")
     requests=work["requests"]
     require(len(requests)==16 and len({r["request"] for r in requests})==16 and
-            all(r["http"]==200 and r["done"] and r["tokens"]["completion_tokens"]==512 and r["tokens"]["prompt_tokens"]>0 and r["content_chunks"]>0 for r in requests),
+            all(r.get("http")==200 and r.get("done") is True and isinstance(r.get("tokens"),dict) and
+                r["tokens"].get("completion_tokens")==512 and r["tokens"].get("prompt_tokens",0)>0 and
+                r.get("content_chunks",0)>0 and r.get("first") is not None and r.get("end") is not None for r in requests),
             "missing or interrupted stream")
     members={r["replica_id"]:r["node_id"] for r in state[2]["serve"]["replicas"]}
     matcher=re.compile(re.escape(app+"_"+dep)+r" (\S+) (\S+) -- (?:POST \S+ 200|CALL chat OK)")

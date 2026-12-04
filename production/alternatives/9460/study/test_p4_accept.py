@@ -37,3 +37,15 @@ def test_requires_actual_drain_and_all_hardware(tmp_path):
     after[2]["processes"]=[{"host_pid":778}]
     (tmp_path/"physical-after.json").write_text(json.dumps(after))
     with pytest.raises(ValueError,match="still occupied"):audit(tmp_path)
+
+
+@pytest.mark.parametrize("unfinished",[
+    {"done":False,"first":None,"end":1,"error":"ConnectError"},
+    {"http":200,"done":True,"tokens":None,"content_chunks":1,"first":1,"end":4},
+])
+def test_stream_without_http_or_usage_is_a_recorded_negative(tmp_path,unfinished):
+    rows=fixture(tmp_path)
+    rows[0]=dict(request=rows[0]["request"],**unfinished)
+    (tmp_path/"workload.json").write_text(json.dumps(dict(requests=rows)))
+    with pytest.raises(ValueError,match="missing or interrupted stream"):
+        audit(tmp_path)
