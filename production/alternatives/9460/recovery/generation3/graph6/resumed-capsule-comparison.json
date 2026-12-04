@@ -1,0 +1,60 @@
+{
+  "base_rate": 4,
+  "binding": "c20565a352ef7fa9611950fe2ec7d76359057a78118870e52b12ade4d01f8450",
+  "changed": {
+    "shape.py": [
+      "6f5edcc021071ff3edefa81965546c8b180d354ef28115a101c9a25a283e8702",
+      "c77903e608f41649f33fdbca55f59705e02bd9f320c7ed25b70a66fed7f50465"
+    ]
+  },
+  "common_sha": "e8f4d8cc5baac25c92ac86ccb65f01422bdb6ce2e87290642dfb2440f9c5d6bd",
+  "first_raw": "2655cb1dcacf9860af656aec8a5acd0b2ff2d78bcd3a41b5d77796d190383c88",
+  "model_revision": "7f70e739c410e12c931320a2f44b9c4e6f2e93bd3ffab07dc4f30b47b2461d92",
+  "new_only": [],
+  "old_only": [
+    "graph_evidence.py",
+    "graph_probe.py",
+    "job.py",
+    "late_geometry.py",
+    "serve_qwen.py",
+    "shadow.py",
+    "variant.py"
+  ],
+  "previous": "9e47ac4ba84c640b1d6cb87d62f1aac11adfee904a3c2b3b8cb516e500a28d09",
+  "resume": "e12e3c5ec4b54736041fbdfdf88deb54aa15c60998b0a35d25577c3bf524e89f",
+  "runtime": "28a98815558048fb8d65e739b0646e4d",
+  "seal": "72f009123a3b0de3e4ca71c282d6d0f6e4d5ccd21477d2024ef344702791e405",
+  "unchanged_measurement": {
+    "engine-profile.json": "7b416f33646a892ea8ba618cd522f17e6cc048a5e64d520c4178cf166c386840",
+    "formal.py": "7bed8de8cdb029d23f454ee40d5c284ba4160fa1c1300ab18db351eeeb6869b3",
+    "native.py": "b623816498280f08671f14ca75ff4f698330e186ad0fa77f4b2e49ee6834392e",
+    "official-request-lock.json": "d6be32e8c6177fa9e41ea1e0df5742dc4f6be9786f9221b1a853d80686376e1a",
+    "p6-candidate.json": "51efa423c1f74ca0646f80f671386268d39daa72eaf92b80e47a19a4c2c2d347",
+    "production/serving/access_records.py": "b6486f302cb5a699ae9e5723314d70b02a9b604d89b8bbc861bb0ae89116c9d9",
+    "production/serving/ascend.py": "0aa9ae37ea29524386fa9be6249d6e98b32ff477d23edbe4e18ada5a28ef6287",
+    "production/serving/audit.py": "81949a3b1bd71401a32e862b5a62fb24a76b226eedd9f101fac006dde625d279",
+    "production/serving/binding.py": "76f3f7e0a34ba749c82b696bcbf446dfabde139c9d7090c39498d4a4dc78900e",
+    "production/serving/campaign.py": "874937a1dd8067ed73139cc5293d5ad9aaeada08f3f26838d8392b4c74fcf4b3",
+    "production/serving/cancel_probe.py": "6ffc4cf2ea27bcc87d9ef24b2d187bc4c45261b06e82d61b4a1b34aba262806b",
+    "production/serving/cancel_waiting.py": "4979e0b138df75a2b3d1feb8fc08fb79ce03633f4130081bf20c2bbb10250d31",
+    "production/serving/capacity_arm.py": "2bd570c65a20ee35bf3c33224ce96129fe0d6646f6e8becc708c3584e129189b",
+    "production/serving/export.py": "78f015acb56400ae1ce3a9c38b97bd441d47b1f7afb1956f16d6db5504ecea5c",
+    "production/serving/fixture.py": "2c781ea3a7a67093979a3c2bff7163ca0f35cc7cf0df559c2debe9ee910cf28e",
+    "production/serving/geometry_precheck.py": "5cba831d11ddcc3fd11bd9726d62b633a5d5f33e253110ae8cc3db1fa40a22ae",
+    "production/serving/hooks.py": "b613aa5f40f9b076c6cc2b32126288022652682b2b92112cd5b0793595a62a9b",
+    "production/serving/legacy_audit.py": "096cd280933dd196ad647255dba97a3f3b77b2a38d58b09ac920dbbc34f9a132",
+    "production/serving/measure.py": "94cc4ddc6a1f002e5092b0edcab91f9bf20c5a2c468bdceaf39d4679e93aae6f",
+    "production/serving/mixed-calibration.json": "090012bdb36e28ed1c5d0353c1a7bf23fa7d8d865940918bad50348541fb79b9",
+    "production/serving/mixed.py": "f9899db112bf8b662b8f476b1ea369eb1d294e1a3f43c47dda525e0f8ae4b1fb",
+    "production/serving/mixed_target.py": "4d12ed342aef660bf93b0d87ea53a6ca9a15278f867ceb5eae0c6ad5e2acc067",
+    "production/serving/model_deployments.py": "166454a307b5b2ee818c5565e24997ae8ed8bd98d7cadc9d4ea9d7eae2b42601",
+    "production/serving/native_conflict.py": "6eca08971823ab13ed46125ef1847909a48d7ffed3b0be2e50ff41875ebfeff7",
+    "production/serving/protocol.json": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+    "production/serving/replica_handoff.py": "53f297a5900fa7554365d0ad5b267cb0d17fa1292c58ee92e4fdbc7f2ae6a5ef",
+    "production/serving/request_precheck.py": "bad28eb6934ce5545cd8267740a94c479c484780db236b01a43aab5cec59e897",
+    "production/serving/routing.py": "a489a42ab07e939c81c6cb27f9bd3c2b339dd08eab9a3207adf1150a0fa3e764",
+    "production/serving/single_program.py": "6812434e56164817924ab8f063b613d0d38436cd20c56e6cfc3a4a08c2eb9006",
+    "production/serving/stream_precheck.py": "d6b6e6c89cfcf92dcf84f2f23ffa34e3a77b456bb7a2b5d72c8170e39277cd74",
+    "supervisor.py": "9931a1cc4c931263f14e316256e3127b2e1f669dd7adb0d04663003d8a28b663"
+  }
+}
