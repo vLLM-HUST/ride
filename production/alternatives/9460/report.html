@@ -8,6 +8,8 @@
 <p>新一代跨两台宿主机重新绑定四张 NPU。RIDE 双模型已重新通过四次独立 HTTP 生成，真实 0.5B replica 读到 prefix queries=66、hits=0。第三方 SDK Mod 的未授权写返回 403，重复操作及重启后得到同一回执；两次定向停止后 7B 仍有输出。生产检查器在故障现场识别到管理面不可达，双模型恢复后同一检查器的模型告警清零。</p><p><a href="recovery/generation3/handoff-summary.json">四卡新身份</a> · <a href="control/evidence/recovered-9460/model-ready.json">双模型与引擎计数</a> · <a href="control/evidence/recovered-9460/p8-independent.json">SDK 独立核查</a> · <a href="recovery/generation3/inspector-dual.json">恢复读回</a> · <a href="release/compatibility/README.md">生产依赖冲突</a></p>
 <h2>第一版限流层正式结果</h2>
 <p>3,660 秒的混合负载全部 1,997 项已记录。999 个 Chat 报错，998 个 Program 到窗口结束未完成。六个真实控制动作均无成功业务重叠，P5 判 FAIL。第三方 Mod 的两个 Job 精确停止并移除已安装的文件后，同一 7B 模型实际完成推理，P8 按该 wheel 和 Runtime 判 PASS。<a href="study/mixed-evidence/first-formal-audit.json">逐项审查及分母</a> · <a href="control/evidence/recovered-9460/p8-uninstalled.json">物理卸载期间生成</a></p>
+<h2>.4 的 60 分钟实测</h2>
+<p>全部 1,997 个任务入账。Chat 完成 993/999，Program 完成 971/998；3,990 次模型请求中有 3,982 次完整生成。60/60 分钟有成功生成，六项控制动作都与成功生成重叠。25 个 Program 在三轮生成后释放失败，6 个普通 Chat 返回 500，另有 2 个 Program 在注入故障的窗口内出现流截断。整体仍为 FAIL。<a href="study/mixed-evidence/metrics4-final-independent.json">独立判定</a> · <a href="study/mixed-evidence/metrics4-final-turns.json">逐项核销</a></p>
 <h2>通过 Coder 入口采集的模型响应</h2><pre>{
   &quot;model&quot;: &quot;qwen-0.5b&quot;,
   &quot;text&quot;: &quot;中国的首都是北京。&quot;,

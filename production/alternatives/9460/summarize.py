@@ -82,7 +82,12 @@ def main():
     gates['P8'].update(status='PASS',assessment_scope='specified third-party wheel and RIDE Runtime on generation 3',
                        evidence=['../../review/CRITERIA.md','control/evidence/recovered-9460/p8-independent.json',
                                  'control/evidence/recovered-9460/p8-uninstalled.json'])
-    out=dict(first_formal_mixed=mixed,restored_dual=restored,recovered_hardware=recovery,independent_sdk=sdk,archived_dual_readback=dual, target='9460',contract_sha256=digest,policy='Original gate criteria and numerical thresholds retained',
+    revised_mixed=read(HERE/'study/mixed-evidence/metrics4-final-independent.json')
+    if revised_mixed['recorded_tasks'] != revised_mixed['arrivals'] or revised_mixed['status'] != 'FAIL':
+        raise ValueError('Independent .4 review needs reconciliation')
+    gates['P5'].update(assessment_scope='Both .1 and .4 full formal trials failed the release gate.',
+                       formal_evidence=['study/mixed-evidence/first-formal-audit.json','study/mixed-evidence/metrics4-final-independent.json'])
+    out=dict(revised_formal_mixed=revised_mixed,first_formal_mixed=mixed,restored_dual=restored,recovered_hardware=recovery,independent_sdk=sdk,archived_dual_readback=dual, target='9460',contract_sha256=digest,policy='Original gate criteria and numerical thresholds retained',
              release='INCOMPLETE',runtime=runtime['dashboard'],instance=runtime['release']['run'],verified_model=model['repository'],
              physical_hosts=sorted({p['node'] for p in gpu_reads}),latest_serve_state=last,client_inference=inference,gates=gates)
     (HERE/'summary.json').write_text(json.dumps(out,indent=2,ensure_ascii=False)+'\n')
@@ -99,6 +104,8 @@ def main():
 <p>新一代跨两台宿主机重新绑定四张 NPU。RIDE 双模型已重新通过四次独立 HTTP 生成，真实 0.5B replica 读到 prefix queries=66、hits=0。第三方 SDK Mod 的未授权写返回 403，重复操作及重启后得到同一回执；两次定向停止后 7B 仍有输出。生产检查器在故障现场识别到管理面不可达，双模型恢复后同一检查器的模型告警清零。</p><p><a href="recovery/generation3/handoff-summary.json">四卡新身份</a> · <a href="control/evidence/recovered-9460/model-ready.json">双模型与引擎计数</a> · <a href="control/evidence/recovered-9460/p8-independent.json">SDK 独立核查</a> · <a href="recovery/generation3/inspector-dual.json">恢复读回</a> · <a href="release/compatibility/README.md">生产依赖冲突</a></p>
 <h2>第一版限流层正式结果</h2>
 <p>3,660 秒的混合负载全部 1,997 项已记录。999 个 Chat 报错，998 个 Program 到窗口结束未完成。六个真实控制动作均无成功业务重叠，P5 判 FAIL。第三方 Mod 的两个 Job 精确停止并移除已安装的文件后，同一 7B 模型实际完成推理，P8 按该 wheel 和 Runtime 判 PASS。<a href="study/mixed-evidence/first-formal-audit.json">逐项审查及分母</a> · <a href="control/evidence/recovered-9460/p8-uninstalled.json">物理卸载期间生成</a></p>
+<h2>.4 的 60 分钟实测</h2>
+<p>全部 1,997 个任务入账。Chat 完成 993/999，Program 完成 971/998；3,990 次模型请求中有 3,982 次完整生成。60/60 分钟有成功生成，六项控制动作都与成功生成重叠。25 个 Program 在三轮生成后释放失败，6 个普通 Chat 返回 500，另有 2 个 Program 在注入故障的窗口内出现流截断。整体仍为 FAIL。<a href="study/mixed-evidence/metrics4-final-independent.json">独立判定</a> · <a href="study/mixed-evidence/metrics4-final-turns.json">逐项核销</a></p>
 <h2>通过 Coder 入口采集的模型响应</h2><pre>{reply}</pre><p><a href="serve-timeline.jsonl">Serve 副本时间线</a> · <a href="verified-model-pods-two-hosts.json">四 Pod 模型字节读回</a> · <a href="runtime/cross-node/live.json">Ray 身份及设备</a></p>
 <p><a href="serving/smoke-summary.json">流式与非流式请求对应副本日志及 NPU 进程</a> · <a href="control/evidence/audited-cross-node.json">管理 Runtime 独立核查</a> · <a href="serving/real-ingress-ab-with-compat.log">HTTP 400 的版本对照</a></p>
 <h2>原合同的完整门槛</h2><table><tr><th>门槛</th><th>完整验收</th><th>第一项断言</th></tr>{rows}</table><p><a href="summary.json">全部逐项断言和实测机器信息</a> · <a href="qualification/README.md">硬件映射及 NPU 成本口径</a> · <a href="../../ACCEPTANCE.yaml">冻结合同</a></p></html>""")
