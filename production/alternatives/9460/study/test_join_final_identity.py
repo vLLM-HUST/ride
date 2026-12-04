@@ -8,7 +8,7 @@ def test_cannot_join_sdk_from_another_model_job(tmp_path):
     base=Path(__file__).resolve().parents[1]/"control/evidence/recovered-9460"
     source=base/"metrics4"
     for name in ("operate_dual-start.json","operate_dual-status.json","operate_mixed-freeze.json",
-                 "completed-workload","after-teardown","released-drivers.json"):
+                 "completed-workload","after-teardown","released-drivers.json","operations.jsonl"):
         (tmp_path/name).symlink_to(source/name)
     (tmp_path/"stopped.json").symlink_to(source/"operate_dual-stop.json")
     for src,dst in (("p8-accept.json","p8.json"),("p8-uninstalled.json","p8-uninstalled.json")):

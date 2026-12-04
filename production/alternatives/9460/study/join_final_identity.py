@@ -26,6 +26,10 @@ def audit(folder, expected):
     exercise = read(folder/"operate_mixed-freeze.json")["result"]
     study, generation, job, app = exercise["run"], exercise["private_run"], start["job_id"], live["application"]
     require(live["job"]==job and app.startswith(start["id"]+"-") and start["endpoint"]==live["endpoint"], "model ownership differs")
+    commands=rows(folder/"operations.jsonl")
+    expected_runtime,={cmd[cmd.index("--expected-runtime")+1] for item in commands
+                       if "--expected-runtime" in (cmd:=item["command"]) and "--expected-generation" in cmd
+                       and cmd[cmd.index("--expected-generation")+1]==generation}
     formal = folder/"completed-workload"
     post = folder/"after-teardown"
     chosen = read(formal/"mixed-plan.json")
@@ -91,7 +95,7 @@ def audit(folder, expected):
         events=read(folder/"p8.json")
         retired=read(folder/"p8-uninstalled.json")
         require(events["model_job"]==retired["model_job"]==job and events["generation"]==generation and
-                events["runtime"]==retired["runtime_run_id"],"third-party workflow belongs to different model or runtime")
+                events["runtime"]==retired["runtime_run_id"]==expected_runtime,"third-party workflow belongs to different model or runtime")
         e=events["events"];chats=[r for r in e if r["event"]=="chat"]
         require(len(chats)==2 and all(r["job"]==job and r["response"]["usage"]["completion_tokens"]>0 for r in chats),"missing model traffic")
         ack,=[r for r in e if r["event"]=="acknowledge"];restarted,=[r for r in e if r["event"]=="recovered"]
@@ -114,7 +118,7 @@ def audit(folder, expected):
     for name,fn in (("exported_evidence",identity),("three_mods_stopped",scoped_removal),("engine_cancel",cancels),
                     ("queued_cancel",queue_cancel),("third_party_sdk",developer),("application_removed_four_devices_idle",devices)):
         gate(name,fn)
-    return dict(model_job=job,application=app,generation=generation,study=study,request_wheel=expected["sha256"],
+    return dict(model_job=job,application=app,generation=generation,runtime=expected_runtime,study=study,request_wheel=expected["sha256"],
                 manifest_sha256=exercise["seal"],trace_sha256=chosen["trace"],gates=gates)
 
 
