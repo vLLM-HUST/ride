@@ -69,3 +69,13 @@ python3.12 production/alternatives/9460/release/client.py --expected-run "$RUN" 
 ```
 
 `stop` 只核对并卸载当前 campaign 已生成的具体模型、管理 Job 及服务端口。独立 `serve` 要求同一专属代际四卡空闲、无其他运行中作业。它不重复执行升级/回滚试验。
+
+### 从归档使用发布工具
+
+候选归档内含基线、升级和回滚所需的历史文件，按原锁文件中的 SHA-256 保存。解包后在归档根目录验证，无需 Git 历史。目标工作区上的基础运行时和模型权重仍按前述部署要求准备。
+
+```sh
+python3.12 production/alternatives/9460/release/lifecycle.py verify-artifacts --artifact-set v6
+```
+
+实测源码 `b7b8647adb77` 的候选归档 SHA-256 为 `064df8fdd977380fab46208a0770580ff5d0c02ca9113818d08c536aa317172a`。在无 Git 元数据的临时目录，legacy 与 v6 两套基线及候选均通过校验。改变一份归档副本的锁定文件后，命令退出 1 并报告 `frozen file changed: production/alternatives/9460/control/dual-artifacts.json`。线上安装与回滚结果另行验收。
