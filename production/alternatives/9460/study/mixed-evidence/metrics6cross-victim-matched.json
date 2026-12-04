@@ -1,0 +1,56 @@
+{
+  "model_job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-ca94231d",
+  "study": "prod-663df79269d35a5a",
+  "application": "ride-v01-9460-dual-qualification-metrics6cross-5a000000",
+  "victim": {
+    "replica_id": "h0p5khfj",
+    "state": "RUNNING",
+    "node_id": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+    "node_ip": "10.244.2.26",
+    "actor_id": "251e765d2391e50910fd1ca20b000000",
+    "pid": 186048
+  },
+  "class_actor_error_same_entry": true,
+  "messages": [
+    {
+      "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+      "source": "proxy_10.244.2.26.log",
+      "entry_line": 27066,
+      "line_count": 96,
+      "matched_ids": [
+        "89ad2c3b-46d3-4263-88cb-e15af48e547f"
+      ],
+      "sha256": "ed98108dc3ceaec77af86ecba482e9b5fcd31ffabb401ce40ac7b146d166c9d7"
+    },
+    {
+      "node": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+      "source": "replica_ride-v01-9460-dual-qualification-metrics6cross-5a000000_OpenAiIngress_m9h71pvd.log",
+      "entry_line": 2978,
+      "line_count": 157,
+      "matched_ids": [
+        "89ad2c3b-46d3-4263-88cb-e15af48e547f"
+      ],
+      "sha256": "199125d06541c6b5b7d2a9d16c1a46ae0a69c62a23c86812ca34f204a463ffcd"
+    },
+    {
+      "node": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+      "source": "replica_ride-v01-9460-dual-qualification-metrics6cross-5a000000_OpenAiIngress_m9h71pvd.log",
+      "entry_line": 3135,
+      "line_count": 157,
+      "matched_ids": [
+        "89ad2c3b-46d3-4263-88cb-e15af48e547f"
+      ],
+      "sha256": "133bd9b4db211d4f87edb2b61b35e46eb488a639ced075cb76fabe15cce50565"
+    },
+    {
+      "node": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+      "source": "replica_ride-v01-9460-dual-qualification-metrics6cross-5a000000_OpenAiIngress_m9h71pvd.log",
+      "entry_line": 3292,
+      "line_count": 100,
+      "matched_ids": [
+        "89ad2c3b-46d3-4263-88cb-e15af48e547f"
+      ],
+      "sha256": "c1f5398c9451793ccb69ecca423d2439baa21cc02929dc03e62236d755c506f5"
+    }
+  ]
+}
