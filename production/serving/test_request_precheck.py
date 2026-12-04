@@ -39,3 +39,16 @@ def test_static_geometry_requires_exact_actor_identity_and_capacity(tmp_path):
     with pytest.raises(ValueError,match="capacity mismatch"):bound_records(observed,target)
     path.write_text(json.dumps(dict(record,pid=43)))
     with pytest.raises(ValueError,match="process changed"):bound_records(observed,target)
+
+
+def test_idle_sampler_needs_fresh_timestamp_and_current_worker():
+    from geometry_precheck import samples_for_replica
+    identity=dict(replica_id="r",worker_id="w")
+    labels='{ReplicaId="r",WorkerId="w"}'
+    rows={n:v for n,v in [("num_requests_running",0),("num_requests_waiting",0),("kv_cache_usage_perc",0),("sampled_at_seconds",time()-2)]}
+    def scrape():
+        return "\n".join("ray_ride_vllm_"+n+labels+" "+str(v) for n,v in rows.items())
+    assert samples_for_replica(scrape(),identity,True)["ray_ride_vllm_num_requests_running"]==0
+    assert samples_for_replica(scrape(),dict(identity,worker_id="other"),True) is None
+    rows["sampled_at_seconds"]-=60
+    assert samples_for_replica(scrape(),identity,True) is None

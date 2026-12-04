@@ -18,6 +18,11 @@ GEOMETRY_SERVER="de391aa07046866fc0931ad52f3db78dd07a052b8493df0716c2f5a02119b5a
 GEOMETRY_SOURCE="5c97cdb4ecc0ec570ff662a414d114217aa61f8071b2c9d8094ea1e637649893"
 
 
+SAMPLER_WHEEL="f6c885d39c6b22dc4223664aac42c4c5c4675544225f51dd41bd6a086b1983bd"
+SAMPLER_MODULE="4d89072e442218839e64dc648858530bdde84422d4a6dd1186f49c8dd2451c13"
+SAMPLER_SERVER="683972161a7e3e9d7a5efc57ad6f65d7aa4e0e2df28bb9d7602173064cfd2f08"
+
+
 def binding(ready,gcs,application,deployment,model,dashboard,traffic=None):
     fields={"request_overlay","request_wheel_sha256","request_metrics"}
     if not fields.intersection(ready):return None
@@ -25,7 +30,7 @@ def binding(ready,gcs,application,deployment,model,dashboard,traffic=None):
     metrics=dict(type="ray-serve-vllm",gcs=gcs,application=application,deployment=deployment,model=model,dashboard=dashboard)
     pin=ready["request_wheel_sha256"]
     hashes={"ray_metrics.py":MODULE}
-    if pin==GEOMETRY_WHEEL:
+    if pin in (GEOMETRY_WHEEL,SAMPLER_WHEEL):
         check(traffic and traffic.get("server_cls")=="thunderagent_controller_mod.ride_managed.geometry_server.LLMServer",
               "missing model-side engine geometry exporter")
         folder=Path(traffic["runtime_env"]["env_vars"]["RIDE_KV_GEOMETRY_DIR"])
@@ -35,7 +40,12 @@ def binding(ready,gcs,application,deployment,model,dashboard,traffic=None):
               "wrong private model geometry directory")
         metrics["geometry_dir"]=str(folder)
         hashes={"ray_metrics.py":GEOMETRY_MODULE,"geometry_server.py":GEOMETRY_SERVER,"geometry.py":GEOMETRY_SOURCE}
-    check(pin in (WHEEL,GEOMETRY_WHEEL) and ready["request_metrics"]==metrics,"wrong Request artifact or telemetry target")
+    if pin==SAMPLER_WHEEL:
+        check(traffic.get("log_engine_metrics") is False and traffic.get("engine_kwargs",{}).get("disable_log_stats") is False,
+              "native engine registry must record statistics for the sampler")
+        metrics["engine_sampler"]="replica-registry"
+        hashes.update({"ray_metrics.py":SAMPLER_MODULE,"geometry_server.py":SAMPLER_SERVER})
+    check(pin in (WHEEL,GEOMETRY_WHEEL,SAMPLER_WHEEL) and ready["request_metrics"]==metrics,"wrong Request artifact or telemetry target")
     directory=Path(ready["request_overlay"])
     expected=Path("/workspace/home/ride-production-260/control/request-overlays")/pin
     check(directory==expected and directory.resolve()==expected and
@@ -51,6 +61,8 @@ def valid_observation(status,name,target):
     if not item.get("healthy") or item.get("error") or not sample:return None
     check(item["source"]=="ray-serve-vllm" and all(sample[k]==target[k] for k in ("application","deployment","model")),
           "Request Mod observed a different target")
+    if target.get("engine_sampler")=="replica-registry":
+        check(sample.get("dynamic_source")=="replica-registry","wrong dynamic source")
     rows=sample["replicas"]
     check(rows and len({r["replica_id"] for r in rows})==len(rows) and all(r["worker_id"] and r["node_id"] for r in rows)
           and sample["kv_capacity_tokens"]>0 and 0<=sample["kv_usage_fraction"]<=1
@@ -148,7 +160,7 @@ def qualify(runtime,work,configuration,spec,cfg,metrics,module=MODULE):
                       and state.apply(action)==receipt,"same Job membership or deduplication lost on restart")
             if with_geometry:
                 from geometry_precheck import surviving_snapshot
-                sample,scrape=surviving_snapshot(peer,service,metrics)
+                sample,scrape=surviving_snapshot(peer,service,metrics,heartbeat=metrics.get("engine_sampler")=="replica-registry")
                 if attempt:
                     previous=json.loads((work/"precheck-gauge.json").read_bytes())["engine_records"]
                     check(previous==scrape["engine_records"],"engine geometry changed during Request Mod restart")

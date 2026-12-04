@@ -63,7 +63,8 @@ def setup(scope,root,expected,port):
     traffic_config=next(r for r in config["args"]["llm_configs"] if r["model_loading_config"]["model_id"]==active_model)
     requested=binding(ready,gcs,actual,active,active_model,dashboard,traffic_config)
     if hardware is not None:
-        check((requested is not None)==(traffic_config.get("log_engine_metrics") is True),
+        ray_stats=requested is not None and requested[0].get("engine_sampler")!="replica-registry"
+        check(ray_stats==(traffic_config.get("log_engine_metrics") is True),
               "Request metrics qualification and Ray engine metrics setting disagree")
     if requested:configs["request"]["model_services"][model["id"]]["metrics"]=requested[0]
     cfg=dict(dedicated_fault_injection=True,exclusive_cache_target=True,workspace=state["workspace"],runtime_id=state["run_id"],
