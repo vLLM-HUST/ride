@@ -1,0 +1,174 @@
+{
+  "target": "9460",
+  "contract_sha256": "c17ec4ef3163af4364de49aa24ec92bfe9c6cbdfe94d597d719a1469c7a595d3",
+  "policy": "Original gate criteria and numerical thresholds retained",
+  "release": "INCOMPLETE",
+  "runtime": {
+    "version": "4",
+    "ray_version": "2.60.0",
+    "ray_commit": "b7f4259e944bf6959f721b106adc366ddfa0c356",
+    "session_name": "session_2026-12-04_12-23-40_907659_12932"
+  },
+  "instance": "ride-9460-private-b41fab4d4cc1",
+  "verified_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "physical_hosts": [
+    "host-192-168-0-4",
+    "host-192-168-0-5"
+  ],
+  "latest_serve_state": {
+    "time": "2026-12-04T12:27:49.856353+00:00",
+    "run": "ride-9460-private-b41fab4d4cc1",
+    "applications": {
+      "myc-ride-9460-qwen": {
+        "status": "RUNNING",
+        "route": "/myc-ride-9460-qwen",
+        "deployments": {
+          "LLMServer:qwen-0_5b": {
+            "status": "HEALTHY",
+            "replicas": [
+              {
+                "state": "RUNNING",
+                "replica_id": "mpsfa0q1",
+                "node_id": "4be48529dddda6582ffd5a94b1fa1a825ffa064a369b8c8d5930734f",
+                "node_ip": "10.244.0.27",
+                "pid": 1570,
+                "actor_id": "65ab3ddbf64ffc51bb33f0ca0c000000"
+              }
+            ]
+          },
+          "OpenAiIngress": {
+            "status": "HEALTHY",
+            "replicas": [
+              {
+                "state": "RUNNING",
+                "replica_id": "82ki8a9d",
+                "node_id": "4be48529dddda6582ffd5a94b1fa1a825ffa064a369b8c8d5930734f",
+                "node_ip": "10.244.0.27",
+                "pid": 1571,
+                "actor_id": "0e937e84b62f414fc49441760c000000"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "client_inference": {
+    "model": "qwen-0.5b",
+    "text": "中国的首都是北京。",
+    "usage": {
+      "prompt_tokens": 40,
+      "total_tokens": 46,
+      "completion_tokens": 6,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    },
+    "request_id": "ride9460-client-a92548c535064c6e822de03708721d43",
+    "model_replicas": [
+      {
+        "state": "RUNNING",
+        "replica_id": "mpsfa0q1",
+        "node_id": "4be48529dddda6582ffd5a94b1fa1a825ffa064a369b8c8d5930734f",
+        "node_ip": "10.244.0.27",
+        "pid": 1570,
+        "actor_id": "65ab3ddbf64ffc51bb33f0ca0c000000"
+      }
+    ],
+    "endpoint": "http://127.0.0.1:19460/myc-ride-9460-qwen/v1",
+    "observed_at": "2026-12-04T12:27:59.986227+00:00"
+  },
+  "gates": {
+    "P1": {
+      "status": "NOT RUN",
+      "assertions": [
+        "three installed Mod kinds are discovered from package metadata and managed as Ray Jobs under one Runtime",
+        "actual object identity and owner version verified; unauthorized, stale and conflicting operations produce zero side effects",
+        "duplicate operation across restart produces one effect; uncertain completion never blindly retries",
+        "native autoscaling conflicts refused; exact Job precondition enforced for stop; independent model survives Controller failure"
+      ],
+      "partial_evidence": [
+        "control/evidence/audited-cross-node.json"
+      ]
+    },
+    "P2": {
+      "status": "NOT RUN",
+      "assertions": [
+        "clean installation verifies all wheel and dependency hashes",
+        "one documented command deploys persistent service with all research optimizations disabled; normal client receives generated tokens",
+        "upgrade and rollback use owned IDs and verified artifacts and each serves a real request",
+        "scoped removal leaves unrelated workloads and workspace intact and accounts for all reserved GPU slots"
+      ],
+      "partial_evidence": [
+        "runtime/cross-node/live.json"
+      ]
+    },
+    "P3": {
+      "status": "NOT RUN",
+      "assertions": [
+        "two models correctly serve streaming and non-streaming at one URL; unknown model rejected",
+        "one client ingress reaches all ready replicas at 1/2/4, joined by request IDs; offered-rate calibration measures sustained capacity at every width",
+        "cancelled stream stops model generation; next request completes; all three business waits unlimited",
+        "two and four replicas each increase sustainable goodput over the preceding width under calibrated saturating demand"
+      ],
+      "partial_evidence": [
+        "serving/smoke-summary.json",
+        "client-from-mac.json"
+      ]
+    },
+    "P4": {
+      "status": "NOT RUN",
+      "assertions": [
+        "real queued Program released only after accepted action",
+        "real KV action with independent engine counters and measured elapsed and cold refill cost; unsafe live reset rejected or isolated",
+        "Serve external capacity 1→2→4→1 with ready IDs, stream completion, drain, UUID and release",
+        "third-party wheel independently registered, run, stopped and uninstalled without Core changes"
+      ]
+    },
+    "P5": {
+      "status": "NOT RUN",
+      "assertions": [
+        "at least 3600 seconds of continuous mixed Chat and asynchronous three-turn Program traffic; retain all arrivals",
+        "admission, KV and expansion/contraction occur during live traffic; destructive KV must use demonstrably isolated/quiesced target while other traffic remains active",
+        "separately terminate a Controller and an owned replica during load; record outcomes, convergence, durable state and unaffected model",
+        "100 percent of arrivals accounted for including cancellations and injected failures, no duplicate effects or unexplained loss, no release leaks"
+      ]
+    },
+    "P6": {
+      "status": "NOT RUN",
+      "assertions": [
+        "independent calibration split and source/config/trace hashes signed off before formal runs",
+        "same-input same-hardware native Ray, all-off, no-op and actual Mod comparisons with >=3 interleaved repetitions",
+        "TTFT TPOT E2E P95 deadline goodput sustained throughput and GPU seconds reported including non-success denominators",
+        "all-off low-load median E2E P95 overhead <=5 percent and high-load median deadline goodput loss <=5 percent; separately report high-load streaming P95; no-op bound frozen before formal execution",
+        "no claim of positive policy performance without a passing preregistered per-policy threshold and mechanism evidence"
+      ]
+    },
+    "P7": {
+      "status": "NOT RUN",
+      "assertions": [
+        "read-only inspector obtains real model, deployment, replica, Controller, Program and resource identities plus last actions",
+        "system surfaces failed/stale controllers, unavailable telemetry and capacity divergence; alert clearance after recovery independently observed",
+        "logs can join request/Program IDs, action IDs and replica IDs without credentials being exported"
+      ],
+      "partial_evidence": [
+        "qualification/physical-2/npu-pods.json"
+      ]
+    },
+    "P8": {
+      "status": "NOT RUN",
+      "assertions": [
+        "independent implementer builds an external wheel from public SDK and docs only",
+        "clean environment installs wheel, discovers plugin, accepts authorized action, rejects unauthorized action, reads resulting state, uninstalls without Core edits",
+        "on the same real candidate cluster the new Mod changes observable behavior; model remains usable after removing Mod"
+      ]
+    },
+    "P9": {
+      "status": "NOT RUN",
+      "assertions": [
+        "signed-off support matrix, exact locked versions, deploy/upgrade/rollback/remove commands, SDK and independent review",
+        "one final clean real release run joins P1–P8 by artifact and deployment identity in prescribed order",
+        "release tag points to audited tree; after teardown a newly deployed authorized service is independently reachable and has a tested stop command"
+      ]
+    }
+  }
+}

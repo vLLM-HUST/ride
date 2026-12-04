@@ -1,0 +1,73 @@
+{
+  "utc": "2026-12-04T12:27:59.986227+00:00",
+  "base": "http://127.0.0.1:19460/myc-ride-9460-qwen/v1",
+  "request_id": "ride9460-client-a92548c535064c6e822de03708721d43",
+  "catalog": {
+    "data": [
+      {
+        "id": "qwen-0.5b",
+        "object": "model",
+        "owned_by": "organization-owner",
+        "permission": [],
+        "metadata": {
+          "model_id": "qwen-0.5b",
+          "input_modality": "text",
+          "max_request_context_length": 2048
+        }
+      }
+    ],
+    "object": "list"
+  },
+  "request": {
+    "model": "qwen-0.5b",
+    "temperature": 0,
+    "max_tokens": 20,
+    "messages": [
+      {
+        "role": "user",
+        "content": "只用中文回答：中国的首都是哪个城市？"
+      }
+    ]
+  },
+  "response": {
+    "id": "chatcmpl-ride9460-client-a92548c535064c6e822de03708721d43",
+    "object": "chat.completion",
+    "created": 1796387275,
+    "model": "qwen-0.5b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "中国的首都是北京。",
+          "refusal": null,
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [],
+          "reasoning": null
+        },
+        "logprobs": null,
+        "finish_reason": "stop",
+        "stop_reason": null,
+        "token_ids": null,
+        "routed_experts": null
+      }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.23.0-a9b58b1a",
+    "usage": {
+      "prompt_tokens": 40,
+      "total_tokens": 46,
+      "completion_tokens": 6,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    },
+    "prompt_logprobs": null,
+    "prompt_token_ids": null,
+    "prompt_text": null,
+    "kv_transfer_params": null
+  },
+  "elapsed_seconds": 7.047029709,
+  "scope": "single operator model reachability probe"
+}

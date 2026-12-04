@@ -17,7 +17,7 @@ def main():
     digest=hashlib.sha256(contract.read_bytes()).hexdigest()
     if digest != (PRODUCTION/'ACCEPTANCE.sha256').read_text().split()[0]:
         raise ValueError('Unexpected acceptance contract')
-    runtime=read(HERE/'runtime/live.json')
+    runtime=read(HERE/'runtime/cross-node/live.json')
     if runtime['ray']!='2.60.0' or runtime['dashboard']['ray_version']!='2.60.0':
         raise ValueError('Unexpected private Ray version')
     model=read(HERE/'model-05-lock.json')
@@ -25,7 +25,7 @@ def main():
     if len(gpu_reads)!=4 or any(p['exit'] or p['sha256']!=gpu_reads[0]['sha256'] for p in gpu_reads):
         raise ValueError('Four separate model reads required')
     states=[json.loads(line) for line in (HERE/'serve-timeline.jsonl').read_text().splitlines() if line]
-    last=states[-1]
+    last=next(row for row in reversed(states) if row['run']==runtime['release']['run'])
     app=last['applications'].get('myc-ride-9460-qwen',{})
     live=HERE/'client-from-mac.json'
     inference=None
@@ -39,6 +39,16 @@ def main():
         inference=dict(model=response['model'],text=response['choices'][0]['message']['content'],usage=response['usage'],
                        request_id=r['request_id'],model_replicas=replicas,endpoint=r['base'],observed_at=r['utc'])
     gates={k:{'status':'NOT RUN','assertions':v['assertions']} for k,v in read(contract)['checks'].items()}
+    gate_evidence = {
+        'P1': ['control/evidence/audited-cross-node.json'],
+        'P2': ['runtime/cross-node/live.json'],
+        'P3': ['serving/smoke-summary.json', 'client-from-mac.json'],
+        'P7': ['qualification/physical-2/npu-pods.json'],
+    }
+    for gate, paths in gate_evidence.items():
+        for path in paths:
+            read(HERE/path)
+        gates[gate]['partial_evidence'] = paths
     out=dict(target='9460',contract_sha256=digest,policy='Original gate criteria and numerical thresholds retained',
              release='INCOMPLETE',runtime=runtime['dashboard'],instance=runtime['release']['run'],verified_model=model['repository'],
              physical_hosts=sorted({p['node'] for p in gpu_reads}),latest_serve_state=last,client_inference=inference,gates=gates)
@@ -49,9 +59,9 @@ def main():
     (HERE/'report.html').write_text(f"""<!doctype html><html lang="zh"><meta charset="utf-8"><title>9460 RIDE 实机验收</title>
 <style>body{{font:16px/1.65 system-ui;max-width:980px;margin:3rem auto;padding:0 1rem;color:#162536}}table{{border-collapse:collapse}}td,th{{border-bottom:1px solid #ced7de;padding:.4rem;text-align:left}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f5;padding:1rem}}a{{color:#125d83}}</style>
 <h1>9460 · RIDE 实机验收</h1><p><strong>INCOMPLETE</strong>　用户授权在 9460 执行原 P1–P9。冻结合同 SHA-256 <code>{digest}</code>。本页记录当前启动里程碑。</p>
-<p>工作区 <code>admin/myc-ride-prod-260</code>。外层为模板 Ray 2.48，内层 Ray {esc(runtime['ray'])} 已在 4 个 NPU Pod 启动。初始四个 Pod 位于同一台物理机。定向释放首轮资源后，现拓扑跨 {len(out['physical_hosts'])} 台物理机，每台两张卡。实际跨机请求分流和容量仍待验。vLLM 0.23.0+empty 与 vLLM Ascend 0.23.0.post1 使用 9450 的兼容代码；正式测量需固定所有对照的软件和硬件。</p>
-<h2>通过 Coder 入口采集的模型响应</h2><pre>{reply}</pre><p><a href="serve-timeline.jsonl">Serve 副本时间线</a> · <a href="verified-model-pods-two-hosts.json">四 Pod 模型字节读回</a> · <a href="runtime/live.json">Ray 身份及设备</a></p>
-<h2>原合同的完整门槛</h2><table><tr><th>门槛</th><th>完整验收</th><th>第一项断言</th></tr>{rows}</table><p><a href="summary.json">全部逐项断言和实测机器信息</a> · <a href="qualification/README.md">硬件映射及 NPU 成本口径</a> · <a href="../../ACCEPTANCE.yaml">冻结合同</a></p></html>""")
+<p>工作区 <code>admin/myc-ride-prod-260</code>。外层为模板 Ray 2.48，内层 Ray {esc(runtime['ray'])} 已在 4 个 NPU Pod 启动。初始四个 Pod 位于同一台物理机。定向释放首轮资源后，现拓扑跨 {len(out['physical_hosts'])} 台物理机，每台两张卡。单副本已实际完成跨物理机推理。1、2、4 副本分流与容量仍待验。vLLM 0.23.0+empty 与 vLLM Ascend 0.23.0.post1 使用 9450 的兼容代码；正式测量需固定所有对照的软件和硬件。</p>
+<h2>通过 Coder 入口采集的模型响应</h2><pre>{reply}</pre><p><a href="serve-timeline.jsonl">Serve 副本时间线</a> · <a href="verified-model-pods-two-hosts.json">四 Pod 模型字节读回</a> · <a href="runtime/cross-node/live.json">Ray 身份及设备</a></p>
+<p><a href="serving/smoke-summary.json">流式与非流式请求对应副本日志及 NPU 进程</a> · <a href="control/evidence/audited-cross-node.json">管理 Runtime 独立核查</a> · <a href="serving/real-ingress-ab-with-compat.log">HTTP 400 的版本对照</a></p><h2>原合同的完整门槛</h2><table><tr><th>门槛</th><th>完整验收</th><th>第一项断言</th></tr>{rows}</table><p><a href="summary.json">全部逐项断言和实测机器信息</a> · <a href="qualification/README.md">硬件映射及 NPU 成本口径</a> · <a href="../../ACCEPTANCE.yaml">冻结合同</a></p></html>""")
 
 
 if __name__=='__main__':
