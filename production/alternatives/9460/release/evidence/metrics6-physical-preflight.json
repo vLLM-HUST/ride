@@ -64,7 +64,8 @@
   "request_overlay": {
     "distribution": "vllm-hust-thunderagent-controller",
     "version": "0.1.5+ridev01.6",
-    "observed_source_files": 8
+    "observed_source_files": 8,
+    "installed_members": 75
   },
   "release_lock_sha256": "b8127956876420f0252e5b0c7ce63cb9f61f3172f19b06cac2d7996c1e9625aa"
 }
