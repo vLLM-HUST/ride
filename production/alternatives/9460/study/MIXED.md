@@ -36,7 +36,7 @@ mixed remove
 
 ### 从原始正式窗口独立复算
 
-以下命令从仓库根目录执行。前六项读取本地归档，绘图需要 Matplotlib。最后一项同时读取卸载前后归档、第三方 SDK 回执及四卡物理核销。归档应保留失败和中止任务。退出状态 2 表示相应审计发现不满足门槛的记录。
+以下命令使用 Python 3.12 从仓库根目录执行。前六项读取本地归档，绘图需要 Matplotlib。最后一项同时读取卸载前后归档、第三方 SDK 回执及四卡物理核销。归档应保留失败和中止任务。退出状态 2 表示相应审计发现不满足门槛的记录。
 
 ```bash
 study=production/alternatives/9460/study
@@ -45,13 +45,13 @@ previous="$evidence/metrics4/completed-workload"
 candidate="$evidence/metrics6cross/completed-workload"
 seal=$(jq -er .result.seal "$evidence/metrics6cross/operate_mixed-freeze.json")
 
-python3 "$study/inspect_turns.py" "$candidate" --manifest-sha256 "$seal"
-python3 "$study/inspect_stream_ids.py" "$candidate" --manifest-sha256 "$seal"
-python3 "$study/inspect_action_windows.py" "$candidate" "$seal"
-python3 "$study/inspect_mixed.py" "$candidate" --manifest-sha256 "$seal"
-python3 "$study/compare_mixed_reliability.py" "$previous" "$candidate"
-python3 "$study/plot_mixed_comparison.py" "$previous" "$candidate" /tmp/ride-paired-reliability.svg
-python3 "$study/join_final_identity.py" "$evidence/metrics6cross" production/wheels/9460-request-metrics6.json
+python3.12 "$study/inspect_turns.py" "$candidate" --manifest-sha256 "$seal"
+python3.12 "$study/inspect_stream_ids.py" "$candidate" --manifest-sha256 "$seal"
+python3.12 "$study/inspect_action_windows.py" "$candidate" "$seal"
+python3.12 "$study/inspect_mixed.py" "$candidate" --manifest-sha256 "$seal"
+python3.12 "$study/compare_mixed_reliability.py" "$previous" "$candidate"
+python3.12 "$study/plot_mixed_comparison.py" "$previous" "$candidate" /tmp/ride-paired-reliability.svg
+python3.12 "$study/join_final_identity.py" "$evidence/metrics6cross" production/wheels/9460-request-metrics6.json
 ```
 
 同一轮内可以用返回的 HTTP ID 将客户端流、Serve Proxy 和推理入口日志关联起来。跨版本使用冻结的 Program ID 和轮次配对。两个窗口各运行一次，可回答同一工作负载发生了哪些不同的失败。策略的吞吐和成本收益另按 P6 的独立重复实验验收。
