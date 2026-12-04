@@ -54,8 +54,37 @@ async def chat(client, endpoint, model, arm, i, start, scheduled, evidence):
     return row
 
 
+async def engine_snapshot(client, cfg, nodes):
+    """Read every Ready worker from its own exporter independently of the Request Mod."""
+    from prometheus_client.parser import text_string_to_metric_families
+    headers = {"Authorization": "Bearer "+os.environ["RAY_AUTH_TOKEN"]}
+    response = await client.get(cfg["dashboard"]+"/api/serve/applications/",headers=headers,timeout=3)
+    response.raise_for_status()
+    application = response.json()["applications"][cfg["application"]]
+    check(application["last_deployed_time_s"]==cfg["epoch"],"application changed during handoff")
+    deployment = application["deployments"][cfg["traffic_deployment"]]
+    rows = [r for r in deployment["replicas"] if r["state"]=="RUNNING"]
+    names = {"ray_ride_vllm_"+key for key in ("num_requests_running","num_requests_waiting","kv_cache_usage_perc","sampled_at_seconds")}
+
+    async def worker(row):
+        ip, port = nodes[row["node_id"]]
+        check(ip==row["node_ip"],"worker node IP changed")
+        result = await client.get(f"http://{ip}:{port}/metrics",timeout=3)
+        result.raise_for_status()
+        lines = [line for line in result.text.splitlines() if line.split("{",1)[0] in names]
+        values = {}
+        for family in text_string_to_metric_families("\n".join(lines)):
+            for sample in family.samples:
+                if sample.labels.get("ReplicaId")==row["replica_id"] and sample.labels.get("WorkerId")==row["worker_id"]:
+                    check(sample.name not in values,"duplicate worker metric")
+                    values[sample.name]=sample.value
+        return {**{k:row[k] for k in ("replica_id","actor_id","worker_id","node_id","node_ip","pid")}, "values":values}
+    return {"target":deployment["target_num_replicas"],"workers":await asyncio.gather(*(worker(r) for r in rows))}
+
+
 async def exercise(cfg, out):
     operator = Operator(cfg, out)
+    nodes={n["NodeID"]:(n["NodeManagerAddress"],n["MetricsExportPort"]) for n in operator.ray.nodes() if n["Alive"]}
     start = time.monotonic()
     pending = []
     stop = asyncio.Event()
@@ -75,7 +104,8 @@ async def exercise(cfg, out):
             while not stop.is_set():
                 row = dict(unix=time.time(), offset=time.monotonic()-start)
                 try:
-                    status = await asyncio.to_thread(operator.peer.get,"/status")
+                    status, physical = await asyncio.gather(asyncio.to_thread(operator.peer.get,"/status"),engine_snapshot(client,cfg,nodes))
+                    row["physical"] = physical
                     row["member"] = status["members"][target]["phase"]
                     row["engine"] = status["engine_metrics"][target]
                     row["routing"] = status["ordinary_request_routing"]
