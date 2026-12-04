@@ -22,13 +22,15 @@ def audit(study, seal):
     if any(not required<=r.keys() for r in full):
         return dict(status="UNSUPPORTED",reason="client did not record HTTP and SSE fields",request_records=len(full))
     ids=Counter();client=Counter();response=Counter();reasons=Counter();status=Counter()
-    bad=[];mismatch=[];fully_mapped=0;verified=0
+    bad=[];mismatch=[];unmapped_streams=[];fully_mapped=0;verified=0
     for r in full:
         req,returned,stream=r["request_id"],r["response_request_id"],r["response_id"]
         client[req]+=1
         if returned:response[returned]+=1
         if stream:ids[stream]+=1
         mapped=bool(returned and stream=="chatcmpl-"+returned and not r["response_id_changed"])
+        if (stream is not None or r.get("first_token") is not None) and not mapped:
+            unmapped_streams.append(req)
         fully_mapped+=mapped
         status[str(r["http_status"])]+=1
         reasons[str(r["finish_reason"])]+=1
@@ -42,10 +44,10 @@ def audit(study, seal):
                        "response_request_id","response_id","response_id_changed","finish_reason","saw_done","saw_usage","outcome")}
                        |dict(task_error=task.get("error"),mapped=mapped))
     duplicate={k:sum(v>1 for v in counts.values()) for k,counts in (("client",client),("HTTP",response),("SSE",ids))}
-    return dict(status="PASS" if not mismatch and not any(duplicate.values()) else "FAIL",request_records=len(full),
+    return dict(status="PASS" if not mismatch and not unmapped_streams and not any(duplicate.values()) else "FAIL",request_records=len(full),
                 http_status=dict(status),finish_reasons=dict(reasons),mapped_http_sse=fully_mapped,
                 fully_verified_generations=verified,duplicate_ids=duplicate,unverifiable_reported_successes=mismatch,
-                incomplete_streams=bad,requests_sha256=sha(content("mixed-run/traffic/requests.jsonl")),manifest_sha256=seal)
+                unmapped_observed_streams=unmapped_streams,incomplete_streams=bad,requests_sha256=sha(content("mixed-run/traffic/requests.jsonl")),manifest_sha256=seal)
 
 
 if __name__=="__main__":
