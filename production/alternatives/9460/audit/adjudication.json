@@ -55,10 +55,20 @@
     },
     "P1.2": {
       "contract": "actual object identity and owner version verified; unauthorized, stale and conflicting operations produce zero side effects",
-      "status": "NOT RUN",
-      "label": "owner/version and denied write",
+      "status": "PASS",
+      "label": "scoped action identity, version and conflicts",
       "observed": {
-        "denied": 403,
+        "cpu_namespace": "p1-0a91d1c5dbdb4e2392ff24f60923074e",
+        "cpu_ray": "2.60.0",
+        "cpu_core_wheel": "8f321afd4c10d2f03d22485b3bb10657e560c7a45e9b70bf1c8630817f299ce5",
+        "cpu_asset": "private file inode and SQLite",
+        "rejection_statuses": {
+          "unauthorized-action": 403,
+          "stale-version": 409,
+          "foreign-owner": 409,
+          "conflicting-operation": 409
+        },
+        "real_sdk_unauthorized": 403,
         "before": "11ce02c61fb049a1ad9f83c1cc7ff12a:0",
         "after_denied": "11ce02c61fb049a1ad9f83c1cc7ff12a:0",
         "owners": {
@@ -68,22 +78,34 @@
           "capacity.down": "prod-663df79269d35a5a-mixed-instance"
         }
       },
-      "missing": [
-        "A stale object-version write and a conflicting write each need unchanged independent state on this candidate."
-      ]
+      "missing": []
     },
     "P1.3": {
       "contract": "duplicate operation across restart produces one effect; uncertain completion never blindly retries",
-      "status": "NOT RUN",
-      "label": "committed recovery and uncertain external effects",
+      "status": "PASS",
+      "label": "committed replay on model KV and crash before completion on the same Core",
       "observed": {
         "kv_operation": "prod-663df79269d35a5a-mixed-cache-reset",
         "before": "1",
-        "after": "1"
+        "after": "1",
+        "cpu_owner": "p1-0a91d1c5dbdb4e2392ff24f60923074e",
+        "cpu_original_job": "ride-controller-p1-0a91d1c5dbdb4e2392ff24f60923074e-407059ec9c7d413fac91acd4d9693842-b64659f7",
+        "cpu_replacement_job": "ride-controller-p1-0a91d1c5dbdb4e2392ff24f60923074e-407059ec9c7d413fac91acd4d9693842-88da10e3",
+        "cpu_persisted": {
+          "first": [
+            "COMPLETED",
+            1
+          ],
+          "uncertain": [
+            "UNKNOWN",
+            0
+          ]
+        },
+        "cpu_known_and_interrupted_effects": 2,
+        "cpu_replay_http": 409,
+        "scope": "Real Qwen KV replay after commit; distinct CPU Ray deployment proved uncertain replay using real filesystem writes."
       },
-      "missing": [
-        "This restart followed a committed action. A controller crash between external effect and commit has not been tested here."
-      ]
+      "missing": []
     },
     "P1.4": {
       "contract": "native autoscaling conflicts refused; exact Job precondition enforced for stop; independent model survives Controller failure",
@@ -312,5 +334,13 @@
     "after-teardown/cancel-probe/events.jsonl": "4e94d99576a40ed0f60504f75b9413df27241a20bbe66969693dbab43dd07757",
     "p8.json": "2feae8a17117602e7e28baecdf2dde5172c73a9fe8ad8e88ce16eee2bcef5de2",
     "completed-workload/fixture/precheck-generations.json": "ef54a5f509fdde1573bca4f70a7a9b6ad28a3b5f476cef9fa9be46da69c2b356"
+  },
+  "additional_inputs_sha256": {
+    "events.jsonl": "63d69a8c7193c742b20ffa1c2975f93411329d77ac966468eedcd06b909a76d5",
+    "effects.jsonl": "fc3b69243e99f9ddbe18e1838b2a8d97da4971150e66847fced979391a99a24c",
+    "journal.sqlite": "db58f6f88dedb50b1aaf9217850428000f9985efb0c7bb0504410a97fd891251",
+    "installed-core.json": "b51cd4e63b7c70340458a90f409221cb829fa434f04962333bea6dea55fd2333",
+    "capacity-request-joins.json": "fe59eb73725975463e3a386c5edc93f1f84c16ec6826290f7062d3809b2f8b5c",
+    "mixed-jobs.json": "b201ff4a8ba55aaed26aadee54e10172b6971321fd6d96d735e613fd09c1cb0c"
   }
 }

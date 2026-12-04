@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import sqlite3
 from pathlib import Path
 
 
@@ -58,14 +59,38 @@ def review(folder, audit_dir):
     entry("P1.1","plugin discovery and Ray submissions",installed["submissions"])
     require(ack["unauthorized_status"]==403 and ack["before"]["resource_version"]==ack["denied_readback"]["resource_version"] and
             ack["receipt"]["owner_uid"]==ack["before"]["owner_uid"],"SDK authentication/readback mismatch")
-    entry("P1.2","owner/version and denied write",dict(denied=403,before=ack["before"]["resource_version"],after_denied=ack["denied_readback"]["resource_version"],
-          owners={k:e["receipt"]["owner_id"] for k,e in effects.items() if "receipt" in e}),
-          ["A stale object-version write and a conflicting write each need unchanged independent state on this candidate."])
+    # Independent CPU Ray cluster, genuine filesystem side effects and exactly the same Core wheel bytes.
+    cpu=production/"review/p1/evidence-02"
+    core=load(cpu/"installed-core.json")
+    physical=load(audit_dir.parent/"release/evidence/metrics6-physical-preflight.json")
+    corewheel="ride_control_plane-0.3.5rc2-py3-none-any.whl"
+    require(core["sha256"]==physical["candidate"][corewheel]["sha256"],"CPU fault probe used a different RIDE Core")
+    rawcpu={r["stage"]:r for r in lines(cpu/"events.jsonl")}
+    denied={stage:rawcpu[stage] for stage in ("unauthorized-action","stale-version","foreign-owner","conflicting-operation")}
+    require(all(r["before"]==r["after"] and r["http"]==(403 if k=="unauthorized-action" else 409)
+                for k,r in denied.items()),"a rejected operation changed the external object or journal")
+    entry("P1.2","scoped action identity, version and conflicts",dict(cpu_namespace=rawcpu["environment"]["namespace"],
+          cpu_ray=rawcpu["environment"]["ray"],cpu_core_wheel=core["sha256"],cpu_asset="private file inode and SQLite",
+          rejection_statuses={k:r["http"] for k,r in denied.items()},real_sdk_unauthorized=403,
+          before=ack["before"]["resource_version"],after_denied=ack["denied_readback"]["resource_version"],
+          owners={k:e["receipt"]["owner_id"] for k,e in effects.items() if "receipt" in e}))
     reset=effects["kv.reset"]["receipt"];restart=effects["mod.restart"]
     require(reset==restart["replayed"] and restart["before"]["resource_version"]==restart["after"]["resource_version"] and
             restart["exited"]["job_status"]=="FAILED","KV restart did not replay the same effect")
-    entry("P1.3","committed recovery and uncertain external effects",dict(kv_operation=reset["operation_id"],before=restart["before"]["resource_version"],after=restart["after"]["resource_version"]),
-          ["This restart followed a committed action. A controller crash between external effect and commit has not been tested here."])
+    fault=rawcpu["uncertain-replay-after-fault"]
+    release=rawcpu["release"]; replacement=rawcpu["completed-replay-after-replacement"]
+    physical_effects=lines(cpu/"effects.jsonl")
+    with sqlite3.connect((cpu/"journal.sqlite").resolve().as_uri()+"?mode=ro&immutable=1",uri=True) as db:
+        ledger={op:(state,returned) for op,state,returned in db.execute("SELECT id,status,result IS NOT NULL FROM operations")}
+    require(ledger=={"first":("COMPLETED",1),"uncertain":("UNKNOWN",0)} and
+            [e["value"] for e in physical_effects]==["one","interrupt-before-receipt"] and len({e["inode"] for e in physical_effects})==1 and
+            fault["http"]==409 and fault["before"]==fault["after"] and release["job0"]=="FAILED" and
+            release["job1"]=="STOPPED" and replacement["job0"]!=replacement["job1"],"unexpected replay or unverified writer replacement")
+    entry("P1.3","committed replay on model KV and crash before completion on the same Core",
+          dict(kv_operation=reset["operation_id"],before=restart["before"]["resource_version"],after=restart["after"]["resource_version"],
+               cpu_owner=rawcpu["environment"]["namespace"],cpu_original_job=replacement["job0"],cpu_replacement_job=replacement["job1"],
+               cpu_persisted=ledger,cpu_known_and_interrupted_effects=len(physical_effects),cpu_replay_http=fault["http"],
+               scope="Real Qwen KV replay after commit; distinct CPU Ray deployment proved uncertain replay using real filesystem writes."))
     rejects=[r for r in p8["events"] if r["event"]=="reject"]
     require(len(rejects)==2 and all(r["status"]==409 and r["after"]=="RUNNING" for r in rejects),"incorrect Job stop was not refused")
     entry("P1.4","stop precondition and controller failure isolation",dict(rejected_job_ids=[r["job"] for r in rejects],kv_failed=restart["exited"]["job_id"],model_job=live["job"]),
@@ -123,7 +148,7 @@ def review(folder, audit_dir):
                interrupted_replica=victim["victim"]["replica_id"]))
     return dict(contract_sha256=hashlib.sha256((production/"ACCEPTANCE.yaml").read_bytes()).hexdigest(),artifact="9460 registered .6",
                 application=live["application"],model_job=live["job"],runtime=p8["runtime"],scope=target["scope"],checks=out,
-                inputs_sha256=files)
+                inputs_sha256=files,additional_inputs_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [cpu/"events.jsonl",cpu/"effects.jsonl",cpu/"journal.sqlite",cpu/"installed-core.json", audit_dir/"capacity-request-joins.json",audit_dir/"mixed-jobs.json"]})
 
 
 if __name__=="__main__":
