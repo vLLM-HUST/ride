@@ -1,0 +1,13 @@
+{
+  "schema":"ride.production.serving/v1",
+  "profile":"9455 isolated Ray 2.60 / Qwen2.5-0.5B-Instruct / RTX A6000",
+  "hypotheses":{
+    "capacity":"Disabling the proxy's local-node preference enables effective capacity growth at one HTTP endpoint.",
+    "overhead":"Management and an idle Mod have bounded streaming latency overhead versus the same native Serve deployment.",
+    "dynamic":"Mixed production traffic continues to arrive and complete during authorized controller actions and isolated failures."
+  },
+  "calibration":{"source":"dedicated native Serve default single replica","rate_grid":[0.5,1,2,4,8,16,32,64,128],"arrival_seconds":120,"drain_seconds":45,"minimum_on_time_fraction":0.99,"max_p95_s":5,"require_overload_point":true,"seed":74000},
+  "formal":{"rate_grid_multipliers":[0.3,0.8,1,1.5,2,3,4,5,6],"arrival_seconds":120,"drain_seconds":45,"request_deadline_s":5,"seeds":[93101,93107,93113],"arms":["ray-default","ride-off","ride-noop","ride-request"],"replicas":[1,2,4],"prompt_tokens":512,"output_tokens":128,"business_timeout":-1,"stream":true,"minimum_on_time_fraction":0.99,"low_p95_max_overhead_pct":5,"high_p95_max_overhead_pct":5,"high_goodput_max_loss_pct":5,"min_capacity_gain_2_over_1":1.3,"min_capacity_gain_4_over_1":2,"minimum_replica_fraction":0.05},
+  "reliability":{"mixed_min_seconds":3600,"program_rounds":3,"program_fraction":0.5,"act_seconds":[0.5,1,3],"actions":["request.hold_and_release","kv.reset","capacity.up","capacity.down","mod.restart","replica.replace"],"evidence":"Each action has timestamped external receipt and independent effect evidence. Observe request arrivals and successful real generation concurrent with each operation. Quiescent KV reset requires an isolated idle target with ongoing traffic on another model in the same application. Preserve failures; count all arrivals and identify each planned retry. An active target must reject unsupported KV reset."},
+  "rules":["Preserve every attempted rate and all arrivals, including failures or cancelled calls.","Stop calibration at first unsustainable rate. Freeze last sustainable rate before formal measurement; fail if grid fails to bracket capacity.","Use one fixed endpoint per application. The client must never address an individual replica, impose concurrency admission, or change routing.","Compute goodput as on-time completions per arrival-plus-drain window; compute TPOT from first to last content divided by output_tokens-1.","Pair all arms on identical traces. Use three independent interleaved repetitions. Incomplete or unbracketed capacity measurements cannot pass.","Non-default policy benefit is assessed separately from framework overhead. An accepted action is not proof of an engine effect."]
+}

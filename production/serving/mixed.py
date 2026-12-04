@@ -1,0 +1,210 @@
+"""Generate, replay and reconcile a frozen mixed Program/Chat load across operator events."""
+import argparse
+import asyncio
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import random
+import time
+from types import SimpleNamespace
+from measure import P, check, digest, legacy, read, records, scoped, write
+
+
+MIXED_CAL=Path(__file__).with_name("mixed-calibration.json")
+MC=read(MIXED_CAL)
+
+
+def trace_rows(rate,length,seed,vary):
+    rng=random.Random(seed)
+    offset=0.;i=0
+    while offset<length:
+        kind="chat" if i%2==0 else "program"
+        rounds=1 if kind=="chat" else 3
+        row=dict(kind=kind,program_id=f"mixed-{seed}-{i}",offset=offset,rounds=rounds,
+                 initial=384,growth=64,output=64,seed=rng.getrandbits(64),rewrite_prefix=False,
+                 act=[rng.choice(P["reliability"]["act_seconds"]) for _ in range(rounds-1)])
+        yield row
+        factor=(0.3 if int(offset)//300%2==0 else 0.8) if vary else 1
+        offset+=1/(rate*factor);i+=1
+
+
+def trace_file(path,rate,length,seed,vary):
+    with path.open("x") as out:
+        for row in trace_rows(rate,length,seed,vary):
+            out.write(json.dumps(row)+"\n")
+
+
+def replayer():
+    source=legacy("programs.py")
+    loader=importlib.util.spec_from_file_location("ride_mixed_programs",source)
+    module=importlib.util.module_from_spec(loader);loader.loader.exec_module(module)
+    return module
+
+
+def mixed_cal_point(root,index):
+    folder=root/f"mixed-cal-{index}"
+    meta=read(folder/"traffic/run.json")
+    trace=records(folder/"trace.jsonl");tasks=records(folder/"traffic/programs.jsonl")
+    check(trace==list(trace_rows(MC["rates"][index], MC["arrival_seconds"], MC["seed"]+index, False)), "mixed calibration changed arrival trace")
+    check(meta["trace_sha256"]==digest(folder/"trace.jsonl") and meta["model"]==MC["traffic_model"],"wrong mixed calibration manifest")
+    check(len(tasks)==len(trace) and {r["program_id"] for r in tasks}=={r["program_id"] for r in trace},"missing calibration arrivals")
+    check(meta["deadline"]==MC["deadline_seconds"] and meta["arrival_seconds"]==MC["arrival_seconds"] and meta["drain_seconds"]==MC["drain_seconds"],"calibration windows changed")
+    on_time=sum(r["outcome"]=="completed" and r["terminal_at"]-r["arrived_at"]<=MC["deadline_seconds"] for r in tasks)
+    return dict(rate=MC["rates"][index],arrivals=len(trace),on_time=on_time,sustainable=on_time/len(trace)>=MC["minimum_deadline_fraction"],
+                evidence={p:digest(folder/p) for p in ("trace.jsonl","traffic/programs.jsonl","traffic/requests.jsonl","traffic/run.json")})
+
+
+async def calibrate(root,endpoint,tokenizer):
+    check(not (root/"mixed-plan.json").exists(),"mixed protocol already frozen")
+    root.mkdir(exist_ok=True,parents=True)
+    module=replayer()
+    for i,rate in enumerate(MC["rates"]):
+        folder=root/f"mixed-cal-{i}";folder.mkdir()
+        path=folder/"trace.jsonl"
+        trace_file(path,rate,MC["arrival_seconds"],MC["seed"]+i,False)
+        await module.replay(SimpleNamespace(trace=path,frozen_trace_sha256=digest(path),base_url=endpoint,model=MC["traffic_model"],
+                          tokenizer=tokenizer,arrival=MC["arrival_seconds"],drain=MC["drain_seconds"],deadline=MC["deadline_seconds"],
+                          out=folder/"traffic",release_programs=False))
+        if not mixed_cal_point(root,i)["sustainable"]:break
+
+
+def generate(root):
+    calibration=[];rate=None
+    for i in range(len(MC["rates"])):
+        point=mixed_cal_point(root,i);calibration.append(point)
+        if not point["sustainable"]:break
+        rate=point["rate"]
+    check(rate is not None and not calibration[-1]["sustainable"],"mixed load calibration not bracketed")
+    length=3660
+    trace=root/"mixed.jsonl"
+    trace_file(trace,rate,length,94319,True)
+    plan=dict(calibration=calibration,calibration_contract=digest(MIXED_CAL),trace=digest(trace),binding=digest(root/"operator.json"),
+              length=length,drain=60,deadline=45,
+              hooks=[[3,"request.hold_and_release"],[330,"capacity.up"],[930,"kv.reset"],
+                     [1470,"mod.restart"],[2100,"replica.replace"],[2820,"capacity.down"]])
+    write(root/"mixed-plan.json",plan)
+    return digest(root/"mixed-plan.json")
+
+
+def verify_mixed_manifest(root, manifest):
+    plan=read(root/"mixed-plan.json")
+    check(digest(root/"mixed-plan.json")==manifest and digest(root/"mixed.jsonl")==plan["trace"]
+          and digest(root/"operator.json")==plan["binding"] and digest(MIXED_CAL)==plan["calibration_contract"]
+          and [mixed_cal_point(root,i) for i in range(len(plan["calibration"]))]==plan["calibration"],"sealed inputs differ")
+    rate=plan["calibration"][-2]["rate"]
+    check(records(root/"mixed.jsonl")==list(trace_rows(rate,3660,94319,True)), "formal trace differs from registered schedule")
+    return plan
+
+
+async def run(root,manifest,output):
+    from hooks import Operator
+    module=replayer()
+    plan=verify_mixed_manifest(root,manifest)
+    cfg=read(root/"operator.json")
+    output.mkdir(parents=True,exist_ok=False)
+    operator=await asyncio.to_thread(Operator,cfg,output)
+    workload=asyncio.create_task(module.replay(SimpleNamespace(trace=root/"mixed.jsonl",frozen_trace_sha256=plan["trace"],
+        base_url=cfg["request_endpoint"],model=cfg["traffic_model"],tokenizer=cfg["tokenizer"],arrival=plan["length"],
+        drain=plan["drain"],deadline=plan["deadline"],out=output/"traffic",release_programs=True)))
+    async def inject():
+        meta=output/"traffic/run.json"
+        while not meta.exists():
+            if workload.done():await workload;raise ValueError("traffic stopped before starting")
+            await asyncio.sleep(0.25)
+        unix=read(meta)["started_unix"]
+        for offset,action in plan["hooks"]:
+            await asyncio.sleep(max(0,unix+offset-time.time()))
+            check(not workload.done(),"load has terminated")
+            await asyncio.to_thread(operator.apply,action)
+    try:
+        outcomes=await asyncio.gather(workload,inject(),return_exceptions=True)
+        for result in outcomes:
+            if isinstance(result,BaseException):raise result
+    finally:
+        if not workload.done():workload.cancel()
+        await asyncio.gather(workload,return_exceptions=True)
+
+
+def audit(root, output, manifest):
+    plan=verify_mixed_manifest(root,manifest)
+    trace=records(root/"mixed.jsonl"); meta=read(output/"traffic/run.json")
+    check(meta["trace_sha256"]==digest(root/"mixed.jsonl"),"trace mismatch")
+    tasks=records(output/"traffic/programs.jsonl")
+    by_id={r["program_id"]:r for r in tasks}
+    check(len(tasks)==len(by_id)==len(trace) and set(by_id)=={r["program_id"] for r in trace},"unaccounted arrivals")
+    requests=records(output/"traffic/requests.jsonl")
+    check(len(requests)==len({r["request_id"] for r in requests}),"duplicate request")
+    for item in trace:
+        task=by_id[item["program_id"]]
+        check(task["arrived_at"]==item["offset"] and task["rounds_expected"]==item["rounds"] and task["kind"]==item["kind"],"task identity drift")
+        if task["kind"]=="program" and task["outcome"]=="completed":
+            check(task["release"]["released"] and task["release"]["program_id"]==task["program_id"],"unreleased program")
+    grouped={pid:[] for pid in by_id}
+    for row in requests:
+        grouped[row["program_id"]].append(row)
+    for pid,turns in grouped.items():
+        successful=[r for r in turns if r["outcome"]=="ok"]
+        indices=sorted(r["round"] for r in turns)
+        check(indices==list(range(len(turns))) and len(turns)<=by_id[pid]["rounds_expected"],"missing, duplicate or unexpected rounds")
+        check(len(successful)==by_id[pid]["rounds_done"],"successful round denominator differs")
+        if by_id[pid]["outcome"]=="completed":check(len(successful)==by_id[pid]["rounds_expected"],"short completed Program")
+    ok=[r for r in requests if r["outcome"]=="ok"]
+    check(ok and all(r["output_tokens"]>0 and r["input_tokens"]>0 and r["output_text"] for r in ok),"missing actual generations")
+    check(max(r["last_token"] for r in ok)-min(r["arrival"] for r in requests)>=3600,"short workload")
+    events=records(output/"effects.jsonl")
+    check([e["operation"] for e in events]==[name for _,name in plan["hooks"]],"absent or repeated effect")
+    for e in events:
+        check("effect" in e and "error" not in e,"control action failed")
+        effect=e["effect"]; name=e["operation"]
+        if name=="request.hold_and_release":
+            check(effect["before"]["state"]["phase"]=="inactive" and effect["after"]["state"]["phase"]=="active" and effect["receipt"]["action"]=="activate","no admission transition")
+        elif name.startswith("capacity."):
+            expected=2 if name=="capacity.up" else 1
+            check(effect["before"]["ready"]!=expected and effect["after"]["ready"]==effect["after"]["target"]==expected and effect["receipt"]["result"]["target"]==expected,"capacity readback")
+        elif name=="kv.reset":
+            warm,cold,rewarm=effect["samples"]
+            hits=[s["after"]["hits"]-s["before"]["hits"] for s in (warm,cold,rewarm)]
+            check(all(s["after"]["queries"]>s["before"]["queries"] and s["before"]["replica_id"]==s["after"]["replica_id"] for s in (warm,cold,rewarm)), "invalid engine counter sample")
+            check(hits[0]>=128 and hits[1]<hits[0]/4 and hits[2]>=128 and effect["receipt"]["result"]["status"]=="ENGINE_RETURNED","missing reset effect")
+        elif name=="mod.restart":
+            check(effect["exited"]["job_status"]=="FAILED" and effect["restarted"]["ready"] and effect["exited"]["job_id"]!=effect["restarted"]["job_id"] and effect["before"]["state"]==effect["after"]["state"],"mod restart did not restore observed state")
+        elif name=="replica.replace":
+            before={r["actor_id"] for r in effect["before"]["replicas"] if r["state"]=="RUNNING"}
+            after={r["actor_id"] for r in effect["after"]["replicas"] if r["state"]=="RUNNING"}
+            check(len(before)==len(after)==2 and before-after=={effect["killed_actor_id"]} and len(after-before)==1,"replica did not recover")
+        start=e["start"]-meta["started_unix"];end=e["end"]-meta["started_unix"]
+        check(any(r["arrival"] <= end and r["last_token"]>=start for r in ok),"no successful generation overlapped "+e["operation"])
+        check(any(r["arrival"]>=end for r in ok),"no post-effect response")
+    # Silence at any minute boundary during the hour is visible to the operator.
+    for i in range(60):
+        check(any(i*60<=r["arrival"]<(i+1)*60 for r in requests),"no arrivals during minute "+str(i))
+        check(any(i*60<=r["last_token"]<(i+1)*60 for r in ok),"no successful generations during minute "+str(i))
+    failures=[r for r in tasks if r["outcome"]!="completed"]
+    return dict(arrivals=len(trace),programs=sum(r["kind"]=="program" for r in tasks),requests=len(requests),
+                generated=sum(r["output_tokens"] for r in ok),failures=failures,effects=len(events),
+                unexplained_loss_review_required=bool(failures))
+
+
+def publish_audit(output, result):
+    path=output/"dynamic-audit.json"
+    if path.exists():check(read(path)==result,"prior mixed audit differs")
+    else:write(path,result)
+    print(json.dumps(result,indent=2))
+    return 3 if result["unexplained_loss_review_required"] else 0
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    p.add_argument("action",choices=["calibrate","freeze","run","audit"]);p.add_argument("root",type=Path)
+    p.add_argument("--output",type=Path);p.add_argument("--manifest-sha256")
+    p.add_argument("--model-endpoint",default=__import__("os").getenv("RIDE_MODEL_URL"));p.add_argument("--tokenizer",default="/data/shared_upload/myc-instance-9455-1119-r1-model")
+    args=p.parse_args()
+    args.root=scoped(args.root)
+    if args.output:args.output=scoped(args.output)
+    if args.action=="calibrate":asyncio.run(calibrate(args.root,args.model_endpoint,args.tokenizer))
+    elif args.action=="freeze":print(generate(args.root))
+    elif args.action=="run":asyncio.run(run(args.root,args.manifest_sha256,args.output))
+    else:
+        result=audit(args.root,args.output,args.manifest_sha256)
+        raise SystemExit(publish_audit(args.output,result))

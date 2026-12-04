@@ -1,0 +1,70 @@
+{
+  "source": "framework05 + three original high-stream request logs per arm",
+  "head": {
+    "o9fcdr7b": 32
+  },
+  "node_clients": {
+    "znwo8sfl": 4,
+    "o9fcdr7b": 4,
+    "j704xagr": 4,
+    "c0w3w36c": 4
+  },
+  "paired": [
+    {
+      "host": "tm1",
+      "arms": {
+        "ray-default": {
+          "total": 12,
+          "e2e": 1.6638822153133042,
+          "ttft": 0.10753067210316658,
+          "after_first_to_end_per_token": 0.01238694074233686
+        },
+        "model": {
+          "total": 12,
+          "e2e": 1.7619699589364852,
+          "ttft": 0.10658098664134741,
+          "after_first_to_end_per_token": 0.01321628271037434
+        }
+      },
+      "e2e_change_pct": 5.895113411300668
+    },
+    {
+      "host": "tm2",
+      "arms": {
+        "ray-default": {
+          "total": 12,
+          "e2e": 1.7658026105491462,
+          "ttft": 0.10256694443523884,
+          "after_first_to_end_per_token": 0.013312073101795564
+        },
+        "model": {
+          "total": 12,
+          "e2e": 2.0905208176700416,
+          "ttft": 0.10018012300133705,
+          "after_first_to_end_per_token": 0.015851139992944838
+        }
+      },
+      "e2e_change_pct": 18.38926985275615
+    },
+    {
+      "host": "tm4",
+      "arms": {
+        "ray-default": {
+          "total": 12,
+          "e2e": 1.8482692316174507,
+          "ttft": 0.20832663215696812,
+          "after_first_to_end_per_token": 0.012912933854019547
+        },
+        "model": {
+          "total": 12,
+          "e2e": 2.346029154956341,
+          "ttft": 0.22520127892494202,
+          "after_first_to_end_per_token": 0.016699432094735425
+        }
+      },
+      "e2e_change_pct": 26.93113724039502
+    }
+  ],
+  "median_e2e_change_pct": 18.38926985275615,
+  "timing_limit": "Historical rows lack the timestamp of last content; after_first_to_end also includes trailer and client work."
+}
