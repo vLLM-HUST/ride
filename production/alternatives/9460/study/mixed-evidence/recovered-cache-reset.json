@@ -1,0 +1,38 @@
+{
+  "source_sha256": "8a0b3164aaf8e5dfeb7c1a658bbc53f0bad8fe428d67f303eb9480c9e63a0acd",
+  "replica": {
+    "actor_id": "f06f69572e4d813c09f4b5320b000000",
+    "replica_id": "gppy58j5",
+    "node_id": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+    "pid": 26511
+  },
+  "application": "ride-v01-9460-dual-qualification-prefix1-15000000",
+  "status": "ENGINE_RETURNED",
+  "action_seconds": 1.7841954231262207,
+  "elapsed_operation": 2.470597982406616,
+  "samples": [
+    {
+      "label": "warm",
+      "queries": 378.0,
+      "hits": 256.0,
+      "prompt_tokens": 378,
+      "completion_tokens": 4
+    },
+    {
+      "label": "cold",
+      "queries": 378.0,
+      "hits": 0.0,
+      "prompt_tokens": 378,
+      "completion_tokens": 4
+    },
+    {
+      "label": "rewarm",
+      "queries": 378.0,
+      "hits": 256.0,
+      "prompt_tokens": 378,
+      "completion_tokens": 4
+    }
+  ],
+  "mechanism": "PASS",
+  "formal_load_overlap": "Pending independent traffic readback at the end of the run."
+}
