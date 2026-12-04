@@ -77,7 +77,7 @@ def bind(args,active,token):
     run=private(campaign/generation);root=private(campaign/"study")
     keep(run/"head.json",active["gcs"]);keep(run/"models.json",cfg);keep(run/"npu-pods.json",pods)
     keep(run/"mixed-model-lock.json",lock)
-    keep(run/"ready.json",dict(run=generation,private_run=active["run"],job=job,models=list(targets),management=MGMT,
+    keep(run/"ready.json",dict(run=generation,private_run=active["run"],job=job,models=list(targets),management=MGMT,dashboard=active["dashboard"],
                                application=actual,endpoint=endpoint,deployments=targets,epoch=apps[actual]["last_deployed_time_s"]))
     capability(scope/"management.token",run/"management.token");capability(storage/"kv-writer.token",run/"kv-writer.token")
     os.environ.update(RIDE_RUN_DIR=str(run),RIDE_CAMPAIGN_DIR=str(campaign),RIDE_HARDWARE_PROFILE="9460-ascend",
@@ -106,7 +106,9 @@ def execute(args,active,token):
         print("RIDE_MIXED "+json.dumps(result));return
     with (root.parent/"qualification.lock").open("a") as guard:
         fcntl.flock(guard,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        if args.action in ("setup","remove"):
+        if args.action=="cancel":
+            cli=["cancel_probe.py","--output",str(run/"results"/"cancel-probe")]
+        elif args.action in ("setup","remove"):
             cli=["fixture.py",args.action,"--root",str(root),"--scope",str(run),"--expected-run",run.name]
         else:
             cli=["mixed.py",args.action,str(root)]
@@ -121,7 +123,7 @@ def execute(args,active,token):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("action",choices=("check","calibrate","setup","freeze","run","audit","remove"));p.add_argument("--submit",action="store_true")
+    p.add_argument("action",choices=("check","calibrate","setup","freeze","run","audit","remove","cancel"));p.add_argument("--submit",action="store_true")
     for k in ("expected-run","expected-runtime","expected-model-job","operation"):p.add_argument("--"+k,required=True)
     p.add_argument("--manifest-sha256");args=p.parse_args()
     active,token=current(args.expected_run)

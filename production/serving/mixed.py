@@ -100,7 +100,7 @@ async def calibrate(root,endpoint,tokenizer):
     runtime=RideClient(ready["management"],token=(scope/"management.token").read_text().strip(),timeout=10)
     dashboard=os.environ["RIDE_DASHBOARD_URL"]
     model_keys=discover(dashboard,os.environ.get("RAY_AUTH_TOKEN"),ready["application"],endpoint,list(model_sources(config)))
-    args=SimpleNamespace(dashboard=dashboard,application=ready["application"],deployment=model_keys[MC["traffic_model"]])
+    args=SimpleNamespace(dashboard=dashboard,application=ready["application"],model=MC["traffic_model"],deployment=model_keys[MC["traffic_model"]])
     async def target():
         state=await asyncio.to_thread(runtime.status)
         check(not any(r["job_status"] in ("PENDING","RUNNING") for r in state["controllers"]) and
@@ -110,14 +110,20 @@ async def calibrate(root,endpoint,tokenizer):
             traffic=await snapshot(http,args)
             if hardware is not None:
                 from mixed_target import capacity_readback
-                cache=await snapshot(http,SimpleNamespace(dashboard=dashboard,application=args.application,deployment=model_keys["qwen-0.5b"]))
+                cache=await snapshot(http,SimpleNamespace(dashboard=dashboard,application=args.application,model="qwen-0.5b",deployment=model_keys["qwen-0.5b"]))
                 ready_groups=[dict(s,ready=sum(r["state"]=="RUNNING" for r in s["replicas"])) for s in (traffic,cache)]
                 traffic["npu"]=capacity_readback(ray,hardware,*ready_groups)
             return traffic
     module=replayer()
     for i,rate in enumerate(MC["rates"]):
-        folder=root/f"mixed-cal-{i}";folder.mkdir()
-        if profile()==NPU:write(folder/"mixed-target.json",read(root/"mixed-target.json"))
+        folder=root/f"mixed-cal-{i}"
+        folder.mkdir(exist_ok=True)
+        check({p.name for p in folder.iterdir()} <= {"mixed-target.json"},
+              "calibration already sampled; preserve its original denominator")
+        if profile()==NPU:
+            target_file=folder/"mixed-target.json"
+            if target_file.exists():check(read(target_file)==read(root/"mixed-target.json"),"calibration target changed")
+            else:write(target_file,read(root/"mixed-target.json"))
         write(folder/"before.json",await target())
         path=folder/"trace.jsonl"
         trace_file(path,rate,MC["arrival_seconds"],MC["seed"]+i,False)

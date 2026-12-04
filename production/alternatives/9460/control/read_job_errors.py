@@ -8,7 +8,7 @@ from pathlib import Path
 job,generation=sys.argv[1:]
 base=Path("/workspace/home/ride-production-260")
 active=json.loads((base/"active.json").read_bytes())
-if active["run"]!=generation or not re.fullmatch(r'ride-(model|controller)-[A-Za-z0-9_-]+',job):
+if active["run"]!=generation or not re.fullmatch(r'ride-(model|controller|mixed)-[A-Za-z0-9_-]+',job):
     raise ValueError("Expected an isolated Job")
 key=Path(active["token_file"]).read_text().strip()
 request=urllib.request.Request(active["dashboard"]+"/api/jobs/"+job+"/logs",headers={"Authorization":"Bearer "+key})

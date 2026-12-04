@@ -1,0 +1,23 @@
+
+Authorized users only. All activities may be monitored and reported.
+
+Authorized users only. All activities may be monitored and reported.
+Traceback (most recent call last):
+  File "/workspace/home/ride-production-260/p6-capsules/ddc71fb2c8156276cf60022ffc7289a9ca71aa97bbf3c77178b76a9d996df113/mixed_bridge.py", line 152, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/workspace/home/ride-production-260/p6-capsules/ddc71fb2c8156276cf60022ffc7289a9ca71aa97bbf3c77178b76a9d996df113/mixed_bridge.py", line 147, in main
+    if row["status"]!="SUCCEEDED":raise RuntimeError(job+" "+row["status"]+"; inspect its private scoped evidence")
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: ride-mixed-aaf2ac4617c8-qualification-calibrate FAILED; inspect its private scoped evidence
+command terminated with exit code 1
+Traceback (most recent call last):
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/alternatives/9460/study/operate_mixed.py", line 20, in <module>
+    if __name__=="__main__":main()
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/alternatives/9460/study/operate_mixed.py", line 17, in main
+    call([*K,"exec",head,"-c","ray-head","--",DEPLOY+"/venv/bin/python",capsule+"/mixed_bridge.py","--submit",*cli])
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/alternatives/9460/study/operate.py", line 20, in call
+    return subprocess.run([*SSH,shlex.join(cmd)],check=True,**kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=8', 'npc-tohk-209', 'kubectl -n coder-workspaces exec ray-admin-myc-ride-prod-260-head-vxcw8 -c ray-head -- /workspace/home/ride-production-260/venv/bin/python /workspace/home/ride-production-260/p6-capsules/ddc71fb2c8156276cf60022ffc7289a9ca71aa97bbf3c77178b76a9d996df113/mixed_bridge.py --submit calibrate --expected-run ride-9460-private-aaf2ac4617c8 --expected-runtime 4855e2cb7ec241b782705245643ef335 --expected-model-job ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-dbab99d9 --operation qualification-calibrate']' returned non-zero exit status 1.

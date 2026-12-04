@@ -1,0 +1,4 @@
+{
+  "AttributeError: 'types.SimpleNamespace' object has no attribute 'model'": 1,
+  "CalledProcessError: Command '['/[id redacted]', '/[id redacted].py', 'calibrate', '/workspace/home/r": 1
+}
