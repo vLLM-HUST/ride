@@ -44,6 +44,12 @@ def invoke(script,*extra,accepted=(0,)):
     return p.stdout
 
 
+def crosses_seed(current, index, jobs):
+    if not current or index == 0 or not jobs:
+        return False
+    return jobs[index-1]["seed"] != jobs[index]["seed"] and current["operation"] != "window-"+str(index)
+
+
 def main():
     a=parse()
     active,token=active_generation(a.expected_run)
@@ -104,9 +110,10 @@ def main():
         state.update(changes,phase=phase,updated=time.time(),job=name)
         write_atomic(statefile,state)
         print(json.dumps(dict(phase=phase,completed=state["completed"],time=state["updated"])),flush=True)
+    jobs_in_order=[]
     def switch(mode,index):
         current=state.get("owner")
-        if current and current["mode"]!=mode:
+        if current and (current["mode"]!=mode or crosses_seed(current,index,jobs_in_order)):
             save("STOPPING_PREVIOUS")
             invoke("shape","stop",*common,"--mode",current["mode"],"--operation",current["operation"],"--calibration-scope",a.calibration_scope)
             save("PREVIOUS_REMOVED",owner=None)
@@ -140,6 +147,7 @@ def main():
             invoke("formal","freeze",*common,"--scope",scope)
         seal=sha(root/"frozen.json")
         if "seal" in state:check(seal==state["seal"],"frozen formal seal changed")
+        jobs_in_order=read(root/"frozen.json").get("jobs",[])
         save("FORMAL",seal=seal)
         formal=[*common,"--manifest-sha256",seal]
         while True:

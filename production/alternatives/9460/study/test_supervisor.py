@@ -11,6 +11,15 @@ import supervisor
 
 
 class CoordinatorTests(unittest.TestCase):
+    def test_frozen_seed_boundary_resets_once_even_if_arm_ownership_remains_ride(self):
+        jobs=[{"seed":1},{"seed":1},{"seed":2},{"seed":2},{"seed":3}]
+        current=dict(mode="capacity",operation="window-1")
+        self.assertTrue(supervisor.crosses_seed(current,2,jobs))
+        self.assertFalse(supervisor.crosses_seed(current,1,jobs))
+        self.assertFalse(supervisor.crosses_seed(dict(current,operation="window-2"),2,jobs))
+        self.assertFalse(supervisor.crosses_seed(current,0,[]))
+        self.assertTrue(supervisor.crosses_seed(dict(current,operation="window-3"),4,jobs))
+
     def test_completed_negative_audit_releases_its_owned_shape(self):
         with tempfile.TemporaryDirectory() as temp, ExitStack() as patches:
             base=Path(temp)
