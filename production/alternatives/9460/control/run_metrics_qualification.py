@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import time
 
 from operate import BASE, KUBE, ROOT, invoke
 
@@ -43,6 +44,19 @@ def main():
                     (ROOT/"watch_model.py").read_bytes())
     (output/"model-timeline.jsonl").write_bytes(timeline.stdout)
     capture(output,"operate_dual",["status",*dual])
+    # The exporter flush interval is independent of OpenAI readiness. Wait on actual
+    # data from the same replica before paying for calibration or admitting traffic.
+    deadline=time.monotonic()+120
+    with (output/"native-request-telemetry.jsonl").open("x") as samples:
+        while True:
+            response=invoke([*KUBE,"exec","-i",head,"-c","ray-head","--",BASE+"/venv/bin/python","-",
+                             "--expected-run",args.generation,"--service",service,"--model-job",job],
+                            (ROOT/"read_request_metrics.py").read_bytes())
+            row=json.loads(response.stdout.decode().splitlines()[-1])
+            samples.write(json.dumps(row)+"\n");samples.flush()
+            if row["healthy"]:break
+            if time.monotonic()>=deadline:raise ValueError("Missing engine telemetry before calibration")
+            time.sleep(4)
     common=["--expected-run",args.generation,"--expected-runtime",args.runtime,"--expected-model-job",job]
     def phase(action,flags=(),required=True):
         return capture(output,"operate_mixed",[action,*common,"--operation",args.revision+"-"+action,*flags],required=required)
