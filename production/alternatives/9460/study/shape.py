@@ -20,7 +20,10 @@ def arm_configuration(source, mode, operation):
     check(model["deployment_config"]["num_replicas"]==1 and not model["deployment_config"].get("autoscaling_config"),
           "expected fixed calibration geometry")
     service="ride-v01-9460-p6-"+mode+"-"+operation
-    env={"PYTHONPATH":str(BASE/"source")+":/vllm-workspace/vllm","RAY_SERVE_VLLM023_COMPAT":"1",
+    cann=[i for i in os.environ.get("PYTHONPATH","").split(os.pathsep)
+          if i.startswith("/usr/local/Ascend/") and ".." not in Path(i).parts]
+    pythonpath=os.pathsep.join(dict.fromkeys([str(BASE/"source"),"/vllm-workspace/vllm",*cann]))
+    env={"PYTHONPATH":pythonpath,"RAY_SERVE_VLLM023_COMPAT":"1",
          "RAY_SERVE_LLM_ENABLE_DIRECT_STREAMING":"0","HF_HUB_OFFLINE":"1","TRANSFORMERS_OFFLINE":"1"}
     runtime={"env_vars":env,"worker_process_setup_hook":"ray_serve_compat023.install"}
     model["runtime_env"]=runtime

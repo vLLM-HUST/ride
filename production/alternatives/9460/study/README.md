@@ -37,3 +37,16 @@ python3.12 "$study/operate_shape.py" plan --mode capacity --operation first "${c
 若原校准单例已退役，已验证的实验 native 形态可在同一绑定上运行固定校准。通过 `operate_formal.py calibrate --scope <native-scope>` 和 `freeze` 传入 common 参数，freeze 的真实 Job 回执返回正式实验清单的 SHA256。使用 `operate_formal.py next` 附加 common 和 `--manifest-sha256 <sha>` 读取下一条。将形态切换至该项需要的所有者后执行 `operate_formal.py window --scope <scope> --key <key>`，同样带上 common 和清单校验值。每条正式测量都沿用通用 capacity_arm、measure、access_records，包括准备、读回、分流取证与 Mod 回收。全 324 个窗口按冻结顺序结束以后执行 `audit`。部分执行或失败时保留原始目录供审查。重连同一代码包和参数会重用原具名 Ray Job。
 
 可通过 `export_evidence.py binding.json ./local-binding.json --expected-run "$generation" --expected-binding "$seal"` 拉回原始绑定文件。相同命令可拉回允许清单内的请求 JSONL、资源采样、原始副本快照和冻结清单。分页时核验路径、长度与 SHA256，目标文件必须尚不存在。实际导出的原始文件和字节校验回执见 evidence/source-binding.json、evidence/export-receipt.json。
+
+## 无人值守的串行执行
+
+`operate_matrix.py submit` 在工作区私有 Ray 头节点提交长期存活的具名协调 Job。它等待绑定同一 generation、Runtime、卡和校准包的显式 `handoff`。等待期间没有模型启停和压测。收到交还后依次独占四卡，启动 native 单副本、跑固定校准至首次过载、冻结清单、按完整 324 个窗口的原顺序切换模型与 Mod、从真实副本拉取访问日志、执行独立审计，最后按物理进程表核销。这一流程不会覆盖失败的原始输入或结果。
+
+```bash
+python3.12 "$study/operate_matrix.py" submit "${common[@]}" "${source_scope[@]}"
+python3.12 "$study/operate_matrix.py" status "${common[@]}" "${source_scope[@]}"
+# 仅在前一负责人已经交还专属窗口时执行
+python3.12 "$study/operate_matrix.py" handoff "${common[@]}" "${source_scope[@]}"
+```
+
+同一版本重连返回已有 Job 和 checkpoint。若进程异常终止，先审查持久化的失败阶段和已有窗口，保留原始请求及未完成样本，用新的 `--attempt <标识>` 提交恢复后的候选。另一个协调器仍在运行时拒绝接管。子阶段及完整清单位于 PVC 的 `p6-study/<generation>/orchestration/checkpoint.json`、`study/frozen.json`、`9460-formal.json`。重建后的 Ray 集群需要重新核实硬件、模型以及 Runtime 绑定，再交还给新 generation。
