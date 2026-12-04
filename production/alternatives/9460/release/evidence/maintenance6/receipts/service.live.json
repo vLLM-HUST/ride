@@ -1,0 +1,111 @@
+{
+  "result": {
+    "job": "ride-model-admin-myc-ride-prod-260-29d769fa1b854de7800e0c795d23cb05-5c10b085",
+    "application": "ride-v01-9460-dual-qualification-servicev6-20010000",
+    "endpoint": "http://127.0.0.1:18671/ride-v01-9460-dual-qualification-servicev6",
+    "models": {
+      "qwen-0.5b": {
+        "replica": {
+          "actor_id": "06d6b40ed5352c9d268c211d7a000000",
+          "replica_id": "8dq5o3j9",
+          "node_id": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+          "pid": 77060
+        },
+        "responses": [
+          {
+            "id": "chatcmpl-74d5951c-38a9-4280-813d-0cb044ec89dd",
+            "stream": false,
+            "text": "One of the planets in our solar system is Mercury. It is the closest and",
+            "usage": {
+              "prompt_tokens": 33,
+              "total_tokens": 49,
+              "completion_tokens": 16,
+              "prompt_tokens_details": null,
+              "completion_tokens_details": null
+            }
+          },
+          {
+            "id": "chatcmpl-7b28911c-5445-45f2-8927-ce4a3ab2acb7",
+            "stream": true,
+            "text": "One of the planets in our solar system is Mercury. It is the closest and",
+            "usage": {
+              "prompt_tokens": 33,
+              "total_tokens": 49,
+              "completion_tokens": 16
+            }
+          }
+        ]
+      },
+      "qwen-7b": {
+        "replica": {
+          "actor_id": "bca015ed86ee23939db3872f7a000000",
+          "replica_id": "fx4pjgtl",
+          "node_id": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+          "pid": 97341
+        },
+        "responses": [
+          {
+            "id": "chatcmpl-4507f85f-bf2a-41c3-979a-719a2bd1bed2",
+            "stream": false,
+            "text": "One planet is Earth.",
+            "usage": {
+              "prompt_tokens": 33,
+              "total_tokens": 39,
+              "completion_tokens": 6,
+              "prompt_tokens_details": null,
+              "completion_tokens_details": null
+            }
+          },
+          {
+            "id": "chatcmpl-ce8b0694-dfcd-4fdc-8ce4-462acae479d0",
+            "stream": true,
+            "text": "One planet is Earth.",
+            "usage": {
+              "prompt_tokens": 33,
+              "total_tokens": 39,
+              "completion_tokens": 6
+            }
+          }
+        ]
+      }
+    },
+    "active_mods": [],
+    "protected_smoke": null,
+    "smoke_response": null,
+    "available_npu": 2,
+    "profile": "three-mod",
+    "external_scaler_enabled": true,
+    "kv_counters": {
+      "status": "OBSERVED",
+      "readback": {
+        "replica_id": "8dq5o3j9",
+        "queries": 66.0,
+        "hits": 0.0
+      }
+    },
+    "allocated_npu": 2,
+    "outer_job_http": 404
+  },
+  "command": [
+    "/Users/myc/.local/bin/python3.12",
+    "operate_dual.py",
+    "status",
+    "--expected-generation",
+    "ride-9460-private-aaf2ac4617c8",
+    "--expected-runtime",
+    "29d769fa1b854de7800e0c795d23cb05",
+    "--profile",
+    "three-mod",
+    "--binding-revision",
+    "servicev6",
+    "--request-metrics",
+    "--engine-geometry",
+    "--engine-sampler",
+    "--request-wheel-sha256",
+    "a4b5b14152689bb6f213516013d2c367a4898efc73e595cb09b636b9cf3a9df0",
+    "--model-7b",
+    "/workspace/home/ride-production-260/models/Qwen2.5-7B-Instruct"
+  ],
+  "git": "c8a4869ccb716c2c3b9dc3eabe5014b3533bbadb",
+  "utc": "2026-12-04T20:12:41.780319+00:00"
+}

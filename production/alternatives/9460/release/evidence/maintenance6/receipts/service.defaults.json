@@ -1,0 +1,23 @@
+{
+  "result": {
+    "job_id": "ride-controller-admin-myc-ride-prod-260-29d769fa1b854de7800e0c795d23cb05-203e7238",
+    "stop_requested": true
+  },
+  "command": [
+    "/Users/myc/.local/bin/python3.12",
+    "operate_dual.py",
+    "retire-observer",
+    "--expected-observer",
+    "ride-controller-admin-myc-ride-prod-260-29d769fa1b854de7800e0c795d23cb05-203e7238",
+    "--expected-generation",
+    "ride-9460-private-aaf2ac4617c8",
+    "--expected-runtime",
+    "29d769fa1b854de7800e0c795d23cb05",
+    "--profile",
+    "dual",
+    "--model-7b",
+    "/workspace/home/ride-production-260/models/Qwen2.5-7B-Instruct"
+  ],
+  "git": "c8a4869ccb716c2c3b9dc3eabe5014b3533bbadb",
+  "utc": "2026-12-04T20:07:50.015544+00:00"
+}

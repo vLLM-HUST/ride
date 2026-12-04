@@ -1,0 +1,850 @@
+{
+  "result": {
+    "config_sha256": "bfd123d7945a24f1fb7614733b35e0b805616b88da7f951f721d8d5a0d72a357",
+    "workers": [
+      {
+        "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+        "pod": "ray-admin-myc-ride-prod-260-ride-npu-peer-worker-mnbj4",
+        "models": {
+          "qwen-0.5b": {
+            "path": "/data/shared_upload/myc-ride-prod-260-assets/Qwen2.5-0.5B-Instruct",
+            "verified_files": 7,
+            "weights": [
+              "model.safetensors"
+            ],
+            "files": {
+              "config.json": {
+                "sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+                "identity": [
+                  205,
+                  3336271,
+                  659,
+                  1796385628759682523,
+                  1796385628763682556
+                ]
+              },
+              "generation_config.json": {
+                "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+                "identity": [
+                  205,
+                  3336272,
+                  242,
+                  1796385631531705725,
+                  1796385631535705759
+                ]
+              },
+              "merges.txt": {
+                "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+                "identity": [
+                  205,
+                  3336273,
+                  1671839,
+                  1796385640399779954,
+                  1796385640435780255
+                ]
+              },
+              "model.safetensors": {
+                "sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+                "identity": [
+                  205,
+                  3336275,
+                  988097824,
+                  1796385897237929768,
+                  1796385898265938373
+                ]
+              },
+              "tokenizer.json": {
+                "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+                "identity": [
+                  205,
+                  3336277,
+                  7031645,
+                  1796385914254072198,
+                  1796385914270072332
+                ]
+              },
+              "tokenizer_config.json": {
+                "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+                "identity": [
+                  205,
+                  3336278,
+                  7305,
+                  1796385919430115523,
+                  1796385919434115557
+                ]
+              },
+              "vocab.json": {
+                "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+                "identity": [
+                  205,
+                  3336279,
+                  2776833,
+                  1796385969014530560,
+                  1796385969046530828
+                ]
+              }
+            }
+          },
+          "qwen-7b": {
+            "path": "/workspace/home/ride-production-260/models/Qwen2.5-7B-Instruct",
+            "verified_files": 11,
+            "weights": [
+              "model-00001-of-00004.safetensors",
+              "model-00002-of-00004.safetensors",
+              "model-00003-of-00004.safetensors",
+              "model-00004-of-00004.safetensors"
+            ],
+            "files": {
+              "config.json": {
+                "sha256": "816bb59cb57cc72533900435706aa36680b293aebb6512d6891652e587e00a86",
+                "identity": [
+                  1048604,
+                  542904,
+                  681,
+                  1796392251831548261,
+                  1796392251835548295
+                ]
+              },
+              "generation_config.json": {
+                "sha256": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+                "identity": [
+                  1048604,
+                  542905,
+                  243,
+                  1796392251839548329,
+                  1796392251843548362
+                ]
+              },
+              "merges.txt": {
+                "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+                "identity": [
+                  1048604,
+                  542906,
+                  1671839,
+                  1796392251851548430,
+                  1796392251867548564
+                ]
+              },
+              "model-00001-of-00004.safetensors": {
+                "sha256": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+                "identity": [
+                  1048604,
+                  542907,
+                  3945441440,
+                  1796392258907607788,
+                  1796392275703749084
+                ]
+              },
+              "model-00002-of-00004.safetensors": {
+                "sha256": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+                "identity": [
+                  1048604,
+                  542908,
+                  3864726352,
+                  1796392290027869584,
+                  1796392302927978104
+                ]
+              },
+              "model-00003-of-00004.safetensors": {
+                "sha256": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+                "identity": [
+                  1048604,
+                  542909,
+                  3864726424,
+                  1796392316904095677,
+                  1796392330124206890
+                ]
+              },
+              "model-00004-of-00004.safetensors": {
+                "sha256": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+                "identity": [
+                  1048604,
+                  542910,
+                  3556377672,
+                  1796392343368318304,
+                  1796392355464420061
+                ]
+              },
+              "model.safetensors.index.json": {
+                "sha256": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+                "identity": [
+                  1048604,
+                  542911,
+                  27752,
+                  1796392362128476122,
+                  1796392362132476156
+                ]
+              },
+              "tokenizer.json": {
+                "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+                "identity": [
+                  1048604,
+                  542912,
+                  7031645,
+                  1796392362152476324,
+                  1796392362188476627
+                ]
+              },
+              "tokenizer_config.json": {
+                "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+                "identity": [
+                  1048604,
+                  542913,
+                  7305,
+                  1796392362208476795,
+                  1796392362212476829
+                ]
+              },
+              "vocab.json": {
+                "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+                "identity": [
+                  1048604,
+                  542914,
+                  2776833,
+                  1796392362220476896,
+                  1796392362240477064
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "node": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+        "pod": "ray-admin-myc-ride-prod-260-ride-npu-peer-worker-9mwg8",
+        "models": {
+          "qwen-0.5b": {
+            "path": "/data/shared_upload/myc-ride-prod-260-assets/Qwen2.5-0.5B-Instruct",
+            "verified_files": 7,
+            "weights": [
+              "model.safetensors"
+            ],
+            "files": {
+              "config.json": {
+                "sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+                "identity": [
+                  205,
+                  3336271,
+                  659,
+                  1796385628759682523,
+                  1796385628763682556
+                ]
+              },
+              "generation_config.json": {
+                "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+                "identity": [
+                  205,
+                  3336272,
+                  242,
+                  1796385631531705725,
+                  1796385631535705759
+                ]
+              },
+              "merges.txt": {
+                "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+                "identity": [
+                  205,
+                  3336273,
+                  1671839,
+                  1796385640399779954,
+                  1796385640435780255
+                ]
+              },
+              "model.safetensors": {
+                "sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+                "identity": [
+                  205,
+                  3336275,
+                  988097824,
+                  1796385897237929768,
+                  1796385898265938373
+                ]
+              },
+              "tokenizer.json": {
+                "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+                "identity": [
+                  205,
+                  3336277,
+                  7031645,
+                  1796385914254072198,
+                  1796385914270072332
+                ]
+              },
+              "tokenizer_config.json": {
+                "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+                "identity": [
+                  205,
+                  3336278,
+                  7305,
+                  1796385919430115523,
+                  1796385919434115557
+                ]
+              },
+              "vocab.json": {
+                "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+                "identity": [
+                  205,
+                  3336279,
+                  2776833,
+                  1796385969014530560,
+                  1796385969046530828
+                ]
+              }
+            }
+          },
+          "qwen-7b": {
+            "path": "/workspace/home/ride-production-260/models/Qwen2.5-7B-Instruct",
+            "verified_files": 11,
+            "weights": [
+              "model-00001-of-00004.safetensors",
+              "model-00002-of-00004.safetensors",
+              "model-00003-of-00004.safetensors",
+              "model-00004-of-00004.safetensors"
+            ],
+            "files": {
+              "config.json": {
+                "sha256": "816bb59cb57cc72533900435706aa36680b293aebb6512d6891652e587e00a86",
+                "identity": [
+                  1048604,
+                  542904,
+                  681,
+                  1796392251831548261,
+                  1796392251835548295
+                ]
+              },
+              "generation_config.json": {
+                "sha256": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+                "identity": [
+                  1048604,
+                  542905,
+                  243,
+                  1796392251839548329,
+                  1796392251843548362
+                ]
+              },
+              "merges.txt": {
+                "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+                "identity": [
+                  1048604,
+                  542906,
+                  1671839,
+                  1796392251851548430,
+                  1796392251867548564
+                ]
+              },
+              "model-00001-of-00004.safetensors": {
+                "sha256": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+                "identity": [
+                  1048604,
+                  542907,
+                  3945441440,
+                  1796392258907607788,
+                  1796392275703749084
+                ]
+              },
+              "model-00002-of-00004.safetensors": {
+                "sha256": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+                "identity": [
+                  1048604,
+                  542908,
+                  3864726352,
+                  1796392290027869584,
+                  1796392302927978104
+                ]
+              },
+              "model-00003-of-00004.safetensors": {
+                "sha256": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+                "identity": [
+                  1048604,
+                  542909,
+                  3864726424,
+                  1796392316904095677,
+                  1796392330124206890
+                ]
+              },
+              "model-00004-of-00004.safetensors": {
+                "sha256": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+                "identity": [
+                  1048604,
+                  542910,
+                  3556377672,
+                  1796392343368318304,
+                  1796392355464420061
+                ]
+              },
+              "model.safetensors.index.json": {
+                "sha256": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+                "identity": [
+                  1048604,
+                  542911,
+                  27752,
+                  1796392362128476122,
+                  1796392362132476156
+                ]
+              },
+              "tokenizer.json": {
+                "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+                "identity": [
+                  1048604,
+                  542912,
+                  7031645,
+                  1796392362152476324,
+                  1796392362188476627
+                ]
+              },
+              "tokenizer_config.json": {
+                "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+                "identity": [
+                  1048604,
+                  542913,
+                  7305,
+                  1796392362208476795,
+                  1796392362212476829
+                ]
+              },
+              "vocab.json": {
+                "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+                "identity": [
+                  1048604,
+                  542914,
+                  2776833,
+                  1796392362220476896,
+                  1796392362240477064
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+        "pod": "ray-admin-myc-ride-prod-260-head-vxcw8",
+        "models": {
+          "qwen-0.5b": {
+            "path": "/data/shared_upload/myc-ride-prod-260-assets/Qwen2.5-0.5B-Instruct",
+            "verified_files": 7,
+            "weights": [
+              "model.safetensors"
+            ],
+            "files": {
+              "config.json": {
+                "sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+                "identity": [
+                  1048665,
+                  3336271,
+                  659,
+                  1796385628759682523,
+                  1796385628763682556
+                ]
+              },
+              "generation_config.json": {
+                "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+                "identity": [
+                  1048665,
+                  3336272,
+                  242,
+                  1796385631531705725,
+                  1796385631535705759
+                ]
+              },
+              "merges.txt": {
+                "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+                "identity": [
+                  1048665,
+                  3336273,
+                  1671839,
+                  1796385640399779954,
+                  1796385640435780255
+                ]
+              },
+              "model.safetensors": {
+                "sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+                "identity": [
+                  1048665,
+                  3336275,
+                  988097824,
+                  1796385897237929768,
+                  1796385898265938373
+                ]
+              },
+              "tokenizer.json": {
+                "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+                "identity": [
+                  1048665,
+                  3336277,
+                  7031645,
+                  1796385914254072198,
+                  1796385914270072332
+                ]
+              },
+              "tokenizer_config.json": {
+                "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+                "identity": [
+                  1048665,
+                  3336278,
+                  7305,
+                  1796385919430115523,
+                  1796385919434115557
+                ]
+              },
+              "vocab.json": {
+                "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+                "identity": [
+                  1048665,
+                  3336279,
+                  2776833,
+                  1796385969014530560,
+                  1796385969046530828
+                ]
+              }
+            }
+          },
+          "qwen-7b": {
+            "path": "/workspace/home/ride-production-260/models/Qwen2.5-7B-Instruct",
+            "verified_files": 11,
+            "weights": [
+              "model-00001-of-00004.safetensors",
+              "model-00002-of-00004.safetensors",
+              "model-00003-of-00004.safetensors",
+              "model-00004-of-00004.safetensors"
+            ],
+            "files": {
+              "config.json": {
+                "sha256": "816bb59cb57cc72533900435706aa36680b293aebb6512d6891652e587e00a86",
+                "identity": [
+                  2097361,
+                  542904,
+                  681,
+                  1796392251831548261,
+                  1796392251835548295
+                ]
+              },
+              "generation_config.json": {
+                "sha256": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+                "identity": [
+                  2097361,
+                  542905,
+                  243,
+                  1796392251839548329,
+                  1796392251843548362
+                ]
+              },
+              "merges.txt": {
+                "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+                "identity": [
+                  2097361,
+                  542906,
+                  1671839,
+                  1796392251851548430,
+                  1796392251867548564
+                ]
+              },
+              "model-00001-of-00004.safetensors": {
+                "sha256": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+                "identity": [
+                  2097361,
+                  542907,
+                  3945441440,
+                  1796392258907607788,
+                  1796392275703749084
+                ]
+              },
+              "model-00002-of-00004.safetensors": {
+                "sha256": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+                "identity": [
+                  2097361,
+                  542908,
+                  3864726352,
+                  1796392290027869584,
+                  1796392302927978104
+                ]
+              },
+              "model-00003-of-00004.safetensors": {
+                "sha256": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+                "identity": [
+                  2097361,
+                  542909,
+                  3864726424,
+                  1796392316904095677,
+                  1796392330124206890
+                ]
+              },
+              "model-00004-of-00004.safetensors": {
+                "sha256": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+                "identity": [
+                  2097361,
+                  542910,
+                  3556377672,
+                  1796392343368318304,
+                  1796392355464420061
+                ]
+              },
+              "model.safetensors.index.json": {
+                "sha256": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+                "identity": [
+                  2097361,
+                  542911,
+                  27752,
+                  1796392362128476122,
+                  1796392362132476156
+                ]
+              },
+              "tokenizer.json": {
+                "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+                "identity": [
+                  2097361,
+                  542912,
+                  7031645,
+                  1796392362152476324,
+                  1796392362188476627
+                ]
+              },
+              "tokenizer_config.json": {
+                "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+                "identity": [
+                  2097361,
+                  542913,
+                  7305,
+                  1796392362208476795,
+                  1796392362212476829
+                ]
+              },
+              "vocab.json": {
+                "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+                "identity": [
+                  2097361,
+                  542914,
+                  2776833,
+                  1796392362220476896,
+                  1796392362240477064
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "node": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+        "pod": "ray-admin-myc-ride-prod-260-npu-worker-worker-9sxcs",
+        "models": {
+          "qwen-0.5b": {
+            "path": "/data/shared_upload/myc-ride-prod-260-assets/Qwen2.5-0.5B-Instruct",
+            "verified_files": 7,
+            "weights": [
+              "model.safetensors"
+            ],
+            "files": {
+              "config.json": {
+                "sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+                "identity": [
+                  1048665,
+                  3336271,
+                  659,
+                  1796385628759682523,
+                  1796385628763682556
+                ]
+              },
+              "generation_config.json": {
+                "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+                "identity": [
+                  1048665,
+                  3336272,
+                  242,
+                  1796385631531705725,
+                  1796385631535705759
+                ]
+              },
+              "merges.txt": {
+                "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+                "identity": [
+                  1048665,
+                  3336273,
+                  1671839,
+                  1796385640399779954,
+                  1796385640435780255
+                ]
+              },
+              "model.safetensors": {
+                "sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+                "identity": [
+                  1048665,
+                  3336275,
+                  988097824,
+                  1796385897237929768,
+                  1796385898265938373
+                ]
+              },
+              "tokenizer.json": {
+                "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+                "identity": [
+                  1048665,
+                  3336277,
+                  7031645,
+                  1796385914254072198,
+                  1796385914270072332
+                ]
+              },
+              "tokenizer_config.json": {
+                "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+                "identity": [
+                  1048665,
+                  3336278,
+                  7305,
+                  1796385919430115523,
+                  1796385919434115557
+                ]
+              },
+              "vocab.json": {
+                "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+                "identity": [
+                  1048665,
+                  3336279,
+                  2776833,
+                  1796385969014530560,
+                  1796385969046530828
+                ]
+              }
+            }
+          },
+          "qwen-7b": {
+            "path": "/workspace/home/ride-production-260/models/Qwen2.5-7B-Instruct",
+            "verified_files": 11,
+            "weights": [
+              "model-00001-of-00004.safetensors",
+              "model-00002-of-00004.safetensors",
+              "model-00003-of-00004.safetensors",
+              "model-00004-of-00004.safetensors"
+            ],
+            "files": {
+              "config.json": {
+                "sha256": "816bb59cb57cc72533900435706aa36680b293aebb6512d6891652e587e00a86",
+                "identity": [
+                  2097361,
+                  542904,
+                  681,
+                  1796392251831548261,
+                  1796392251835548295
+                ]
+              },
+              "generation_config.json": {
+                "sha256": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+                "identity": [
+                  2097361,
+                  542905,
+                  243,
+                  1796392251839548329,
+                  1796392251843548362
+                ]
+              },
+              "merges.txt": {
+                "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+                "identity": [
+                  2097361,
+                  542906,
+                  1671839,
+                  1796392251851548430,
+                  1796392251867548564
+                ]
+              },
+              "model-00001-of-00004.safetensors": {
+                "sha256": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+                "identity": [
+                  2097361,
+                  542907,
+                  3945441440,
+                  1796392258907607788,
+                  1796392275703749084
+                ]
+              },
+              "model-00002-of-00004.safetensors": {
+                "sha256": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+                "identity": [
+                  2097361,
+                  542908,
+                  3864726352,
+                  1796392290027869584,
+                  1796392302927978104
+                ]
+              },
+              "model-00003-of-00004.safetensors": {
+                "sha256": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+                "identity": [
+                  2097361,
+                  542909,
+                  3864726424,
+                  1796392316904095677,
+                  1796392330124206890
+                ]
+              },
+              "model-00004-of-00004.safetensors": {
+                "sha256": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+                "identity": [
+                  2097361,
+                  542910,
+                  3556377672,
+                  1796392343368318304,
+                  1796392355464420061
+                ]
+              },
+              "model.safetensors.index.json": {
+                "sha256": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+                "identity": [
+                  2097361,
+                  542911,
+                  27752,
+                  1796392362128476122,
+                  1796392362132476156
+                ]
+              },
+              "tokenizer.json": {
+                "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+                "identity": [
+                  2097361,
+                  542912,
+                  7031645,
+                  1796392362152476324,
+                  1796392362188476627
+                ]
+              },
+              "tokenizer_config.json": {
+                "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+                "identity": [
+                  2097361,
+                  542913,
+                  7305,
+                  1796392362208476795,
+                  1796392362212476829
+                ]
+              },
+              "vocab.json": {
+                "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+                "identity": [
+                  2097361,
+                  542914,
+                  2776833,
+                  1796392362220476896,
+                  1796392362240477064
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "command": [
+    "/Users/myc/.local/bin/python3.12",
+    "operate_dual.py",
+    "preflight",
+    "--expected-generation",
+    "ride-9460-private-aaf2ac4617c8",
+    "--expected-runtime",
+    "a9ae8f835ce14b4d83230ff91c97b3f5",
+    "--profile",
+    "dual",
+    "--model-7b",
+    "/workspace/home/ride-production-260/models/Qwen2.5-7B-Instruct"
+  ],
+  "git": "c23b9d77c2bf9008e1132bb23f591aa46822820f",
+  "utc": "2026-12-04T19:52:48.884429+00:00"
+}

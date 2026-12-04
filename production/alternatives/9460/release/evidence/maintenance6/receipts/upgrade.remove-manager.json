@@ -1,0 +1,26 @@
+{
+  "result": {
+    "job": "ride-9460-control-e65fe8c272942614873e",
+    "observer": "ride-controller-admin-myc-ride-prod-260-85373ab9e24446fbb6f8c10fde481408-99169f52",
+    "management_status": "STOPPED",
+    "observer_status": "STOPPED",
+    "terminal_resources": [
+      {
+        "id": "ride-v01-9460-dual-qualification-servicev6",
+        "job": "ride-model-admin-myc-ride-prod-260-85373ab9e24446fbb6f8c10fde481408-c26c6b98",
+        "status": "STOPPED"
+      }
+    ]
+  },
+  "command": [
+    "/Users/myc/.local/bin/python3.12",
+    "operate.py",
+    "stop",
+    "--expected-run",
+    "ride-9460-private-aaf2ac4617c8",
+    "--expected-management-job",
+    "ride-9460-control-e65fe8c272942614873e"
+  ],
+  "git": "c8a4869ccb716c2c3b9dc3eabe5014b3533bbadb",
+  "utc": "2026-12-04T20:02:04.844591+00:00"
+}

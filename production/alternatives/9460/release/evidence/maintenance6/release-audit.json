@@ -1,0 +1,237 @@
+{
+  "campaign": "ride6maint",
+  "lock": "b8127956876420f0252e5b0c7ce63cb9f61f3172f19b06cac2d7996c1e9625aa",
+  "generation": "ride-9460-private-aaf2ac4617c8",
+  "stages": {
+    "baseline": {
+      "source": "c23b9d77c2bf9008e1132bb23f591aa46822820f",
+      "manager": "ride-9460-control-b47e2a62379cf416a859",
+      "runtime": "a9ae8f835ce14b4d83230ff91c97b3f5",
+      "model_job": "ride-model-admin-myc-ride-prod-260-a9ae8f835ce14b4d83230ff91c97b3f5-b7f4c16f",
+      "application": "ride-v01-9460-dual-d4000000",
+      "endpoint": "http://127.0.0.1:18671/ride-v01-9460-dual",
+      "responses": [
+        {
+          "model": "qwen-0.5b",
+          "id": "chatcmpl-0037f367-4291-4d0d-84bb-2f6c1ba72eb0",
+          "stream": false,
+          "generated": 16
+        },
+        {
+          "model": "qwen-0.5b",
+          "id": "chatcmpl-c531179c-87fe-4b95-bbdb-b88eab5b3d5d",
+          "stream": true,
+          "generated": 16
+        },
+        {
+          "model": "qwen-7b",
+          "id": "chatcmpl-573aa84b-bdcb-47ed-97f7-9a210bebc7c4",
+          "stream": false,
+          "generated": 6
+        },
+        {
+          "model": "qwen-7b",
+          "id": "chatcmpl-c2a2cef6-4d5f-4c17-adbd-e6910ded5219",
+          "stream": true,
+          "generated": 6
+        }
+      ]
+    },
+    "upgrade": {
+      "source": "c8a4869ccb716c2c3b9dc3eabe5014b3533bbadb",
+      "manager": "ride-9460-control-e65fe8c272942614873e",
+      "runtime": "85373ab9e24446fbb6f8c10fde481408",
+      "model_job": "ride-model-admin-myc-ride-prod-260-85373ab9e24446fbb6f8c10fde481408-c26c6b98",
+      "application": "ride-v01-9460-dual-qualification-servicev6-ee000000",
+      "endpoint": "http://127.0.0.1:18671/ride-v01-9460-dual-qualification-servicev6",
+      "responses": [
+        {
+          "model": "qwen-0.5b",
+          "id": "chatcmpl-e44bbeea-f0ba-4a15-9c92-86ef31d390ec",
+          "stream": false,
+          "generated": 16
+        },
+        {
+          "model": "qwen-0.5b",
+          "id": "chatcmpl-d2ac67e5-134e-47d0-81f9-ffe5836b286c",
+          "stream": true,
+          "generated": 16
+        },
+        {
+          "model": "qwen-7b",
+          "id": "chatcmpl-cdbe035d-1c40-4e9f-8a7a-0384c3dd3e7f",
+          "stream": false,
+          "generated": 6
+        },
+        {
+          "model": "qwen-7b",
+          "id": "chatcmpl-0314c6b2-b195-4bd1-a4d8-c5b185cfb566",
+          "stream": true,
+          "generated": 6
+        }
+      ]
+    },
+    "rollback": {
+      "source": "c23b9d77c2bf9008e1132bb23f591aa46822820f",
+      "manager": "ride-9460-control-7f00ced8c131f94a9dbe",
+      "runtime": "b27c470208654a40aa481c93a2d804cc",
+      "model_job": "ride-model-admin-myc-ride-prod-260-b27c470208654a40aa481c93a2d804cc-9dc78aa9",
+      "application": "ride-v01-9460-dual-07010000",
+      "endpoint": "http://127.0.0.1:18671/ride-v01-9460-dual",
+      "responses": [
+        {
+          "model": "qwen-0.5b",
+          "id": "chatcmpl-ca1c175c-0347-4839-9474-e9973a49aadf",
+          "stream": false,
+          "generated": 16
+        },
+        {
+          "model": "qwen-0.5b",
+          "id": "chatcmpl-00daeed3-b536-4e17-9d6c-53518a7e1048",
+          "stream": true,
+          "generated": 16
+        },
+        {
+          "model": "qwen-7b",
+          "id": "chatcmpl-dba1cf79-4c77-48cd-9c43-08e7b3f2469e",
+          "stream": false,
+          "generated": 6
+        },
+        {
+          "model": "qwen-7b",
+          "id": "chatcmpl-4f7bde06-e777-404c-a227-a18a3e5d9b47",
+          "stream": true,
+          "generated": 6
+        }
+      ]
+    },
+    "service": {
+      "source": "c8a4869ccb716c2c3b9dc3eabe5014b3533bbadb",
+      "manager": "ride-9460-control-f350e413f6b42687eb4e",
+      "runtime": "29d769fa1b854de7800e0c795d23cb05",
+      "model_job": "ride-model-admin-myc-ride-prod-260-29d769fa1b854de7800e0c795d23cb05-5c10b085",
+      "application": "ride-v01-9460-dual-qualification-servicev6-20010000",
+      "endpoint": "http://127.0.0.1:18671/ride-v01-9460-dual-qualification-servicev6",
+      "responses": [
+        {
+          "model": "qwen-0.5b",
+          "id": "chatcmpl-74d5951c-38a9-4280-813d-0cb044ec89dd",
+          "stream": false,
+          "generated": 16
+        },
+        {
+          "model": "qwen-0.5b",
+          "id": "chatcmpl-7b28911c-5445-45f2-8927-ce4a3ab2acb7",
+          "stream": true,
+          "generated": 16
+        },
+        {
+          "model": "qwen-7b",
+          "id": "chatcmpl-4507f85f-bf2a-41c3-979a-719a2bd1bed2",
+          "stream": false,
+          "generated": 6
+        },
+        {
+          "model": "qwen-7b",
+          "id": "chatcmpl-ce8b0694-dfcd-4fdc-8ce4-462acae479d0",
+          "stream": true,
+          "generated": 6
+        }
+      ]
+    }
+  },
+  "physical_devices": [
+    [
+      "host-192-168-0-4",
+      "0000:01:00.0",
+      "954ff73c-2403-4cad-8456-79be1a8091c2"
+    ],
+    [
+      "host-192-168-0-4",
+      "0000:c2:00.0",
+      "12253675-09b7-4c79-85de-df86ab364ecf"
+    ],
+    [
+      "host-192-168-0-5",
+      "0000:41:00.0",
+      "bca471e6-3561-4b68-8165-92de124311b3"
+    ],
+    [
+      "host-192-168-0-5",
+      "0000:c1:00.0",
+      "8359ddbf-089c-4193-9440-741cc3ef8a32"
+    ]
+  ],
+  "client": {
+    "qwen-0.5b": {
+      "client_id": "ride9460-client-0bbf37ec1ebc441ba2b020568ae2311d",
+      "completion_id": "chatcmpl-ride9460-client-0bbf37ec1ebc441ba2b020568ae2311d",
+      "usage": {
+        "prompt_tokens": 40,
+        "total_tokens": 46,
+        "completion_tokens": 6,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      }
+    },
+    "qwen-7b": {
+      "client_id": "ride9460-client-7b2336d3a14c4d1099b5965161ada453",
+      "completion_id": "chatcmpl-ride9460-client-7b2336d3a14c4d1099b5965161ada453",
+      "usage": {
+        "prompt_tokens": 40,
+        "total_tokens": 46,
+        "completion_tokens": 6,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      }
+    }
+  },
+  "raw_sha256": {
+    "baseline.vacant.json": "a15419984e22b3a30e569068b51ea67fca11d5a688efccdaaa06c7dfa6415e74",
+    "baseline.released.json": "21c423a0fa01cdaa14270862c657c4f37e682e6210a309cdf870041c9041947f",
+    "baseline.manager.json": "5d4022df78e735e46aefcddd0c36177fb096c55941dc8b66175b64fec5fe737e",
+    "baseline.mods-off.json": "251d25c5e22f5bb9c2160ef007d25e04e116da61b70c9d2703096c0e919dd338",
+    "baseline.preflight.json": "1f232cd73340630762ef27a417f95df1af6c7503bc6f1d6184469aeae6ce4bc7",
+    "baseline.deploy.json": "abda8074cf68aaf5cd26c98269595cfd8a5f2de4e1016fe71a52a68e6388342b",
+    "baseline.live.json": "50ec74a6066233e169118b47f2178404b79228a70a60211f9658ae5b9d5286b2",
+    "baseline.remove-model.json": "b0bc815d5a9ef0b9839c0f0ec41bbf403a18a9fa5557404682965776b1d698e7",
+    "baseline.remove-manager.json": "929a47aa5289b56d83165f8c9cae103ea292ef2fc8b17d1454edd7650ad8b915",
+    "upgrade.vacant.json": "226c17f9baed5e39510a07300f83b1932a1956960700ab5098f91765791c963f",
+    "upgrade.released.json": "e33e335794702c112fde88a9fbe13708ba20b7be4317c09aea08bc8340f1f9d7",
+    "upgrade.manager.json": "23034aa0da52b41947f62e5305a18e723cff97d39039c280014f44544fe6feac",
+    "upgrade.mods-off.json": "40b387e8ceca0b2be3cd79bfb46fe1c53311c202f3dcc821d0598c4e29369df4",
+    "upgrade.request-overlay.json": "c8a9e54f60e8d0cf3f8aa7913d34ceb4bf6785356d92ac1f9ef9206f2c07eedc",
+    "upgrade.preflight.json": "2a625dca9850455d5da8e48db88afe2c41f13f8808f38967570d1aca17f918e2",
+    "upgrade.deploy.json": "9639205e242d2717f74faf84ef553a094a673873a7b290ad83c63fe956a6f463",
+    "upgrade.live.json": "5aaa27ad6a39ccb0bee1bc464fac2d423cc7862f7c73fdcc7d77290f7c012e08",
+    "upgrade.remove-model.json": "7e3c65926a1e80aa72f66deb7f9e2413297d70b678818d9c2eeed9270eb7bed9",
+    "upgrade.remove-manager.json": "117ef6ad2e18c8b382d3a208166ec05a269ef7db0a43720408f52f4b774b6636",
+    "rollback.vacant.json": "dd42d74153e6b3ff3d7a44ea3aa2b1a45db9ea3a842e23222f9a12f731846cb7",
+    "rollback.released.json": "4edfa2868e12d315674ce1feee38572af687cef1a525de073d4daa29ded7fc50",
+    "rollback.manager.json": "44bdb62d8f6a50f77c359c8bdf3b7cd5bdaee9327c7ee2903c504366a15aa8b7",
+    "rollback.mods-off.json": "e7321bf81303fc3652deab24c24e7d59b371f0a6a98b40e58a9e1330b54e348f",
+    "rollback.preflight.json": "56d0ec4238d7d51a624fd5f78bb7157f71c9cbd5d1e6afef7f803323fbfee71d",
+    "rollback.deploy.json": "048663b2a1c7e0139da860528b07750289645736738666300cbb285f740bd653",
+    "rollback.live.json": "20b0f3cc383304ec5baf6321c85192b93337421f41b449c45f5a6abed8573baf",
+    "rollback.remove-model.json": "231c8174e13050a71cb17c2e5eaa90d127e03a89b3f84a802b89b655f87b6b76",
+    "rollback.remove-manager.json": "f672b02779dae6e6965de8b90975ee42498c648bd0ef4e86bd0098e1b668c9f5",
+    "service.vacant.json": "ec04823a6cded57b19f7fa30e4e79e069af1c11d5267e55f0a2078614865be4a",
+    "service.released.json": "730aa285ca451d63dd055b2d0028549f8ad5514b1f81b53b31b99d4b051262c0",
+    "service.manager.json": "d08f510339ebe726d547bcb640aa7245234629a4893c40059312cfc595b29e6f",
+    "service.mods-off.json": "2ea7a5ce938cda9f25890b3ebe0adacf8788af585bb3966dc75c4fbe92ca732a",
+    "service.request-overlay.json": "26b2fefd0762dccee2444d18a3dcab37d880f16964824488df6a16e67e147a76",
+    "service.preflight.json": "cf23fe16090310155f0f7ebde83a4eca625d4cf34f53d7a12f5066618715664f",
+    "service.deploy.json": "1003970903580c3188845a62a2ce7113227ea2b62a4f880e9df90104bbd9ea82",
+    "service.live.json": "4d0d69700eeb890b57a71ed8e4336b62b693e2598edd1349d59284c69315e194",
+    "service.remove-model.json": "7726e03d48c17a1df93bce781dc87eef6aa60cd48e614b120d66f43c02b7312b",
+    "service.remove-manager.json": "72c1ce4dcf929977f98e281d27f33ce334b5eb0fb317d68adfe2ab4ac8bc77df",
+    "release-status.json": "d6aed49c3b1babde9f640d140cecc6a521f7e6fff867aa147203c10fe35fe7de",
+    "coder-client.json": "cd06f87dbd810f52ef0659d4f7cac0c50a834be937009066fb866caf25263e83",
+    "external-client/qwen-0.5b.json": "89a8ae4caf3a3b89eb01a35985bc887284955ba3d97d363ee55b208d0776015e",
+    "external-client/qwen-7b.json": "66ce3817dc73436cf406a81c3e11b273590566bff54d886efe5e1a7ca66cd215",
+    "workspace-before-stop.json": "865032e41ea51a76b5a1b4c336c42ad8fa1eb55680f00f0ae4c003f8d179c795",
+    "workspace-after-stop.json": "865032e41ea51a76b5a1b4c336c42ad8fa1eb55680f00f0ae4c003f8d179c795",
+    "devices-before-release.json": "b341169e5922c9fa7d378afe8236056aa074def8534d12bc6ba42f1ebda59383",
+    "devices-after-release.json": "0b1103fd5de44fffd57eaca86bb93cb7afd31fac6bb130bf410da3beb0595139"
+  }
+}

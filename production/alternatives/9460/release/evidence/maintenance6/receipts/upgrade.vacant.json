@@ -1,0 +1,22 @@
+{
+  "result": {
+    "run": "ride-9460-private-aaf2ac4617c8",
+    "gcs": "10.244.2.26:18379",
+    "scope": "/workspace/home/ride-production-260/runs/ride-9460-private-aaf2ac4617c8",
+    "nodes": {
+      "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8": "10.244.2.26",
+      "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6": "10.244.0.33",
+      "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816": "10.244.0.32",
+      "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da": "10.244.2.27"
+    },
+    "available_npu": 4.0,
+    "applications": {},
+    "submitted_jobs": []
+  },
+  "command": [
+    "vacancy.py",
+    "ride-9460-private-aaf2ac4617c8"
+  ],
+  "git": "c8a4869ccb716c2c3b9dc3eabe5014b3533bbadb",
+  "utc": "2026-12-04T19:56:47.798281+00:00"
+}

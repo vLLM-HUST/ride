@@ -1,0 +1,84 @@
+{
+  "utc": "2026-12-04T20:13:04.017687+00:00",
+  "base": "http://127.0.0.1:57328/ride-v01-9460-dual-qualification-servicev6/v1",
+  "request_id": "ride9460-client-0bbf37ec1ebc441ba2b020568ae2311d",
+  "catalog": {
+    "data": [
+      {
+        "id": "qwen-0.5b",
+        "object": "model",
+        "owned_by": "organization-owner",
+        "permission": [],
+        "metadata": {
+          "model_id": "qwen-0.5b",
+          "input_modality": "text",
+          "max_request_context_length": 2048
+        }
+      },
+      {
+        "id": "qwen-7b",
+        "object": "model",
+        "owned_by": "organization-owner",
+        "permission": [],
+        "metadata": {
+          "model_id": "qwen-7b",
+          "input_modality": "text",
+          "max_request_context_length": 2048
+        }
+      }
+    ],
+    "object": "list"
+  },
+  "request": {
+    "model": "qwen-0.5b",
+    "temperature": 0,
+    "max_tokens": 20,
+    "messages": [
+      {
+        "role": "user",
+        "content": "只用中文回答：中国的首都是哪个城市？"
+      }
+    ]
+  },
+  "response": {
+    "id": "chatcmpl-ride9460-client-0bbf37ec1ebc441ba2b020568ae2311d",
+    "object": "chat.completion",
+    "created": 1796415183,
+    "model": "qwen-0.5b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "中国的首都是北京。",
+          "refusal": null,
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [],
+          "reasoning": null
+        },
+        "logprobs": null,
+        "finish_reason": "stop",
+        "stop_reason": null,
+        "token_ids": null,
+        "routed_experts": null
+      }
+    ],
+    "service_tier": null,
+    "system_fingerprint": "vllm-0.23.0-a9b58b1a",
+    "usage": {
+      "prompt_tokens": 40,
+      "total_tokens": 46,
+      "completion_tokens": 6,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": null
+    },
+    "prompt_logprobs": null,
+    "prompt_token_ids": null,
+    "prompt_text": null,
+    "kv_transfer_params": null
+  },
+  "elapsed_seconds": 1.7651437079766765,
+  "scope": "single operator model reachability probe"
+}

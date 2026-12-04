@@ -1,0 +1,35 @@
+{
+  "result": {
+    "ack": {
+      "job_id": "ride-model-admin-myc-ride-prod-260-85373ab9e24446fbb6f8c10fde481408-c26c6b98",
+      "stop_requested": true
+    },
+    "stopped_job": "ride-model-admin-myc-ride-prod-260-85373ab9e24446fbb6f8c10fde481408-c26c6b98",
+    "application_absent": "ride-v01-9460-dual-qualification-servicev6-ee000000",
+    "available_npu": 4,
+    "protected_smoke": null,
+    "smoke_response": null
+  },
+  "command": [
+    "/Users/myc/.local/bin/python3.12",
+    "operate_dual.py",
+    "stop",
+    "--expected-generation",
+    "ride-9460-private-aaf2ac4617c8",
+    "--expected-runtime",
+    "85373ab9e24446fbb6f8c10fde481408",
+    "--profile",
+    "three-mod",
+    "--binding-revision",
+    "servicev6",
+    "--request-metrics",
+    "--engine-geometry",
+    "--engine-sampler",
+    "--request-wheel-sha256",
+    "a4b5b14152689bb6f213516013d2c367a4898efc73e595cb09b636b9cf3a9df0",
+    "--model-7b",
+    "/workspace/home/ride-production-260/models/Qwen2.5-7B-Instruct"
+  ],
+  "git": "c8a4869ccb716c2c3b9dc3eabe5014b3533bbadb",
+  "utc": "2026-12-04T20:01:58.617182+00:00"
+}

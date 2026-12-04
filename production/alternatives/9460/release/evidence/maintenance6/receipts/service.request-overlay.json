@@ -1,0 +1,16 @@
+{
+  "result": {
+    "overlay": "/workspace/home/ride-production-260/control/request-overlays/a4b5b14152689bb6f213516013d2c367a4898efc73e595cb09b636b9cf3a9df0",
+    "wheel": "a4b5b14152689bb6f213516013d2c367a4898efc73e595cb09b636b9cf3a9df0",
+    "version": "0.1.5+ridev01.6",
+    "module_sha256": "7b5fa31a548369535eeec2bea0994055c16198bf855cbfbb23e7da7a28967ecf"
+  },
+  "command": [
+    "/Users/myc/.local/bin/python3.12",
+    "stage_request_metrics.py",
+    "--candidate-lock",
+    "9460-request-metrics6.json"
+  ],
+  "git": "c8a4869ccb716c2c3b9dc3eabe5014b3533bbadb",
+  "utc": "2026-12-04T20:07:31.277718+00:00"
+}

@@ -1,0 +1,3 @@
+{"stage": "service", "phase": "remove-model", "receipt": "/Users/myc/.local/state/ride/releases/ride6maint/service.remove-model.json"}
+{"stage": "service", "phase": "remove-manager", "receipt": "/Users/myc/.local/state/ride/releases/ride6maint/service.remove-manager.json"}
+{"stage": "service", "phase": "released", "receipt": "/Users/myc/.local/state/ride/releases/ride6maint/service.released.json"}

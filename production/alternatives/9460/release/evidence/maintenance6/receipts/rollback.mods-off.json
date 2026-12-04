@@ -1,0 +1,30 @@
+{
+  "result": {
+    "runtime": "b27c470208654a40aa481c93a2d804cc",
+    "management_job": "ride-9460-control-7f00ced8c131f94a9dbe",
+    "generation": "ride-9460-private-aaf2ac4617c8",
+    "registered": {
+      "model_services": [],
+      "controllers": [
+        {
+          "id": "system-observer",
+          "job_id": "ride-controller-admin-myc-ride-prod-260-b27c470208654a40aa481c93a2d804cc-c0d80a5b",
+          "job_status": "STOPPED",
+          "ready": false
+        }
+      ]
+    },
+    "applications": {}
+  },
+  "command": [
+    "/Users/myc/.local/bin/python3.12",
+    "operate.py",
+    "status",
+    "--expected-run",
+    "ride-9460-private-aaf2ac4617c8",
+    "--expected-management-job",
+    "ride-9460-control-7f00ced8c131f94a9dbe"
+  ],
+  "git": "c23b9d77c2bf9008e1132bb23f591aa46822820f",
+  "utc": "2026-12-04T20:02:34.199233+00:00"
+}

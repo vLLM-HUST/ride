@@ -1,0 +1,71 @@
+{
+  "result": {
+    "private_generation": "ride-9460-private-aaf2ac4617c8",
+    "management": "http://127.0.0.1:18676",
+    "management_job": "ride-9460-control-7f00ced8c131f94a9dbe",
+    "runtime": "b27c470208654a40aa481c93a2d804cc",
+    "workspace": "admin/myc-ride-prod-260",
+    "observer_job": "ride-controller-admin-myc-ride-prod-260-b27c470208654a40aa481c93a2d804cc-c0d80a5b",
+    "observer": {
+      "id": "system-observer",
+      "role": "runtime-observer",
+      "configuration_sha256": "fce87907151531ca29d73a9beddcc4db13528b829275808fa757ba4d43c9b368",
+      "protocol_version": "1"
+    },
+    "observation": {
+      "status": "ok",
+      "observed_at": 1796414543.6188,
+      "runtime": "http://127.0.0.1:18676",
+      "capabilities": {
+        "protocol_version": "1",
+        "conditional_start": true,
+        "conditional_stop": true,
+        "single_writer": true,
+        "start_deadline": true,
+        "model_service_plugins": true,
+        "inspect": true,
+        "start_controller": true,
+        "start_model_service": true,
+        "mutate": true
+      }
+    },
+    "managed_models": [],
+    "independently_listed_serve_applications": {},
+    "unauthorized_write": 403,
+    "installed_mod_kinds": [
+      "instance-scaling",
+      "instance-serve-scaling",
+      "kv-control",
+      "request-throttling-managed",
+      "runtime-observer",
+      "serve-kv"
+    ],
+    "dashboard_readbacks": {
+      "http://127.0.0.1:18675": {
+        "version": "2.60.0",
+        "jobs": {
+          "ride-9460-control-7f00ced8c131f94a9dbe": 200,
+          "ride-controller-admin-myc-ride-prod-260-b27c470208654a40aa481c93a2d804cc-c0d80a5b": 200
+        }
+      },
+      "http://127.0.0.1:8265": {
+        "version": "2.48.0",
+        "jobs": {
+          "ride-9460-control-7f00ced8c131f94a9dbe": 404,
+          "ride-controller-admin-myc-ride-prod-260-b27c470208654a40aa481c93a2d804cc-c0d80a5b": 404
+        }
+      }
+    }
+  },
+  "command": [
+    "/Users/myc/.local/bin/python3.12",
+    "operate.py",
+    "start",
+    "--expected-run",
+    "ride-9460-private-aaf2ac4617c8",
+    "--release",
+    "ride6maint-rollback"
+  ],
+  "git": "c23b9d77c2bf9008e1132bb23f591aa46822820f",
+  "utc": "2026-12-04T20:02:24.587121+00:00"
+}

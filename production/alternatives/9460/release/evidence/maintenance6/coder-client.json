@@ -1,0 +1,33 @@
+{
+  "run": "ride-9460-private-aaf2ac4617c8",
+  "campaign": "ride6maint",
+  "wheel_lock": "b8127956876420f0252e5b0c7ce63cb9f61f3172f19b06cac2d7996c1e9625aa",
+  "model_job": "ride-model-admin-myc-ride-prod-260-29d769fa1b854de7800e0c795d23cb05-5c10b085",
+  "application": "ride-v01-9460-dual-qualification-servicev6-20010000",
+  "workspace": "admin/myc-ride-prod-260",
+  "responses": {
+    "qwen-0.5b": {
+      "client_id": "ride9460-client-0bbf37ec1ebc441ba2b020568ae2311d",
+      "completion_id": "chatcmpl-ride9460-client-0bbf37ec1ebc441ba2b020568ae2311d",
+      "usage": {
+        "prompt_tokens": 40,
+        "total_tokens": 46,
+        "completion_tokens": 6,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      }
+    },
+    "qwen-7b": {
+      "client_id": "ride9460-client-7b2336d3a14c4d1099b5965161ada453",
+      "completion_id": "chatcmpl-ride9460-client-7b2336d3a14c4d1099b5965161ada453",
+      "usage": {
+        "prompt_tokens": 40,
+        "total_tokens": 46,
+        "completion_tokens": 6,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      }
+    }
+  },
+  "path": "/Users/myc/.local/state/ride/releases/ride6maint/client-9639408d47cb4f06aa76587f8ce9bfe6"
+}

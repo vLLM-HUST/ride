@@ -1,0 +1,87 @@
+{
+  "job": "ride-model-admin-myc-ride-prod-260-29d769fa1b854de7800e0c795d23cb05-5c10b085",
+  "application": "ride-v01-9460-dual-qualification-servicev6-20010000",
+  "endpoint": "http://127.0.0.1:18671/ride-v01-9460-dual-qualification-servicev6",
+  "models": {
+    "qwen-0.5b": {
+      "replica": {
+        "actor_id": "06d6b40ed5352c9d268c211d7a000000",
+        "replica_id": "8dq5o3j9",
+        "node_id": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+        "pid": 77060
+      },
+      "responses": [
+        {
+          "id": "chatcmpl-74c7a387-1482-4363-9526-124241102c12",
+          "stream": false,
+          "text": "One of the planets in our solar system is Mercury. It is the closest and",
+          "usage": {
+            "prompt_tokens": 33,
+            "total_tokens": 49,
+            "completion_tokens": 16,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": null
+          }
+        },
+        {
+          "id": "chatcmpl-599c1c13-fb68-427a-8721-6fbf6bda244c",
+          "stream": true,
+          "text": "One of the planets in our solar system is Mercury. It is the closest and",
+          "usage": {
+            "prompt_tokens": 33,
+            "total_tokens": 49,
+            "completion_tokens": 16
+          }
+        }
+      ]
+    },
+    "qwen-7b": {
+      "replica": {
+        "actor_id": "bca015ed86ee23939db3872f7a000000",
+        "replica_id": "fx4pjgtl",
+        "node_id": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+        "pid": 97341
+      },
+      "responses": [
+        {
+          "id": "chatcmpl-7374dc51-9786-4cd4-a03c-9f62dc161246",
+          "stream": false,
+          "text": "One planet is Earth.",
+          "usage": {
+            "prompt_tokens": 33,
+            "total_tokens": 39,
+            "completion_tokens": 6,
+            "prompt_tokens_details": null,
+            "completion_tokens_details": null
+          }
+        },
+        {
+          "id": "chatcmpl-b0226c6e-7cb1-483d-b834-a0e28461f366",
+          "stream": true,
+          "text": "One planet is Earth.",
+          "usage": {
+            "prompt_tokens": 33,
+            "total_tokens": 39,
+            "completion_tokens": 6
+          }
+        }
+      ]
+    }
+  },
+  "active_mods": [],
+  "protected_smoke": null,
+  "smoke_response": null,
+  "available_npu": 2,
+  "profile": "three-mod",
+  "external_scaler_enabled": true,
+  "kv_counters": {
+    "status": "OBSERVED",
+    "readback": {
+      "replica_id": "8dq5o3j9",
+      "queries": 132.0,
+      "hits": 0.0
+    }
+  },
+  "allocated_npu": 2,
+  "outer_job_http": 404
+}
