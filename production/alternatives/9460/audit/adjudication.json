@@ -256,19 +256,50 @@
     },
     "P7.3": {
       "contract": "logs can join request/Program IDs, action IDs and replica IDs without credentials being exported",
-      "status": "NOT RUN",
-      "label": "request, Program, action and replica provenance",
+      "status": "PASS",
+      "label": "credential-free joins across scaling receipt, replica log, HTTP/SSE and Program",
       "observed": {
-        "returned_http_id": "89ad2c3b-46d3-4263-88cb-e15af48e547f",
-        "replica": "h0p5khfj",
-        "join_source": "actual Serve exception log",
-        "available_action_ids": [
-          "prod-663df79269d35a5a-mixed-activate"
-        ]
+        "capacity_operation": "prod-663df79269d35a5a-mixed-capacity-2",
+        "new_replica": "nvedhphv",
+        "completed_program_calls": [
+          {
+            "returned_http_id": "6df93f40-6ead-4f4e-bfba-ff1e0bbfeb79",
+            "line": 869,
+            "sha256": "db7bc69ecd0fcb4cc582c8f73a33a24ca0fd5dd315924898d417df1d996a3fcc",
+            "replica_milliseconds": 3625.7,
+            "program_id": "mixed-94319-1075",
+            "turn": 1,
+            "client_request_id": "mixed-94319-1075-1",
+            "sse_id": "chatcmpl-6df93f40-6ead-4f4e-bfba-ff1e0bbfeb79",
+            "output_tokens": 64
+          },
+          {
+            "returned_http_id": "d917f508-9de1-4c8e-b039-9a921f737956",
+            "line": 870,
+            "sha256": "bf4206b534f4f2978265b231b665a35d4bdeb01a0b6fa7475ed94d2867fa9aca",
+            "replica_milliseconds": 3881.5,
+            "program_id": "mixed-94319-1073",
+            "turn": 2,
+            "client_request_id": "mixed-94319-1073-2",
+            "sse_id": "chatcmpl-d917f508-9de1-4c8e-b039-9a921f737956",
+            "output_tokens": 64
+          },
+          {
+            "returned_http_id": "2850409c-8811-4173-94e8-fad4e6d1c65e",
+            "line": 871,
+            "sha256": "ea319884bc44708f61631af0a8992ec524cf4f6715f79f9617287c66cdd07f2b",
+            "replica_milliseconds": 3940.1,
+            "program_id": "mixed-94319-1075",
+            "turn": 2,
+            "client_request_id": "mixed-94319-1075-2",
+            "sse_id": "chatcmpl-2850409c-8811-4173-94e8-fad4e6d1c65e",
+            "output_tokens": 64
+          }
+        ],
+        "interrupted_http_id": "89ad2c3b-46d3-4263-88cb-e15af48e547f",
+        "interrupted_replica": "h0p5khfj"
       },
-      "missing": [
-        "No request-scoped log explicitly binds the affected Program or request to an action_id. A shared time window is insufficient."
-      ]
+      "missing": []
     }
   },
   "inputs_sha256": {

@@ -1,0 +1,56 @@
+{
+  "application": "ride-v01-9460-dual-qualification-metrics6cross-5a000000",
+  "deployment": "LLMServer:qwen-7b",
+  "model_job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-ca94231d",
+  "scope": "prod-663df79269d35a5a",
+  "operation_id": "prod-663df79269d35a5a-mixed-capacity-2",
+  "receipt_owner": "prod-663df79269d35a5a-mixed-instance",
+  "resource_version": "1",
+  "old_replica_ids": [
+    "h0p5khfj"
+  ],
+  "new_replica": {
+    "replica_id": "nvedhphv",
+    "state": "RUNNING",
+    "node_id": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+    "node_ip": "10.244.0.33",
+    "actor_id": "031c068746fcd97d7ed0d6da0b000000",
+    "pid": 47881
+  },
+  "path": "replica_ride-v01-9460-dual-qualification-metrics6cross-5a000000_LLMServer_qwen-7b_nvedhphv.log",
+  "joins": [
+    {
+      "returned_http_id": "6df93f40-6ead-4f4e-bfba-ff1e0bbfeb79",
+      "line": 869,
+      "sha256": "db7bc69ecd0fcb4cc582c8f73a33a24ca0fd5dd315924898d417df1d996a3fcc",
+      "replica_milliseconds": 3625.7,
+      "program_id": "mixed-94319-1075",
+      "turn": 1,
+      "client_request_id": "mixed-94319-1075-1",
+      "sse_id": "chatcmpl-6df93f40-6ead-4f4e-bfba-ff1e0bbfeb79",
+      "output_tokens": 64
+    },
+    {
+      "returned_http_id": "d917f508-9de1-4c8e-b039-9a921f737956",
+      "line": 870,
+      "sha256": "bf4206b534f4f2978265b231b665a35d4bdeb01a0b6fa7475ed94d2867fa9aca",
+      "replica_milliseconds": 3881.5,
+      "program_id": "mixed-94319-1073",
+      "turn": 2,
+      "client_request_id": "mixed-94319-1073-2",
+      "sse_id": "chatcmpl-d917f508-9de1-4c8e-b039-9a921f737956",
+      "output_tokens": 64
+    },
+    {
+      "returned_http_id": "2850409c-8811-4173-94e8-fad4e6d1c65e",
+      "line": 871,
+      "sha256": "ea319884bc44708f61631af0a8992ec524cf4f6715f79f9617287c66cdd07f2b",
+      "replica_milliseconds": 3940.1,
+      "program_id": "mixed-94319-1075",
+      "turn": 2,
+      "client_request_id": "mixed-94319-1075-2",
+      "sse_id": "chatcmpl-2850409c-8811-4173-94e8-fad4e6d1c65e",
+      "output_tokens": 64
+    }
+  ]
+}

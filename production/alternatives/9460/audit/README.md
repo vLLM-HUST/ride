@@ -21,3 +21,9 @@ ssh -o BatchMode=yes npc-tohk-209   "kubectl -n coder-workspaces exec -i ray-adm
 ```
 
 P4/P6 在独占的两台主机上进行单入口 1、2、4 副本的分流、校准和正式对照。双模型混跑的单次结果只为本次可靠性审计提供证据。各合同断言按各自正式窗口判定。
+
+P7.3 的请求关联已在原始副本日志补证。扩容回执匹配严格的 1 个旧 Actor 和 1 个新增 Actor，使用新增 Actor 所在 Pod 的应用专属日志，在其中复读完成行并校验原始 SHA。HTTP 标识匹配客户端记录的 SSE、轮次、Program 与实际生成 token。导出只含结构化标识、时序和摘要。[三条完整关联](capacity-request-joins.json)
+
+```sh
+python3.12 production/alternatives/9460/audit/join_capacity_requests.py "$qualification"
+```

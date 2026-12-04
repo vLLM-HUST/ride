@@ -110,9 +110,17 @@ def review(folder, audit_dir):
            "No transition from unavailable to recovered telemetry was sampled within this candidate."])
     victim=load(audit_dir.parent/"study/mixed-evidence/metrics6cross-victim-matched.json")
     require(victim["model_job"]==live["job"] and victim["class_actor_error_same_entry"] and victim["messages"],"missing fault trace")
-    entry("P7.3","request, Program, action and replica provenance",dict(returned_http_id=victim["messages"][0]["matched_ids"][0],
-          replica=victim["victim"]["replica_id"],join_source="actual Serve exception log",available_action_ids=sorted(actions)),
-          ["No request-scoped log explicitly binds the affected Program or request to an action_id. A shared time window is insufficient."])
+    joined=load(audit_dir/"capacity-request-joins.json")
+    up=effects["capacity.up"]
+    require(joined["application"]==live["application"] and joined["model_job"]==live["job"] and
+            joined["operation_id"]==up["receipt"]["operation_id"] and joined["new_replica"] in up["after"]["replicas"] and
+            joined["new_replica"]["actor_id"] not in {r["actor_id"] for r in up["before"]["replicas"]} and
+            joined["joins"] and all(r["sse_id"]=="chatcmpl-"+r["returned_http_id"] and r["output_tokens"]>0 for r in joined["joins"]),
+            "no credential-free action/replica/request/Program join")
+    entry("P7.3","credential-free joins across scaling receipt, replica log, HTTP/SSE and Program",
+          dict(capacity_operation=joined["operation_id"],new_replica=joined["new_replica"]["replica_id"],
+               completed_program_calls=joined["joins"],interrupted_http_id=victim["messages"][0]["matched_ids"][0],
+               interrupted_replica=victim["victim"]["replica_id"]))
     return dict(contract_sha256=hashlib.sha256((production/"ACCEPTANCE.yaml").read_bytes()).hexdigest(),artifact="9460 registered .6",
                 application=live["application"],model_job=live["job"],runtime=p8["runtime"],scope=target["scope"],checks=out,
                 inputs_sha256=files)
