@@ -1,0 +1,92 @@
+{
+  "status": "FAIL",
+  "arrivals": 1997,
+  "recorded_tasks": 1997,
+  "complete_denominator": true,
+  "failed_tasks": 1997,
+  "task_outcomes": {
+    "chat": {
+      "error": 999
+    },
+    "program": {
+      "window_expired": 998
+    }
+  },
+  "request_outcomes": {
+    "incomplete": 1997
+  },
+  "successful_requests": 0,
+  "successful_minutes": 0,
+  "all_60_minutes_busy": false,
+  "effects": [
+    {
+      "operation": "request.hold_and_release",
+      "mechanism": "PASS",
+      "overlapped_by_successful_traffic": false,
+      "overlap_count": 0,
+      "first_overlapping_request": null,
+      "post_count": 0,
+      "status": "FAIL",
+      "reason": "successful live traffic or subsequent requests missing"
+    },
+    {
+      "operation": "capacity.up",
+      "mechanism": "PASS",
+      "overlapped_by_successful_traffic": false,
+      "overlap_count": 0,
+      "first_overlapping_request": null,
+      "post_count": 0,
+      "status": "FAIL",
+      "reason": "successful live traffic or subsequent requests missing"
+    },
+    {
+      "operation": "kv.reset",
+      "mechanism": "PASS",
+      "overlapped_by_successful_traffic": false,
+      "overlap_count": 0,
+      "first_overlapping_request": null,
+      "post_count": 0,
+      "status": "FAIL",
+      "reason": "successful live traffic or subsequent requests missing"
+    },
+    {
+      "operation": "mod.restart",
+      "mechanism": "PASS",
+      "overlapped_by_successful_traffic": false,
+      "overlap_count": 0,
+      "first_overlapping_request": null,
+      "post_count": 0,
+      "status": "FAIL",
+      "reason": "successful live traffic or subsequent requests missing"
+    },
+    {
+      "operation": "replica.replace",
+      "mechanism": "PASS",
+      "overlapped_by_successful_traffic": false,
+      "overlap_count": 0,
+      "first_overlapping_request": null,
+      "post_count": 0,
+      "status": "FAIL",
+      "reason": "successful live traffic or subsequent requests missing"
+    },
+    {
+      "operation": "capacity.down",
+      "mechanism": "PASS",
+      "overlapped_by_successful_traffic": false,
+      "overlap_count": 0,
+      "first_overlapping_request": null,
+      "post_count": 0,
+      "status": "FAIL",
+      "reason": "successful live traffic or subsequent requests missing"
+    }
+  ],
+  "hashes": {
+    "mixed-plan.json": "f81797a89ba9e0b02c89a34f27161338513da62fe822bc2142dae419663d2469",
+    "mixed-target.json": "379c485da15666c92f9f3e2994116007140984c5cc6ec1327cae3437cceb30b5",
+    "mixed.jsonl": "e964dc2a37d4d0ca2e5a7e2877039e87ce1ee36c2e117157d58d757d395c4106",
+    "mixed-run/traffic/run.json": "910cfa52d7032673172c338b5009d731c7c31cd92becc3128dec3da1562a054f",
+    "mixed-run/traffic/programs.jsonl": "334d1476204359779e21722044bc3655d8df3980b3227e90c9cab2f1902f8519",
+    "mixed-run/traffic/requests.jsonl": "847502089ed68bfc0d76747e1e1b3f3ba8e104d71e192f7ab261d2ffb349ce94",
+    "mixed-run/effects.jsonl": "3a795124e630d3d9499d195a5550d3bfab1d1898fdea390c20b765725ca0d679"
+  }
+}
