@@ -1,0 +1,396 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /tmp/ride-review-final-venv.3qv5NlZ8/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/myc/workspace/ride-ray-serve-llm-reference
+configfile: pyproject.toml
+plugins: platformdirs-4.14.9
+collecting ... collected 6 items
+
+production/operations/test_prefix_backend.py::test_source_retention_target_growth_and_journal ERROR [ 16%]
+production/operations/test_prefix_backend.py::test_false_backend_acks_remain_unknown[ack_without_copy-destination] ERROR [ 33%]
+production/operations/test_prefix_backend.py::test_false_backend_acks_remain_unknown[destructive_move-source] ERROR [ 50%]
+production/operations/test_prefix_backend.py::test_no_move_after_failed_preflight[stale-target] ERROR [ 66%]
+production/operations/test_prefix_backend.py::test_no_move_after_failed_preflight[partial-source] ERROR [ 83%]
+production/operations/test_prefix_backend.py::test_no_move_after_failed_preflight[unhealthy] ERROR [100%]
+
+==================================== ERRORS ====================================
+______ ERROR at setup of test_source_retention_target_growth_and_journal _______
+
+tmp_path = PosixPath('/private/var/folders/4t/ds5wvh553_n15g9lvt9dkvnh0000gn/T/pytest-of-myc/pytest-101/test_source_retention_target_g0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1028fe600>
+
+    @pytest.fixture
+    def target(tmp_path, monkeypatch):
+        wire = CacheWire()
+        monkeypatch.setattr(prefix, "PeerClient", lambda endpoint, token: wire)
+        key = tmp_path / "key"
+        key.write_text("test-only")
+        replicas = {rid: {"actor_id": f"{rid}-actor", "instance_id": f"{rid}-instance"}
+                    for rid in ("source", "target")}
+        observed = {"replicas": [dict(replica_id=k, actor_id=v["actor_id"], state="RUNNING")
+                                 for k, v in replicas.items()]}
+>       mod = prefix.PrefixCopy({"state_file": tmp_path / "owner", "lmcache": {
+            "replicas": replicas, "revision": LMCacheProvider.revision, "chunk_size": 256,
+            "token_file": key, "endpoint": "http://127.0.0.1", "backend_kind": "lmcache-p2p"}})
+
+production/operations/test_prefix_backend.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/ride-review-final-venv.3qv5NlZ8/lib/python3.12/site-packages/ride_serve_kv/prefix.py:29: in __init__
+    identity = hashlib.sha256(json.dumps(binding,sort_keys=True).encode()).hexdigest()
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/json/__init__.py:238: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/json/encoder.py:200: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/json/encoder.py:258: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.encoder.JSONEncoder object at 0x1029209e0>
+o = PosixPath('/private/var/folders/4t/ds5wvh553_n15g9lvt9dkvnh0000gn/T/pytest-of-myc/pytest-101/test_source_retention_target_g0/key')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type PosixPath is not JSON serializable
+
+../../.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/json/encoder.py:180: TypeError
+_ ERROR at setup of test_false_backend_acks_remain_unknown[ack_without_copy-destination] _
+
+tmp_path = PosixPath('/private/var/folders/4t/ds5wvh553_n15g9lvt9dkvnh0000gn/T/pytest-of-myc/pytest-101/test_false_backend_acks_remain0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10265b980>
+
+    @pytest.fixture
+    def target(tmp_path, monkeypatch):
+        wire = CacheWire()
+        monkeypatch.setattr(prefix, "PeerClient", lambda endpoint, token: wire)
+        key = tmp_path / "key"
+        key.write_text("test-only")
+        replicas = {rid: {"actor_id": f"{rid}-actor", "instance_id": f"{rid}-instance"}
+                    for rid in ("source", "target")}
+        observed = {"replicas": [dict(replica_id=k, actor_id=v["actor_id"], state="RUNNING")
+                                 for k, v in replicas.items()]}
+>       mod = prefix.PrefixCopy({"state_file": tmp_path / "owner", "lmcache": {
+            "replicas": replicas, "revision": LMCacheProvider.revision, "chunk_size": 256,
+            "token_file": key, "endpoint": "http://127.0.0.1", "backend_kind": "lmcache-p2p"}})
+
+production/operations/test_prefix_backend.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/ride-review-final-venv.3qv5NlZ8/lib/python3.12/site-packages/ride_serve_kv/prefix.py:29: in __init__
+    identity = hashlib.sha256(json.dumps(binding,sort_keys=True).encode()).hexdigest()
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/json/__init__.py:238: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/json/encoder.py:200: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/json/encoder.py:258: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.encoder.JSONEncoder object at 0x10265be60>
+o = PosixPath('/private/var/folders/4t/ds5wvh553_n15g9lvt9dkvnh0000gn/T/pytest-of-myc/pytest-101/test_false_backend_acks_remain0/key')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type PosixPath is not JSON serializable
+
+../../.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/json/encoder.py:180: TypeError
+_ ERROR at setup of test_false_backend_acks_remain_unknown[destructive_move-source] _
+
+tmp_path = PosixPath('/private/var/folders/4t/ds5wvh553_n15g9lvt9dkvnh0000gn/T/pytest-of-myc/pytest-101/test_false_backend_acks_remain1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1029211c0>
+
+    @pytest.fixture
+    def target(tmp_path, monkeypatch):
+        wire = CacheWire()
+        monkeypatch.setattr(prefix, "PeerClient", lambda endpoint, token: wire)
+        key = tmp_path / "key"
+        key.write_text("test-only")
+        replicas = {rid: {"actor_id": f"{rid}-actor", "instance_id": f"{rid}-instance"}
+                    for rid in ("source", "target")}
+        observed = {"replicas": [dict(replica_id=k, actor_id=v["actor_id"], state="RUNNING")
+                                 for k, v in replicas.items()]}
+>       mod = prefix.PrefixCopy({"state_file": tmp_path / "owner", "lmcache": {
+            "replicas": replicas, "revision": LMCacheProvider.revision, "chunk_size": 256,
+            "token_file": key, "endpoint": "http://127.0.0.1", "backend_kind": "lmcache-p2p"}})
+
+production/operations/test_prefix_backend.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/ride-review-final-venv.3qv5NlZ8/lib/python3.12/site-packages/ride_serve_kv/prefix.py:29: in __init__
+    identity = hashlib.sha256(json.dumps(binding,sort_keys=True).encode()).hexdigest()
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/json/__init__.py:238: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/json/encoder.py:200: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/json/encoder.py:258: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.encoder.JSONEncoder object at 0x102923950>
+o = PosixPath('/private/var/folders/4t/ds5wvh553_n15g9lvt9dkvnh0000gn/T/pytest-of-myc/pytest-101/test_false_backend_acks_remain1/key')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type PosixPath is not JSON serializable
+
+../../.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/json/encoder.py:180: TypeError
+_____ ERROR at setup of test_no_move_after_failed_preflight[stale-target] ______
+
+tmp_path = PosixPath('/private/var/folders/4t/ds5wvh553_n15g9lvt9dkvnh0000gn/T/pytest-of-myc/pytest-101/test_no_move_after_failed_pref0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x102921a30>
+
+    @pytest.fixture
+    def target(tmp_path, monkeypatch):
+        wire = CacheWire()
+        monkeypatch.setattr(prefix, "PeerClient", lambda endpoint, token: wire)
+        key = tmp_path / "key"
+        key.write_text("test-only")
+        replicas = {rid: {"actor_id": f"{rid}-actor", "instance_id": f"{rid}-instance"}
+                    for rid in ("source", "target")}
+        observed = {"replicas": [dict(replica_id=k, actor_id=v["actor_id"], state="RUNNING")
+                                 for k, v in replicas.items()]}
+>       mod = prefix.PrefixCopy({"state_file": tmp_path / "owner", "lmcache": {
+            "replicas": replicas, "revision": LMCacheProvider.revision, "chunk_size": 256,
+            "token_file": key, "endpoint": "http://127.0.0.1", "backend_kind": "lmcache-p2p"}})
+
+production/operations/test_prefix_backend.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/ride-review-final-venv.3qv5NlZ8/lib/python3.12/site-packages/ride_serve_kv/prefix.py:29: in __init__
+    identity = hashlib.sha256(json.dumps(binding,sort_keys=True).encode()).hexdigest()
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/json/__init__.py:238: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/json/encoder.py:200: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/json/encoder.py:258: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.encoder.JSONEncoder object at 0x102923230>
+o = PosixPath('/private/var/folders/4t/ds5wvh553_n15g9lvt9dkvnh0000gn/T/pytest-of-myc/pytest-101/test_no_move_after_failed_pref0/key')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type PosixPath is not JSON serializable
+
+../../.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/json/encoder.py:180: TypeError
+____ ERROR at setup of test_no_move_after_failed_preflight[partial-source] _____
+
+tmp_path = PosixPath('/private/var/folders/4t/ds5wvh553_n15g9lvt9dkvnh0000gn/T/pytest-of-myc/pytest-101/test_no_move_after_failed_pref1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x102923e30>
+
+    @pytest.fixture
+    def target(tmp_path, monkeypatch):
+        wire = CacheWire()
+        monkeypatch.setattr(prefix, "PeerClient", lambda endpoint, token: wire)
+        key = tmp_path / "key"
+        key.write_text("test-only")
+        replicas = {rid: {"actor_id": f"{rid}-actor", "instance_id": f"{rid}-instance"}
+                    for rid in ("source", "target")}
+        observed = {"replicas": [dict(replica_id=k, actor_id=v["actor_id"], state="RUNNING")
+                                 for k, v in replicas.items()]}
+>       mod = prefix.PrefixCopy({"state_file": tmp_path / "owner", "lmcache": {
+            "replicas": replicas, "revision": LMCacheProvider.revision, "chunk_size": 256,
+            "token_file": key, "endpoint": "http://127.0.0.1", "backend_kind": "lmcache-p2p"}})
+
+production/operations/test_prefix_backend.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/ride-review-final-venv.3qv5NlZ8/lib/python3.12/site-packages/ride_serve_kv/prefix.py:29: in __init__
+    identity = hashlib.sha256(json.dumps(binding,sort_keys=True).encode()).hexdigest()
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/json/__init__.py:238: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/json/encoder.py:200: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/json/encoder.py:258: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.encoder.JSONEncoder object at 0x102922ed0>
+o = PosixPath('/private/var/folders/4t/ds5wvh553_n15g9lvt9dkvnh0000gn/T/pytest-of-myc/pytest-101/test_no_move_after_failed_pref1/key')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type PosixPath is not JSON serializable
+
+../../.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/json/encoder.py:180: TypeError
+_______ ERROR at setup of test_no_move_after_failed_preflight[unhealthy] _______
+
+tmp_path = PosixPath('/private/var/folders/4t/ds5wvh553_n15g9lvt9dkvnh0000gn/T/pytest-of-myc/pytest-101/test_no_move_after_failed_pref2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x102922270>
+
+    @pytest.fixture
+    def target(tmp_path, monkeypatch):
+        wire = CacheWire()
+        monkeypatch.setattr(prefix, "PeerClient", lambda endpoint, token: wire)
+        key = tmp_path / "key"
+        key.write_text("test-only")
+        replicas = {rid: {"actor_id": f"{rid}-actor", "instance_id": f"{rid}-instance"}
+                    for rid in ("source", "target")}
+        observed = {"replicas": [dict(replica_id=k, actor_id=v["actor_id"], state="RUNNING")
+                                 for k, v in replicas.items()]}
+>       mod = prefix.PrefixCopy({"state_file": tmp_path / "owner", "lmcache": {
+            "replicas": replicas, "revision": LMCacheProvider.revision, "chunk_size": 256,
+            "token_file": key, "endpoint": "http://127.0.0.1", "backend_kind": "lmcache-p2p"}})
+
+production/operations/test_prefix_backend.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/ride-review-final-venv.3qv5NlZ8/lib/python3.12/site-packages/ride_serve_kv/prefix.py:29: in __init__
+    identity = hashlib.sha256(json.dumps(binding,sort_keys=True).encode()).hexdigest()
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/json/__init__.py:238: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/json/encoder.py:200: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/json/encoder.py:258: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.encoder.JSONEncoder object at 0x102921af0>
+o = PosixPath('/private/var/folders/4t/ds5wvh553_n15g9lvt9dkvnh0000gn/T/pytest-of-myc/pytest-101/test_no_move_after_failed_pref2/key')
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type PosixPath is not JSON serializable
+
+../../.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/json/encoder.py:180: TypeError
+=========================== short test summary info ============================
+ERROR production/operations/test_prefix_backend.py::test_source_retention_target_growth_and_journal
+ERROR production/operations/test_prefix_backend.py::test_false_backend_acks_remain_unknown[ack_without_copy-destination]
+ERROR production/operations/test_prefix_backend.py::test_false_backend_acks_remain_unknown[destructive_move-source]
+ERROR production/operations/test_prefix_backend.py::test_no_move_after_failed_preflight[stale-target]
+ERROR production/operations/test_prefix_backend.py::test_no_move_after_failed_preflight[partial-source]
+ERROR production/operations/test_prefix_backend.py::test_no_move_after_failed_preflight[unhealthy]
+============================== 6 errors in 0.08s ===============================

@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /tmp/ride-review-final-venv.3qv5NlZ8/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/myc/workspace/ride-ray-serve-llm-reference
+configfile: pyproject.toml
+plugins: platformdirs-4.14.9
+collecting ... collected 6 items
+
+production/operations/test_prefix_backend.py::test_source_retention_target_growth_and_journal PASSED [ 16%]
+production/operations/test_prefix_backend.py::test_false_backend_acks_remain_unknown[ack_without_copy-destination] PASSED [ 33%]
+production/operations/test_prefix_backend.py::test_false_backend_acks_remain_unknown[destructive_move-source] PASSED [ 50%]
+production/operations/test_prefix_backend.py::test_no_move_after_failed_preflight[stale-target] PASSED [ 66%]
+production/operations/test_prefix_backend.py::test_no_move_after_failed_preflight[partial-source] PASSED [ 83%]
+production/operations/test_prefix_backend.py::test_no_move_after_failed_preflight[unhealthy] PASSED [100%]
+
+============================== 6 passed in 0.05s ===============================

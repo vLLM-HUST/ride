@@ -1,0 +1,16 @@
+{
+  "scope": "CPU stream fixture; installed candidate gate",
+  "module_sha256": "929e2d06133c9c78537b570724083c462e4454c5aa63a4a23e24fd85a37b4ad2",
+  "close_then_cancel": {
+    "reset_allowed_during_unfinished_cleanup": false,
+    "active_before_release": 1,
+    "engine_cleanup_completed": true,
+    "active_after_release": 0
+  },
+  "pending_read_cancel_twice": {
+    "reset_allowed_during_unfinished_cleanup": true,
+    "active_before_release": 0,
+    "engine_cleanup_completed": false,
+    "active_after_release": 0
+  }
+}
