@@ -41,10 +41,11 @@ def attest(active,token,mode,application=None):
     check(handle._actor_id.hex()==d["actor_id"],"named proxy changed")
     row=ray.get(handle.__ray_call__.remote(observed),timeout=10)
     check(row["actor_id"]==d["actor_id"] and row["worker_id"]==d["worker_id"] and row["node_id"]==node and
-          row["pid"]==state.pid and row["ray"]=="2.60.0" and row["constant"]==bool(mode),"live proxy identity or setting differs")
+          row["pid"]==state.pid and row["ray"]=="2.60.0" and row["environment"]==str(mode) and row["constant"]==bool(mode),"live proxy identity or setting differs")
     if application:
         match=[h for h in row["handles"] if h["app"]==application]
-        check(match and all(h["prefer_local"]==bool(mode) for h in match),"actual initialized application handle uses another setting")
+        check(len(match)==1 and match[0]["deployment"]=="OpenAiIngress" and match[0]["source"]=="DeploymentHandleSource.PROXY" and
+              match[0]["prefer_local"]==bool(mode),"actual initialized application ingress handle uses another setting")
     return row
 
 
