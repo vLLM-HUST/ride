@@ -39,6 +39,7 @@ def main():
             raise RuntimeError(name+" failed; see scoped operation receipt")
         return result.returncode
     mixed=HERE.parent/"study/operate_mixed.py"
+    run("cancel-wait",mixed,["cancel-wait",*common,"--operation",args.revision+"-cancel-wait"],required=False)
     run("removed",mixed,["remove",*common,"--operation",args.revision+"-remove"])
     base=["--generation",args.generation,"--runtime",args.runtime,"--model-job",job,"--model-service",started["id"],
           "--operation",args.revision+"-p8","--capsule",args.capsule]

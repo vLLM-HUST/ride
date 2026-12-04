@@ -155,6 +155,9 @@ def execute(args,active,token):
         fcntl.flock(guard,fcntl.LOCK_EX|fcntl.LOCK_NB)
         if args.action=="cancel":
             cli=["cancel_probe.py","--output",str(run/"results"/"cancel-probe")]
+        elif args.action=="cancel-wait":
+            check(args.require_engine_sampler and args.request_wheel_sha256,"requires a locked Request candidate")
+            cli=["cancel_waiting.py","--study",str(root)]
         elif args.action=="handoff":
             check(args.require_geometry and args.require_engine_sampler and args.request_wheel_sha256,
                   "replica handoff requires an exact metrics-aware wheel")
@@ -175,7 +178,7 @@ def execute(args,active,token):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("action",choices=("check","calibrate","precheck","handoff","setup","freeze","run","audit","remove","cancel"));p.add_argument("--submit",action="store_true")
+    p.add_argument("action",choices=("check","calibrate","precheck","handoff","cancel-wait","setup","freeze","run","audit","remove","cancel"));p.add_argument("--submit",action="store_true")
     for k in ("expected-run","expected-runtime","expected-model-job","operation"):p.add_argument("--"+k,required=True)
     p.add_argument("--request-wheel-sha256")
     p.add_argument("--manifest-sha256");p.add_argument("--require-request-metrics",action="store_true");p.add_argument("--require-geometry",action="store_true");p.add_argument("--require-engine-sampler",action="store_true");args=p.parse_args()
