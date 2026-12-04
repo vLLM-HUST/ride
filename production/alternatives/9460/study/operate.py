@@ -33,6 +33,25 @@ def collect(extra=None):
         data=(candidate.parent/wheel).read_bytes()
         if hashlib.sha256(data).hexdigest()!=descriptor["sha256"] or descriptor["metrics_type"]!="ray-serve-vllm":
             raise ValueError("Request Mod wheel or telemetry ABI differs")
+        if "version" not in descriptor:
+            import email
+            import zipfile
+            sources=descriptor["source_sha256"]
+            if descriptor.get("geometry_source")!="engine-init-record" or descriptor["engine_sampler"]!="replica-registry":
+                raise ValueError("unknown official Request capability profile")
+            with zipfile.ZipFile(io.BytesIO(data)) as bundle:
+                metadata,=[p for p in bundle.namelist() if p.endswith(".dist-info/METADATA")]
+                package=email.message_from_bytes(bundle.read(metadata))
+                for name,expected in sources.items():
+                    paths=[path for path in bundle.namelist() if path.startswith("thunderagent_controller_mod/") and path.endswith("/"+name)]
+                    if not any(hashlib.sha256(bundle.read(path)).hexdigest()==expected for path in paths):
+                        raise ValueError("official module digest differs: "+name)
+            files["official-request-lock.json"]=raw
+            descriptor.update(version=package["Version"],official_lock_sha256=hashlib.sha256(raw).hexdigest(),
+                              metrics_source_sha256=sources["ray_metrics.py"],geometry_server_sha256=sources["geometry_server.py"],
+                              geometry_source_sha256=sources["geometry.py"],server_class="thunderagent_controller_mod.ride_managed.geometry_server.LLMServer",
+                              log_engine_metrics=False,disable_log_stats=False,verify_sse_termination="sse_terminal.py" in sources)
+            raw=(json.dumps(descriptor,indent=2,sort_keys=True)+"\n").encode()
         files.update({"p6-candidate.json":raw,wheel:data})
     for name,path in (extra or {}).items():
         if Path(name).name!=name or name in files:raise ValueError("invalid extra capsule item")

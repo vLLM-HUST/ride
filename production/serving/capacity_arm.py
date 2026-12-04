@@ -76,6 +76,10 @@ def attest_request(endpoint, backend, model, state_dir, binding, count, candidat
         if candidate:
             check(identity["source_sha256"].get("ray_metrics.py")==candidate["metrics_source_sha256"],
                   "live Request source code differs")
+            if candidate.get("verify_sse_termination"):
+                check(all(identity["source_sha256"].get(name)==candidate["source_sha256"][name] for name in
+                          ("requests.py","sse_terminal.py","ray_metrics.py","geometry_server.py","geometry.py")),
+                      "live Request Mod does not match the candidate SSE/metrics sources")
         return identity
 
 
