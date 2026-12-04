@@ -1,0 +1,16 @@
+{
+  "wheel": "vllm_hust_thunderagent_controller-0.1.5+ridev01.5-py3-none-any.whl",
+  "sha256": "dd4f1bc0aab1b70a9d0a557613ddbc054d38fc322321f8555c5055a45d13f2e1",
+  "source_commit": "be67aebc59141795c664e3486b56c88d4a7cc728",
+  "source_sha256": {
+    "ray_metrics.py": "4d89072e442218839e64dc648858530bdde84422d4a6dd1186f49c8dd2451c13",
+    "geometry.py": "5c97cdb4ecc0ec570ff662a414d114217aa61f8071b2c9d8094ea1e637649893",
+    "geometry_server.py": "683972161a7e3e9d7a5efc57ad6f65d7aa4e0e2df28bb9d7602173064cfd2f08",
+    "requests.py": "d87ce99b8e724b61e2e07f4a099498db5ff61264a70064349c2d7de79064be1b",
+    "sse_terminal.py": "a0fa98e25c33f2989c786d682a07e1621c6a3ace2e1b77d5692f28d7a59cc89b",
+    "identity.py": "92f1180d8a6d6b879419e45c4890bb0537dfc44263d1101cf2e68c530f5906af"
+  },
+  "metrics_type": "ray-serve-vllm",
+  "engine_sampler": "replica-registry",
+  "geometry_source": "engine-init-record"
+}
