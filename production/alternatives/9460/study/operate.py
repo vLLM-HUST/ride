@@ -42,9 +42,19 @@ def collect(extra=None):
             with zipfile.ZipFile(io.BytesIO(data)) as bundle:
                 metadata,=[p for p in bundle.namelist() if p.endswith(".dist-info/METADATA")]
                 package=email.message_from_bytes(bundle.read(metadata))
+                public_files={
+                    "ride_membership.py":"ride_managed/membership.py",
+                    "stateless_routing.py":"serving/stateless_routing.py",
+                    "requests.py":"serving/requests.py",
+                    "sse_terminal.py":"serving/sse_terminal.py",
+                    "identity.py":"observability/identity.py",
+                    "ray_metrics.py":"ride_managed/ray_metrics.py",
+                    "geometry.py":"ride_managed/geometry.py",
+                    "geometry_server.py":"ride_managed/geometry_server.py",
+                }
                 for name,expected in sources.items():
-                    paths=[path for path in bundle.namelist() if path.startswith("thunderagent_controller_mod/") and path.endswith("/"+name)]
-                    if not any(hashlib.sha256(bundle.read(path)).hexdigest()==expected for path in paths):
+                    path="thunderagent_controller_mod/"+public_files[name]
+                    if hashlib.sha256(bundle.read(path)).hexdigest()!=expected:
                         raise ValueError("official module digest differs: "+name)
             files["official-request-lock.json"]=raw
             descriptor.update(version=package["Version"],official_lock_sha256=hashlib.sha256(raw).hexdigest(),

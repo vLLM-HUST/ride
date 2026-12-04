@@ -9,7 +9,7 @@
 切换前必须核对工作区、内层 GCS、管理 Runtime，以及模型和 Controller 都已退出。控制命令只重建这个专属 Serve 的 Controller 和代理，应用和四卡冲突会拒绝切换。Serve Controller 通过公开 `controller_options.runtime_env.env_vars` 接受模式。读回需同时证明代理进程环境、Ray 常量、入口 handle 以及实际模型类。单独的设置值不足以证明运行模式。完成后恢复调优代理并执行独立读回。
 
 ```sh
-export RIDE_P6_CANDIDATE_LOCK=production/wheels/9460-request-metrics5.json
+export RIDE_P6_CANDIDATE_LOCK=production/wheels/9460-request-metrics6.json
 python3 production/alternatives/9460/study/operate_shadow.py status \
   --expected-run ride-9460-private-aaf2ac4617c8 \
   --expected-runtime 4855e2cb7ec241b782705245643ef335
