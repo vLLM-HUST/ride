@@ -106,9 +106,13 @@ def early_close(runtime,work,request,spec,cfg,metrics):
             async with httpx.AsyncClient(timeout=None,trust_env=False) as client:
                 return await turn(client,c["endpoint"],cfg["traffic_model"],
                                   [dict(role="user",content="Print numbers from one to one hundred, one per line.")],cut=True)
+        trials=asyncio.run(asyncio.wait_for(release_order(c,cfg,name),180))
+        write(work/"precheck-release-order.json",dict(job=job,trials=trials))
         result=asyncio.run(asyncio.wait_for(cancel(),180))
         journal=wait_until(lambda:accounting(peer,c["state_file"],1),20)
         write(work/"precheck-cancel-result.json",dict(job=job,action=ack,first_chunk=result,journal=journal))
+        check(all(t["http"]==200 and t["body"].get("released") is True and t["body"].get("program_id")==t["program"]
+                  for t in trials),"Program release raced with confirmed terminal delivery; preserve each failure")
     finally:
         runtime.controllers.stop(name,expected_job_id=job)
         def stopped():
@@ -118,3 +122,43 @@ def early_close(runtime,work,request,spec,cfg,metrics):
         row=wait_until(stopped,120)
         write(work/"precheck-cancel-removed.json",{k:row[k] for k in ("id","job_id","job_status")})
         check(row["job_status"]=="STOPPED","cancel fixture did not stop")
+
+
+async def release_order(c,cfg,name,rounds=5):
+    """Delay the stream connection's FIN; POST release on a separate real connection."""
+    import httpx
+    from urllib.parse import urlsplit
+    upstream=urlsplit(c["endpoint"])
+    check(upstream.hostname=="127.0.0.1" and upstream.port,"private Request route required")
+    out=[]
+    for number in range(rounds):
+        pid=f"{name}-order-{number}"
+        fin=asyncio.Event();allow_fin=asyncio.Event();ended=asyncio.Event()
+        async def relay(client_read,client_write):
+            server_read,server_write=await asyncio.open_connection(upstream.hostname,upstream.port)
+            async def pipe(source,destination):
+                while chunk:=await source.read(65536):
+                    destination.write(chunk);await destination.drain()
+            reply=asyncio.create_task(pipe(server_read,client_write))
+            try:
+                await pipe(client_read,server_write)
+                fin.set()
+                await allow_fin.wait()
+            finally:
+                server_write.close();client_write.close();reply.cancel()
+                await asyncio.gather(reply,return_exceptions=True)
+                ended.set()
+        listener=await asyncio.start_server(relay,"127.0.0.1",0)
+        try:
+            url=f"http://127.0.0.1:{listener.sockets[0].getsockname()[1]}"
+            async with httpx.AsyncClient(timeout=None,trust_env=False) as streaming:
+                generated=await turn(streaming,url,cfg["traffic_model"],[dict(role="user",content="Name a planet.")],program=pid,last=True)
+            await fin.wait()
+            async with httpx.AsyncClient(timeout=None,trust_env=False) as control:
+                release=await control.post(c["endpoint"]+"/programs/release",json={"program_id":pid})
+                out.append(dict(program=pid,generated=generated,stream_locally_closed=fin.is_set(),
+                                disconnect_forwarded=allow_fin.is_set(),http=release.status_code,body=release.json()))
+        finally:
+            allow_fin.set();listener.close();await listener.wait_closed()
+            if fin.is_set():await ended.wait()
+    return out

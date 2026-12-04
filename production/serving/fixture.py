@@ -10,7 +10,7 @@ from measure import check, digest, read, scoped, write
 from hooks import wait_until
 
 
-def setup(scope,root,expected,port):
+def setup(scope,root,expected,port,precheck_only=False):
     import ray
     from ride.sdk import RideClient
     from ride.sdk.serve_capacity import ServeCapacity
@@ -30,7 +30,7 @@ def setup(scope,root,expected,port):
     ray.init(address=gcs,ignore_reinit_error=True,logging_level="ERROR")
     from mixed_target import model_sources,prepare
     config=read(scope/"models.json")
-    hardware=prepare(ray,scope,root,ready,config,gcs,create=False)
+    hardware=prepare(ray,scope,root,ready,config,gcs,create=precheck_only)
     work.mkdir(mode=0o700,exist_ok=False)
     dashboard=os.environ.get("RIDE_DASHBOARD_URL","http://127.0.0.1:18675")
     auth=os.environ["RAY_AUTH_TOKEN"]
@@ -62,6 +62,8 @@ def setup(scope,root,expected,port):
     from request_precheck import STREAM_HASHES,STREAM_WHEEL,binding,qualify
     traffic_config=next(r for r in config["args"]["llm_configs"] if r["model_loading_config"]["model_id"]==active_model)
     requested=binding(ready,gcs,actual,active,active_model,dashboard,traffic_config)
+    if precheck_only:
+        check(requested and ready["request_wheel_sha256"]==STREAM_WHEEL,"targeted stream check needs the exact verified candidate")
     if hardware is not None:
         ray_stats=requested is not None and requested[0].get("engine_sampler")!="replica-registry"
         check(ray_stats==(traffic_config.get("log_engine_metrics") is True),
@@ -88,6 +90,9 @@ def setup(scope,root,expected,port):
             if verify_stream:
                 from stream_precheck import early_close
                 early_close(runtime,work,c,spec,cfg,requested[0])
+            if precheck_only:
+                write(work/"precheck-only.json",dict(scope=expected,model_job=ready["job"],wheel=ready["request_wheel_sha256"],formal_mods_started=False))
+                return
         operation=op+"-register-"+role
         write(work/(role+"-intent.json"),dict(operation_id=operation,spec=spec))
         job=runtime.controllers.start(name,spec,expected_job_id=None,operation_id=operation)["job_id"]
@@ -161,10 +166,11 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("action",choices=["setup","remove"]);p.add_argument("--root",type=Path,required=True)
     p.add_argument("--scope",type=Path,default=os.getenv("RIDE_RUN_DIR"));p.add_argument("--expected-run");p.add_argument("--request-port",type=int,default=18701)
+    p.add_argument("--precheck-only",action="store_true")
     a=p.parse_args()
     a.root=scoped(a.root)
     if a.scope:a.scope=scoped(a.scope)
     if a.action=="setup":
         check(a.scope and a.expected_run and 0<a.request_port<65536,"scope and exact release run required")
-        setup(a.scope.resolve(),a.root.resolve(),a.expected_run,a.request_port)
+        setup(a.scope.resolve(),a.root.resolve(),a.expected_run,a.request_port,precheck_only=a.precheck_only)
     else:remove(a.root.resolve())
