@@ -127,6 +127,10 @@ async def exercise(cfg, out):
                 value = await asyncio.to_thread(operator.scale, increase)
                 reached = time.monotonic()-start
                 append(out/"capacity.jsonl", dict(operation=operation, start=at, end=reached, source=value))
+                if increase:
+                    node_hosts=cfg["mixed_target"]["node_hosts"]
+                    hosts={node_hosts[r["node_id"]] for r in value["after"]["replicas"] if r["state"]=="RUNNING"}
+                    check(len(hosts)==2,"both 7B replicas must reach Ready on different physical hosts")
                 windows[operation] = (at, reached+30)
                 await asyncio.sleep(30)
         finally:
@@ -137,6 +141,18 @@ async def exercise(cfg, out):
                 for task in outstanding:
                     task.cancel()
             rows = await asyncio.gather(*pending)
+    observations=[json.loads(line) for line in (out/"telemetry.jsonl").read_text().splitlines()]
+    overlap=[]
+    for item in observations:
+        if "physical" not in item:continue
+        workers=item["physical"]["workers"]
+        if len(workers)!=2:continue
+        def fresh(worker):
+            values=worker["values"]
+            stamp=values.get("ray_ride_vllm_sampled_at_seconds")
+            return len(values)==4 and stamp is not None and -2<=item["unix"]-stamp<=30
+        if sum(fresh(worker) for worker in workers)==1:
+            overlap.append(item["offset"])
     for operation, (at, end) in windows.items():
         for arm in ("native","request"):
             group = [r for r in rows if r["arm"]==arm and at<=r["start"]<=end]
@@ -145,6 +161,10 @@ async def exercise(cfg, out):
             append(out/"latencies.jsonl",dict(operation=operation,arm=arm,denominator=len(group),
                                             ttft_median_ms=latency[math.ceil(len(group)*.5)-1],
                                             ttft_p95_ms=latency[math.ceil(len(group)*.95)-1]))
+    covered={arm:[r["index"] for r in rows if r["arm"]==arm and any(abs(r["start"]-at)<=1.1 for at in overlap)]
+             for arm in ("native","request")}
+    write(out/"coverage.json",dict(one_fresh_worker_offsets=overlap,chat_indices=covered))
+    check(all(covered.values()),"incomplete telemetry transition did not overlap real Chat on both endpoints")
     check(all(r["outcome"]=="ok" for r in rows),"failed Chat outside capacity action")
     return rows
 
