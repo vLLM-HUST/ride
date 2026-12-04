@@ -57,7 +57,7 @@ def main():
             if row["healthy"]:break
             if time.monotonic()>=deadline:raise ValueError("Missing engine telemetry before calibration")
             time.sleep(4)
-    common=["--expected-run",args.generation,"--expected-runtime",args.runtime,"--expected-model-job",job]
+    common=["--expected-run",args.generation,"--expected-runtime",args.runtime,"--expected-model-job",job,"--require-request-metrics"]
     def phase(action,flags=(),required=True):
         return capture(output,"operate_mixed",[action,*common,"--operation",args.revision+"-"+action,*flags],required=required)
     checked=phase("check")

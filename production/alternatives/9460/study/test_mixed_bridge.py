@@ -36,3 +36,11 @@ def test_credential_must_refer_to_original_inode():
         with pytest.raises(ValueError,match="differs"):capability(source,dest)
         source.chmod(0o644)
         with pytest.raises(ValueError,match="invalid"):capability(source,dest)
+
+
+def test_required_metrics_binding_rejects_the_old_uninstrumented_traffic_model():
+    from mixed_bridge import request_binding
+    cfg={"args":{"llm_configs":[{"model_loading_config":{"model_id":"qwen-7b"},"log_engine_metrics":False}]}}
+    assert request_binding(cfg,{},"app",{})=={}
+    with pytest.raises(ValueError,match="requires the traffic engine exporter"):
+        request_binding(cfg,{},"app",{},True)
