@@ -19,7 +19,7 @@ def arm_configuration(source, mode, operation):
     model=dict(grammar[0])
     check(model["deployment_config"]["num_replicas"]==1 and not model["deployment_config"].get("autoscaling_config"),
           "expected fixed calibration geometry")
-    service="ride-v01-9460-p6-"+mode+"-"+operation
+    service="ride-v01-9460-p6"
     cann=[i for i in os.environ.get("PYTHONPATH","").split(os.pathsep)
           if i.startswith("/usr/local/Ascend/") and ".." not in Path(i).parts]
     pythonpath=os.pathsep.join(dict.fromkeys([str(BASE/"source"),"/vllm-workspace/vllm",*cann]))
@@ -30,6 +30,19 @@ def arm_configuration(source, mode, operation):
     return dict(id=service,endpoint="http://127.0.0.1:18671/"+service,external_scaler_enabled=True,
                 args=dict(llm_configs=[model],ingress_deployment_config={
                     "num_replicas":1,"autoscaling_config":None,"ray_actor_options":{"runtime_env":runtime}}))
+
+
+def predecessor(status,service,campaign,runtime):
+    rows=[m for m in status["model_services"] if m["id"]==service]
+    if not rows:return None
+    row,=rows
+    check(row["job_status"] in ("STOPPED","FAILED","SUCCEEDED"),"stable model route still has an active manager")
+    scopes=[p.parent for p in (campaign/"generations").glob("prod-*/job-owner.json")
+            if read(p)["job"]==row["job_id"] and read(p)["runtime"]==runtime]
+    check(len(scopes)==1 and (scopes[0]/"physical-after.json").exists() and
+          not any(v["processes"] for v in read(scopes[0]/"physical-after.json")),
+          "previous Job is not an independently reclaimed study generation")
+    return row["job_id"]
 
 
 def manager(active,token):
@@ -143,7 +156,8 @@ def action(args):
                     before=devices()
                     check(not any(row["processes"] for row in before),"NPU driver still has running processes")
                     keep(scope/"physical-before.json",before)
-                    keep(intent,dict(native_source=str(tool),config=sha(cfg)))
+                    previous=predecessor(status,service,campaign,args.expected_runtime) if args.mode=="capacity" else None
+                    keep(intent,dict(native_source=str(tool),config=sha(cfg),expected_job=previous))
                 else:
                     models=active_models()
                     check(all(m["id"]==service for m in models) and
@@ -156,7 +170,8 @@ def action(args):
                                          entrypoint_resources=spec["resources"],runtime_env=spec["runtime_env"])
                     job_id=native_id
                 else:
-                    ack=client.models.start(service,spec,expected_job_id=None,operation_id=service+"-start")
+                    ack=client.models.start(service,spec,expected_job_id=read(intent)["expected_job"],
+                                            operation_id=service+"-start-"+generation)
                     job_id=ack["job_id"]
                 keep(receipt,dict(job=job_id,runtime=args.expected_runtime,config=sha(cfg)))
             return dict(action="start",scope=generation,**read(receipt))

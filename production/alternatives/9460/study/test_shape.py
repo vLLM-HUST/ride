@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 import unittest
-from shape import arm_configuration
+from shape import arm_configuration,predecessor
 from devices import parse_table
 
 HERE=Path(__file__).resolve().parent
@@ -13,11 +13,29 @@ class ShapeTests(unittest.TestCase):
         native=arm_configuration(BASE,"native","r0")
         ride=arm_configuration(BASE,"capacity","r0")
         self.assertEqual(native["args"],ride["args"])
-        self.assertNotEqual(native["id"],ride["id"])
+        self.assertEqual(native["id"],ride["id"])
+        self.assertEqual(native["endpoint"],arm_configuration(BASE,"native","r2")["endpoint"])
+        self.assertEqual(native["endpoint"],ride["endpoint"])
         self.assertTrue(native["external_scaler_enabled"] and ride["external_scaler_enabled"])
         m=native["args"]["llm_configs"][0]
         self.assertDictEqual({k:v for k,v in m.items() if k!="runtime_env"},BASE["args"]["llm_configs"][0])
         self.assertEqual(m["deployment_config"]["ray_actor_options"]["resources"],{"NPU":1})
+
+    def test_stable_route_requires_reclaimed_exact_last_ride_job(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            old=root/"generations/prod-0000000000000001";old.mkdir(parents=True)
+            row={"id":"model","job_id":"prior","job_status":"STOPPED"}
+            status={"model_services":[row]}
+            (old/"job-owner.json").write_text('{"job":"prior","runtime":"my-runtime"}')
+            with self.assertRaisesRegex(ValueError,"reclaimed"):
+                predecessor(status,"model",root,"my-runtime")
+            (old/"physical-after.json").write_text('[{"processes":[]}]')
+            self.assertEqual(predecessor(status,"model",root,"my-runtime"),"prior")
+            row["job_status"]="RUNNING"
+            with self.assertRaisesRegex(ValueError,"active manager"):
+                predecessor(status,"model",root,"my-runtime")
 
     def test_real_driver_occupied_and_free_cards(self):
         evidence=json.loads((HERE/"evidence/current-devices.json").read_text())

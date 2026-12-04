@@ -52,3 +52,5 @@ python3.12 "$study/operate_matrix.py" handoff "${common[@]}" "${source_scope[@]}
 同一版本重连返回已有 Job 和 checkpoint。若进程异常终止，先审查持久化的失败阶段和已有窗口，保留原始请求及未完成样本，用新的 `--attempt <标识>` 提交恢复后的候选。另一个协调器仍在运行时拒绝接管。子阶段及完整清单位于 PVC 的 `p6-study/<generation>/orchestration/checkpoint.json`、`study/frozen.json`、`9460-formal.json`。重建后的 Ray 集群需要重新核实硬件、模型以及 Runtime 绑定，再交还给新 generation。
 
 正式窗口结束后，运行 `collect_matrix.py <本地新的tar.gz路径> --expected-run <私有代际> --expected-binding <绑定SHA> --manifest-sha256 <冻结SHA>` 回收允许清单内的原始文件。该操作要求协调器已结束或进入已记录的失败状态，按流式压缩从 workspace PVC 读出，各文件哈希在接收端重新计算。源端不生成临时归档。
+
+正式比较的 native、ride-off 和 no-op 对外使用同一个地址 `http://127.0.0.1:18671/ride-v01-9460-p6/v1`。Request Mod 的同一前置限流入口为 18701，后端仍是此路径。每次重建使用新的 Ray Job ID 和 Serve Application epoch，路径保持不变。重新使用 RIDE 模型 ID 前，还要独立读回先前 Job 为终态、属于同一 Runtime、其卸载时的四张物理卡已无进程。

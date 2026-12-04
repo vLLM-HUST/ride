@@ -16,12 +16,13 @@ from bridge import HERE,STUDY,check,keep,object_hash,private,read,sha
 
 def parse():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action",choices=("run","submit","status","handoff"))
+    p.add_argument("action",choices=("run","submit","status","handoff","retire-waiting"))
     p.add_argument("--expected-run",required=True)
     p.add_argument("--expected-runtime",required=True)
     p.add_argument("--expected-binding",required=True)
     p.add_argument("--calibration-scope",required=True)
     p.add_argument("--attempt",default="initial")
+    p.add_argument("--expected-capsule")
     return p.parse_args()
 
 
@@ -57,10 +58,14 @@ def main():
     statefile=home/"checkpoint.json"
     name="ride-p6-matrix-"+active["run"].split("-")[-1]+"-"+a.attempt
     common=["--expected-run",a.expected_run,"--expected-runtime",a.expected_runtime,"--expected-binding",a.expected_binding]
+    handoff_lock=None
+    if a.action in ("handoff","retire-waiting"):
+        handoff_lock=(home/"handoff.lock").open("a")
+        fcntl.flock(handoff_lock,fcntl.LOCK_EX)
     if a.action=="handoff":
         keep(handoff,facts)
         print(json.dumps(dict(handed_off=True,**facts)));return
-    if a.action in ("submit","status"):
+    if a.action in ("submit","status","retire-waiting"):
         from ray.job_submission import JobSubmissionClient
         os.environ.pop("RAY_ADDRESS",None)
         os.environ.pop("RAY_API_SERVER_ADDRESS",None)
@@ -69,6 +74,20 @@ def main():
         entry=shlex.join([sys.executable,"-u",str(HERE/"supervisor.py"),"run",*common,
                           "--calibration-scope",a.calibration_scope,"--attempt",a.attempt])
         matches=[j for j in jobs.list_jobs() if j.submission_id==name]
+        if a.action=="retire-waiting":
+            checkpoint=read(statefile)
+            check(not handoff.exists() and not checkpoint["owner"] and checkpoint["completed"]==0 and
+                  checkpoint["phase"]=="WAITING_FOR_HANDOFF" and checkpoint["job"]==name,"cannot retire an executing study")
+            actual,=matches
+            argv=shlex.split(actual.entrypoint)
+            check(re.fullmatch(r"[a-f0-9]{64}",a.expected_capsule or "") and
+                  Path(argv[2])==HERE.parent/a.expected_capsule/"supervisor.py" and
+                  argv[:2]==[sys.executable,"-u"] and argv[3:]==shlex.split(entry)[3:],"different waiting Job or source")
+            jobs.stop_job(name)
+            deadline=time.monotonic()+60
+            while not jobs.get_job_status(name).is_terminal():
+                check(time.monotonic()<deadline,"waiting job shutdown incomplete")
+                time.sleep(1)
         if a.action=="submit":
             if matches:check(matches[0].entrypoint==entry,"different immutable capsule; select another attempt only after the old one ends")
             else:
