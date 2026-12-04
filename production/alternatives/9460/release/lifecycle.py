@@ -103,19 +103,24 @@ def verify_live(row,job,programmable=False):
 
 
 def steps(action, versions=None):
+    if action == "stop":
+        return [("service","candidate",p) for p in ("remove-model","remove-manager","released")]
+    stages = [("baseline","baseline"),("upgrade","candidate"),("rollback","baseline"),("service","candidate")]
+    if action == "serve":
+        stages = [("service","candidate")]
     out=[]
-    for stage,version in [("baseline","baseline"),("upgrade","candidate"),("rollback","baseline"),("service","candidate")]:
+    for stage,version in stages:
         install=("request-overlay",) if versions and versions[version].get("request_descriptor") else ()
         for phase in ("vacant",*install,"manager","defaults","mods-off","preflight","deploy","live"):
             out.append((stage,version,phase))
-        if stage!="service" or action=="stop":
+        if stage!="service":
             out.extend((stage,version,p) for p in ("remove-model","remove-manager","released"))
     return out
 
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("action",choices=("verify-artifacts","run","status","stop"))
+    cli.add_argument("action",choices=("verify-artifacts","run","serve","status","stop"))
     cli.add_argument("--artifact-set",choices=("legacy","v6"),default="legacy")
     cli.add_argument("--state",type=Path)
     cli.add_argument("--expected-run")

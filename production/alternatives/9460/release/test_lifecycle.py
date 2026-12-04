@@ -15,7 +15,9 @@ def test_distinct_capsules_restore_the_exact_original_bytes(tmp_path):
 def test_persistent_redeploy_is_separate_from_removal():
     run=steps("run");stop=steps("stop")
     assert [version for stage,version,phase in run if phase=="live"]==["baseline","candidate","baseline","candidate"]
-    assert stop[:len(run)]==run and [s[2] for s in stop[len(run):]]==["remove-model","remove-manager","released"]
+    assert stop==[("service","candidate",step) for step in ("remove-model","remove-manager","released")]
+    assert steps("serve")==[step for step in run if step[0]=="service"]
+    assert steps("serve")[0]==("service","candidate","vacant")
     assert run.index(("rollback","baseline","released"))<run.index(("service","candidate","manager"))
 
 def test_refuse_stale_receipt_or_partial_generation(tmp_path):
