@@ -76,7 +76,15 @@ def main():
     arguments=["--expected-run",run,"--expected-runtime",a.expected_runtime,"--expected-binding",a.expected_binding,
                "--calibration-scope",facts["calibration_scope"],"--mode","native","--operation",selected["operation"]]
     # The source-pinned shape command verifies the original driver, exact Serve epoch and device BDFs.
-    proc=subprocess.run([sys.executable,str(source/"shape.py"),"stop",*arguments],capture_output=True,text=True,check=True)
+    scope=matrix/"generations"/selected["scope"]
+    config=scope/"config.json"
+    check(read(scope/"launch-intent.json")["config"]==sha(config),"model launch configuration changed")
+    paths=read(config)["args"]["llm_configs"][0]["runtime_env"]["env_vars"]["PYTHONPATH"].split(os.pathsep)
+    cann=[path for path in paths if path.startswith("/usr/local/Ascend/") and ".." not in Path(path).parts]
+    environ=dict(os.environ,PYTHONPATH=os.pathsep.join(cann))
+    proc=subprocess.run([sys.executable,str(source/"shape.py"),"stop",*arguments],env=environ,capture_output=True,text=True)
+    if proc.returncode:
+        raise RuntimeError("scoped shape release failed: "+proc.stderr.replace(token,"[REDACTED]")[-1100:])
     released=json.loads(proc.stdout.splitlines()[-1])
     idle(active,token,a.expected_runtime)
     devs=physical(ray,read(HERE/"npu-pods.json"),read(root/"binding.json")["npu_devices"])
