@@ -1,0 +1,12 @@
+[
+  {
+    "actor": "37f5db85d997344909c258237a000000",
+    "base_is_stock": false,
+    "declared_methods": [],
+    "method_overrides": [],
+    "module": "ray.llm._internal.serve.core.server.llm_server",
+    "name": "LLMServer",
+    "source": "7532e90e689b46bdd47f3f889f47bb579d9fd1e4a635118ce00d38490748ceb5",
+    "stock": true
+  }
+]

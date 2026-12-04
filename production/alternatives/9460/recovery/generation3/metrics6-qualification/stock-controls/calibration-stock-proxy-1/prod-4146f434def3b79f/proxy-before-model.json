@@ -1,0 +1,25 @@
+{
+  "after": {
+    "actor_id": "47049720a33254ecea9ee82b7a000000",
+    "constant": true,
+    "environment": "1",
+    "factory_sha256": "24cea359625d1a21f6aa46d5c6aa76d9f9226c5adbcffa0090d39932188f8e4e",
+    "handles": [],
+    "node_id": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+    "pid": 265019,
+    "ray": "2.60.0",
+    "worker_id": "e30e31f24e48b802d82c5d5b9a25b8bcfd8611824259213e9b1bb350"
+  },
+  "before": {
+    "actor_id": "c47775b909f4f040691830f30b000000",
+    "constant": false,
+    "environment": "0",
+    "factory_sha256": "24cea359625d1a21f6aa46d5c6aa76d9f9226c5adbcffa0090d39932188f8e4e",
+    "handles": [],
+    "node_id": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+    "pid": 50130,
+    "ray": "2.60.0",
+    "worker_id": "f253b52d240130370bc32cd707dee0fac07711fbf2f16c2c92c20246"
+  },
+  "mode": 1
+}
