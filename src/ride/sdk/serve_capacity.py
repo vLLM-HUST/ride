@@ -5,6 +5,24 @@ from .client import PeerClient
 
 
 class ServeCapacity:
+    @staticmethod
+    def discover(dashboard, route_prefix, *, deployment=None, token=None):
+        """Resolve a route against the Dashboard; a multi-model app needs an exact deployment ID."""
+        if not isinstance(route_prefix, str) or not route_prefix.startswith("/"):
+            raise ValueError("A Serve route prefix is required")
+        peer = PeerClient(dashboard, token=token, timeout=10)
+        apps = peer.get("/api/serve/applications/")["applications"]
+        names = [name for name, app in apps.items() if app.get("route_prefix") == route_prefix]
+        if len(names) != 1:
+            raise ValueError("Expected exactly one Serve application for the requested route")
+        name = names[0]
+        choices = [key for key in apps[name]["deployments"] if key.startswith("LLMServer:")]
+        if deployment is not None:
+            choices = [key for key in choices if key == deployment]
+        if len(choices) != 1:
+            raise ValueError("Provide an unambiguous live LLMServer deployment ID")
+        return name, choices[0]
+
     def __init__(self, dashboard, application, deployment, *, token=None):
         self.peer = PeerClient(dashboard, token=token, timeout=10)
         self.app = application

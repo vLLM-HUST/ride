@@ -30,3 +30,17 @@ def test_no_post_on_conflict(setup,failure):
     if failure=="shrink":expected=app["deployments"]["LLMServer:q"]["target_num_replicas"]=2
     with pytest.raises(ValueError):adapter.submit(expected,1)
     peer.post.assert_not_called()
+
+
+def test_discover_multi_model_route_requires_exact_observed_name(setup):
+    _, peer, app = setup
+    app["route_prefix"] = "/research"
+    app["deployments"]["LLMServer:other"] = {}
+    with pytest.raises(ValueError, match="unambiguous"):
+        ServeCapacity.discover("http://dashboard", "/research")
+    assert ServeCapacity.discover("http://dashboard", "/research", deployment="LLMServer:q") == ("demo", "LLMServer:q")
+    with pytest.raises(ValueError, match="exactly one"):
+        ServeCapacity.discover("http://dashboard", "/missing")
+    with pytest.raises(ValueError, match="unambiguous"):
+        ServeCapacity.discover("http://dashboard", "/research", deployment="OpenAiIngress")
+    peer.post.assert_not_called()
