@@ -16,7 +16,10 @@ def load(path):
         raise ValueError("Request artifact or sampler differs from the candidate descriptor")
     with ZipFile(wheel) as package:
         for name,pin in descriptor["source_sha256"].items():
-            paths=[n for n in package.namelist() if Path(n).name==name and n.startswith("thunderagent_controller_mod/")]
+            if name=="ride_membership.py":
+                paths=["thunderagent_controller_mod/ride_managed/membership.py"]
+            else:
+                paths=[n for n in package.namelist() if Path(n).name==name and n.startswith("thunderagent_controller_mod/")]
             if not any(hashlib.sha256(package.read(n)).hexdigest()==pin for n in paths):
                 raise ValueError("Request wheel differs from its candidate source lock: "+name)
     return descriptor,wheel

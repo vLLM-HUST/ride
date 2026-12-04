@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/alternatives/9460/control/stage_request_metrics.py", line 24, in <module>
+    descriptor,wheel=load(args.candidate_lock)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/alternatives/9460/control/candidate.py", line 21, in load
+    raise ValueError("Request wheel differs from its candidate source lock: "+name)
+ValueError: Request wheel differs from its candidate source lock: ride_membership.py
