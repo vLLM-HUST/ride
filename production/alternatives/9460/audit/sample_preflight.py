@@ -5,6 +5,8 @@ from pathlib import Path
 import re
 import sys
 import time
+import urllib.request
+import urllib.error
 
 
 def read(p):
@@ -25,7 +27,22 @@ def observe(inspector, run, runtime, variant):
     campaign=candidate/"p6-study"/run
     setup=campaign/"study/setup-request-preflight"
     artifact=candidate/run
-    if not (setup/"arm.json").exists():return {"phase":"waiting_for_preflight"}
+    if not (setup/"arm.json").exists():
+        # An unsuccessful bootstrap can exit before this preflight exists.
+        job="ride-p6-bootstrap-"+run.split("-")[-1]+"-"+variant[:12]
+        key=Path(active["token_file"])
+        check(key.resolve()==base/"management/ray.token","wrong dashboard credential")
+        req=urllib.request.Request(active["dashboard"]+"/api/jobs/"+job,headers={"Authorization":"Bearer "+key.read_text().strip()})
+        try:
+            with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(req,timeout=4) as res:
+                record=json.load(res)
+        except urllib.error.HTTPError as exc:
+            if exc.code!=404:raise
+            return {"phase":"waiting_for_preflight"}
+        check(record["submission_id"]==job,"unexpected bootstrap")
+        if record["status"] in ("FAILED","SUCCEEDED","STOPPED"):
+            return {"phase":"ended","job":job,"job_status":record["status"],"program_observation":None}
+        return {"phase":"waiting_for_preflight"}
     if (artifact/"sse-drain/settled.json").exists():return {"phase":"ended"}
     arm=read(setup/"arm.json");action=read(setup/"activate.json")
     check(arm["runtime_id"]==runtime and arm["runtime"]=="http://127.0.0.1:18676" and arm["arm"]=="ride-request"
@@ -49,7 +66,7 @@ def observe(inspector, run, runtime, variant):
              action_ids=[action["operation_id"]],inspect_program_ids=True,inspect_resources=True)
     # Sample during this preflight only. No formal window is active; program lifetimes can be shorter than kubectl startup.
     deadline=time.monotonic()+25
-    while (artifact/"sse-drain/settled.json").exists() is False and time.monotonic()<deadline:
+    while not (artifact/"sse-drain/settled.json").exists() and time.monotonic()<deadline:
         got=inspector(cfg)
         if any(p["program_id"].startswith(prefix) for p in got.get("program_objects",[])):break
         time.sleep(.12)
