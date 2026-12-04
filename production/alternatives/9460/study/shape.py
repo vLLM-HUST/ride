@@ -119,6 +119,11 @@ def action(args):
                     driver=job["job_id"],runtime=args.expected_runtime,scope=generation,mode=args.mode)
         keep(scope/"application-owner.json",detail)
         return detail
+    def devices():
+        from devices import physical
+        return physical(ray,read(HERE/"npu-pods.json"),bound["npu_devices"])
+    if args.action=="devices":
+        return dict(action="devices",generation=active["run"],scope=generation,devices=devices())
     if args.action=="plan":
         return dict(action="plan",private_run=active["run"],scope=generation,mode=args.mode,service=service,
                     expected_runtime=args.expected_runtime,config_sha256=sha(cfg),model_sha256=object_hash([model]),
@@ -132,6 +137,9 @@ def action(args):
                 if not intent.exists():
                     check(not observe_apps() and not active_models() and ray.available_resources().get("NPU")==4,
                           "four free devices and empty scoped ingress required")
+                    before=devices()
+                    check(not any(row["processes"] for row in before),"NPU driver still has running processes")
+                    keep(scope/"physical-before.json",before)
                     keep(intent,dict(native_source=str(tool),config=sha(cfg)))
                 else:
                     models=active_models()
@@ -164,28 +172,36 @@ def action(args):
             check(os.path.samefile(key,dest),"wrong control credential readback")
             return record
         job=owned_job()
-        owner=read(scope/"application-owner.json")
         actual=observe_apps()
+        owner_file=scope/"application-owner.json"
+        owner=read(owner_file) if owner_file.exists() else dict(application=service+"-"+str(job["job_id"]),driver=job["job_id"])
         app=actual.get(owner["application"])
         check(set(actual)<={owner["application"]} and job["job_id"]==owner["driver"] and
-              (not app or app["last_deployed_time_s"]==owner["epoch"]),"wrong epoch for retirement")
+              (not app or ("epoch" not in owner and app["route_prefix"]=="/"+service) or app["last_deployed_time_s"]==owner["epoch"]),"wrong epoch for retirement")
         if job["status"] in ("PENDING","RUNNING"):
             if args.mode=="capacity":client.models.stop(service,expected_job_id=job["submission_id"])
             else:
-                if app:serve.delete(owner["application"])
+                if app and "epoch" in owner:serve.delete(owner["application"])
                 jobs.stop_job(job["submission_id"])
         deadline=time.monotonic()+300
         while time.monotonic()<deadline:
             status=jobs.get_job_status(job["submission_id"])
             if status.is_terminal() and not observe_apps() and ray.available_resources().get("NPU")==4:
-                return dict(action="stop",job=job["submission_id"],status=status.value,available_npu=4)
+                after=devices()
+                if not any(row["processes"] for row in after):
+                    previous=read(scope/"physical-before.json")
+                    check([(r["uid"],r["host"],r["pci"]) for r in after]==[(r["uid"],r["host"],r["pci"]) for r in previous],
+                          "physical accelerator changed during teardown")
+                    if not (scope/"physical-after.json").exists():keep(scope/"physical-after.json",after)
+                    return dict(action="stop",job=job["submission_id"],status=status.value,available_npu=4,
+                                physical_devices=[(r["host"],r["pci"]) for r in after],driver_processes=0)
             time.sleep(1)
         raise RuntimeError("owned model removal or free NPU readback incomplete")
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action",choices=("plan","start","status","stop"))
+    parser.add_argument("action",choices=("plan","devices","start","status","stop"))
     parser.add_argument("--mode",choices=("native","capacity"),required=True)
     for name in ("operation","expected-run","expected-runtime","expected-binding","calibration-scope"):
         parser.add_argument("--"+name,required=True)

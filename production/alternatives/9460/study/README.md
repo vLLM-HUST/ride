@@ -32,7 +32,7 @@ python3.12 "$study/operate_shape.py" plan --mode native --operation first "${com
 python3.12 "$study/operate_shape.py" plan --mode capacity --operation first "${common[@]}" "${source_scope[@]}"
 ```
 
-维护时先按原应用 owner 和 epoch 定向退出其服务。随后对所选模式使用相同参数依次调用 `start` 和 `status`。后者核实 Ray Job、独立应用 epoch、模型目录和实际清单，并返回新的 `scope`。切换前对旧模式调用 `stop`，要求 Ray Job 终态、已无模型应用、四张 NPU 均可分配。物理设备进程核销需另用设备读回。
+维护时先按原应用 owner 和 epoch 定向退出其服务。随后对所选模式使用相同参数依次调用 `start` 和 `status`。后者核实 Ray Job、独立应用 epoch、模型目录和实际清单，并返回新的 `scope`。切换前对旧模式调用 `stop`，要求 Ray Job 终态、已无模型应用、四张 NPU 均可分配。启动前及停止后均使用独立 Ray 强制节点亲和任务，核对 kube Pod UID、host/PCI 与驱动进程表，每个设备上的进程均已释放才返回成功。用同一入口的 `devices` 查看四卡当前 PID、显存和原始 npu-smi 输出。
 
 若原校准单例已退役，已验证的实验 native 形态可在同一绑定上运行固定校准。通过 `operate_formal.py calibrate --scope <native-scope>` 和 `freeze` 传入 common 参数，freeze 的真实 Job 回执返回正式实验清单的 SHA256。使用 `operate_formal.py next` 附加 common 和 `--manifest-sha256 <sha>` 读取下一条。将形态切换至该项需要的所有者后执行 `operate_formal.py window --scope <scope> --key <key>`，同样带上 common 和清单校验值。每条正式测量都沿用通用 capacity_arm、measure、access_records，包括准备、读回、分流取证与 Mod 回收。全 324 个窗口按冻结顺序结束以后执行 `audit`。部分执行或失败时保留原始目录供审查。重连同一代码包和参数会重用原具名 Ray Job。
 

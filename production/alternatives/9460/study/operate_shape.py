@@ -4,7 +4,7 @@ from operate import DEPLOY,HERE,K,REPO,call,install
 
 
 def main():
-    head,target=install({"shape.py":HERE/"shape.py","native.py":REPO/"production/deployment/native.py"})
+    head,target=install({"shape.py":HERE/"shape.py","devices.py":HERE/"devices.py","native.py":REPO/"production/deployment/native.py"})
     call([*K,"exec",head,"-c","ray-head","--",DEPLOY+"/venv/bin/python",target+"/shape.py",*sys.argv[1:]])
 
 
