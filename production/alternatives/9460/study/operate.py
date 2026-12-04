@@ -61,6 +61,19 @@ def collect(extra=None):
                               metrics_source_sha256=sources["ray_metrics.py"],geometry_server_sha256=sources["geometry_server.py"],
                               geometry_source_sha256=sources["geometry.py"],server_class="thunderagent_controller_mod.ride_managed.geometry_server.LLMServer",
                               log_engine_metrics=False,disable_log_stats=False,verify_sse_termination="sse_terminal.py" in sources)
+        if os.getenv("RIDE_P6_ENGINE_PROFILE"):
+            requested=Path(os.environ["RIDE_P6_ENGINE_PROFILE"]).resolve()
+            if requested!=(HERE/"ascend-decode-graph.json").resolve():
+                raise ValueError("unexpected engine execution profile")
+            profile_bytes=requested.read_bytes()
+            profile=json.loads(profile_bytes)
+            if (descriptor.get("official_lock_sha256")!=profile["parent_request_lock_sha256"] or
+                profile["protocol_sha256"]!=hashlib.sha256((REPO/"production/serving/protocol.json").read_bytes()).hexdigest() or
+                profile["engine_kwargs"]!={"enforce_eager":False,"compilation_config":{"cudagraph_mode":"FULL_DECODE_ONLY"}}):
+                raise ValueError("engine profile is not bound to this candidate and workload")
+            descriptor["engine_profile"]=profile
+            files["engine-profile.json"]=profile_bytes
+        if "official_lock_sha256" in descriptor:
             raw=(json.dumps(descriptor,indent=2,sort_keys=True)+"\n").encode()
         files.update({"p6-candidate.json":raw,wheel:data})
     for name,path in (extra or {}).items():

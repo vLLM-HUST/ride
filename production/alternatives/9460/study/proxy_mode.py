@@ -97,9 +97,13 @@ def model_class(actor):
     import inspect
     import ray
     from ray.llm._internal.serve.core.server.llm_server import LLMServer as original
-    actual=type(actor._replica_impl._user_callable_wrapper._callable)
+    server=actor._replica_impl._user_callable_wrapper._callable
+    actual=type(server)
+    config=server.engine._engine_client.vllm_config
+    engine=dict(enforce_eager=config.model_config.enforce_eager,graph_mode=config.compilation_config.cudagraph_mode.name,
+                compilation_mode=config.compilation_config.mode.name,capture_sizes=config.compilation_config.cudagraph_capture_sizes)
     return dict(actor=ray.get_runtime_context().get_actor_id(),module=actual.__module__,name=actual.__name__,
-                stock=actual is original,base_is_stock=actual.__base__ is original,
+                engine=engine,stock=actual is original,base_is_stock=actual.__base__ is original,
                 method_overrides=sorted(k for k,v in actual.__dict__.items() if hasattr(original,k) and callable(v) and k!="__init__") if actual is not original else [],
                 declared_methods=sorted(k for k,v in actual.__dict__.items() if callable(v)) if actual is not original else [],
                 source=hashlib.sha256(inspect.getsource(actual).encode()).hexdigest())
@@ -122,6 +126,11 @@ def attest_server(active,token,application,stock):
         result=ray.get(actor.__ray_call__.remote(model_class),timeout=10)
         check(result["actor"]==r["actor_id"] and result["stock"]==stock and
               (stock or result["base_is_stock"] and not result["method_overrides"]),"model uses a different implementation")
+        from bridge import CANDIDATE
+        if CANDIDATE.exists() and read(CANDIDATE).get("engine_profile"):
+            engine=result["engine"]
+            check(engine["enforce_eager"] is False and engine["graph_mode"]=="FULL_DECODE_ONLY" and
+                  engine["capture_sizes"],"live engine did not select the frozen decode graph mode")
         observed.append(result)
     check(observed,"missing model actor")
     return observed

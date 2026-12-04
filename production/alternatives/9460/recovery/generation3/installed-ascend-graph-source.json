@@ -1,0 +1,405 @@
+{
+  "/vllm-workspace/vllm-ascend/vllm_ascend/platform.py": {
+    "sha256": "30c75952f784c4d047d7202dd7f68c8fc7c22bb975853a5048fb51ffcbe1f2a8",
+    "selected": [
+      [
+        513,
+        "enforce_eager = getattr(model_config, \"enforce_eager\", False)"
+      ],
+      [
+        519,
+        "logger.info(\"ACLGraph has been disabled when speculation is disabled in xlite full mode\")"
+      ],
+      [
+        520,
+        "enforce_eager = True"
+      ],
+      [
+        521,
+        "model_config.enforce_eager = True"
+      ],
+      [
+        522,
+        "compilation_config.cudagraph_mode = CUDAGraphMode.NONE"
+      ],
+      [
+        525,
+        "compilation_config.cudagraph_mode = CUDAGraphMode.FULL_DECODE_ONLY"
+      ],
+      [
+        527,
+        "if enforce_eager:"
+      ],
+      [
+        540,
+        "compilation_config.cudagraph_mode = CUDAGraphMode.NONE"
+      ],
+      [
+        551,
+        "and compilation_config.cudagraph_mode != CUDAGraphMode.NONE"
+      ],
+      [
+        552,
+        "and not vllm_config.model_config.enforce_eager"
+      ],
+      [
+        556,
+        "sp_aclgraph_sizes = vllm_config.update_sizes_for_sequence_parallelism(original_sizes)"
+      ],
+      [
+        557,
+        "assert sp_aclgraph_sizes, ("
+      ],
+      [
+        562,
+        "if len(sp_aclgraph_sizes) != len(original_sizes):"
+      ],
+      [
+        566,
+        "compilation_config.max_cudagraph_capture_size = sp_aclgraph_sizes[-1]"
+      ],
+      [
+        567,
+        "compilation_config.cudagraph_capture_sizes = sp_aclgraph_sizes"
+      ],
+      [
+        568,
+        "update_cudagraph_capture_sizes(vllm_config, sp_aclgraph_sizes)"
+      ],
+      [
+        575,
+        "and compilation_config.cudagraph_mode not in (CUDAGraphMode.NONE, CUDAGraphMode.PIECEWISE)"
+      ],
+      [
+        577,
+        "cudagraph_mode = ("
+      ],
+      [
+        584,
+        "compilation_config.cudagraph_mode,"
+      ],
+      [
+        585,
+        "cudagraph_mode,"
+      ],
+      [
+        587,
+        "compilation_config.cudagraph_mode = cudagraph_mode"
+      ],
+      [
+        593,
+        "if compilation_config.cudagraph_mode == CUDAGraphMode.NONE:"
+      ],
+      [
+        599,
+        "elif compilation_config.cudagraph_mode.requires_piecewise_compilation():"
+      ],
+      [
+        603,
+        "\"when cudagraph_mode piecewise cudagraphs is used, \""
+      ],
+      [
+        604,
+        "\"cudagraph_mode=%s\","
+      ],
+      [
+        605,
+        "compilation_config.cudagraph_mode,"
+      ],
+      [
+        630,
+        "elif compilation_config.cudagraph_mode.has_full_cudagraphs():"
+      ],
+      [
+        636,
+        "\"%s cudagraph_mode is not support on NPU. falling back to NONE\", compilation_config.cudagraph_mode"
+      ],
+      [
+        638,
+        "compilation_config.cudagraph_mode = CUDAGraphMode.NONE"
+      ],
+      [
+        648,
+        "compilation_config.cudagraph_mode != CUDAGraphMode.NONE"
+      ],
+      [
+        896,
+        "return \"vllm_ascend.compilation.acl_graph.ACLGraphWrapper\"  # noqa"
+      ]
+    ]
+  },
+  "/vllm-workspace/vllm-ascend/vllm_ascend/ascend_config.py": {
+    "sha256": "8da61f88d8e5153fde5311ddc8de11cd8a361deb5f2efed5140640a5eeeb7c38",
+    "selected": [
+      [
+        293,
+        "and not vllm_config.model_config.enforce_eager"
+      ],
+      [
+        555,
+        "if vllm_config.model_config and vllm_config.model_config.enforce_eager:"
+      ],
+      [
+        565,
+        "if vllm_config.model_config and vllm_config.model_config.enforce_eager:"
+      ]
+    ]
+  },
+  "/vllm-workspace/vllm-ascend/vllm_ascend/worker/model_runner_v1.py": {
+    "sha256": "60b10f97333df49c4bb2a6b5673d13d2d3b964056564c50681984b16fd84d049",
+    "selected": [
+      [
+        120,
+        "ACLGraphWrapper,"
+      ],
+      [
+        345,
+        "if self.compilation_config.cudagraph_mode == CUDAGraphMode.NONE:"
+      ],
+      [
+        351,
+        "from msprobe.pytorch import AclGraphDumper"
+      ],
+      [
+        354,
+        "\"Failed to import AclGraphDumper from msprobe. \""
+      ],
+      [
+        355,
+        "\"Please install/rebuild msprobe with aclgraph_dump enabled.\""
+      ],
+      [
+        358,
+        "self.debugger = AclGraphDumper(dump_cfg)"
+      ],
+      [
+        508,
+        "self.use_aclgraph = self._use_aclgraph()"
+      ],
+      [
+        592,
+        "and self.compilation_config.cudagraph_mode != CUDAGraphMode.NONE"
+      ],
+      [
+        666,
+        "def _use_aclgraph(self) -> bool:"
+      ],
+      [
+        668,
+        "self.compilation_config.cudagraph_mode != CUDAGraphMode.NONE"
+      ],
+      [
+        670,
+        "and not self.model_config.enforce_eager"
+      ],
+      [
+        677,
+        "cudagraph_mode: CUDAGraphMode = CUDAGraphMode.NONE,"
+      ],
+      [
+        684,
+        "# FIXME: Restore the `or self.vllm_config.model_config.enforce_eager` here"
+      ],
+      [
+        687,
+        "return num_tokens, None, cudagraph_mode"
+      ],
+      [
+        691,
+        "return num_tokens, num_tokens_after_padding, cudagraph_mode"
+      ],
+      [
+        703,
+        "packed_tensor[1][self.dp_rank] = cudagraph_mode.value"
+      ],
+      [
+        711,
+        "synced_cudagraph_mode = CUDAGraphMode(_post_process_cudagraph_mode(packed_tensor))"
+      ],
+      [
+        721,
+        "return max_tokens_across_dp, num_tokens_after_padding, synced_cudagraph_mode"
+      ],
+      [
+        724,
+        "# get raw model out of the aclgraph wrapper."
+      ],
+      [
+        725,
+        "if isinstance(self.model, ACLGraphWrapper):"
+      ],
+      [
+        829,
+        "self.compilation_config.cudagraph_mode == CUDAGraphMode.FULL:"
+      ],
+      [
+        839,
+        "and self.compilation_config.cudagraph_mode != CUDAGraphMode.FULL"
+      ],
+      [
+        2116,
+        "cudagraph_mode,"
+      ],
+      [
+        2127,
+        "force_eager=self.model_config.enforce_eager,"
+      ],
+      [
+        2133,
+        "\"Running batch with cudagraph_mode: %s, batch_descriptor: %s, \""
+      ],
+      [
+        2135,
+        "cudagraph_mode,"
+      ],
+      [
+        2154,
+        "pad_attn = cudagraph_mode == CUDAGraphMode.FULL"
+      ],
+      [
+        2213,
+        "cudagraph_mode == CUDAGraphMode.FULL"
+      ],
+      [
+        2225,
+        "cudagraph_mode,"
+      ],
+      [
+        2275,
+        "cudagraph_mode = CUDAGraphMode.NONE"
+      ],
+      [
+        2301,
+        "aclgraph_runtime_mode=cudagraph_mode,"
+      ],
+      [
+        2863,
+        "if self.compilation_config.cudagraph_mode == CUDAGraphMode.PIECEWISE:"
+      ],
+      [
+        2986,
+        "cudagraph_mode, batch_descriptor = dispatch_cudagraph(num_tokens_padded, use_cascade_attn or has_encoder_output)"
+      ],
+      [
+        2996,
+        "_, num_tokens_across_dp, synced_cudagraph_mode = self._sync_metadata_across_dp("
+      ],
+      [
+        2998,
+        "cudagraph_mode=cudagraph_mode,"
+      ],
+      [
+        2999,
+        "allow_dp_padding=((cudagraph_mode != CUDAGraphMode.NONE)"
+      ],
+      [
+        3010,
+        "cudagraph_mode, batch_descriptor = dispatch_cudagraph("
+      ],
+      [
+        3012,
+        "valid_modes={synced_cudagraph_mode},"
+      ],
+      [
+        3023,
+        "runtime_mode=str(cudagraph_mode),"
+      ],
+      [
+        3027,
+        "cudagraph_mode,"
+      ],
+      [
+        3249,
+        "if self.vllm_config.compilation_config.cudagraph_mode.has_full_cudagraphs() \\"
+      ],
+      [
+        3386,
+        "# If cudagraph_mode.decode_mode() == FULL and"
+      ],
+      [
+        3387,
+        "# cudagraph_mode.separate_routine(). This means that we are using"
+      ],
+      [
+        3430,
+        "_cudagraph_mode, batch_desc, _, num_tokens_across_dp, _ = self._determine_batch_execution_and_padding("
+      ],
+      [
+        3460,
+        "cudagraph_runtime_mode = _cudagraph_mode"
+      ],
+      [
+        3462,
+        "assert cudagraph_runtime_mode == _cudagraph_mode, ("
+      ],
+      [
+        3464,
+        "f\"Expected {_cudagraph_mode}, but got {cudagraph_runtime_mode}.\""
+      ],
+      [
+        3627,
+        "aclgraph_runtime_mode=cudagraph_runtime_mode,"
+      ],
+      [
+        3649,
+        "aclgraph_runtime_mode=cudagraph_runtime_mode,"
+      ],
+      [
+        3809,
+        "if self.compilation_config.cudagraph_mode.has_full_cudagraphs():"
+      ],
+      [
+        3811,
+        "self.model = ACLGraphWrapper("
+      ],
+      [
+        3819,
+        "if self.compilation_config.cudagraph_mode != CUDAGraphMode.NONE:"
+      ],
+      [
+        4878,
+        "self._check_and_update_cudagraph_mode(attention_backend_list, kv_cache_config.kv_cache_groups)"
+      ],
+      [
+        5040,
+        "def _check_and_update_cudagraph_mode("
+      ],
+      [
+        5061,
+        "cudagraph_mode = self.compilation_config.resolve_cudagraph_mode_and_sizes("
+      ],
+      [
+        5070,
+        "cudagraph_mode, self.uniform_decode_query_len"
+      ],
+      [
+        5085,
+        "self.drafter.initialize_cudagraph_keys(cudagraph_mode)"
+      ],
+      [
+        5094,
+        "# NOTE: Since aclgraph_batch_sizes cannot be determined until here,"
+      ],
+      [
+        5096,
+        "if self.use_aclgraph:"
+      ],
+      [
+        5154,
+        "def _post_process_cudagraph_mode(tensor: torch.Tensor) -> int:"
+      ],
+      [
+        5156,
+        "Synchronize cudagraph_mode across DP ranks by taking the minimum."
+      ],
+      [
+        5226,
+        "from vllm_ascend.worker.encoder_acl_graph import EncoderAclGraphManager"
+      ],
+      [
+        5229,
+        "_vllm_encoder_cudagraph.EncoderCudaGraphManager = EncoderAclGraphManager"
+      ]
+    ]
+  }
+}

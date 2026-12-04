@@ -67,12 +67,13 @@ def model_config(resource, runtime, max_length=2048):
     # Native Serve bundles contain CPU for engine startup. The replica actor itself reserves
     # one NPU, whose device visibility is inherited by the vLLM multiprocessing worker.
     descriptor=json.loads(CANDIDATE.read_bytes()) if CANDIDATE.exists() else {}
+    execution=descriptor.get("engine_profile",{}).get("engine_kwargs",{"enforce_eager":True})
     observed={"server_cls":descriptor["server_class"]} if descriptor.get("server_class") else {}
     return dict(ingress_deployment_config={"ray_actor_options":{"runtime_env":runtime}},llm_configs=[dict(**observed,runtime_env=runtime,log_engine_metrics=descriptor.get("log_engine_metrics",False),model_loading_config=dict(model_id=MODEL,model_source=str(MODEL_DIR)),
                 placement_group_config={"bundles":[{"CPU":1}],"strategy":"STRICT_PACK"},
                 deployment_config={"num_replicas":1,"ray_actor_options":{"num_cpus":1,"resources":{resource:1}}},
                 engine_kwargs={**({"disable_log_stats":descriptor["disable_log_stats"]} if CANDIDATE.exists() else {}),"dtype":"float16","max_model_len":max_length,"max_num_seqs":8,
-                               "gpu_memory_utilization":0.35,"enforce_eager":True,"tensor_parallel_size":1})])
+                               "gpu_memory_utilization":0.35,**execution,"tensor_parallel_size":1})])
 
 
 def model_request(stream):
