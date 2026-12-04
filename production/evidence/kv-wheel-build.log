@@ -11,8 +11,9 @@ writing manifest file 'ride_serve_kv_mod.egg-info/SOURCES.txt'
 running bdist_wheel
 running build
 running build_py
-copying ride_serve_kv/prefix.py -> build/lib/ride_serve_kv
+copying ride_serve_kv/guarded_server.py -> build/lib/ride_serve_kv
 copying ride_serve_kv/__init__.py -> build/lib/ride_serve_kv
+copying ride_serve_kv/quiescence.py -> build/lib/ride_serve_kv
 running egg_info
 writing ride_serve_kv_mod.egg-info/PKG-INFO
 writing dependency_links to ride_serve_kv_mod.egg-info/dependency_links.txt
@@ -27,20 +28,24 @@ running install_lib
 creating build/bdist.macosx-11.0-arm64/wheel
 creating build/bdist.macosx-11.0-arm64/wheel/ride_serve_kv
 copying build/lib/ride_serve_kv/prefix.py -> build/bdist.macosx-11.0-arm64/wheel/./ride_serve_kv
+copying build/lib/ride_serve_kv/guarded_server.py -> build/bdist.macosx-11.0-arm64/wheel/./ride_serve_kv
 copying build/lib/ride_serve_kv/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./ride_serve_kv
+copying build/lib/ride_serve_kv/quiescence.py -> build/bdist.macosx-11.0-arm64/wheel/./ride_serve_kv
 copying build/lib/ride_serve_kv/__main__.py -> build/bdist.macosx-11.0-arm64/wheel/./ride_serve_kv
 running install_egg_info
-Copying ride_serve_kv_mod.egg-info to build/bdist.macosx-11.0-arm64/wheel/./ride_serve_kv_mod-0.1.2rc1-py3.12.egg-info
+Copying ride_serve_kv_mod.egg-info to build/bdist.macosx-11.0-arm64/wheel/./ride_serve_kv_mod-0.1.2rc2-py3.12.egg-info
 running install_scripts
-creating build/bdist.macosx-11.0-arm64/wheel/ride_serve_kv_mod-0.1.2rc1.dist-info/WHEEL
-creating '/Users/myc/workspace/ride-ray-serve-llm-reference/production/wheels/.tmp-q5_pc459/ride_serve_kv_mod-0.1.2rc1-py3-none-any.whl' and adding 'build/bdist.macosx-11.0-arm64/wheel' to it
+creating build/bdist.macosx-11.0-arm64/wheel/ride_serve_kv_mod-0.1.2rc2.dist-info/WHEEL
+creating '/Users/myc/workspace/ride-ray-serve-llm-reference/production/wheels/.tmp-ll8eukw8/ride_serve_kv_mod-0.1.2rc2-py3-none-any.whl' and adding 'build/bdist.macosx-11.0-arm64/wheel' to it
 adding 'ride_serve_kv/__init__.py'
 adding 'ride_serve_kv/__main__.py'
+adding 'ride_serve_kv/guarded_server.py'
 adding 'ride_serve_kv/prefix.py'
-adding 'ride_serve_kv_mod-0.1.2rc1.dist-info/METADATA'
-adding 'ride_serve_kv_mod-0.1.2rc1.dist-info/WHEEL'
-adding 'ride_serve_kv_mod-0.1.2rc1.dist-info/entry_points.txt'
-adding 'ride_serve_kv_mod-0.1.2rc1.dist-info/top_level.txt'
-adding 'ride_serve_kv_mod-0.1.2rc1.dist-info/RECORD'
+adding 'ride_serve_kv/quiescence.py'
+adding 'ride_serve_kv_mod-0.1.2rc2.dist-info/METADATA'
+adding 'ride_serve_kv_mod-0.1.2rc2.dist-info/WHEEL'
+adding 'ride_serve_kv_mod-0.1.2rc2.dist-info/entry_points.txt'
+adding 'ride_serve_kv_mod-0.1.2rc2.dist-info/top_level.txt'
+adding 'ride_serve_kv_mod-0.1.2rc2.dist-info/RECORD'
 removing build/bdist.macosx-11.0-arm64/wheel
-Successfully built ride_serve_kv_mod-0.1.2rc1-py3-none-any.whl
+Successfully built ride_serve_kv_mod-0.1.2rc2-py3-none-any.whl

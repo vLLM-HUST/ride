@@ -16,6 +16,7 @@ def test_actor_surface_and_default_denial():
 def test_routable_app_cannot_reset():
     cache=CacheControl.__new__(CacheControl)
     cache.epoch=1
+    cache.cfg={}
     cache.mode="reset_prefix_cache"
     observed=dict(healthy=True,deployed_at=1,route_prefix="/",target=1,replicas=[dict(state="RUNNING")])
     cache.owner=SimpleNamespace(apply=lambda r,c,o,e:e({},observed))
@@ -29,3 +30,25 @@ def test_copy_rejects_replaced_replica():
     with pytest.raises(ValueError,match="replaced"):
         copy.execute("copy",dict(source="a",target="b",tokens=[1]*256),
                      {"replicas":[dict(replica_id="a",actor_id="3",state="RUNNING")]})
+
+
+@pytest.mark.asyncio
+async def test_reset_excludes_concurrent_generation_and_recovers_on_error():
+    import asyncio
+    from ride_serve_kv.quiescence import GenerationGate
+    gate=GenerationGate()
+    entered=asyncio.Event()
+    async def observe():
+        async with gate.generation():
+            entered.set()
+            with pytest.raises(RuntimeError):
+                async with gate.reset():
+                    pytest.fail("Reset overlapped a generation")
+    with pytest.raises(ValueError):
+        async with gate.reset():
+            pending=asyncio.create_task(observe())
+            await asyncio.sleep(0)
+            assert not entered.is_set()
+            raise ValueError("engine failure")
+    await asyncio.wait_for(pending,1)
+    assert entered.is_set() and gate.active==0

@@ -88,13 +88,22 @@ class CacheControl:
             if self.mode == "copy_prefix":
                 reply = self.prefix.execute(request["operation_id"], parameters, before)
             else:
-                if (parameters or before["route_prefix"] is not None or before["target"] != 1
+                if (parameters or before["target"] != 1
                         or len(before["replicas"]) != 1 or before["replicas"][0]["state"] != "RUNNING"):
-                    raise ValueError("Cache invalidation requires an isolated non-HTTP single-replica application")
+                    raise ValueError("Cache invalidation requires one stable Ready replica")
+                guarded = self.cfg.get("guarded_model") is True
+                if before["route_prefix"] is not None and not guarded:
+                    raise ValueError("Routable cache target requires isolated generation exclusion")
                 from ray import serve
                 handle = serve.get_deployment_handle(self.cfg["deployment"], app_name=self.cfg["application"])
-                handle.reset_prefix_cache.remote().result()
-                reply = dict(status="ENGINE_RETURNED",replica=before["replicas"][0]["replica_id"])
+                replica = before["replicas"][0]["replica_id"]
+                if guarded:
+                    ack = handle.reset_idle_prefix_cache.remote(credential,replica).result()
+                    if ack != {"replica":replica,"active_generations":0}:
+                        raise RuntimeError("Guarded engine response did not match the target")
+                else:
+                    handle.reset_prefix_cache.remote().result()
+                reply = dict(status="ENGINE_RETURNED",replica=replica,guarded=guarded)
             after = self.read_target()
             if after != before:
                 raise RuntimeError("Target changed while executing; reconcile the external effect")
