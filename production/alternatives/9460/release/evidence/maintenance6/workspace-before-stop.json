@@ -1,0 +1,38 @@
+{
+  "pods": {
+    "ray-admin-myc-ride-prod-260-head-vxcw8": {
+      "uid": "8359ddbf-089c-4193-9440-741cc3ef8a32",
+      "raycluster_uid": "d78af184-4292-470a-91a7-1b631a1de800",
+      "node": "host-192-168-0-5",
+      "kind": "head",
+      "ip": "10.244.2.26"
+    },
+    "ray-admin-myc-ride-prod-260-npu-worker-worker-9sxcs": {
+      "uid": "bca471e6-3561-4b68-8165-92de124311b3",
+      "raycluster_uid": "d78af184-4292-470a-91a7-1b631a1de800",
+      "node": "host-192-168-0-5",
+      "kind": "worker",
+      "ip": "10.244.2.27"
+    },
+    "ray-admin-myc-ride-prod-260-ride-npu-peer-worker-9mwg8": {
+      "uid": "12253675-09b7-4c79-85de-df86ab364ecf",
+      "raycluster_uid": "d78af184-4292-470a-91a7-1b631a1de800",
+      "node": "host-192-168-0-4",
+      "kind": "worker",
+      "ip": "10.244.0.33"
+    },
+    "ray-admin-myc-ride-prod-260-ride-npu-peer-worker-mnbj4": {
+      "uid": "954ff73c-2403-4cad-8456-79be1a8091c2",
+      "raycluster_uid": "d78af184-4292-470a-91a7-1b631a1de800",
+      "node": "host-192-168-0-4",
+      "kind": "worker",
+      "ip": "10.244.0.32"
+    }
+  },
+  "outer_ray": "2.48.0",
+  "owner_job": "ride-9460-private-aaf2ac4617c8",
+  "owner_driver": "09000000",
+  "status": "RUNNING",
+  "started": 1796392607510,
+  "private_gcs": "10.244.2.26:18379"
+}
