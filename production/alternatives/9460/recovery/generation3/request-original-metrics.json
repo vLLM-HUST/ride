@@ -1,0 +1,44 @@
+{
+  "run": "ride-9460-private-aaf2ac4617c8",
+  "at": 1796394400.3368034,
+  "model": "http://127.0.0.1:18671/ride-v01-9460-dual-qualification-prefix1",
+  "http": {
+    "/v1/models": {
+      "http": 200,
+      "models": [
+        "qwen-0.5b",
+        "qwen-7b"
+      ]
+    },
+    "/health": {
+      "http": 404
+    },
+    "/metrics": {
+      "http": 404
+    }
+  },
+  "request_mod_metrics": {
+    "metrics_enabled": true,
+    "metrics_interval": 1,
+    "backends": {
+      "http://127.0.0.1:18671/ride-v01-9460-dual-qualification-prefix1": {
+        "url": "http://127.0.0.1:18671/ride-v01-9460-dual-qualification-prefix1",
+        "active_program_tokens": 0,
+        "reasoning_program_tokens": 0,
+        "acting_program_tokens": 0,
+        "active_program_count": 0,
+        "reasoning_program_count": 0,
+        "acting_program_count": 0,
+        "active_program_tokens_ratio": 0.0,
+        "total_program_tokens": 0,
+        "paused_program_count": 0,
+        "future_paused_tokens": 0,
+        "shared_tokens": 0,
+        "buffer_per_program": 100,
+        "capacity_overflow": 0,
+        "healthy": false,
+        "monitoring": true
+      }
+    }
+  }
+}
