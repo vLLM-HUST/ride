@@ -120,9 +120,24 @@ def review(folder, audit_dir):
     entry("P3.4","sustained goodput by capacity",{},["P6 needs saturated replicated 1/2/4-window goodput comparisons."])
     actions={r["operation_id"] for x in snapshots for r in x["request_actions"] if "operation_id" in r}
     require(actions,"no observed action identity")
-    entry("P7.1","inspector identity fields",dict(snapshot_count=len(snapshots),application=live["application"],controllers=sorted(jobs),actions=sorted(actions),
-          program_fields=sorted(snapshots[0]["programs"]),physical_device_keys=["host","pci"],separate_resource_manifest=target["physical_devices"]),
-          ["Inspector sampled Program counts, not Program IDs. Physical device identities are in the signed target manifest, not per-snapshot observations."])
+    preflight=load(audit_dir/"active-program-preflight.json")
+    outcomes=load(audit_dir/"active-program-outcomes.json")
+    observed=preflight["sample"]
+    names={p["program_id"] for p in observed["program_objects"] if p["state"]=="active" and p["status"]=="reasoning"}
+    returned={r["fields"]["request_id"] for n,r in outcomes.items() if n.startswith("stream-") and r["fields"]["usage"]["completion_tokens"]>0}
+    ready_jobs={j["job_id"] for j in observed["jobs"] if j["ready"] and j["job_status"]=="RUNNING"}
+    nodes={r["node_id"] for r in observed["resources"] if r["capacity"].get("NPU")==1}
+    replica,=observed["deployments"]["LLMServer:qwen-0_5b"]["replicas"]
+    require(names and all(pid+"-program" in returned for pid in names) and
+            {preflight["model_job"],preflight["controller_job"]}==ready_jobs and replica["node_id"] in nodes and
+            replica["actor_id"] and observed["request_actions"][0]["operation_id"]=="request-preflight-activate" and
+            outcomes["drain-readback.json"]["fields"]["drained"] and not any(outcomes["settled.json"]["fields"].values()),
+            "no complete one-scope snapshot joined to independently completed client Programs")
+    entry("P7.1","real identities and last action obtained together with read-only inspector",dict(
+          integrated_snapshots=len(snapshots),integrated_application=live["application"],controllers=sorted(jobs),actions=sorted(actions),
+          preflight_application=observed["application"],preflight_model_job=preflight["model_job"],ready_jobs=sorted(ready_jobs),
+          active_program_ids=sorted(names),node_id=replica["node_id"],replica_id=replica["replica_id"],actor_id=replica["actor_id"],
+          scope="Independent P6 preflight of the same Request wheel on one real deployment; integrated dual-model snapshots are a different Job."))
     def alertset(row):
         return {(r["alert"],r["resource"]) for r in row["alerts"]}
     recovered=[]
@@ -148,7 +163,7 @@ def review(folder, audit_dir):
                interrupted_replica=victim["victim"]["replica_id"]))
     return dict(contract_sha256=hashlib.sha256((production/"ACCEPTANCE.yaml").read_bytes()).hexdigest(),artifact="9460 registered .6",
                 application=live["application"],model_job=live["job"],runtime=p8["runtime"],scope=target["scope"],checks=out,
-                inputs_sha256=files,additional_inputs_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [cpu/"events.jsonl",cpu/"effects.jsonl",cpu/"journal.sqlite",cpu/"installed-core.json", audit_dir/"capacity-request-joins.json",audit_dir/"mixed-jobs.json"]})
+                inputs_sha256=files,additional_inputs_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [cpu/"events.jsonl",cpu/"effects.jsonl",cpu/"journal.sqlite",cpu/"installed-core.json", audit_dir/"capacity-request-joins.json",audit_dir/"mixed-jobs.json",audit_dir/"active-program-preflight.json",audit_dir/"active-program-outcomes.json"]})
 
 
 if __name__=="__main__":

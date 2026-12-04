@@ -189,11 +189,11 @@
     },
     "P7.1": {
       "contract": "read-only inspector obtains real model, deployment, replica, Controller, Program and resource identities plus last actions",
-      "status": "NOT RUN",
-      "label": "inspector identity fields",
+      "status": "PASS",
+      "label": "real identities and last action obtained together with read-only inspector",
       "observed": {
-        "snapshot_count": 8,
-        "application": "ride-v01-9460-dual-qualification-metrics6cross-5a000000",
+        "integrated_snapshots": 8,
+        "integrated_application": "ride-v01-9460-dual-qualification-metrics6cross-5a000000",
         "controllers": [
           "instance-serve-scaling",
           "request-throttling-managed",
@@ -202,42 +202,27 @@
         "actions": [
           "prod-663df79269d35a5a-mixed-activate"
         ],
-        "program_fields": [
-          "active_programs",
-          "active_requests",
-          "unknown_requests",
-          "waiting_requests"
+        "preflight_application": "ride-v01-9460-p6-8c000000",
+        "preflight_model_job": "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-5e735bf8",
+        "ready_jobs": [
+          "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-c35b0ed6",
+          "ride-model-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-5e735bf8"
         ],
-        "physical_device_keys": [
-          "host",
-          "pci"
+        "active_program_ids": [
+          "p6-sse-prod-10be848429fad5a4-1",
+          "p6-sse-prod-10be848429fad5a4-2",
+          "p6-sse-prod-10be848429fad5a4-3",
+          "p6-sse-prod-10be848429fad5a4-4",
+          "p6-sse-prod-10be848429fad5a4-5",
+          "p6-sse-prod-10be848429fad5a4-6",
+          "p6-sse-prod-10be848429fad5a4-7"
         ],
-        "separate_resource_manifest": [
-          {
-            "host": "host-192-168-0-4",
-            "pci": "0000:01:00.0",
-            "soc": "Ascend910B2"
-          },
-          {
-            "host": "host-192-168-0-4",
-            "pci": "0000:c2:00.0",
-            "soc": "Ascend910B2"
-          },
-          {
-            "host": "host-192-168-0-5",
-            "pci": "0000:41:00.0",
-            "soc": "Ascend910B2"
-          },
-          {
-            "host": "host-192-168-0-5",
-            "pci": "0000:c1:00.0",
-            "soc": "Ascend910B2"
-          }
-        ]
+        "node_id": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+        "replica_id": "tp75qal0",
+        "actor_id": "1c90c6a6fcaabf5b12e6d4f97a000000",
+        "scope": "Independent P6 preflight of the same Request wheel on one real deployment; integrated dual-model snapshots are a different Job."
       },
-      "missing": [
-        "Inspector sampled Program counts, not Program IDs. Physical device identities are in the signed target manifest, not per-snapshot observations."
-      ]
+      "missing": []
     },
     "P7.2": {
       "contract": "system surfaces failed/stale controllers, unavailable telemetry and capacity divergence; alert clearance after recovery independently observed",
@@ -341,6 +326,8 @@
     "journal.sqlite": "db58f6f88dedb50b1aaf9217850428000f9985efb0c7bb0504410a97fd891251",
     "installed-core.json": "b51cd4e63b7c70340458a90f409221cb829fa434f04962333bea6dea55fd2333",
     "capacity-request-joins.json": "fe59eb73725975463e3a386c5edc93f1f84c16ec6826290f7062d3809b2f8b5c",
-    "mixed-jobs.json": "b201ff4a8ba55aaed26aadee54e10172b6971321fd6d96d735e613fd09c1cb0c"
+    "mixed-jobs.json": "b201ff4a8ba55aaed26aadee54e10172b6971321fd6d96d735e613fd09c1cb0c",
+    "active-program-preflight.json": "773db69dbd2eede0c167d3c65e8951d105ef7f948953ebb9d13640d9879e8997",
+    "active-program-outcomes.json": "1c4a42f986faccc8d6db700c137c28512665213af06bfbdba553dcc4e53e867c"
   }
 }
