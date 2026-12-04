@@ -28,3 +28,22 @@ start 对同一活动 generation 幂等。stop 核对 owner 记录、管理 Job 
 ```sh
 python3 production/alternatives/9460/control/audit_readbacks.py production/alternatives/9460/control/evidence
 ```
+
+## 正式双模型交接入口
+
+`operate_dual.py` 使用公开 RideClient.models.start 注册 `ray-serve-llm`。既有 Core Adapter 校验 SHA 后提交 `python3 -m ride.serve_model`，由该 Job 构建并持有 Serve Application。它不接管单模型冒烟 Job。正式应用的逻辑资源名为 ride-v01-9460-dual，真实应用名附加 Job 的 Ray ID。两种模型经同一 HTTP 路由服务。每个模型初始一个副本、每个副本申请一整块 NPU。原生自动伸缩和外部扩缩均不启用。生成和等待模型没有业务超时。配置和权重尚待在新的双物理主机代际跑正式验收。
+
+本地已通过锁定 Core wheel 的真实 Adapter.load，核对配置结构、文件哈希失败处理和其他活动服务的拒绝路径。7B 冻结清单使用历史已验证配置、tokenizer、index 的哈希及四份上游 LFS 权重哈希；0.5B 使用单模型存档的锁。此清单本身不证明 7B 已在实际节点上生成。[双模型权重和元数据哈希](dual-artifacts.json) · [软件用例](evidence/dual-cli-test.log)
+
+单模型所有者完成验证并移除其原应用后，按实际 generation、Runtime 和观察器 Job ID 操作。retire-observer 只接受当前只读插件的完整 Job ID。preflight 检查四节点所有模型文件、index 和分片，拒绝已有 Serve 应用和剩余其他 Mod。这会从共享存储多次顺序读取大模型，须在专属交接窗口进行。若 7B 的实际目录不同，显式传入 `--model-7b`，锁定字节仍需完全相等。
+
+```sh
+tool=production/alternatives/9460/control/operate_dual.py
+python3 "$tool" retire-observer --expected-generation "$GEN" --expected-runtime "$RUNTIME" --expected-observer "$OBSERVER_JOB"
+python3 "$tool" preflight --expected-generation "$GEN" --expected-runtime "$RUNTIME"
+python3 "$tool" start --expected-generation "$GEN" --expected-runtime "$RUNTIME"
+python3 "$tool" status --expected-generation "$GEN" --expected-runtime "$RUNTIME"
+python3 "$tool" stop --expected-generation "$GEN" --expected-runtime "$RUNTIME"
+```
+
+status 需要两种模型实际 Ready，各有一个 NPU 模型副本且位于不同 Ray 节点，私有 Dashboard 有该模型 Job、外层查询为 404。核对实际模型目录，并让每个模型完成一条流式和一条非流式请求，输出实际内容、token 用量与副本信息。stop 仅向已记录的模型 Job 发送带 expected_job_id 的停止请求，并等待应用消失且四个 NPU 预留资源重新可见。当前文档中的这些命令仅构成正式资格路径；必须保留它们在实际目标上的回执才能作出双模型判定。
