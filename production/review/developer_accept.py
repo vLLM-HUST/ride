@@ -38,6 +38,9 @@ def wait(read, seconds=180):
 def exercise(args):
     folder = Path(args.output).resolve()
     folder.mkdir(exist_ok=False, parents=True)
+    from importlib.metadata import version
+    packages = {name: version(name) for name in ("ray", "ride-control-plane", "ride-readiness-history-mod")}
+    (folder / "versions.json").write_text(json.dumps({"packages":packages}, indent=2)+"\n")
     evidence = folder / "events.jsonl"
     api = RideClient(args.management, token=credential(args.manager_token_file), timeout=60)
     dashboard = PeerClient(args.dashboard, token=credential(args.dashboard_token_file), timeout=5)

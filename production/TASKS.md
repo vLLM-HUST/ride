@@ -23,3 +23,5 @@
 4. 完成真实升级、回滚、定向卸载和四卡核销，再次干净部署默认服务，获取可供授权用户使用的端点。由独立审查者在真实 release 身份下运行全链路并记录。全部达标后才可创建生产标签。任一缺项保留其实际状态。
 
 [逐项证据台账](EVIDENCE.json) 保留合同原文。软件检查可重复执行；已完成的正式窗口不得改写或用后来选择的负载替代。发布包命令为 `python3 production/package.py /path/to/internal-artifacts`，它从 Git 提交导出、解包后复跑 offline verifier，并输出 SHA-256。
+
+完成 mixed 长稳、第三方卸载与最后的断流后，使用 `python3 production/review_live.py --help` 中的入口，把容量目录、混跑目录、SDK workflow、断流 events.jsonl 和两个预先冻结的摘要交给独立审查者。该命令会重算容量、框架预算和 60 分钟事件，并核对 SDK、模型 Job、Serve Application 及引擎中止读回。断流检查在 guarded 模型发生异常后会对其持久封禁破坏性 KV 操作，故应在本代 mixed 维护动作完成后执行。最终重部署、运行中的服务身份、逐卡核销和发布标签另行实机核验。
