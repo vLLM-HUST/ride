@@ -62,6 +62,7 @@ site_inputs = [
     "study/mixed-evidence/metrics4-6-paired.svg", "study/mixed-evidence/metrics6cross-victim-matched.json",
     "control/evidence/recovered-9460/metrics6cross/p7-mixed-inspector.jsonl",
     "study/mixed-evidence/metrics6cross-final-join.json",
+    "release/compatibility/platform/installed.json","release/compatibility/platform/resolver-current.log",
     "recovery/generation3/metrics6-unbracketed-release.json",
     "recovery/generation3/metrics6-qualification/eager-calibration.png",
     "audit/adjudication.json","audit/official-mods.json","recovery/generation3/metrics6-p4-observation/independent.json",

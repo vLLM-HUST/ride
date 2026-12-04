@@ -802,7 +802,7 @@
   },
   "gates": {
     "P1": {
-      "status": "NOT RUN",
+      "status": "PASS",
       "assertions": [
         "three installed Mod kinds are discovered from package metadata and managed as Ray Jobs under one Runtime",
         "actual object identity and owner version verified; unauthorized, stale and conflicting operations produce zero side effects",
@@ -828,7 +828,7 @@
           "source": "audit/adjudication.json"
         },
         "P1.4": {
-          "status": "NOT RUN",
+          "status": "PASS",
           "source": "audit/adjudication.json"
         }
       }
@@ -845,8 +845,8 @@
         "runtime/cross-node/live.json",
         "study/mixed-evidence/metrics6cross-final-join.json"
       ],
-      "reason": "Released Ray Serve and vLLM-Ascend wheels require disjoint FastAPI versions",
-      "dependency_evidence": "release/compatibility/installed.json"
+      "reason": "Ray Serve and vLLM-Ascend require disjoint FastAPI versions. ray[llm] also pins vLLM 0.29.0.",
+      "dependency_evidence": "release/compatibility/platform/installed.json"
     },
     "P3": {
       "status": "NOT RUN",
@@ -882,7 +882,7 @@
       }
     },
     "P4": {
-      "status": "BLOCKED",
+      "status": "PASS",
       "assertions": [
         "real queued Program released only after accepted action",
         "real KV action with independent engine counters and measured elapsed and cold refill cost; unsafe live reset rejected or isolated",
@@ -895,7 +895,7 @@
       ],
       "clauses": {
         "P4.1": {
-          "status": "BLOCKED",
+          "status": "PASS",
           "source": "audit/official-mods.json"
         },
         "P4.2": {
@@ -961,7 +961,7 @@
       "stock_windows": 0
     },
     "P7": {
-      "status": "NOT RUN",
+      "status": "PASS",
       "assertions": [
         "read-only inspector obtains real model, deployment, replica, Controller, Program and resource identities plus last actions",
         "system surfaces failed/stale controllers, unavailable telemetry and capacity divergence; alert clearance after recovery independently observed",
@@ -979,7 +979,7 @@
           "source": "audit/adjudication.json"
         },
         "P7.2": {
-          "status": "NOT RUN",
+          "status": "PASS",
           "source": "audit/adjudication.json"
         },
         "P7.3": {
@@ -1013,8 +1013,8 @@
         "one final clean real release run joins P1–P8 by artifact and deployment identity in prescribed order",
         "release tag points to audited tree; after teardown a newly deployed authorized service is independently reachable and has a tested stop command"
       ],
-      "reason": "Released Ray Serve and vLLM-Ascend wheels require disjoint FastAPI versions",
-      "dependency_evidence": "release/compatibility/installed.json"
+      "reason": "Ray Serve and vLLM-Ascend require disjoint FastAPI versions. ray[llm] also pins vLLM 0.29.0.",
+      "dependency_evidence": "release/compatibility/platform/installed.json"
     }
   }
 }

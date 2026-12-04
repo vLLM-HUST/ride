@@ -66,8 +66,8 @@ def main():
             or sdk['runtime']!=inspector['run_id'] or recovery['four_ready_nodes']!=4):
         raise ValueError('Recovered model and Runtime disagree')
     for key in ('P2','P9'):
-        gates[key].update(status='BLOCKED', reason='Released Ray Serve and vLLM-Ascend wheels require disjoint FastAPI versions',
-                          dependency_evidence='release/compatibility/installed.json')
+        gates[key].update(status='BLOCKED', reason='Ray Serve and vLLM-Ascend require disjoint FastAPI versions. ray[llm] also pins vLLM 0.29.0.',
+                          dependency_evidence='release/compatibility/platform/installed.json')
     gates['P8']['partial_evidence']=['control/evidence/recovered-9460/p8-independent.json']
     gates['P7']['partial_evidence']+=['recovery/inspector-during-outage.json','recovery/generation3/inspector-dual.json']
     mixed=read(HERE/'study/mixed-evidence/first-formal-audit.json')

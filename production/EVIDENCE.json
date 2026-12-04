@@ -322,7 +322,7 @@
     "production/serving/historical.json": "deb8090b33c415c3d2c06ed412478b456727d37609e50ec04f54f8e47127da06",
     "production/serving/mixed-calibration.json": "090012bdb36e28ed1c5d0353c1a7bf23fa7d8d865940918bad50348541fb79b9",
     "production/serving/protocol.json": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
-    "production/alternatives/9460/summary.json": "83ae595456bd28623be7f2d1e3a788333a9561356c7dbd623d39fdb30c9f04de",
+    "production/alternatives/9460/summary.json": "a352453f8f31d1a6e35635edbcf78c234c36c970bc180e59974e76118742d390",
     "production/alternatives/9460/study/mixed-evidence/first-formal-audit.json": "f4e90f03867601fe8b39000905e314b18e17b06025c135bcac9f4ad9ea0ddf3f",
     "production/alternatives/9460/study/mixed-evidence/metrics4-final-independent.json": "c31133b017cb3311f314fe04a796b313d22bed04281f8d4022730494c1a364bf",
     "production/alternatives/9460/study/mixed-evidence/metrics4-final-turns.json": "d6c0af07934a96479d419cd95978fe8003ce181ce3bd788ca0ea056d389fa546",
@@ -337,10 +337,12 @@
     "production/alternatives/9460/study/mixed-evidence/metrics6cross-victim-matched.json": "bd555312b237f6af7ad0f762c6593446ed8e86a74d4d240c90ba0427f64ac902",
     "production/alternatives/9460/control/evidence/recovered-9460/metrics6cross/p7-mixed-inspector.jsonl": "b63baaa7513f5cb5f79c13f37a54dbcfbb5d12234c269a854bba8e82fa116e1a",
     "production/alternatives/9460/study/mixed-evidence/metrics6cross-final-join.json": "e26b0b5260ccbe85ed7234697f2f0b408d824be64d87b75ebc5c4e9404c132c3",
+    "production/alternatives/9460/release/compatibility/platform/installed.json": "cb8a843941cdfaa42653994b6a658d48b0cc58a07177a03cdb653d156d1a89aa",
+    "production/alternatives/9460/release/compatibility/platform/resolver-current.log": "d4eaaec62113bfe5aad5351e79b15bd53f26930281ba8a396e212297589008a4",
     "production/alternatives/9460/recovery/generation3/metrics6-unbracketed-release.json": "8fb6e370a52d2beaac926b3f1f228179433d07baa998468553eff2e9483f01d0",
     "production/alternatives/9460/recovery/generation3/metrics6-qualification/eager-calibration.png": "76ccb361d3f67b25c1a537a4ea131ea05b5f1812c4d5549bef95fd7e15849f48",
-    "production/alternatives/9460/audit/adjudication.json": "4bf2a8b312bc94825eef106051f54147b5f31138d271289f103c2cf63a7bde42",
-    "production/alternatives/9460/audit/official-mods.json": "95c7015def606aa453a10a03acf2d23e120911cbded667fc058d0f3304406170",
+    "production/alternatives/9460/audit/adjudication.json": "eb114564ad015441329c5c0340a33d8d8c756eed0b4fbb3adff03578ff64d8f0",
+    "production/alternatives/9460/audit/official-mods.json": "a698d3ed4e045b6a6291a3dea36180f7fc500d090b23c0f8bea18e454dbe971e",
     "production/alternatives/9460/recovery/generation3/metrics6-p4-observation/independent.json": "e8e5e50d988ef024a1312247692cee932d4819ddffbb7e495b6f36df33f2758a"
   },
   "decisions": {
@@ -393,7 +395,7 @@
     "contract_sha256": "c17ec4ef3163af4364de49aa24ec92bfe9c6cbdfe94d597d719a1469c7a595d3",
     "gates": {
       "P1": {
-        "status": "NOT RUN",
+        "status": "PASS",
         "assertions": [
           "three installed Mod kinds are discovered from package metadata and managed as Ray Jobs under one Runtime",
           "actual object identity and owner version verified; unauthorized, stale and conflicting operations produce zero side effects",
@@ -419,7 +421,7 @@
             "source": "audit/adjudication.json"
           },
           "P1.4": {
-            "status": "NOT RUN",
+            "status": "PASS",
             "source": "audit/adjudication.json"
           }
         }
@@ -436,8 +438,8 @@
           "runtime/cross-node/live.json",
           "study/mixed-evidence/metrics6cross-final-join.json"
         ],
-        "reason": "Released Ray Serve and vLLM-Ascend wheels require disjoint FastAPI versions",
-        "dependency_evidence": "release/compatibility/installed.json"
+        "reason": "Ray Serve and vLLM-Ascend require disjoint FastAPI versions. ray[llm] also pins vLLM 0.29.0.",
+        "dependency_evidence": "release/compatibility/platform/installed.json"
       },
       "P3": {
         "status": "NOT RUN",
@@ -473,7 +475,7 @@
         }
       },
       "P4": {
-        "status": "BLOCKED",
+        "status": "PASS",
         "assertions": [
           "real queued Program released only after accepted action",
           "real KV action with independent engine counters and measured elapsed and cold refill cost; unsafe live reset rejected or isolated",
@@ -486,7 +488,7 @@
         ],
         "clauses": {
           "P4.1": {
-            "status": "BLOCKED",
+            "status": "PASS",
             "source": "audit/official-mods.json"
           },
           "P4.2": {
@@ -552,7 +554,7 @@
         "stock_windows": 0
       },
       "P7": {
-        "status": "NOT RUN",
+        "status": "PASS",
         "assertions": [
           "read-only inspector obtains real model, deployment, replica, Controller, Program and resource identities plus last actions",
           "system surfaces failed/stale controllers, unavailable telemetry and capacity divergence; alert clearance after recovery independently observed",
@@ -570,7 +572,7 @@
             "source": "audit/adjudication.json"
           },
           "P7.2": {
-            "status": "NOT RUN",
+            "status": "PASS",
             "source": "audit/adjudication.json"
           },
           "P7.3": {
@@ -604,8 +606,8 @@
           "one final clean real release run joins P1–P8 by artifact and deployment identity in prescribed order",
           "release tag points to audited tree; after teardown a newly deployed authorized service is independently reachable and has a tested stop command"
         ],
-        "reason": "Released Ray Serve and vLLM-Ascend wheels require disjoint FastAPI versions",
-        "dependency_evidence": "release/compatibility/installed.json"
+        "reason": "Ray Serve and vLLM-Ascend require disjoint FastAPI versions. ray[llm] also pins vLLM 0.29.0.",
+        "dependency_evidence": "release/compatibility/platform/installed.json"
       }
     },
     "summary": "production/alternatives/9460/summary.json"
