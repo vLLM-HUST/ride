@@ -1,0 +1,15 @@
+{
+  "unix": 1796400783.5323515,
+  "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-97ab21a8",
+  "identity": "prod-5db72cb3b1243119-mixed-request",
+  "state_file": "prod-5db72cb3b1243119-mixed-request.sqlite",
+  "source": "/workspace/home/ride-production-260/control/request-overlays/f6c885d39c6b22dc4223664aac42c4c5c4675544225f51dd41bd6a086b1983bd/thunderagent_controller_mod/serving/requests.py",
+  "source_sha256": "94ac36dcc51437d43c0a926452cc678f72619d91fdfea8340372a8ff05bfa087",
+  "sqlite_unknown": 155,
+  "sqlite_inflight": 5,
+  "status_unknown": 155,
+  "status_inflight": 5,
+  "finished_requests": 190,
+  "successful": 190,
+  "note": "Live readbacks are sequential. Aggregate counts cannot identify which individual clients disconnected."
+}
