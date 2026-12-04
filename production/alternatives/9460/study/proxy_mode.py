@@ -69,6 +69,16 @@ def configure(active,token,runtime,mode):
     env={"RAY_SERVE_PROXY_PREFER_LOCAL_NODE_ROUTING":str(mode),"RAY_SERVE_ENABLE_HA_PROXY":"0"}
     serve.start(proxy_location="HeadOnly",http_options=dict(host="127.0.0.1",port=18671,request_timeout_s=-1),
                 controller_options={"runtime_env":{"env_vars":env}})
+    deadline=time.monotonic()+90
+    while True:
+        view=get(api,token)
+        check(not view["applications"],"another application appeared during the private proxy transition")
+        ready=[row for row in view["proxies"].values() if row["status"]=="HEALTHY"]
+        if ready and (not old or all(row["actor_id"]!=old["actor_id"] for row in ready)):
+            break
+        if time.monotonic()>=deadline:
+            raise TimeoutError("new private Serve proxy did not become healthy in Dashboard")
+        time.sleep(1)
     after=attest(active,token,mode)
     check(not old or old["actor_id"]!=after["actor_id"],"old proxy was reused")
     return dict(before=old,after=after,mode=mode)
