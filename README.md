@@ -1,5 +1,15 @@
 # RIDE
 
+## 9460 内部发布候选
+
+此候选在 Ray Serve LLM 2.60.0 上运行。一个模型 Job 部署一个 Serve Application，两个模型共用 OpenAI API 入口。Ray Serve 创建、路由和排空模型副本。RIDE Runtime 通过 Ray Jobs 管理三个 Controller，SDK 校验动作权限、所有者和版本。Instance Controller 将目标副本数提交给 Serve。持续服务的实验策略默认关闭。
+
+生产发布判定为 **INCOMPLETE**。两台物理机上的四张 Ascend 910B2 已完成双模型与三 Controller 的联合实测。发布报告逐项列出通过的门槛、故障和各组性能结果。
+
+[生产验收报告](production/report.html) · [冻结合同](production/ACCEPTANCE.yaml) · [9460 部署、回滚和定向卸载](production/alternatives/9460/release/README.md) · [系统架构](production/ARCHITECTURE.md) · [平台兼容边界](production/alternatives/9460/release/compatibility/platform/README.md)
+
+## 早期工程预览
+
 [Ray-native Instance Controller 的架构、SDK、实机扩缩容证据与复部署命令](acceptance/mb3-e0/README.md)
 
 [RIDE v0.1 工程预览、部署方法与验收边界](docs/guides/RIDE_V01.md) · [本轮报告](acceptance/report.html)
