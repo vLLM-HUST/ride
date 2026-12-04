@@ -1,0 +1,68 @@
+{
+  "unix": 1796366485.6107807,
+  "resources": {
+    "ride-v01-framework05": {
+      "id": "ride-v01-framework05",
+      "job_id": "ride-model-myc-ride-v01-four-c7d329802ef74e61bc6f76865045f0bb-a8f6756e",
+      "job_status": "RUNNING",
+      "type": "ray-serve-llm",
+      "ready": true,
+      "endpoint": "http://127.0.0.1:18671/ride-v01-framework05"
+    },
+    "framework05-request": {
+      "id": "framework05-request",
+      "job_id": "ride-controller-myc-ride-v01-four-c7d329802ef74e61bc6f76865045f0bb-6c7592cf",
+      "job_status": "RUNNING",
+      "type": "request-throttling-managed",
+      "ready": true,
+      "endpoint": "http://127.0.0.1:18701"
+    },
+    "framework05-kv": {
+      "id": "framework05-kv",
+      "job_id": "ride-controller-myc-ride-v01-four-c7d329802ef74e61bc6f76865045f0bb-8c5e52d1",
+      "job_status": "RUNNING",
+      "type": "serve-kv",
+      "ready": true,
+      "endpoint": "http://127.0.0.1:18675"
+    },
+    "framework05-instance": {
+      "id": "framework05-instance",
+      "job_id": "ride-controller-myc-ride-v01-four-c7d329802ef74e61bc6f76865045f0bb-f3712c77",
+      "job_status": "RUNNING",
+      "type": "instance-serve-scaling",
+      "ready": true,
+      "endpoint": "http://127.0.0.1:18675"
+    }
+  },
+  "catalog": {
+    "object": "list",
+    "data": [
+      {
+        "id": "qwen",
+        "object": "model",
+        "created": 1796366485,
+        "owned_by": "vllm",
+        "root": "/models/Qwen2.5-0.5B-Instruct",
+        "parent": null,
+        "max_model_len": 1024,
+        "permission": [
+          {
+            "id": "modelperm-85227e6fc1f293c3",
+            "object": "model_permission",
+            "created": 1796366485,
+            "allow_create_engine": false,
+            "allow_sampling": true,
+            "allow_logprobs": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "allow_fine_tuning": false,
+            "organization": "*",
+            "group": null,
+            "is_blocking": false
+          }
+        ]
+      }
+    ]
+  },
+  "observer_job": "ride-v01-observe-framework05-1796366479760486000"
+}

@@ -12,6 +12,10 @@ else:
  r.raise_for_status();row=r.json()
  log=s.get(url+'/logs',timeout=15).json()['logs']
  tags=[l.split(' FRAMEWORK ')[-1].strip() for l in log.splitlines() if ' FRAMEWORK ' in l and len(l)<450]
- print(json.dumps(dict(status=row['status'],events=len(tags),last=tags[-1] if tags else '',soak_checks=tags.count('soak'))))
+ result=dict(status=row['status'],events=len(tags),last=tags[-1] if tags else '',soak_checks=tags.count('soak'))
+ if {name!r}.startswith('mb0-'):
+    result['completed_batches']=sum(' CHAT_BATCH ' in line for line in log.splitlines() if len(line)<600)
+    result['finished_arms']=[line.split(' MB0_ARM_TERMINAL ')[-1].strip() for line in log.splitlines() if ' MB0_ARM_TERMINAL ' in line and len(line)<600]
+ print(json.dumps(result))
 """
 print(ssh(shlex.join(["python3","-c",code])).decode().strip())

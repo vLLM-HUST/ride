@@ -1,0 +1,56 @@
+2026-12-04 06:05:50,271	INFO job_manager.py:583 -- Runtime env is setting up.
+2026-12-04 06:05:52,108	INFO worker.py:1683 -- Using address 10.72.0.169:6379 set in the environment variable RAY_ADDRESS
+2026-12-04 06:05:52,115	INFO worker.py:1833 -- Connecting to existing Ray cluster at address: 10.72.0.169:6379...
+2026-12-04 06:05:52,154	INFO worker.py:2015 -- Connected to Ray cluster. View the dashboard at [1m[32mhttp://10.72.0.169:8265 [39m[22m
+*** SIGTERM received at time=1796364535 on cpu 70 ***
+PC: @     0x7520a6102e51  (unknown)  (unknown)
+    @     0x7520a60af330  (unknown)  (unknown)
+    @     0x7520a6105d6e        224  pthread_cond_timedwait
+    @     0x7520a483a46f       1184  ray::core::GetRequest::Wait()
+    @     0x7520a483c5c7       1328  ray::core::CoreWorkerMemoryStore::GetImpl()
+    @     0x7520a483d019         64  ray::core::CoreWorkerMemoryStore::Get()
+    @     0x7520a483d21f        208  ray::core::CoreWorkerMemoryStore::Get()
+    @     0x7520a46dfcb6       1488  ray::core::CoreWorker::GetObjects()
+    @     0x7520a46e0940        160  ray::core::CoreWorker::Get()
+    @     0x7520a46080a0        272  __pyx_pw_3ray_7_raylet_10CoreWorker_35get_objects()
+    @           0x549935         32  PyObject_Vectorcall
+    @           0x5d6f09        384  _PyEval_EvalFrameDefault
+    @           0x5d544b        128  PyEval_EvalCode
+    @           0x5d2fdc        112  (unknown)
+    @           0x581add         64  (unknown)
+    @           0x549935         32  PyObject_Vectorcall
+    @           0x5d6f09        384  _PyEval_EvalFrameDefault
+    @           0x5d544b        128  PyEval_EvalCode
+    @           0x608483         80  PyRun_StringFlags
+    @           0x6b403e         32  PyRun_SimpleStringFlags
+    @           0x6bcd01        288  Py_RunMain
+    @           0x6bc71d         48  Py_BytesMain
+    @     0x7520a60941ca        160  (unknown)
+    @     0x7520a609428b         96  __libc_start_main
+    @           0x657bc5  (unknown)  _start
+[2026-12-04 06:08:55,391 E 52650 52650] logging.cc:474: *** SIGTERM received at time=1796364535 on cpu 70 ***
+[2026-12-04 06:08:55,391 E 52650 52650] logging.cc:474: PC: @     0x7520a6102e51  (unknown)  (unknown)
+[2026-12-04 06:08:55,391 E 52650 52650] logging.cc:474:     @     0x7520a60af330  (unknown)  (unknown)
+[2026-12-04 06:08:55,391 E 52650 52650] logging.cc:474:     @     0x7520a6105d6e        224  pthread_cond_timedwait
+[2026-12-04 06:08:55,391 E 52650 52650] logging.cc:474:     @     0x7520a483a46f       1184  ray::core::GetRequest::Wait()
+[2026-12-04 06:08:55,391 E 52650 52650] logging.cc:474:     @     0x7520a483c5c7       1328  ray::core::CoreWorkerMemoryStore::GetImpl()
+[2026-12-04 06:08:55,391 E 52650 52650] logging.cc:474:     @     0x7520a483d019         64  ray::core::CoreWorkerMemoryStore::Get()
+[2026-12-04 06:08:55,391 E 52650 52650] logging.cc:474:     @     0x7520a483d21f        208  ray::core::CoreWorkerMemoryStore::Get()
+[2026-12-04 06:08:55,391 E 52650 52650] logging.cc:474:     @     0x7520a46dfcb6       1488  ray::core::CoreWorker::GetObjects()
+[2026-12-04 06:08:55,391 E 52650 52650] logging.cc:474:     @     0x7520a46e0940        160  ray::core::CoreWorker::Get()
+[2026-12-04 06:08:55,391 E 52650 52650] logging.cc:474:     @     0x7520a46080a0        272  __pyx_pw_3ray_7_raylet_10CoreWorker_35get_objects()
+[2026-12-04 06:08:55,391 E 52650 52650] logging.cc:474:     @           0x549935         32  PyObject_Vectorcall
+[2026-12-04 06:08:55,391 E 52650 52650] logging.cc:474:     @           0x5d6f09        384  _PyEval_EvalFrameDefault
+[2026-12-04 06:08:55,391 E 52650 52650] logging.cc:474:     @           0x5d544b        128  PyEval_EvalCode
+[2026-12-04 06:08:55,391 E 52650 52650] logging.cc:474:     @           0x5d2fdc        112  (unknown)
+[2026-12-04 06:08:55,392 E 52650 52650] logging.cc:474:     @           0x581add         64  (unknown)
+[2026-12-04 06:08:55,392 E 52650 52650] logging.cc:474:     @           0x549935         32  PyObject_Vectorcall
+[2026-12-04 06:08:55,392 E 52650 52650] logging.cc:474:     @           0x5d6f09        384  _PyEval_EvalFrameDefault
+[2026-12-04 06:08:55,392 E 52650 52650] logging.cc:474:     @           0x5d544b        128  PyEval_EvalCode
+[2026-12-04 06:08:55,392 E 52650 52650] logging.cc:474:     @           0x608483         80  PyRun_StringFlags
+[2026-12-04 06:08:55,392 E 52650 52650] logging.cc:474:     @           0x6b403e         32  PyRun_SimpleStringFlags
+[2026-12-04 06:08:55,392 E 52650 52650] logging.cc:474:     @           0x6bcd01        288  Py_RunMain
+[2026-12-04 06:08:55,392 E 52650 52650] logging.cc:474:     @           0x6bc71d         48  Py_BytesMain
+[2026-12-04 06:08:55,392 E 52650 52650] logging.cc:474:     @     0x7520a60941ca        160  (unknown)
+[2026-12-04 06:08:55,392 E 52650 52650] logging.cc:474:     @     0x7520a609428b         96  __libc_start_main
+[2026-12-04 06:08:55,392 E 52650 52650] logging.cc:474:     @           0x657bc5  (unknown)  _start

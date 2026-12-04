@@ -2429,5 +2429,15 @@
     },
     "architecture": "mb3-e0/architecture.svg",
     "evidence": "mb3-e0/e0scale02/effects.jsonl"
+  },
+  "programmable_control_plane": {
+    "framework_acceptance": "INCOMPLETE",
+    "policy_performance_acceptance": "NOT PASSED",
+    "gates": {
+      "integration": "PASS",
+      "service": "BLOCKED",
+      "ordinary_chat": "PASS"
+    },
+    "report": "framework-v01/report.html"
   }
 }

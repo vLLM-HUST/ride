@@ -88,6 +88,14 @@ def verify(path, *, mechanisms_only=False):
         check(len(turns)==3,"three program rounds")
         check(all(c["endpoint"]==held["endpoint"] for c in turns) and all(b["start"]-a["end"]>=.95 for a,b in zip(turns,turns[1:])),"request mod and asynchronous Act intervals")
         check(len(r["checks"])==3 and all(r["checks"].values()) and r["jobs"]==soak[0]["jobs"] and r["ready"]==1,"stable jobs and target")
+    independent = path/"independent-readback.json"
+    if independent.exists():
+        observed = json.loads(independent.read_text())
+        current = {name: r["job_id"] for name, r in observed["resources"].items()
+                   if r["ready"] and r["job_status"] == "RUNNING"}
+        check(current == soak[0]["jobs"] and first_start <= observed["unix"] <= soak[-1]["unix"],
+              "independent live observer must see the same four Jobs during the soak")
+        check({m["id"] for m in observed["catalog"]["data"]} == {"qwen"}, "live model catalog")
     removal=one("removed")
     check(not events("failure") and removal["apps"]==[] and removal["available"]==4,"clean removal and resources")
     return dict(**base,executed_chats=len(chats)+len(edge_ids),soak_output_tokens=sum(c["usage"]["completion_tokens"] for c in chats if str(c["program"]).startswith("soak-")),soak_seconds=duration,

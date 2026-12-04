@@ -1,0 +1,186 @@
+Building wheel...
+running egg_info
+writing src/ride_control_plane.egg-info/PKG-INFO
+writing dependency_links to src/ride_control_plane.egg-info/dependency_links.txt
+writing entry points to src/ride_control_plane.egg-info/entry_points.txt
+writing requirements to src/ride_control_plane.egg-info/requires.txt
+writing top-level names to src/ride_control_plane.egg-info/top_level.txt
+reading manifest file 'src/ride_control_plane.egg-info/SOURCES.txt'
+writing manifest file 'src/ride_control_plane.egg-info/SOURCES.txt'
+running bdist_wheel
+running build
+running build_py
+copying src/ride/sdk/external_actions.py -> build/lib/ride/sdk
+running egg_info
+writing src/ride_control_plane.egg-info/PKG-INFO
+writing dependency_links to src/ride_control_plane.egg-info/dependency_links.txt
+writing entry points to src/ride_control_plane.egg-info/entry_points.txt
+writing requirements to src/ride_control_plane.egg-info/requires.txt
+writing top-level names to src/ride_control_plane.egg-info/top_level.txt
+reading manifest file 'src/ride_control_plane.egg-info/SOURCES.txt'
+writing manifest file 'src/ride_control_plane.egg-info/SOURCES.txt'
+installing to build/bdist.macosx-11.0-arm64/wheel
+running install
+running install_lib
+creating build/bdist.macosx-11.0-arm64/wheel
+creating build/bdist.macosx-11.0-arm64/wheel/ride
+copying build/lib/ride/server.py -> build/bdist.macosx-11.0-arm64/wheel/./ride
+copying build/lib/ride/index.html -> build/bdist.macosx-11.0-arm64/wheel/./ride
+copying build/lib/ride/deployment.py -> build/bdist.macosx-11.0-arm64/wheel/./ride
+copying build/lib/ride/registry.py -> build/bdist.macosx-11.0-arm64/wheel/./ride
+copying build/lib/ride/acceptance.py -> build/bdist.macosx-11.0-arm64/wheel/./ride
+copying build/lib/ride/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./ride
+copying build/lib/ride/runtime.py -> build/bdist.macosx-11.0-arm64/wheel/./ride
+copying build/lib/ride/scoped_actions.py -> build/bdist.macosx-11.0-arm64/wheel/./ride
+copying build/lib/ride/local_process.py -> build/bdist.macosx-11.0-arm64/wheel/./ride
+creating build/bdist.macosx-11.0-arm64/wheel/ride/sdk
+copying build/lib/ride/sdk/journal.py -> build/bdist.macosx-11.0-arm64/wheel/./ride/sdk
+copying build/lib/ride/sdk/serve_capacity.py -> build/bdist.macosx-11.0-arm64/wheel/./ride/sdk
+copying build/lib/ride/sdk/adapter.py -> build/bdist.macosx-11.0-arm64/wheel/./ride/sdk
+copying build/lib/ride/sdk/client.py -> build/bdist.macosx-11.0-arm64/wheel/./ride/sdk
+copying build/lib/ride/sdk/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./ride/sdk
+copying build/lib/ride/sdk/serve.py -> build/bdist.macosx-11.0-arm64/wheel/./ride/sdk
+copying build/lib/ride/sdk/external_actions.py -> build/bdist.macosx-11.0-arm64/wheel/./ride/sdk
+copying build/lib/ride/sdk/objects.py -> build/bdist.macosx-11.0-arm64/wheel/./ride/sdk
+copying build/lib/ride/sdk/testing.py -> build/bdist.macosx-11.0-arm64/wheel/./ride/sdk
+copying build/lib/ride/mock_vllm.py -> build/bdist.macosx-11.0-arm64/wheel/./ride
+copying build/lib/ride/serve_model.py -> build/bdist.macosx-11.0-arm64/wheel/./ride
+copying build/lib/ride/__main__.py -> build/bdist.macosx-11.0-arm64/wheel/./ride
+running install_egg_info
+Copying src/ride_control_plane.egg-info to build/bdist.macosx-11.0-arm64/wheel/./ride_control_plane-0.3.4+ridev01.7-py3.12.egg-info
+running install_scripts
+creating build/bdist.macosx-11.0-arm64/wheel/ride_control_plane-0.3.4+ridev01.7.dist-info/WHEEL
+creating '/Users/myc/workspace/ride-ray-serve-llm-reference/acceptance/framework-v01/wheels/.tmp-l6uc97sp/ride_control_plane-0.3.4+ridev01.7-py3-none-any.whl' and adding 'build/bdist.macosx-11.0-arm64/wheel' to it
+adding 'ride/__init__.py'
+adding 'ride/__main__.py'
+adding 'ride/acceptance.py'
+adding 'ride/deployment.py'
+adding 'ride/index.html'
+adding 'ride/local_process.py'
+adding 'ride/mock_vllm.py'
+adding 'ride/registry.py'
+adding 'ride/runtime.py'
+adding 'ride/scoped_actions.py'
+adding 'ride/serve_model.py'
+adding 'ride/server.py'
+adding 'ride/sdk/__init__.py'
+adding 'ride/sdk/adapter.py'
+adding 'ride/sdk/client.py'
+adding 'ride/sdk/external_actions.py'
+adding 'ride/sdk/journal.py'
+adding 'ride/sdk/objects.py'
+adding 'ride/sdk/serve.py'
+adding 'ride/sdk/serve_capacity.py'
+adding 'ride/sdk/testing.py'
+adding 'ride_control_plane-0.3.4+ridev01.7.dist-info/METADATA'
+adding 'ride_control_plane-0.3.4+ridev01.7.dist-info/WHEEL'
+adding 'ride_control_plane-0.3.4+ridev01.7.dist-info/entry_points.txt'
+adding 'ride_control_plane-0.3.4+ridev01.7.dist-info/top_level.txt'
+adding 'ride_control_plane-0.3.4+ridev01.7.dist-info/RECORD'
+removing build/bdist.macosx-11.0-arm64/wheel
+Successfully built acceptance/framework-v01/wheels/ride_control_plane-0.3.4+ridev01.7-py3-none-any.whl
+Building wheel...
+running egg_info
+writing ride_serve_kv_mod.egg-info/PKG-INFO
+writing dependency_links to ride_serve_kv_mod.egg-info/dependency_links.txt
+writing entry points to ride_serve_kv_mod.egg-info/entry_points.txt
+writing requirements to ride_serve_kv_mod.egg-info/requires.txt
+writing top-level names to ride_serve_kv_mod.egg-info/top_level.txt
+reading manifest file 'ride_serve_kv_mod.egg-info/SOURCES.txt'
+writing manifest file 'ride_serve_kv_mod.egg-info/SOURCES.txt'
+running bdist_wheel
+running build
+running build_py
+copying ride_serve_kv/__init__.py -> build/lib/ride_serve_kv
+running egg_info
+writing ride_serve_kv_mod.egg-info/PKG-INFO
+writing dependency_links to ride_serve_kv_mod.egg-info/dependency_links.txt
+writing entry points to ride_serve_kv_mod.egg-info/entry_points.txt
+writing requirements to ride_serve_kv_mod.egg-info/requires.txt
+writing top-level names to ride_serve_kv_mod.egg-info/top_level.txt
+reading manifest file 'ride_serve_kv_mod.egg-info/SOURCES.txt'
+writing manifest file 'ride_serve_kv_mod.egg-info/SOURCES.txt'
+installing to build/bdist.macosx-11.0-arm64/wheel
+running install
+running install_lib
+creating build/bdist.macosx-11.0-arm64/wheel
+creating build/bdist.macosx-11.0-arm64/wheel/ride_serve_kv
+copying build/lib/ride_serve_kv/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./ride_serve_kv
+copying build/lib/ride_serve_kv/__main__.py -> build/bdist.macosx-11.0-arm64/wheel/./ride_serve_kv
+running install_egg_info
+Copying ride_serve_kv_mod.egg-info to build/bdist.macosx-11.0-arm64/wheel/./ride_serve_kv_mod-0.1.1-py3.12.egg-info
+running install_scripts
+creating build/bdist.macosx-11.0-arm64/wheel/ride_serve_kv_mod-0.1.1.dist-info/WHEEL
+creating '/Users/myc/workspace/ride-ray-serve-llm-reference/acceptance/framework-v01/wheels/.tmp-1jc923j8/ride_serve_kv_mod-0.1.1-py3-none-any.whl' and adding 'build/bdist.macosx-11.0-arm64/wheel' to it
+adding 'ride_serve_kv/__init__.py'
+adding 'ride_serve_kv/__main__.py'
+adding 'ride_serve_kv_mod-0.1.1.dist-info/METADATA'
+adding 'ride_serve_kv_mod-0.1.1.dist-info/WHEEL'
+adding 'ride_serve_kv_mod-0.1.1.dist-info/entry_points.txt'
+adding 'ride_serve_kv_mod-0.1.1.dist-info/top_level.txt'
+adding 'ride_serve_kv_mod-0.1.1.dist-info/RECORD'
+removing build/bdist.macosx-11.0-arm64/wheel
+Successfully built acceptance/framework-v01/wheels/ride_serve_kv_mod-0.1.1-py3-none-any.whl
+Building wheel...
+running egg_info
+writing src/ride_instance_controller.egg-info/PKG-INFO
+writing dependency_links to src/ride_instance_controller.egg-info/dependency_links.txt
+writing entry points to src/ride_instance_controller.egg-info/entry_points.txt
+writing requirements to src/ride_instance_controller.egg-info/requires.txt
+writing top-level names to src/ride_instance_controller.egg-info/top_level.txt
+reading manifest file 'src/ride_instance_controller.egg-info/SOURCES.txt'
+writing manifest file 'src/ride_instance_controller.egg-info/SOURCES.txt'
+running bdist_wheel
+running build
+running build_py
+copying src/instance_controller/serve_adapter.py -> build/lib/instance_controller
+copying src/instance_controller/serve_actor.py -> build/lib/instance_controller
+running egg_info
+writing src/ride_instance_controller.egg-info/PKG-INFO
+writing dependency_links to src/ride_instance_controller.egg-info/dependency_links.txt
+writing entry points to src/ride_instance_controller.egg-info/entry_points.txt
+writing requirements to src/ride_instance_controller.egg-info/requires.txt
+writing top-level names to src/ride_instance_controller.egg-info/top_level.txt
+reading manifest file 'src/ride_instance_controller.egg-info/SOURCES.txt'
+writing manifest file 'src/ride_instance_controller.egg-info/SOURCES.txt'
+installing to build/bdist.macosx-11.0-arm64/wheel
+running install
+running install_lib
+creating build/bdist.macosx-11.0-arm64/wheel
+creating build/bdist.macosx-11.0-arm64/wheel/instance_controller
+copying build/lib/instance_controller/metrics.py -> build/bdist.macosx-11.0-arm64/wheel/./instance_controller
+copying build/lib/instance_controller/service.py -> build/bdist.macosx-11.0-arm64/wheel/./instance_controller
+copying build/lib/instance_controller/controller.py -> build/bdist.macosx-11.0-arm64/wheel/./instance_controller
+copying build/lib/instance_controller/serve_adapter.py -> build/bdist.macosx-11.0-arm64/wheel/./instance_controller
+copying build/lib/instance_controller/adapter.py -> build/bdist.macosx-11.0-arm64/wheel/./instance_controller
+copying build/lib/instance_controller/serve_demand.py -> build/bdist.macosx-11.0-arm64/wheel/./instance_controller
+copying build/lib/instance_controller/policy.py -> build/bdist.macosx-11.0-arm64/wheel/./instance_controller
+copying build/lib/instance_controller/__init__.py -> build/bdist.macosx-11.0-arm64/wheel/./instance_controller
+copying build/lib/instance_controller/workload_observation.py -> build/bdist.macosx-11.0-arm64/wheel/./instance_controller
+copying build/lib/instance_controller/serve_actor.py -> build/bdist.macosx-11.0-arm64/wheel/./instance_controller
+copying build/lib/instance_controller/workload_strategy.py -> build/bdist.macosx-11.0-arm64/wheel/./instance_controller
+copying build/lib/instance_controller/__main__.py -> build/bdist.macosx-11.0-arm64/wheel/./instance_controller
+running install_egg_info
+Copying src/ride_instance_controller.egg-info to build/bdist.macosx-11.0-arm64/wheel/./ride_instance_controller-0.1.7+serve260.3-py3.12.egg-info
+running install_scripts
+creating build/bdist.macosx-11.0-arm64/wheel/ride_instance_controller-0.1.7+serve260.3.dist-info/WHEEL
+creating '/Users/myc/workspace/ride-ray-serve-llm-reference/acceptance/framework-v01/wheels/.tmp-tqip3e32/ride_instance_controller-0.1.7+serve260.3-py3-none-any.whl' and adding 'build/bdist.macosx-11.0-arm64/wheel' to it
+adding 'instance_controller/__init__.py'
+adding 'instance_controller/__main__.py'
+adding 'instance_controller/adapter.py'
+adding 'instance_controller/controller.py'
+adding 'instance_controller/metrics.py'
+adding 'instance_controller/policy.py'
+adding 'instance_controller/serve_actor.py'
+adding 'instance_controller/serve_adapter.py'
+adding 'instance_controller/serve_demand.py'
+adding 'instance_controller/service.py'
+adding 'instance_controller/workload_observation.py'
+adding 'instance_controller/workload_strategy.py'
+adding 'ride_instance_controller-0.1.7+serve260.3.dist-info/METADATA'
+adding 'ride_instance_controller-0.1.7+serve260.3.dist-info/WHEEL'
+adding 'ride_instance_controller-0.1.7+serve260.3.dist-info/entry_points.txt'
+adding 'ride_instance_controller-0.1.7+serve260.3.dist-info/top_level.txt'
+adding 'ride_instance_controller-0.1.7+serve260.3.dist-info/RECORD'
+removing build/bdist.macosx-11.0-arm64/wheel
+Successfully built acceptance/framework-v01/wheels/ride_instance_controller-0.1.7+serve260.3-py3-none-any.whl

@@ -1,0 +1,66 @@
+{
+  "run": "framework05",
+  "application": "ride-v01-framework05-04000000",
+  "cluster": "10.72.2.73:54979",
+  "nodes": [
+    [
+      "c7470c07555b44d1b8467e9c83437b78a3364d65abf79319207f4e85",
+      "10.72.5.59"
+    ],
+    [
+      "f5c5f401327c5a0758cccc91c204baf5247a3b8b07fa1002163881a2",
+      "10.72.2.73"
+    ],
+    [
+      "00568adfa61c062984b3d486486b88f854a31ca17736cc212e915f94",
+      "10.72.1.90"
+    ],
+    [
+      "58af1aab519fcee061207224a7ee2d3a3ad1ef89d4be7512f246cf59",
+      "10.72.0.168"
+    ]
+  ],
+  "mod_jobs": {
+    "ride-v01-framework05": "ride-model-myc-ride-v01-four-c7d329802ef74e61bc6f76865045f0bb-a8f6756e",
+    "framework05-request": "ride-controller-myc-ride-v01-four-c7d329802ef74e61bc6f76865045f0bb-19e271f8",
+    "framework05-kv": "ride-controller-myc-ride-v01-four-c7d329802ef74e61bc6f76865045f0bb-f16e4aea",
+    "framework05-instance": "ride-controller-myc-ride-v01-four-c7d329802ef74e61bc6f76865045f0bb-bcc02e1f"
+  },
+  "hits": [
+    16.0,
+    352.0,
+    0.0,
+    352.0
+  ],
+  "distribution": {
+    "o9fcdr7b": {
+      "head": 32,
+      "distributed": 4
+    },
+    "j704xagr": {
+      "head": 0,
+      "distributed": 4
+    },
+    "znwo8sfl": {
+      "head": 0,
+      "distributed": 4
+    },
+    "c0w3w36c": {
+      "head": 0,
+      "distributed": 4
+    }
+  },
+  "action_count": 5,
+  "executed_chats": 281,
+  "soak_output_tokens": 3600,
+  "soak_seconds": 3611.229017019272,
+  "soak_programs": 75,
+  "max_heartbeat_gap_s": 48.890629529953,
+  "removed": {
+    "event": "removed",
+    "unix": 1796368984.1975787,
+    "app": "ride-v01-framework05",
+    "apps": [],
+    "available": 4.0
+  }
+}

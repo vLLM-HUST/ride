@@ -1,0 +1,85 @@
+{
+  "job": "ride-v01-access-framework05-1796365514904179000",
+  "servers": [
+    {
+      "logs": [
+        "INFO 2026-12-04 06:22:11,398 ride-v01-framework05-04000000_LLMServer:qwen znwo8sfl edge-0-0 -- POST /ride-v01-framework05/v1/chat/completions 200 612.1ms",
+        "INFO 2026-12-04 06:22:11,924 ride-v01-framework05-04000000_LLMServer:qwen znwo8sfl edge-0-1 -- POST /ride-v01-framework05/v1/chat/completions 200 513.7ms",
+        "INFO 2026-12-04 06:22:12,451 ride-v01-framework05-04000000_LLMServer:qwen znwo8sfl edge-0-2 -- POST /ride-v01-framework05/v1/chat/completions 200 516.1ms",
+        "INFO 2026-12-04 06:22:12,976 ride-v01-framework05-04000000_LLMServer:qwen znwo8sfl edge-0-3 -- POST /ride-v01-framework05/v1/chat/completions 200 511.7ms"
+      ],
+      "files": [
+        "replica_ride-v01-framework05-04000000_LLMServer_qwen_znwo8sfl.log"
+      ],
+      "node": "10.72.5.59"
+    },
+    {
+      "logs": [
+        "INFO 2026-12-04 06:22:08,822 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-0 -- POST /ride-v01-framework05/v1/chat/completions 200 1434.3ms",
+        "INFO 2026-12-04 06:22:08,851 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-1 -- POST /ride-v01-framework05/v1/chat/completions 200 1457.0ms",
+        "INFO 2026-12-04 06:22:08,855 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-2 -- POST /ride-v01-framework05/v1/chat/completions 200 1460.5ms",
+        "INFO 2026-12-04 06:22:08,874 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-3 -- POST /ride-v01-framework05/v1/chat/completions 200 1452.4ms",
+        "INFO 2026-12-04 06:22:08,876 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-4 -- POST /ride-v01-framework05/v1/chat/completions 200 1453.1ms",
+        "INFO 2026-12-04 06:22:08,878 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-5 -- POST /ride-v01-framework05/v1/chat/completions 200 1454.6ms",
+        "INFO 2026-12-04 06:22:08,880 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-6 -- POST /ride-v01-framework05/v1/chat/completions 200 1444.9ms",
+        "INFO 2026-12-04 06:22:08,881 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-7 -- POST /ride-v01-framework05/v1/chat/completions 200 1445.0ms",
+        "INFO 2026-12-04 06:22:08,882 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-8 -- POST /ride-v01-framework05/v1/chat/completions 200 1445.3ms",
+        "INFO 2026-12-04 06:22:08,882 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-9 -- POST /ride-v01-framework05/v1/chat/completions 200 1445.0ms",
+        "INFO 2026-12-04 06:22:08,883 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-10 -- POST /ride-v01-framework05/v1/chat/completions 200 1440.2ms",
+        "INFO 2026-12-04 06:22:08,885 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-11 -- POST /ride-v01-framework05/v1/chat/completions 200 1441.8ms",
+        "INFO 2026-12-04 06:22:08,889 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-12 -- POST /ride-v01-framework05/v1/chat/completions 200 1444.4ms",
+        "INFO 2026-12-04 06:22:08,890 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-13 -- POST /ride-v01-framework05/v1/chat/completions 200 1445.1ms",
+        "INFO 2026-12-04 06:22:08,898 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-14 -- POST /ride-v01-framework05/v1/chat/completions 200 1452.8ms",
+        "INFO 2026-12-04 06:22:08,904 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-15 -- POST /ride-v01-framework05/v1/chat/completions 200 1458.2ms",
+        "INFO 2026-12-04 06:22:10,232 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-16 -- POST /ride-v01-framework05/v1/chat/completions 200 1388.8ms",
+        "INFO 2026-12-04 06:22:10,351 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-17 -- POST /ride-v01-framework05/v1/chat/completions 200 1473.6ms",
+        "INFO 2026-12-04 06:22:10,370 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-18 -- POST /ride-v01-framework05/v1/chat/completions 200 1481.2ms",
+        "INFO 2026-12-04 06:22:10,371 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-19 -- POST /ride-v01-framework05/v1/chat/completions 200 1458.6ms",
+        "INFO 2026-12-04 06:22:10,404 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-20 -- POST /ride-v01-framework05/v1/chat/completions 200 1437.1ms",
+        "INFO 2026-12-04 06:22:10,425 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-21 -- POST /ride-v01-framework05/v1/chat/completions 200 1457.0ms",
+        "INFO 2026-12-04 06:22:10,430 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-22 -- POST /ride-v01-framework05/v1/chat/completions 200 1455.2ms",
+        "INFO 2026-12-04 06:22:10,432 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-23 -- POST /ride-v01-framework05/v1/chat/completions 200 1444.8ms",
+        "INFO 2026-12-04 06:22:10,446 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-24 -- POST /ride-v01-framework05/v1/chat/completions 200 1455.4ms",
+        "INFO 2026-12-04 06:22:10,460 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-25 -- POST /ride-v01-framework05/v1/chat/completions 200 1452.0ms",
+        "INFO 2026-12-04 06:22:10,478 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-26 -- POST /ride-v01-framework05/v1/chat/completions 200 1420.8ms",
+        "INFO 2026-12-04 06:22:10,480 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-27 -- POST /ride-v01-framework05/v1/chat/completions 200 1420.0ms",
+        "INFO 2026-12-04 06:22:10,498 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-28 -- POST /ride-v01-framework05/v1/chat/completions 200 1437.4ms",
+        "INFO 2026-12-04 06:22:10,499 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-29 -- POST /ride-v01-framework05/v1/chat/completions 200 1422.1ms",
+        "INFO 2026-12-04 06:22:10,499 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-30 -- POST /ride-v01-framework05/v1/chat/completions 200 1420.7ms",
+        "INFO 2026-12-04 06:22:10,531 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b four-31 -- POST /ride-v01-framework05/v1/chat/completions 200 1432.9ms",
+        "INFO 2026-12-04 06:22:11,404 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b edge-1-0 -- POST /ride-v01-framework05/v1/chat/completions 200 510.1ms",
+        "INFO 2026-12-04 06:22:11,924 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b edge-1-1 -- POST /ride-v01-framework05/v1/chat/completions 200 508.4ms",
+        "INFO 2026-12-04 06:22:12,448 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b edge-1-2 -- POST /ride-v01-framework05/v1/chat/completions 200 513.9ms",
+        "INFO 2026-12-04 06:22:12,798 ride-v01-framework05-04000000_LLMServer:qwen o9fcdr7b edge-1-3 -- POST /ride-v01-framework05/v1/chat/completions 200 337.7ms"
+      ],
+      "files": [
+        "replica_ride-v01-framework05-04000000_LLMServer_qwen_o9fcdr7b.log"
+      ],
+      "node": "10.72.2.73"
+    },
+    {
+      "logs": [
+        "INFO 2026-12-04 06:22:11,446 ride-v01-framework05-04000000_LLMServer:qwen j704xagr edge-2-0 -- POST /ride-v01-framework05/v1/chat/completions 200 688.6ms",
+        "INFO 2026-12-04 06:22:11,956 ride-v01-framework05-04000000_LLMServer:qwen j704xagr edge-2-1 -- POST /ride-v01-framework05/v1/chat/completions 200 497.9ms",
+        "INFO 2026-12-04 06:22:12,464 ride-v01-framework05-04000000_LLMServer:qwen j704xagr edge-2-2 -- POST /ride-v01-framework05/v1/chat/completions 200 496.2ms",
+        "INFO 2026-12-04 06:22:12,972 ride-v01-framework05-04000000_LLMServer:qwen j704xagr edge-2-3 -- POST /ride-v01-framework05/v1/chat/completions 200 498.7ms"
+      ],
+      "files": [
+        "replica_ride-v01-framework05-04000000_LLMServer_qwen_j704xagr.log"
+      ],
+      "node": "10.72.1.90"
+    },
+    {
+      "logs": [
+        "INFO 2026-12-04 06:22:11,513 ride-v01-framework05-04000000_LLMServer:qwen c0w3w36c edge-3-0 -- POST /ride-v01-framework05/v1/chat/completions 200 602.2ms",
+        "INFO 2026-12-04 06:22:12,049 ride-v01-framework05-04000000_LLMServer:qwen c0w3w36c edge-3-1 -- POST /ride-v01-framework05/v1/chat/completions 200 522.5ms",
+        "INFO 2026-12-04 06:22:12,564 ride-v01-framework05-04000000_LLMServer:qwen c0w3w36c edge-3-2 -- POST /ride-v01-framework05/v1/chat/completions 200 503.4ms",
+        "INFO 2026-12-04 06:22:13,073 ride-v01-framework05-04000000_LLMServer:qwen c0w3w36c edge-3-3 -- POST /ride-v01-framework05/v1/chat/completions 200 497.6ms"
+      ],
+      "files": [
+        "replica_ride-v01-framework05-04000000_LLMServer_qwen_c0w3w36c.log"
+      ],
+      "node": "10.72.0.168"
+    }
+  ]
+}

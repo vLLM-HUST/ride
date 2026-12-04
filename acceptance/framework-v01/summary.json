@@ -1,0 +1,200 @@
+{
+  "release": {
+    "release": "RIDE v0.1 / Programmable Control Plane RC1",
+    "runtime": "Ray 2.60.0",
+    "engine": "vLLM 0.30.1rc1.dev535+gd2125ea68",
+    "model": "/models/Qwen2.5-0.5B-Instruct",
+    "workspace": "admin/myc-ride-v01-four",
+    "hardware": "4 x RTX A6000",
+    "instance_source": "407b2355212956753f61fa7b88e13442742f5d8c",
+    "core_source": "aeb61074412607139de6425001bcd6e123cbb3e5",
+    "wheels": {
+      "ride_serve_kv_mod-0.1.1-py3-none-any.whl": {
+        "path": "acceptance/framework-v01/wheels/ride_serve_kv_mod-0.1.1-py3-none-any.whl",
+        "sha256": "3df2f4ee5a0b4e18d265144933fea276d46477865b8d4908910ee4a1a798d912",
+        "entry_points": "[ride.controllers]\nserve-kv = ride_serve_kv:Adapter\n"
+      },
+      "ride_control_plane-0.3.4+ridev01.7-py3-none-any.whl": {
+        "path": "acceptance/framework-v01/wheels/ride_control_plane-0.3.4+ridev01.7-py3-none-any.whl",
+        "sha256": "d8fbe7c2fa8fbc03f8d78fdfcc9c1696697cb477e3c9036e16a463f5de88cfd2",
+        "entry_points": "[console_scripts]\nride = ride.__main__:main\n\n[ride.model_services]\nray-serve-llm = ride.serve_model:Adapter\n"
+      },
+      "ride_instance_controller-0.1.7+serve260.3-py3-none-any.whl": {
+        "path": "acceptance/framework-v01/wheels/ride_instance_controller-0.1.7+serve260.3-py3-none-any.whl",
+        "sha256": "4c6e68ed55b053494cd5228e97ac372366026d51900deb90c222bc4815a9f861",
+        "entry_points": "[console_scripts]\ninstance-controller = instance_controller.__main__:main\nride-serve-instance = instance_controller.serve_actor:main\n\n[ride.controllers]\ninstance-scaling = instance_controller.adapter:Adapter\ninstance-serve-scaling = instance_controller.serve_adapter:Adapter\n"
+      },
+      "vllm_hust_thunderagent_controller-0.1.5+ridev01.1-py3-none-any.whl": {
+        "path": "acceptance/runs/v01-four-9455/wheels/vllm_hust_thunderagent_controller-0.1.5+ridev01.1-py3-none-any.whl",
+        "sha256": "dc17d0b7f5d6ecbd242db6e769d111a6730151997f644eec5b67b06dda1af628",
+        "entry_points": "[console_scripts]\nrequest-throttling-controller = thunderagent_controller_mod.__main__:main\nthunderagent-controller = thunderagent_controller_mod.__main__:main\nthunderagent-controller-legacy = thunderagent_controller_mod.legacy_cli:main\n\n[ride.controllers]\nrequest-throttling-managed = thunderagent_controller_mod.ride_managed:Adapter\n\n[ride.serve_applications.v1]\nrequest-throttling = thunderagent_controller_mod.ray_serve:build_controller\nrequest-throttling-model = thunderagent_controller_mod.ray_serve:build_model\n\n[vllm_hust.extension_bundles]\norg.vllm-hust.request-throttling-controller = thunderagent_controller_mod.manifests\n\n[vllm_hust_ext.providers]\nrequest-throttling-controller = thunderagent_controller_mod.ecpa_provider:RequestThrottlingControllerProvider\n"
+      }
+    },
+    "previous_dependency_lock": "acceptance/runs/v01-four-9455/wheel-lock.json",
+    "contract_sha256": "3867f9d38303a8d60b5223e2512a98be14db7c625236f7eeef8bfcae81a0225a",
+    "request_plugin": "vllm-hust-thunderagent-controller 0.1.5+ridev01.1"
+  },
+  "framework_acceptance": "INCOMPLETE",
+  "profile": "9455 dedicated four-A6000 workspace; quiescent single-replica APC invalidation",
+  "gates": {
+    "integration": "PASS",
+    "service": "BLOCKED",
+    "ordinary_chat": "PASS"
+  },
+  "policy_performance_acceptance": "NOT PASSED",
+  "original_long_requests": 17,
+  "corrected_long_requests": [],
+  "ordinary_chat": {
+    "low-stream": {
+      "pairs": [
+        {
+          "host": "tm1",
+          "latency_change_pct": 11.578110455563252,
+          "goodput_change_pct": 0.0
+        },
+        {
+          "host": "tm2",
+          "latency_change_pct": -15.817461974174208,
+          "goodput_change_pct": 0.0
+        },
+        {
+          "host": "tm4",
+          "latency_change_pct": 0.17153447764663987,
+          "goodput_change_pct": 0.0
+        }
+      ],
+      "median_latency_change_pct": 0.17153447764663987,
+      "median_goodput_change_pct": 0.0
+    },
+    "low-full": {
+      "pairs": [
+        {
+          "host": "tm1",
+          "latency_change_pct": 4.623922128929392,
+          "goodput_change_pct": 0.0
+        },
+        {
+          "host": "tm2",
+          "latency_change_pct": -0.4843914475789135,
+          "goodput_change_pct": 0.0
+        },
+        {
+          "host": "tm4",
+          "latency_change_pct": 29.008368966369602,
+          "goodput_change_pct": 0.0
+        }
+      ],
+      "median_latency_change_pct": 4.623922128929392,
+      "median_goodput_change_pct": 0.0
+    },
+    "high-stream": {
+      "pairs": [
+        {
+          "host": "tm1",
+          "latency_change_pct": 5.895113411300668,
+          "goodput_change_pct": 0.0
+        },
+        {
+          "host": "tm2",
+          "latency_change_pct": 18.38926985275615,
+          "goodput_change_pct": 0.0
+        },
+        {
+          "host": "tm4",
+          "latency_change_pct": 26.93113724039502,
+          "goodput_change_pct": 0.0
+        }
+      ],
+      "median_latency_change_pct": 18.38926985275615,
+      "median_goodput_change_pct": 0.0
+    },
+    "high-full": {
+      "pairs": [
+        {
+          "host": "tm1",
+          "latency_change_pct": -0.9694163418164092,
+          "goodput_change_pct": 0.0
+        },
+        {
+          "host": "tm2",
+          "latency_change_pct": 2.948023577440928,
+          "goodput_change_pct": 0.0
+        },
+        {
+          "host": "tm4",
+          "latency_change_pct": -1.0504339805162743,
+          "goodput_change_pct": 0.0
+        }
+      ],
+      "median_latency_change_pct": -0.9694163418164092,
+      "median_goodput_change_pct": 0.0
+    }
+  },
+  "audit": {
+    "run": "framework05",
+    "application": "ride-v01-framework05-04000000",
+    "cluster": "10.72.2.73:54979",
+    "nodes": [
+      [
+        "c7470c07555b44d1b8467e9c83437b78a3364d65abf79319207f4e85",
+        "10.72.5.59"
+      ],
+      [
+        "f5c5f401327c5a0758cccc91c204baf5247a3b8b07fa1002163881a2",
+        "10.72.2.73"
+      ],
+      [
+        "00568adfa61c062984b3d486486b88f854a31ca17736cc212e915f94",
+        "10.72.1.90"
+      ],
+      [
+        "58af1aab519fcee061207224a7ee2d3a3ad1ef89d4be7512f246cf59",
+        "10.72.0.168"
+      ]
+    ],
+    "mod_jobs": {
+      "ride-v01-framework05": "ride-model-myc-ride-v01-four-c7d329802ef74e61bc6f76865045f0bb-a8f6756e",
+      "framework05-request": "ride-controller-myc-ride-v01-four-c7d329802ef74e61bc6f76865045f0bb-19e271f8",
+      "framework05-kv": "ride-controller-myc-ride-v01-four-c7d329802ef74e61bc6f76865045f0bb-f16e4aea",
+      "framework05-instance": "ride-controller-myc-ride-v01-four-c7d329802ef74e61bc6f76865045f0bb-bcc02e1f"
+    },
+    "hits": [
+      16.0,
+      352.0,
+      0.0,
+      352.0
+    ],
+    "distribution": {
+      "o9fcdr7b": {
+        "head": 32,
+        "distributed": 4
+      },
+      "j704xagr": {
+        "head": 0,
+        "distributed": 4
+      },
+      "znwo8sfl": {
+        "head": 0,
+        "distributed": 4
+      },
+      "c0w3w36c": {
+        "head": 0,
+        "distributed": 4
+      }
+    },
+    "action_count": 5,
+    "executed_chats": 281,
+    "soak_output_tokens": 3600,
+    "soak_seconds": 3611.229017019272,
+    "soak_programs": 75,
+    "max_heartbeat_gap_s": 48.890629529953,
+    "removed": {
+      "event": "removed",
+      "unix": 1796368984.1975787,
+      "app": "ride-v01-framework05",
+      "apps": [],
+      "available": 4.0
+    }
+  },
+  "service_probe": {}
+}

@@ -1,0 +1,11 @@
+2026-12-04 Asia/Shanghai. Scope: myc-ride-v01-four, second deployment service-mode run frameworksvc01.
+python3 acceptance/framework-v01/deploy.py frameworksvc01 --service
+During staging, SSH returned 255: Connection to UNKNOWN port 65535 timed out
+prior completed trial used the same strict known-host key and the same route
+ssh -o 'ProxyCommand=/usr/bin/nc -b en0 %h %p' -o HostName=222.20.95.34 -p 50032 -o BatchMode=yes -o StrictHostKeyChecking=yes campus-50032 hostname
+Connection timed out during banner exchange
+ssh -o BatchMode=yes -o ConnectTimeout=7 campus-50032 hostname
+channel 0: open failed: connect failed: Connection refused
+curl --interface en0 --noproxy '*' -LsS --max-time 12 -o /dev/null -w '%{http_code}' https://coder-9455.sage.org.ai/api/v2/buildinfo
+502
+TCP/banner/HTTP responses do not establish the cause of loss of access. No shared gateway or deployment was changed.
