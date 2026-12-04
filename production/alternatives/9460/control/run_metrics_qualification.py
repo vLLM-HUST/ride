@@ -80,23 +80,29 @@ def main():
     def phase(action,flags=(),required=True):
         return capture(output,"operate_mixed",[action,*common,"--operation",args.revision+"-"+action,*flags],required=required)
     checked=phase("check")
+    def retire_after_gate(study, evidence):
+        subprocess.run([sys.executable,str(ROOT/"export_mixed.py"),"--run",args.generation,"--study",study,
+                        "--model-job",job,str(evidence)],check=True)
+        capture(output,"operate_dual",["stop",*dual])
+        target=evidence/"mixed-target.json"
+        if not target.is_file():target=evidence/"handoff/mixed-target.json"
+        with (output/"released-drivers.json").open("xb") as out:
+            subprocess.run([sys.executable,str(ROOT/"read_devices.py"),"--expected-run",args.generation,
+                            "--target",str(target),"--require-idle"],check=True,stdout=out)
     if args.targeted_precheck:
         if not args.candidate_lock:raise ValueError("Explicit candidate lock required for correctness-only qualification")
         result=phase("precheck",required=False)
         phase("remove")
         study=checked["result"]["run"]
-        subprocess.run([sys.executable,str(ROOT/"export_mixed.py"),"--run",args.generation,"--study",study,
-                        "--model-job",job,str(output/"precheck-evidence")],check=True)
-        capture(output,"operate_dual",["stop",*dual])
-        with (output/"released-drivers.json").open("xb") as out:
-            subprocess.run([sys.executable,str(ROOT/"read_devices.py"),"--expected-run",args.generation,
-                            "--target",str(output/"precheck-evidence/mixed-target.json"),"--require-idle"],check=True,stdout=out)
+        retire_after_gate(study,output/"precheck-evidence")
         print(json.dumps(dict(study=study,model_job=job,service=service,precheck_job_succeeded=bool(result),formal="NOT RUN")))
         return
     if args.handoff_precheck:
         if not args.candidate_lock or not args.engine_sampler:
             raise ValueError("Replica handoff requires an exact engine-sampler candidate lock")
-        phase("handoff")
+        if not phase("handoff",required=False):
+            retire_after_gate(checked["result"]["run"],output/"handoff-failed")
+            raise RuntimeError("Replica handoff qualification failed; diagnostic evidence retained and formal workload not started")
     phase("calibrate")
     phase("setup")
     frozen=phase("freeze")
