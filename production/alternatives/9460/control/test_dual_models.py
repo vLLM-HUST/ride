@@ -38,6 +38,28 @@ def test_file_verification_rejects_extra_or_truncated_weights(tmp_path):
 def test_active_controller_and_foreign_model_block_default_release():
     status={"workspace":"admin/myc-ride-prod-260","run_id":"runtime","controllers":[],"model_services":[]}
     check_runtime(status,"runtime")
-    for row in (dict(controllers=[{"job_status":"RUNNING"}]),dict(model_services=[{"id":"external"}])):
+    for row in (dict(controllers=[{"job_status":"RUNNING"}]),dict(model_services=[{"id":"external","job_status":"RUNNING"}])):
         with pytest.raises(ValueError):
             check_runtime(dict(status,**row),"runtime")
+
+def test_three_mod_profile_only_small_model_has_guard_and_scoped_key(tmp_path):
+    from dual_models import target, kv_key
+    key=tmp_path/"private-kv"
+    kv_key(key)
+    assert key.stat().st_mode & 0o077 == 0 and len(key.read_bytes())>=32
+    paths={k:tmp_path/v for k,v in MODELS.items()}
+    cfg=configuration(paths,"three-mod",key)
+    normal=configuration(paths)
+    entries={e["model_loading_config"]["model_id"]:e for e in cfg["args"]["llm_configs"]}
+    assert cfg["external_scaler_enabled"] and not normal["external_scaler_enabled"]
+    assert cfg["id"]==target("three-mod")[0] and normal["id"]!=cfg["id"]
+    assert all(e["deployment_config"]["autoscaling_config"] is None for e in entries.values())
+    assert entries["qwen-0.5b"]["server_cls"]=="ride_serve_kv.guarded_server.LLMServer"
+    assert entries["qwen-0.5b"]["log_engine_metrics"] is True
+    assert entries["qwen-0.5b"]["runtime_env"]["env_vars"]["RIDE_KV_RESET_TOKEN_FILE"]==str(key)
+    assert str(key) not in json.dumps(entries["qwen-7b"])
+    assert str(key) not in json.dumps(cfg["args"]["ingress_deployment_config"])
+    assert key.read_text() not in json.dumps(cfg)
+    path=tmp_path/"qual.json";path.write_text(json.dumps(cfg))
+    assert Adapter.load(dict(configuration=str(path),configuration_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                             id=cfg["id"],endpoint=cfg["endpoint"],model="qwen-7b"))[1]==list(MODELS)

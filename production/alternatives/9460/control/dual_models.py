@@ -47,7 +47,25 @@ def seal(path, value):
     check(path.read_bytes()==raw,"state differs: "+path.name)
 
 
-def configuration(paths):
+def target(profile):
+    check(profile in ("dual","three-mod"),"unknown deployment profile")
+    name=SERVICE if profile=="dual" else SERVICE+"-qualification"
+    return name,"http://127.0.0.1:18671/"+name
+
+
+def kv_key(path):
+    import secrets
+    if not path.exists():
+        try:
+            with os.fdopen(os.open(path,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600),"w") as f:
+                f.write(secrets.token_hex(32))
+        except FileExistsError:
+            pass
+    check(not path.is_symlink() and path.is_file() and path.stat().st_mode & 0o077==0
+          and path.stat().st_uid==os.getuid() and len(path.read_bytes())>=32, "unsafe KV-only credential")
+
+
+def configuration(paths,profile="dual",credential=None):
     # The same validated compatibility hook and Ray 2.60 placement layout as the single-model test.
     source=str(BASE/"source")
     env={"PYTHONPATH":source+":/vllm-workspace/vllm","HF_HUB_OFFLINE":"1","TRANSFORMERS_OFFLINE":"1",
@@ -61,11 +79,23 @@ def configuration(paths):
                   deployment_config={**fixed,"ray_actor_options":{"num_cpus":1,"resources":{"NPU":1}}},
                   engine_kwargs={"dtype":"float16","max_model_len":2048,"max_num_seqs":8,"gpu_memory_utilization":0.35,
                                  "enforce_eager":True,"tensor_parallel_size":1},log_engine_metrics=False))
-    return dict(id=SERVICE,endpoint=ENDPOINT,external_scaler_enabled=False,
+    if profile=="three-mod":
+        check(credential and Path(credential).is_absolute(),"qualification needs an absolute private KV credential file")
+        guarded=next(r for r in models if r["model_loading_config"]["model_id"]=="qwen-0.5b")
+        guarded["server_cls"]="ride_serve_kv.guarded_server.LLMServer"
+        guarded["log_engine_metrics"]=True
+        guarded["runtime_env"]={**runtime,"env_vars":{**env,"RIDE_KV_RESET_TOKEN_FILE":str(credential)}}
+    service,endpoint=target(profile)
+    return dict(id=service,endpoint=endpoint,external_scaler_enabled=profile=="three-mod",
                 args=dict(llm_configs=models,ingress_deployment_config={**fixed,"ray_actor_options":{"runtime_env":runtime}}))
 
 
-def check_files(paths, locked):
+def fingerprint(path):
+    st=path.stat()
+    return [st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,st.st_ctime_ns]
+
+
+def check_files(paths, locked, previous=None):
     result={}
     for model, folder in paths.items():
         folder=Path(folder)
@@ -73,12 +103,19 @@ def check_files(paths, locked):
         expected=locked[model]
         actual={p.name for p in folder.glob("*.safetensors")}
         check(actual=={n for n in expected if n.endswith(".safetensors")}, "missing or extra weight shards: "+model)
+        manifest={}
         for n,d in expected.items():
-            check(n==Path(n).name and sha_file(folder/n)==d,"artifact differs: "+model+"/"+n)
+            check(n==Path(n).name,"unsafe artifact path")
+            file=folder/n
+            before=fingerprint(file)
+            cached=(previous or {}).get(model,{}).get("files",{}).get(n)
+            observed=cached["sha256"] if cached and cached["identity"]==before else sha_file(file)
+            check(observed==d and fingerprint(file)==before,"artifact differs: "+model+"/"+n)
+            manifest[n]=dict(sha256=observed,identity=before)
         if len(actual)>1:
             index=read(folder/"model.safetensors.index.json")["weight_map"]
             check(index and set(index.values())==actual,"weight index points to different shards")
-        result[model]=dict(path=str(folder),verified_files=len(expected),weights=sorted(actual))
+        result[model]=dict(path=str(folder),verified_files=len(expected),weights=sorted(actual),files=manifest)
     return result
 
 
@@ -88,11 +125,46 @@ def get_apps(http, token):
     return r.json()
 
 
-def check_runtime(row, exp):
+SMOKE="myc-ride-9460-qwen"
+
+
+def neighbor_identity(http, token, active, apps, enabled):
+    if SMOKE not in apps["applications"]:
+        return None
+    check(enabled,"existing smoke service requires --preserve-smoke")
+    app=apps["applications"][SMOKE]
+    record=read(BASE/"serving"/("owner-"+active["run"]+".json"))
+    check((record["app"],record["gcs"],record["deployed"])==(SMOKE,active["gcs"],app["last_deployed_time_s"])
+          and app["route_prefix"]=="/"+SMOKE and app["status"]=="RUNNING","external smoke owner or epoch differs")
+    job=SMOKE+"-"+record["sha256"][:12]
+    response=http.get(DASHBOARD+"/api/jobs/"+job,headers={"Authorization":"Bearer "+token},timeout=8)
+    response.raise_for_status();observed=response.json()
+    check(observed["job_id"]==record["job_id"] and observed["submission_id"]==job and observed["status"]=="RUNNING",
+          "external smoke model Job mismatch")
+    candidates=[key for key in app["deployments"] if key in ("LLMServer:qwen-0_5b","LLMServer:qwen-0.5b")]
+    check(len(candidates)==1, "ambiguous external smoke deployment")
+    dep=app["deployments"][candidates[0]]
+    rows=[r for r in dep["replicas"] if r["state"]=="RUNNING"]
+    check(dep["target_num_replicas"]==len(rows)==1 and
+          dep["deployment_config"]["ray_actor_options"]["resources"].get("NPU")==1,"external allocation drift")
+    return dict(app=SMOKE,job=job,deployed=record["deployed"],actor=rows[0]["actor_id"],npu=1)
+
+
+def smoke_generation(http):
+    res=http.post("http://127.0.0.1:18671/"+SMOKE+"/v1/chat/completions",
+                  json=dict(model="qwen-0.5b",messages=[dict(role="user",content="Name one planet.")],
+                            max_tokens=8,temperature=0),timeout=None)
+    res.raise_for_status();r=res.json()
+    check(r["model"]=="qwen-0.5b" and r["choices"][0]["message"]["content"].strip() and
+          r["usage"]["completion_tokens"]>0,"external smoke generation failed")
+    return dict(id=r["id"],model=r["model"],text=r["choices"][0]["message"]["content"],usage=r["usage"])
+
+
+def check_runtime(row, exp, service=SERVICE):
     check(row["workspace"]=="admin/myc-ride-prod-260" and row["run_id"]==exp,"wrong RIDE Runtime")
     check(not any(c["job_status"] in ("PENDING","RUNNING") for c in row["controllers"]),
           "production default requires inactive Mods; retire only the owned observer before handoff")
-    check(all(m["id"]==SERVICE for m in row["model_services"]), "another model is registered")
+    check(all(m["id"]==service or m["job_status"] in ("STOPPED","SUCCEEDED","FAILED") for m in row["model_services"]), "another model is registered")
 
 
 def bindings(args):
@@ -125,8 +197,11 @@ def command(args, locked):
     from ride.serve_model import Adapter
     from ray.util.scheduling_strategies import NodeAffinitySchedulingStrategy
     paths={"qwen-0.5b":Path(args.model_05),"qwen-7b":Path(args.model_7b)}
-    config=configuration(paths)
-    storage=scope/"models";storage.mkdir(mode=0o700,exist_ok=True)
+    service,endpoint=target(args.profile)
+    storage=scope/service;storage.mkdir(mode=0o700,exist_ok=True)
+    writer=storage/"kv-writer.token"
+    config=configuration(paths,args.profile,writer)
+
     cfg_file=storage/"dual.json"
     with requests.Session() as http:
         http.trust_env=False
@@ -136,32 +211,51 @@ def command(args, locked):
             check(row["job_id"]==args.expected_observer and row["type"]=="runtime-observer","unexpected observer identity")
             ack=sdk.controllers.stop("system-observer",expected_job_id=args.expected_observer)
             print(json.dumps(ack));return
-        check_runtime(status,args.expected_runtime)
         apps=get_apps(http,token)
+        neighbor=neighbor_identity(http,token,a,apps,args.preserve_smoke)
+        free_if_ours_absent=4-(neighbor["npu"] if neighbor else 0)
+        if args.action=="handoff-check":
+            check(neighbor is not None and set(apps["applications"])=={SMOKE} and
+                  ray.available_resources().get("NPU")==free_if_ours_absent==3,"warm handoff needs one live smoke and three free NPUs")
+            print(json.dumps(dict(protected=neighbor,real_response=smoke_generation(http),free_npu=3,needed_npu=2,
+                                  private_generation=a["run"],runtime=status["run_id"],external_service_modified=False)));return
+        if args.action=="mod-lifecycle":
+            check(args.profile=="three-mod" and args.role,"lifecycle requires qualification profile and official Mod role")
+            status=dict(status,controllers=[c for c in status["controllers"] if c["id"]!="qualification-"+args.role])
+        check_runtime(status,args.expected_runtime,service)
         if args.action in ("preflight","start"):
-            existing=[m for m in status["model_services"] if m["id"]==SERVICE]
+            existing=[m for m in status["model_services"] if m["id"]==service]
             # A recorded Job may be retried without another deployment.
             if not existing:
-                check(not apps["applications"],"existing Serve application: wait for explicit smoke handoff")
-                check(ray.available_resources().get("NPU")==4,"not all four reserved NPUs are free")
+                check(set(apps["applications"])==({SMOKE} if neighbor else set()),
+                      "unrecognized existing Serve application")
+                check(ray.available_resources().get("NPU")==free_if_ours_absent,"reserved accelerators in use by another workload")
+                if args.preserve_smoke:
+                    check(neighbor is not None,"designated smoke service must be live during warm handoff")
+                    seal(storage/"preserved-smoke.json",neighbor)
+                    check(smoke_generation(http)["id"],"external service pre-deployment response missing")
             check(set(locked)==set(MODELS),"incomplete frozen model manifest")
+            if args.profile=="three-mod":kv_key(writer)
             seal(cfg_file,config)
-            spec=dict(id=SERVICE,type="ray-serve-llm",model="qwen-0.5b",endpoint=ENDPOINT,executor="ray",num_cpus=0,
+            spec=dict(id=service,type="ray-serve-llm",model="qwen-0.5b",endpoint=endpoint,executor="ray",num_cpus=0,
                       configuration=str(cfg_file),configuration_sha256=sha_file(cfg_file),resources={"node:__internal_head__":0.001},
                       runtime_env={"env_vars":{"PATH":str(BASE/"venv/bin")+os.pathsep+os.environ["PATH"],
                           "PYTHONPATH":str(BASE/"source")+":/vllm-workspace/vllm","RAY_SERVE_VLLM023_COMPAT":"1",
                           "RAY_SERVE_LLM_ENABLE_DIRECT_STREAMING":"0","RAY_SERVE_LLM_ROUTER_HTTP_TIMEOUT":"-1"}})
             Adapter.load(spec)
             # The source module is sent by the operator as __main__, so its functions are cloudpickled by value.
-            def inspect_assets():
-                return dict(node=ray.get_runtime_context().get_node_id(),pod=socket.gethostname(),models=check_files(paths,locked))
+            def inspect_assets(prior):
+                return dict(node=ray.get_runtime_context().get_node_id(),pod=socket.gethostname(),models=check_files(paths,locked,prior))
             reader=ray.remote(num_cpus=0,max_retries=0)(inspect_assets)
             live={r["NodeManagerAddress"]:r["NodeID"] for r in ray.nodes() if r["Alive"] and r["Resources"].get("NPU")==1}
             check(set(live)==set(topology["nodes"]),"private worker membership drift")
             rows=[]
             for ip,node in sorted(live.items()):
-                item=ray.get(reader.options(scheduling_strategy=NodeAffinitySchedulingStrategy(node,False)).remote())
+                receipt=storage/("asset-"+node+".json")
+                prior=read(receipt)["models"] if receipt.exists() else None
+                item=ray.get(reader.options(scheduling_strategy=NodeAffinitySchedulingStrategy(node,False)).remote(prior))
                 check(item["node"]==node and item["pod"]==topology["nodes"][ip]["pod"],"foreign artifact observer")
+                seal(receipt,item)
                 rows.append(item)
             seal(storage/"files.json",rows)
             if args.action=="preflight":
@@ -171,29 +265,36 @@ def command(args, locked):
                 if http_opts:
                     check(http_opts["port"]==18671 and http_opts["host"]=="127.0.0.1" and
                           http_opts["request_timeout_s"] in (-1,None),"unsafe existing proxy settings")
-                serve.start(proxy_location="HeadOnly",http_options=dict(host="127.0.0.1",port=18671,request_timeout_s=-1))
-            ack=sdk.models.start(SERVICE,spec,expected_job_id=None,operation_id="dual-start-"+a["run"])
+                if neighbor:
+                    check(http_opts and http_opts["port"]==18671,"protected smoke proxy is absent")
+                else:
+                    serve.start(proxy_location="HeadOnly",http_options=dict(host="127.0.0.1",port=18671,request_timeout_s=-1))
+            ack=sdk.models.start(service,spec,expected_job_id=None,operation_id=service+"-start-"+a["run"])
             seal(storage/"owner.json",dict(job=ack["job_id"],runtime=args.expected_runtime,config=spec["configuration_sha256"]))
             print(json.dumps(ack));return
-        owned=read(storage/"owner.json");row=sdk.models.describe(SERVICE)
+        protected=storage/"preserved-smoke.json"
+        if protected.exists() and neighbor:
+            check(neighbor==read(protected),"protected smoke replica has changed")
+        owned=read(storage/"owner.json");row=sdk.models.describe(service)
         check(owned["runtime"]==args.expected_runtime and row["job_id"]==owned["job"],"unrelated model Job")
         if args.action=="stop":
             job=http.get(DASHBOARD+"/api/jobs/"+quote(owned["job"],safe=""),headers={"Authorization":"Bearer "+token},timeout=8)
             job.raise_for_status()
             identity=job.json()
             check(identity["submission_id"]==owned["job"] and identity["job_id"],"missing owned model Job ID")
-            application=SERVICE+"-"+identity["job_id"]
-            check(all(n==application for n,b in apps["applications"].items() if b.get("route_prefix")=="/"+SERVICE),
+            application=service+"-"+identity["job_id"]
+            check(all(n==application for n,b in apps["applications"].items() if b.get("route_prefix")=="/"+service),
                   "route reassigned before stop")
-            ack=sdk.models.stop(SERVICE,expected_job_id=owned["job"])
+            ack=sdk.models.stop(service,expected_job_id=owned["job"])
             deadline=time.monotonic()+300
             while time.monotonic()<deadline:
                 remaining=get_apps(http,token)["applications"]
-                stopped=sdk.models.describe(SERVICE)
+                stopped=sdk.models.describe(service)
                 if (stopped["job_status"]=="STOPPED" and application not in remaining and
-                        ray.available_resources().get("NPU")==4):
+                        ray.available_resources().get("NPU")==free_if_ours_absent):
                     print(json.dumps(dict(ack=ack,stopped_job=owned["job"],application_absent=application,
-                                          available_npu=4)));return
+                                          available_npu=free_if_ours_absent,protected_smoke=neighbor,
+                                          smoke_response=smoke_generation(http) if neighbor else None)));return
                 time.sleep(1)
             raise RuntimeError("model shutdown and release are not reconciled")
         check(row["ready"] and row["job_status"]=="RUNNING","owned model Job not Ready")
@@ -202,10 +303,10 @@ def command(args, locked):
         check(j["submission_id"]==owned["job"] and j["status"]=="RUNNING","model owner Job missing from private dashboard")
         outer=http.get("http://127.0.0.1:8265/api/jobs/"+quote(owned["job"],safe=""),timeout=8)
         check(outer.status_code==404,"model Job also present on outer control plane")
-        application=SERVICE+"-"+j["job_id"]
+        application=service+"-"+j["job_id"]
         app=apps["applications"][application]
-        check(app["status"]=="RUNNING" and app["route_prefix"]==urlsplit(ENDPOINT).path,"Serve app/route differs from Job identity")
-        catalog=http.get(ENDPOINT+"/v1/models",timeout=8); catalog.raise_for_status()
+        check(app["status"]=="RUNNING" and app["route_prefix"]==urlsplit(endpoint).path,"Serve app/route differs from Job identity")
+        catalog=http.get(endpoint+"/v1/models",timeout=8); catalog.raise_for_status()
         check(sorted(m["id"] for m in catalog.json()["data"])==sorted(MODELS),"wrong model catalog")
         results={}
         for m in MODELS:
@@ -220,7 +321,7 @@ def command(args, locked):
             for streaming in (False, True):
                 prompt=dict(model=m,messages=[dict(role="user",content="Name one planet.")],temperature=0,max_tokens=16,stream=streaming)
                 if streaming:prompt["stream_options"]={"include_usage":True}
-                with http.post(ENDPOINT+"/v1/chat/completions",json=prompt,timeout=None,stream=streaming) as res:
+                with http.post(endpoint+"/v1/chat/completions",json=prompt,timeout=None,stream=streaming) as res:
                     res.raise_for_status()
                     if not streaming:
                         r=res.json();text=r["choices"][0]["message"]["content"];usage=r["usage"];ident=r["id"]
@@ -240,16 +341,58 @@ def command(args, locked):
                     check(text.strip() and usage and usage["completion_tokens"]>0 and usage["prompt_tokens"]>0,"missing real generation")
                     responses.append(dict(id=ident,stream=streaming,text=text,usage=usage))
             results[m]=dict(replica={k:ready[0][k] for k in ("actor_id","replica_id","node_id","pid")},responses=responses)
-        check(len({r["replica"]["node_id"] for r in results.values()})==2 and ray.available_resources().get("NPU")==2,
+        check(len({r["replica"]["node_id"] for r in results.values()})==2 and ray.available_resources().get("NPU")==free_if_ours_absent-2,
               "expected separate whole-device model allocations")
-        print(json.dumps(dict(job=owned["job"],application=application,endpoint=ENDPOINT,models=results,active_mods=[],
+        check(app["external_scaler_enabled"] is (args.profile=="three-mod") and
+              not (app.get("deployed_app_config") or {}).get("autoscaling_policy") and
+              all(not d["deployment_config"].get("autoscaling_config") for d in app["deployments"].values()),
+              "autoscaling ownership differs from the requested profile")
+        counters={"status":"DISABLED"}
+        if args.profile=="three-mod":
+            key=next(n for n in app["deployments"] if n in ("LLMServer:qwen-0.5b","LLMServer:qwen-0_5b"))
+            rid=results["qwen-0.5b"]["replica"]["replica_id"]
+            try:
+                counter=serve.get_deployment_handle(key,app_name=application).prefix_cache_counters.remote(rid).result(timeout_s=15)
+                check(counter["replica_id"]==rid and 0<=counter["hits"]<=counter["queries"],"invalid engine counters")
+                counters={"status":"OBSERVED","readback":counter}
+            except Exception as e:
+                counters={"status":"UNSUPPORTED" if "UNSUPPORTED: replica-local vLLM prefix cache counters unavailable" in str(e)
+                          else "READBACK_FAILED","exception":type(e).__name__}
+        if args.action=="mod-lifecycle":
+            from mod_lifecycle import exercise
+            def observed_model():
+                check(sdk.models.describe(service)["job_id"]==owned["job"] and sdk.models.describe(service)["ready"],
+                      "model identity or readiness changed")
+                response=http.post(endpoint+"/v1/chat/completions",json=dict(model="qwen-7b",max_tokens=8,temperature=0,
+                    messages=[dict(role="user",content="Name one planet.")]),timeout=None)
+                response.raise_for_status();answer=response.json()
+                check(answer["model"]=="qwen-7b" and answer["choices"][0]["message"]["content"] and answer["usage"]["completion_tokens"]>0,
+                      "model did not generate during Mod lifecycle")
+                return dict(id=answer["id"],usage=answer["usage"],text=answer["choices"][0]["message"]["content"])
+            def observed_job(identity):
+                private=http.get(DASHBOARD+"/api/jobs/"+quote(identity,safe=""),headers={"Authorization":"Bearer "+token},timeout=8)
+                other=http.get("http://127.0.0.1:8265/api/jobs/"+quote(identity,safe=""),timeout=8)
+                private.raise_for_status();info=private.json()
+                check(info["submission_id"]==identity and info["status"]=="RUNNING" and other.status_code==404,"wrong Mod cluster")
+                return dict(private_http=private.status_code,outer_http=other.status_code,job_id=info["job_id"])
+            deployments={m:next(n for n in app["deployments"] if n in ("LLMServer:"+m,"LLMServer:"+m.replace(".","_"))) for m in MODELS}
+            action=exercise(args.role,sdk=sdk,scope=storage,model_job=owned["job"],application=application,deployments=deployments,
+                            management=MGMT,dashboard=DASHBOARD,endpoint=endpoint,runtime_id=args.expected_runtime,smoke=neighbor,
+                            ensure_secret=kv_key,save=seal,wait_model=observed_model,readback_jobs=observed_job)
+            print(json.dumps(action));return
+        print(json.dumps(dict(job=owned["job"],application=application,endpoint=endpoint,models=results,active_mods=[],
+                              protected_smoke=neighbor,smoke_response=smoke_generation(http) if neighbor else None,
+                              available_npu=free_if_ours_absent-2,profile=args.profile,external_scaler_enabled=app["external_scaler_enabled"],kv_counters=counters,
                               allocated_npu=2,outer_job_http=outer.status_code)))
 
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("action",choices=["preflight","retire-observer","start","status","stop"])
+    cli.add_argument("action",choices=["mod-lifecycle","handoff-check","preflight","retire-observer","start","status","stop"])
     cli.add_argument("--expected-runtime",required=True);cli.add_argument("--expected-generation",required=True)
+    cli.add_argument("--profile",choices=["dual","three-mod"],default="dual")
+    cli.add_argument("--role",choices=["request","kv","instance"])
+    cli.add_argument("--preserve-smoke",action="store_true")
     cli.add_argument("--expected-observer")
     cli.add_argument("--model-05",default=str(ASSETS/MODELS["qwen-0.5b"]))
     cli.add_argument("--model-7b",default=str(ASSETS/MODELS["qwen-7b"]))

@@ -1,12 +1,17 @@
 """Use the actual 9460 installed schemas without connecting to Ray or starting a model."""
 import json
+from pathlib import Path
 import sys
 from operate import BASE,KUBE,ROOT,invoke
 
 
 def main():
     from dual_models import ASSETS,MODELS,configuration
-    config=configuration({m:ASSETS/dirname for m,dirname in MODELS.items()})
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--profile",choices=["dual","three-mod"],default="dual")
+    profile=parser.parse_args().profile
+    config=configuration({m:ASSETS/dirname for m,dirname in MODELS.items()},profile,Path(BASE)/"scope-illustration/kv-writer.token")
     pods=json.loads(invoke(KUBE+["get","pod","-l","ray.io/cluster=ray-admin-myc-ride-prod-260","-o","json"]).stdout)
     head,=[p["metadata"]["name"] for p in pods["items"] if p["metadata"]["labels"].get("ray.io/node-type")=="head"
            and not p["metadata"].get("deletionTimestamp") and p["status"]["phase"]=="Running"]
@@ -15,7 +20,13 @@ def main():
 with contextlib.redirect_stderr(io.StringIO()),contextlib.redirect_stdout(io.StringIO()):
     from ray.serve.llm import LLMConfig
     import ray
-    rows=[LLMConfig.model_validate(r) for r in json.load(sys.stdin)['args']['llm_configs']]
+    data=json.load(sys.stdin)
+    rows=[LLMConfig.model_validate(r) for r in data['args']['llm_configs']]
+    if data['external_scaler_enabled']:
+        from ride_serve_kv.guarded_server import LLMServer
+        assert rows[0].server_cls is LLMServer and rows[1].server_cls is None
+        assert "RIDE_KV_RESET_TOKEN_FILE" in rows[0].runtime_env["env_vars"]
+        assert "RIDE_KV_RESET_TOKEN_FILE" not in rows[1].runtime_env["env_vars"]
     observed=[dict(model=r.model_id, options=r.deployment_config, placement=r.placement_group_config) for r in rows]
 assert len(observed)==2 and not ray.is_initialized()
 assert all(r['options']['ray_actor_options']['resources']['NPU']==1 for r in observed)

@@ -14,7 +14,9 @@ def main():
     head,=[p["metadata"]["name"] for p in pods["items"] if p["metadata"]["labels"].get("ray.io/node-type")=="head"
            and not p["metadata"].get("deletionTimestamp") and p["status"]["phase"]=="Running"]
     manifest=json.loads((ROOT/"dual-artifacts.json").read_bytes())
-    raw=("MODEL_ARTIFACTS="+repr(manifest)+"\n").encode()+(ROOT/"dual_models.py").read_bytes()
+    module=(ROOT/"mod_lifecycle.py").read_text()
+    bootstrap="import sys,types\nmod=types.ModuleType('mod_lifecycle')\nsys.modules[mod.__name__]=mod\nexec("+repr(module)+",mod.__dict__)\n"
+    raw=(bootstrap+"MODEL_ARTIFACTS="+repr(manifest)+"\n").encode()+(ROOT/"dual_models.py").read_bytes()
     try:
         result=invoke(KUBE+["exec","-i",head,"-c","ray-head","--",BASE+"/venv/bin/python","-",*inputs],raw)
         print(result.stdout.decode(),end="")

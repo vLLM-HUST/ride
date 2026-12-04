@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/alternatives/9460/control/validate_live_schema.py", line 47, in <module>
+    main()
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/alternatives/9460/control/validate_live_schema.py", line 13, in main
+    config=configuration({m:ASSETS/dirname for m,dirname in MODELS.items()},profile,BASE/"scope-illustration/kv-writer.token")
+                                                                                    ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for /: 'str' and 'str'
