@@ -88,6 +88,27 @@ def run(active,token,runtime,home):
     keep(home/"binding-receipt.json",bound)
     smoke("remove")
     wait(lambda:idle(active,token,runtime),180)
+    if read(CANDIDATE).get("engine_sampler"):
+        from shadow import run_mode,stock_config
+        from shape import arm_configuration
+        from proxy_mode import configure
+        from ray.job_submission import JobSubmissionClient
+        os.environ.pop("RAY_ADDRESS",None)
+        jobs=JobSubmissionClient(active["dashboard"],headers={"Authorization":"Bearer "+token})
+        original=STUDY/active["run"]/"study"
+        scope=original.parent/"generations"/bound["run"]
+        cfg=stock_config(arm_configuration(read(scope/"models.json"),"native","baseline-controls"),"ride-v01-9460-p6")
+        directory=private(home/"stock-controls")
+        prior_environment={k:os.environ.get(k) for k in ("RIDE_RUN_DIR","RIDE_CAMPAIGN_DIR","RIDE_SHAPE","RIDE_HARDWARE_PROFILE","RIDE_APPLICATION")}
+        try:
+            for mode in (1,0):
+                run_mode(mode,active,token,runtime,directory,original,None,read(scope/"ready.json"),jobs,cfg)
+        finally:
+            idle(active,token,runtime)
+            keep(directory/"post-calibration-proxy.json",configure(active,token,runtime,0))
+            for key,value in prior_environment.items():
+                if value is None:os.environ.pop(key,None)
+                else:os.environ[key]=value
     common=["--expected-run",active["run"],"--expected-runtime",runtime,"--expected-binding",seal]
     args=[*common,"--calibration-scope",bound["run"]]
     shape=[*args,"--mode","capacity","--operation","request-preflight"]

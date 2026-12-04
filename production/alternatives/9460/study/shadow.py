@@ -43,6 +43,7 @@ def wait(fn,seconds):
 
 
 def run_mode(mode,active,token,runtime,home,original,manifest,common,api,cfg):
+    sys.path.insert(0,str(TOOLS))
     import ray
     from ray import serve
     from ride.sdk.serve_capacity import ServeCapacity
@@ -53,9 +54,11 @@ def run_mode(mode,active,token,runtime,home,original,manifest,common,api,cfg):
     from audit import batch
     import access_records
     ray.cloudpickle.register_pickle_by_value(access_records)
-    profile=private(home/("stock-proxy-"+str(mode)))
+    calibration=manifest is None
+    profile=private(home/(("calibration-stock-proxy-" if calibration else "stock-proxy-")+str(mode)))
+    origin=original/("binding.json" if calibration else "frozen.json")
     root=private(profile/"study")
-    gen="prod-"+object_hash([active["run"],VARIANT,"stock",mode,sha(original/"frozen.json")])[:16]
+    gen="prod-"+object_hash([active["run"],VARIANT,profile.name,sha(origin)])[:16]
     scope=private(profile/gen)
     check(not (scope/"job.json").exists(),"a stock model Job was already launched under this profile; preserve existing evidence")
     idle(active,token,runtime)
@@ -108,10 +111,14 @@ def run_mode(mode,active,token,runtime,home,original,manifest,common,api,cfg):
         bind("create");bind("verify")
         for field in ("model","model_revision_sha256","tokenizer_sha256","npu_devices","workspace"):
             check(read(root/"binding.json")[field]==bound[field],"stock and original identity mismatch: "+field)
-        queue=[r for r in validate_manifest(manifest)["jobs"] if r["arm"]=="ray-default"]
-        check(len(queue)==81,"unexpected number of original native windows")
+        if calibration:
+            from measure import C,calibration_plan
+            queue=[calibration_plan(i) for i in range(len(C["rate_grid"]))]
+        else:
+            queue=[r for r in validate_manifest(manifest)["jobs"] if r["arm"]=="ray-default"]
+            check(len(queue)==81,"unexpected number of original native windows")
         # One stock-model application per setting, with the identical route and static capacity used in each native window.
-        keep(profile/"protocol.json",dict(original_seal=sha(original/"frozen.json"),original_binding=sha(original/"binding.json"),
+        keep(profile/"protocol.json",dict(phase="calibration" if calibration else "matched-controls",original_seal=sha(origin),protocol_sha256=sha(TOOLS/"protocol.json"),original_binding=sha(original/"binding.json"),
               stock_binding=sha(root/"binding.json"),class_source=attest_server(active,token,app,True),mode=mode,jobs=queue))
         for idx,item in enumerate(queue):
             n=item["replicas"]
@@ -137,11 +144,13 @@ def run_mode(mode,active,token,runtime,home,original,manifest,common,api,cfg):
             plan=list(rows_for(item["rate"],item["arrival_seconds"],item["seed"],item["key"]))
             def arrivals(path):
                 return sorted(({k:r[k] for k in plan[0]} for r in records(path)),key=lambda v:v["index"])
-            check(arrivals(original/item["key"]/"requests.jsonl")==plan==arrivals(folder/"requests.jsonl"),"recorded arrivals differ")
+            check(plan==arrivals(folder/"requests.jsonl"),"recorded stock arrivals differ from workload")
+            if not calibration:check(arrivals(original/item["key"]/"requests.jsonl")==plan,"instrumented native arrivals differ")
             trace_hash=object_hash(plan)
-            keep(profile/(item["key"]+"-paired.json"),dict(stock=result,instrumented=batch(original,item),
+            keep(profile/(item["key"]+"-paired.json"),dict(stock=result,instrumented=None if calibration else batch(original,item),
                  original_binding=sha(original/"binding.json"),stock_binding=sha(root/"binding.json"),input_sha256=trace_hash))
-            write_atomic(profile/"checkpoint.json",dict(completed=idx+1,total=81,last=item["key"],mode=mode))
+            write_atomic(profile/"checkpoint.json",dict(completed=idx+1,total=len(queue),last=item["key"],mode=mode))
+            if calibration and not result["sustainable"]:break
     finally:
         job_info=api.get_job_info(job)
         check(job_info.entrypoint==entry,"refusing to remove a foreign stock Job")
@@ -155,7 +164,7 @@ def run_mode(mode,active,token,runtime,home,original,manifest,common,api,cfg):
             rows=physical_state()
             return rows if not any(r["processes"] for r in rows) else None
         keep(scope/"physical-after.json",wait(reclaimed,300))
-    return 81
+    return idx+1
 
 
 def main():
