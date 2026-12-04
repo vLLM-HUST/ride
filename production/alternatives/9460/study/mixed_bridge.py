@@ -46,12 +46,23 @@ def request_binding(cfg,active,application,targets,required=False):
         check(not required,"explicit Request metrics qualification requires the traffic engine exporter")
         return {}
     check(traffic["engine_kwargs"].get("disable_log_stats") is False,"traffic engine metrics are disabled")
-    overlay=BASE/"control/request-overlays"/REQUEST_WHEEL
+    wheel=REQUEST_WHEEL;module_hash=REQUEST_MODULE
+    geometry=traffic.get("runtime_env",{}).get("env_vars",{}).get("RIDE_KV_GEOMETRY_DIR")
+    if geometry:
+        check(traffic.get("server_cls")=="thunderagent_controller_mod.ride_managed.geometry_server.LLMServer",
+              "unexpected geometry observer class")
+        path=Path(geometry)
+        check(path.is_dir() and path.resolve()==path and path.name=="engine-geometry" and not path.stat().st_mode&0o077,
+              "invalid engine geometry location")
+        wheel="e34165e3f5a485ad45896c103c690ed8ef7195d773ca1c1759d28068aa1a5400"
+        module_hash="f7f526a3169b6f8dcc5dc319d2b79867cc525ceebeb4c01ebb50b66fd9bc9866"
+    overlay=BASE/"control/request-overlays"/wheel
     module=overlay/"thunderagent_controller_mod/ride_managed/ray_metrics.py"
-    check(module.is_file() and sha(module)==REQUEST_MODULE,"wrong Request metrics overlay")
+    check(module.is_file() and sha(module)==module_hash,"wrong Request metrics overlay")
     binding=dict(type="ray-serve-vllm",dashboard=active["dashboard"],gcs=active["gcs"],
                  application=application,deployment=targets["qwen-7b"],model="qwen-7b")
-    return dict(request_metrics=binding,request_overlay=str(overlay),request_wheel_sha256=REQUEST_WHEEL)
+    if geometry:binding["geometry_dir"]=geometry
+    return dict(request_metrics=binding,request_overlay=str(overlay),request_wheel_sha256=wheel)
 
 
 def bind(args,active,token):

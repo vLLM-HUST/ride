@@ -12,6 +12,7 @@ def main():
     parser.add_argument("--expected-run",required=True)
     parser.add_argument("--service",required=True)
     parser.add_argument("--model-job",required=True)
+    parser.add_argument("--engine-geometry",action="store_true")
     args=parser.parse_args()
     base=Path("/workspace/home/ride-production-260")
     active=json.loads((base/"active.json").read_bytes())
@@ -22,6 +23,13 @@ def main():
     key=Path(active["token_file"]).read_text().strip()
     os.environ.update(RAY_AUTH_MODE="token",RAY_AUTH_TOKEN=key,RAY_ADDRESS=active["gcs"])
     overlay=base/"control/request-overlays/a2d95e8a9f7b575c4aa738b0a119646e6569888c3bed4fb996dac13c01b255c2"
+    binding={}
+    if args.engine_geometry:
+        overlay=base/"control/request-overlays"/"e34165e3f5a485ad45896c103c690ed8ef7195d773ca1c1759d28068aa1a5400"
+        states=[p for p in (base/"control-state"/active["run"]).glob("*/"+args.service+"/owner.json")
+                if json.loads(p.read_bytes())["job"]==args.model_job]
+        owner,=states
+        binding["geometry_dir"]=str(owner.parent/"engine-geometry")
     sys.path.insert(0,str(overlay))
     import requests
     from thunderagent_controller_mod.ride_managed.ray_metrics import RayServeMetricsClient
@@ -41,7 +49,7 @@ def main():
         if app["deployments"][deployment]["status"]!="HEALTHY":raise ValueError("No healthy traffic model")
         endpoint="http://127.0.0.1:18671/"+args.service
     client=RayServeMetricsClient(endpoint,dict(type="ray-serve-vllm",dashboard=active["dashboard"],
-                                  gcs=active["gcs"],application=application,deployment=deployment,model="qwen-7b"))
+                                  gcs=active["gcs"],application=application,deployment=deployment,model="qwen-7b",**binding))
     healthy=asyncio.run(client.fetch_metrics())
     print(json.dumps(dict(run=active["run"],job=args.model_job,application=application,healthy=healthy,
                           source_sha256=implementation_hashes()["ray_metrics.py"],state=client.to_dict())))

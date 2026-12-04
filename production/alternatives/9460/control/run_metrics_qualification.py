@@ -31,11 +31,14 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ("generation","runtime","revision","model-7b","out"):
         parser.add_argument("--"+name,required=True)
+    parser.add_argument("--engine-geometry",action="store_true")
     args=parser.parse_args()
     output=Path(args.out)
     output.mkdir(parents=True,mode=0o700,exist_ok=False)
     dual=["--expected-runtime",args.runtime,"--expected-generation",args.generation,
           "--model-7b",args.model_7b,"--profile","three-mod","--binding-revision",args.revision,"--request-metrics"]
+    geometry=["--engine-geometry"] if args.engine_geometry else []
+    dual+=geometry
     started=capture(output,"operate_dual",["start",*dual])
     job,service=started["job_id"],started["id"]
     pods=json.loads(invoke([*KUBE,"get","pod","-l","ray.io/cluster=ray-admin-myc-ride-prod-260,ray.io/node-type=head","-o","json"]).stdout)
@@ -50,7 +53,7 @@ def main():
     with (output/"native-request-telemetry.jsonl").open("x") as samples:
         while True:
             response=invoke([*KUBE,"exec","-i",head,"-c","ray-head","--",BASE+"/venv/bin/python","-",
-                             "--expected-run",args.generation,"--service",service,"--model-job",job],
+                             "--expected-run",args.generation,"--service",service,"--model-job",job,*geometry],
                             (ROOT/"read_request_metrics.py").read_bytes())
             row=json.loads(response.stdout.decode().splitlines()[-1])
             samples.write(json.dumps(row)+"\n");samples.flush()

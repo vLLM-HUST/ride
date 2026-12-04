@@ -127,3 +127,15 @@ def test_request_metrics_emit_only_for_separately_bound_traffic_model(tmp_path):
     assert all(m["engine_kwargs"]["disable_log_stats"] is False for m in (small,large))
     for profile,revision in (("three-mod",None),("dual","metrics2")):
         with pytest.raises(ValueError):configuration(paths,profile,tmp_path/"kv.token",revision,True)
+
+
+def test_geometry_observer_is_scoped_to_instrumented_traffic_replica(tmp_path):
+    from dual_models import GEOMETRY_OVERLAY
+    paths={k:tmp_path/v for k,v in MODELS.items()}
+    directory=tmp_path/"engine-geometry"
+    cfg=configuration(paths,"three-mod",tmp_path/"kv.token","metrics3",True,directory)
+    small,traffic=cfg["args"]["llm_configs"]
+    assert traffic["server_cls"]=="thunderagent_controller_mod.ride_managed.geometry_server.LLMServer"
+    env=traffic["runtime_env"]["env_vars"]
+    assert env["RIDE_KV_GEOMETRY_DIR"]==str(directory) and env["PYTHONPATH"].split(":")[0]==str(GEOMETRY_OVERLAY)
+    assert "RIDE_KV_GEOMETRY_DIR" not in small["runtime_env"]["env_vars"]

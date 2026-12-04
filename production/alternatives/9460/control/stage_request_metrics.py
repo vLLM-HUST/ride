@@ -4,8 +4,16 @@ import json
 from pathlib import Path
 from operate import BASE, KUBE, ROOT, invoke
 
+import argparse
+parser=argparse.ArgumentParser()
+parser.add_argument("--engine-geometry",action="store_true")
+args=parser.parse_args()
 LOCK="a2d95e8a9f7b575c4aa738b0a119646e6569888c3bed4fb996dac13c01b255c2"
-wheel=ROOT.parents[2]/"wheels/vllm_hust_thunderagent_controller-0.1.5+ridev01.2-py3-none-any.whl"
+version="0.1.5+ridev01.2"
+if args.engine_geometry:
+    LOCK="e34165e3f5a485ad45896c103c690ed8ef7195d773ca1c1759d28068aa1a5400"
+    version="0.1.5+ridev01.3"
+wheel=ROOT.parents[2]/"wheels"/("vllm_hust_thunderagent_controller-"+version+"-py3-none-any.whl")
 if hashlib.sha256(wheel.read_bytes()).hexdigest()!=LOCK:raise ValueError("Candidate package hash differs")
 pods=json.loads(invoke(KUBE+["get","pod","-l","ray.io/cluster=ray-admin-myc-ride-prod-260,ray.io/node-type=head","-o","json"]).stdout)
 head,=[p["metadata"]["name"] for p in pods["items"] if p["status"]["phase"]=="Running" and not p["metadata"].get("deletionTimestamp")]
@@ -32,9 +40,9 @@ with (layers/"install.lock").open("a") as lock:
  sys.path.insert(0,str(layer))
  from thunderagent_controller_mod.ride_managed.ray_metrics import RayServeMetricsClient
  from thunderagent_controller_mod.observability.identity import implementation_hashes
- assert md.version("vllm-hust-thunderagent-controller")=="0.1.5+ridev01.2"
+ assert md.version("vllm-hust-thunderagent-controller")==sys.argv[4]
  print(json.dumps(dict(overlay=str(layer),wheel=pin,version=md.version("vllm-hust-thunderagent-controller"),module_sha256=implementation_hashes()["ray_metrics.py"])))
 """
-cmd=KUBE+["exec","-i",head,"-c","ray-head","--",BASE+"/venv/bin/python","-c",script,BASE,wheel.name,LOCK]
+cmd=KUBE+["exec","-i",head,"-c","ray-head","--",BASE+"/venv/bin/python","-c",script,BASE,wheel.name,LOCK,version]
 result=invoke(cmd,wheel.read_bytes())
 print(result.stdout.decode().strip().splitlines()[-1])
