@@ -53,7 +53,7 @@ def main():
         ax.set_ylabel("Latency (s)")
         ax.set_ylim(bottom=0)
         ax.spines[["right","top"]].set_visible(False)
-    axes[0,0].legend(ncols=3,loc="upper right",fontsize=8)
+    axes[0,0].legend(ncols=3,loc="center right",fontsize=8)
     axes[-1,0].set_xlabel("Scheduled arrival (s)")
     fig.savefig(args.output, dpi=180)
 
