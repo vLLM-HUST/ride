@@ -1,0 +1,109 @@
+{
+  "status": "PASS",
+  "scope": "Request Mod pre-qualification; long soak is independent",
+  "runs": [
+    {
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-67d17b70",
+      "requests": [
+        {
+          "kind": "chat",
+          "request_id": "prod-5db72cb3b1243119-mixed-precheck0-chat",
+          "input_tokens": 33,
+          "output_tokens": 12
+        },
+        {
+          "kind": "program",
+          "request_id": "prod-5db72cb3b1243119-mixed-precheck0-program",
+          "input_tokens": 33,
+          "output_tokens": 12
+        }
+      ],
+      "program_release": true,
+      "idle_scrape": {
+        "e7vzn7aa": {
+          "worker": "8fb37f316277ca86d7b030369d0390369b0efd55f5db8af940b79cfa",
+          "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+          "exporter_sha256": "bdd8dfd65a3566695cc489793b10daf12ff6a9e2c5782d2f786d0fa7cec1fe24",
+          "dynamic": {
+            "ray_ride_vllm_sampled_at_seconds": 1796400389.0352552,
+            "ray_ride_vllm_kv_cache_usage_perc": 0.0,
+            "ray_ride_vllm_num_requests_running": 0.0,
+            "ray_ride_vllm_num_requests_waiting": 0.0
+          },
+          "static_gauge_present": false
+        }
+      },
+      "previous_timestamps": {
+        "e7vzn7aa": 1796400380.012153
+      }
+    },
+    {
+      "job": "ride-controller-admin-myc-ride-prod-260-4855e2cb7ec241b782705245643ef335-7c4c8c90",
+      "requests": [
+        {
+          "kind": "chat",
+          "request_id": "prod-5db72cb3b1243119-mixed-precheck1-chat",
+          "input_tokens": 33,
+          "output_tokens": 12
+        },
+        {
+          "kind": "program",
+          "request_id": "prod-5db72cb3b1243119-mixed-precheck1-program",
+          "input_tokens": 33,
+          "output_tokens": 12
+        }
+      ],
+      "program_release": true,
+      "idle_scrape": {
+        "e7vzn7aa": {
+          "worker": "8fb37f316277ca86d7b030369d0390369b0efd55f5db8af940b79cfa",
+          "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+          "exporter_sha256": "710a2498caf1dce16c579026b77415719c45de3f01165f90e6dc5ebd9a4f073c",
+          "dynamic": {
+            "ray_ride_vllm_sampled_at_seconds": 1796400398.061948,
+            "ray_ride_vllm_kv_cache_usage_perc": 0.0,
+            "ray_ride_vllm_num_requests_running": 0.0,
+            "ray_ride_vllm_num_requests_waiting": 0.0
+          },
+          "static_gauge_present": false
+        }
+      },
+      "previous_timestamps": {
+        "e7vzn7aa": 1796400389.0352552
+      }
+    }
+  ],
+  "geometry": {
+    "e7vzn7aa": {
+      "sha256": "fe033d10cdf8e453e9207547008a2c0c4fc2215df3c829c7fa36245d4d403e60",
+      "capacity": 127104,
+      "record": {
+        "actor_id": "1e1e6002254c9d9da4ceb0710b000000",
+        "application": "ride-v01-9460-dual-qualification-metrics4-31000000",
+        "block_size": 128,
+        "deployment": "LLMServer:qwen-7b",
+        "model": "qwen-7b",
+        "node_id": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+        "num_gpu_blocks": 993,
+        "pid": 22755,
+        "replica_id": "e7vzn7aa",
+        "schema": "ride.engine-kv-geometry/v1",
+        "worker_id": "8fb37f316277ca86d7b030369d0390369b0efd55f5db8af940b79cfa"
+      }
+    }
+  },
+  "sha256": {
+    "precheck-job.json": "840bc2c69853f2513d6ade8baaf2296f9d31081f5461333d58e421e8b12083a2",
+    "precheck-restarted-job.json": "31f23651e85fc23c6e3f422c6ff097af1a59f0c249661807ba3bdae07b61e285",
+    "precheck-removed.json": "b5048908b6a0490c9754dca038ab048b2d0c502d2849cee898dee4c7049eeaa2",
+    "precheck-earlier-stop.json": "36f33a78f5089aa39a2367ddd8692f2400906d9e3a4088c837424b877c6cb566",
+    "precheck-gauge.json": "56b5c113ed777d35c8d43a770f9947c0f23b186add5db0cb85824753bb2d5fa9",
+    "precheck-generations.json": "627a0e2c2f0c57d6d0cda6648e309c6a8a46fb184d838069f47b8106cb0cb2e1",
+    "precheck-chat.json": "f66a3cff0e2481e3841d41c1dc3c8963aa2025a27b84f7cf51bba6a8f473d915",
+    "precheck-program.json": "89a6099efd971572ed4e75b135ee39f585b03afdfffb23a584d22a22fcc2d8e5",
+    "precheck-restarted-gauge.json": "34f7a9df0631d8e6d5b56d6ba2cb4b12eff52ef2a820f92069a5d9383370371f",
+    "precheck-restarted-generations.json": "0d12c31db404be428f5559a72dd339a1268ed4706e89693dd6fa06ca7e76fce2",
+    "precheck-restarted-chat.json": "8e3bb01f295fcd00a90d136dfcdfff58d92085e2b295f6a234a6c2a4746c224c",
+    "precheck-restarted-program.json": "24deba5621579c467fcd347ec53a4b2e1e83644d7f7ad4853cbd837efce78208"
+  }
+}
