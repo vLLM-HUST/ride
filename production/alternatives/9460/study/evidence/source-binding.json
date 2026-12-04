@@ -1,0 +1,43 @@
+{
+  "candidate_sha256": "9d3768831aa5410fef45c80d56af0b65086d4ce20af8f57bf1a03ccb2e90fe6e",
+  "configuration_sha256": "a9d6f5cd3165279ef16407544de517adff6534508f95eb764029a7e6c85abd40",
+  "model_revision_sha256": "7f70e739c410e12c931320a2f44b9c4e6f2e93bd3ffab07dc4f30b47b2461d92",
+  "tokenizer_sha256": "9e3c11a4a87d85a72b6f2d1e4b29ab88532f72d03189b6fa2793da735a2d98aa",
+  "model": "qwen-0.5b",
+  "workspace": "admin/myc-ride-prod-260",
+  "noop_type": "serve-kv",
+  "request_type": "request-throttling-managed",
+  "hardware_profile": "9460-ascend",
+  "npu_devices": [
+    {
+      "host": "host-192-168-0-4",
+      "pci": "0000:81:00.0",
+      "soc": "Ascend910B2"
+    },
+    {
+      "host": "host-192-168-0-4",
+      "pci": "0000:c2:00.0",
+      "soc": "Ascend910B2"
+    },
+    {
+      "host": "host-192-168-0-5",
+      "pci": "0000:41:00.0",
+      "soc": "Ascend910B2"
+    },
+    {
+      "host": "host-192-168-0-5",
+      "pci": "0000:c1:00.0",
+      "soc": "Ascend910B2"
+    }
+  ],
+  "model_files": {
+    "config.json": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+    "model.safetensors": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+  },
+  "tokenizer_files": {
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  }
+}
