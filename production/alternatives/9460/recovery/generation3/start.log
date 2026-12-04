@@ -1,0 +1,16 @@
+Processing ./home/ride-production-260/artifacts/thunderagent-0.1.0-py3-none-any.whl
+Processing ./home/ride-production-260/artifacts/vllm_hust_thunderagent_controller-0.1.5+ridev01.1-py3-none-any.whl
+Processing ./home/ride-production-260/artifacts/ride_control_plane-0.3.5rc2-py3-none-any.whl
+Processing ./home/ride-production-260/artifacts/ride_instance_controller-0.1.7+serve260.4-py3-none-any.whl
+Processing ./home/ride-production-260/artifacts/ride_kv_controller-0.1.4-py3-none-any.whl
+Processing ./home/ride-production-260/artifacts/ride_serve_kv_mod-0.1.2rc4-py3-none-any.whl
+thunderagent is already installed with the same version as the provided wheel. Use --force-reinstall to force an installation of the wheel.
+vllm-hust-thunderagent-controller is already installed with the same version as the provided wheel. Use --force-reinstall to force an installation of the wheel.
+ride-control-plane is already installed with the same version as the provided wheel. Use --force-reinstall to force an installation of the wheel.
+ride-instance-controller is already installed with the same version as the provided wheel. Use --force-reinstall to force an installation of the wheel.
+ride-kv-controller is already installed with the same version as the provided wheel. Use --force-reinstall to force an installation of the wheel.
+ride-serve-kv-mod is already installed with the same version as the provided wheel. Use --force-reinstall to force an installation of the wheel.
+HTTP_COMPAT 0.123.10 0.50.0
+{"suppressed": true, "guard_count": 1, "source_sha256": "589aec9755a2d5cc8207d2c432501413e051da535dbb15b42b4d3dcb18cdce55", "unrelated_logger_active": true, "python": "/workspace/home/ride-production-260/venv/bin/python"}
+CANDIDATE [('ray', '2.60.0'), ('ride-control-plane', '0.3.5rc2'), ('ride-serve-kv-mod', '0.1.2rc4'), ('ride-instance-controller', '0.1.7+serve260.4'), ('vllm-hust-thunderagent-controller', '0.1.5+ridev01.1')]
+SUBMITTED {"run": "ride-9460-private-aaf2ac4617c8", "scope": "/workspace/home/ride-production-260/runs/ride-9460-private-aaf2ac4617c8", "outer_job": "ride-9460-private-aaf2ac4617c8", "driver_sha256": "131812bca97167e1349772806cbe18cdb9b01daf5695c08e2ac4c7e90a49c3e8", "head": "10.244.2.26", "gcs": "10.244.2.26:18379", "dashboard": "http://127.0.0.1:18675", "token_file": "/workspace/home/ride-production-260/management/ray.token", "superseded_token_file": "/workspace/home/ride-production-260/management/retired-b039079f9d5249e6bc41adb9d4bef53f.token", "python": "/workspace/home/ride-production-260/venv/bin/python", "resource": "NPU", "owner_resource": "ride9460"}

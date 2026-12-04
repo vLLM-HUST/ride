@@ -1,0 +1,110 @@
+[
+  {
+    "pod": "ray-admin-myc-ride-prod-260-head-vxcw8",
+    "ip": "10.244.2.26",
+    "python": "/workspace/home/ride-production-260/venv/bin/python",
+    "packages": {
+      "ray": "2.60.0",
+      "ride-control-plane": "0.3.5rc2",
+      "ride-serve-kv-mod": "0.1.2rc4",
+      "ride-instance-controller": "0.1.7+serve260.4",
+      "vllm-hust-thunderagent-controller": "0.1.5+ridev01.1",
+      "vllm": "0.23.0+empty",
+      "vllm-ascend": "0.23.0.post1",
+      "torch": "2.10.0+cpu",
+      "torch-npu": "2.10.0.post4",
+      "transformers": "5.14.1",
+      "fastapi": "0.123.10"
+    },
+    "sdk": "ride.sdk.client",
+    "plugins": {
+      "instance-scaling": "instance_controller.adapter:Adapter",
+      "instance-serve-scaling": "instance_controller.serve_adapter:Adapter",
+      "serve-kv": "ride_serve_kv:Adapter",
+      "request-throttling-managed": "thunderagent_controller_mod.ride_managed:Adapter",
+      "kv-control": "kv_controller.adapter:Adapter"
+    },
+    "ingress_sha256": "dc4f40398b565c7af98c82f8a41c3ad3c58b310730a6c8b0c776b2ea62472a10"
+  },
+  {
+    "pod": "ray-admin-myc-ride-prod-260-ride-npu-peer-worker-9mwg8",
+    "ip": "10.244.0.33",
+    "python": "/workspace/home/ride-production-260/venv/bin/python",
+    "packages": {
+      "ray": "2.60.0",
+      "ride-control-plane": "0.3.5rc2",
+      "ride-serve-kv-mod": "0.1.2rc4",
+      "ride-instance-controller": "0.1.7+serve260.4",
+      "vllm-hust-thunderagent-controller": "0.1.5+ridev01.1",
+      "vllm": "0.23.0+empty",
+      "vllm-ascend": "0.23.0.post1",
+      "torch": "2.10.0+cpu",
+      "torch-npu": "2.10.0.post4",
+      "transformers": "5.14.1",
+      "fastapi": "0.123.10"
+    },
+    "sdk": "ride.sdk.client",
+    "plugins": {
+      "instance-scaling": "instance_controller.adapter:Adapter",
+      "instance-serve-scaling": "instance_controller.serve_adapter:Adapter",
+      "serve-kv": "ride_serve_kv:Adapter",
+      "request-throttling-managed": "thunderagent_controller_mod.ride_managed:Adapter",
+      "kv-control": "kv_controller.adapter:Adapter"
+    },
+    "ingress_sha256": "dc4f40398b565c7af98c82f8a41c3ad3c58b310730a6c8b0c776b2ea62472a10"
+  },
+  {
+    "pod": "ray-admin-myc-ride-prod-260-ride-npu-peer-worker-mnbj4",
+    "ip": "10.244.0.32",
+    "python": "/workspace/home/ride-production-260/venv/bin/python",
+    "packages": {
+      "ray": "2.60.0",
+      "ride-control-plane": "0.3.5rc2",
+      "ride-serve-kv-mod": "0.1.2rc4",
+      "ride-instance-controller": "0.1.7+serve260.4",
+      "vllm-hust-thunderagent-controller": "0.1.5+ridev01.1",
+      "vllm": "0.23.0+empty",
+      "vllm-ascend": "0.23.0.post1",
+      "torch": "2.10.0+cpu",
+      "torch-npu": "2.10.0.post4",
+      "transformers": "5.14.1",
+      "fastapi": "0.123.10"
+    },
+    "sdk": "ride.sdk.client",
+    "plugins": {
+      "instance-scaling": "instance_controller.adapter:Adapter",
+      "instance-serve-scaling": "instance_controller.serve_adapter:Adapter",
+      "serve-kv": "ride_serve_kv:Adapter",
+      "request-throttling-managed": "thunderagent_controller_mod.ride_managed:Adapter",
+      "kv-control": "kv_controller.adapter:Adapter"
+    },
+    "ingress_sha256": "dc4f40398b565c7af98c82f8a41c3ad3c58b310730a6c8b0c776b2ea62472a10"
+  },
+  {
+    "pod": "ray-admin-myc-ride-prod-260-npu-worker-worker-9sxcs",
+    "ip": "10.244.2.27",
+    "python": "/workspace/home/ride-production-260/venv/bin/python",
+    "packages": {
+      "ray": "2.60.0",
+      "ride-control-plane": "0.3.5rc2",
+      "ride-serve-kv-mod": "0.1.2rc4",
+      "ride-instance-controller": "0.1.7+serve260.4",
+      "vllm-hust-thunderagent-controller": "0.1.5+ridev01.1",
+      "vllm": "0.23.0+empty",
+      "vllm-ascend": "0.23.0.post1",
+      "torch": "2.10.0+cpu",
+      "torch-npu": "2.10.0.post4",
+      "transformers": "5.14.1",
+      "fastapi": "0.123.10"
+    },
+    "sdk": "ride.sdk.client",
+    "plugins": {
+      "instance-scaling": "instance_controller.adapter:Adapter",
+      "instance-serve-scaling": "instance_controller.serve_adapter:Adapter",
+      "serve-kv": "ride_serve_kv:Adapter",
+      "request-throttling-managed": "thunderagent_controller_mod.ride_managed:Adapter",
+      "kv-control": "kv_controller.adapter:Adapter"
+    },
+    "ingress_sha256": "dc4f40398b565c7af98c82f8a41c3ad3c58b310730a6c8b0c776b2ea62472a10"
+  }
+]

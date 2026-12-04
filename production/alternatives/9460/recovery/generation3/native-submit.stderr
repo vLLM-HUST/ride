@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+OSError: [Errno 9] Bad file descriptor
+command terminated with exit code 1
+Traceback (most recent call last):
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/alternatives/9460/recovery/smoke.py", line 29, in <module>
+    within(head,[BASE+"/venv/bin/python","-c",guard,BASE,a.expected_run,*entry,"--gcs",run["gcs"]])
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/alternatives/9460/recovery/rebuild.py", line 17, in within
+    return subprocess.run(["ssh","-o","BatchMode=yes","-o","LogLevel=ERROR","npc-tohk-209",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ssh', '-o', 'BatchMode=yes', '-o', 'LogLevel=ERROR', 'npc-tohk-209', 'kubectl -n coder-workspaces exec -i ray-admin-myc-ride-prod-260-head-vxcw8 -c ray-head -- /workspace/home/ride-production-260/venv/bin/python -c \'import fcntl,json,os,subprocess,sys\nfrom pathlib import Path\nbase=Path(sys.argv[1]);expected=sys.argv[2]\nwith (base/\'"\'"\'operator.lock\'"\'"\').open(\'"\'"\'a\'"\'"\') as lock:\n    fcntl.flock(lock,fcntl.LOCK_SH|fcntl.LOCK_NB)\n    release=json.loads((base/\'"\'"\'active.json\'"\'"\').read_bytes())\n    if release[\'"\'"\'run\'"\'"\']!=expected:raise ValueError(\'"\'"\'private generation changed\'"\'"\')\n    subprocess.run([sys.executable,str(base/\'"\'"\'serving/protected_run.py\'"\'"\'),*sys.argv[3:]],check=True)\n\' /workspace/home/ride-production-260 ride-9460-private-aaf2ac4617c8 job.py submit --gcs 10.244.2.26:18379']' returned non-zero exit status 1.

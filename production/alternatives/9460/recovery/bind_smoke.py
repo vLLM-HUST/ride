@@ -57,7 +57,7 @@ def main():
     seal=row["binding_sha256"]
     save("binding-verified",[ops,"verify",*gen,"--operation","native-seal-check","--expected-binding",seal])
     save("native-removed",[*smoke,"remove",*src])
-    data=json.loads((out/"native-removed.json").read_text())
+    data,=[json.loads(l) for l in (out/"native-removed.json").read_text().splitlines() if l.startswith('{"removed":')]
     if data.get("removed")!="myc-ride-9460-qwen":raise ValueError("missing native remove receipt")
     save("matrix-waiting",[ROOT/"study"/"operate_matrix.py","submit",*gen,"--expected-runtime",a.expected_runtime,
           "--expected-binding",seal,"--calibration-scope",row["run"]])

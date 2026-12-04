@@ -1,0 +1,40 @@
+{
+  "owner": "admin",
+  "raycluster": "ray-admin-myc-ride-prod-260",
+  "uid": "d78af184-4292-470a-91a7-1b631a1de800",
+  "head": "10.244.2.26",
+  "hosts": [
+    "host-192-168-0-4",
+    "host-192-168-0-5"
+  ],
+  "nodes": {
+    "10.244.2.26": {
+      "pod": "ray-admin-myc-ride-prod-260-head-vxcw8",
+      "uid": "8359ddbf-089c-4193-9440-741cc3ef8a32",
+      "host": "host-192-168-0-5",
+      "role": "head",
+      "image": "192.168.0.4:5050/vllm-ascend-rayfull@sha256:6fcc1089cdf359b477edc14e8603b0d60b438cdbf049519ec7952e7678b8a558"
+    },
+    "10.244.2.27": {
+      "pod": "ray-admin-myc-ride-prod-260-npu-worker-worker-9sxcs",
+      "uid": "bca471e6-3561-4b68-8165-92de124311b3",
+      "host": "host-192-168-0-5",
+      "role": "worker",
+      "image": "192.168.0.4:5050/vllm-ascend-rayfull@sha256:6fcc1089cdf359b477edc14e8603b0d60b438cdbf049519ec7952e7678b8a558"
+    },
+    "10.244.0.33": {
+      "pod": "ray-admin-myc-ride-prod-260-ride-npu-peer-worker-9mwg8",
+      "uid": "12253675-09b7-4c79-85de-df86ab364ecf",
+      "host": "host-192-168-0-4",
+      "role": "worker",
+      "image": "192.168.0.4:5050/vllm-ascend-rayfull@sha256:6fcc1089cdf359b477edc14e8603b0d60b438cdbf049519ec7952e7678b8a558"
+    },
+    "10.244.0.32": {
+      "pod": "ray-admin-myc-ride-prod-260-ride-npu-peer-worker-mnbj4",
+      "uid": "954ff73c-2403-4cad-8456-79be1a8091c2",
+      "host": "host-192-168-0-4",
+      "role": "worker",
+      "image": "192.168.0.4:5050/vllm-ascend-rayfull@sha256:6fcc1089cdf359b477edc14e8603b0d60b438cdbf049519ec7952e7678b8a558"
+    }
+  }
+}
