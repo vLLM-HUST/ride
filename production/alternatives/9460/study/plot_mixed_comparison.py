@@ -19,7 +19,7 @@ def category(row):
     return row["outcome"]
 
 
-def draw(old,new,destination):
+def draw(old,new,destination,versions=(".4",".6")):
     comparison=compare(old,new)
     trials=[rows(p/"mixed-run/traffic/programs.jsonl") for p in (old,new)]
     denominators={len(t) for t in trials}
@@ -36,7 +36,6 @@ def draw(old,new,destination):
     counts=fig.add_subplot(gs[0,0])
     matrix=fig.add_subplot(gs[0,1])
     timeline=fig.add_subplot(gs[1,:])
-    versions=[".4",".6"]
     for i,(cases,label,col) in enumerate(zip(errors,versions,["#626979","#397887"])):
         histogram=Counter(category(r) for r in cases)
         x=[j+(i-.5)*.35 for j in range(len(selected))]
@@ -48,8 +47,8 @@ def draw(old,new,destination):
     task_pairs=Counter()
     for row in comparison["task_outcome_transitions"]:
         task_pairs[(row["previous"]=="completed",row["candidate"]=="completed")]+=row["count"]
-    labels=[("Completed in both",task_pairs[True,True]),("Failed in .4 only",task_pairs[False,True]),
-            ("Failed in .6 only",task_pairs[True,False]),("Failed in both",task_pairs[False,False])]
+    labels=[("Completed in both",task_pairs[True,True]),(f"Failed in {versions[0]} only",task_pairs[False,True]),
+            (f"Failed in {versions[1]} only",task_pairs[True,False]),("Failed in both",task_pairs[False,False])]
     matrix.axis("off");matrix.set_title("Outcomes paired by frozen Program ID",loc="left",fontweight="bold",fontsize=11)
     for i,(label,n) in enumerate(labels):
         y=.84-i*.19
@@ -62,7 +61,7 @@ def draw(old,new,destination):
             times=[r["terminal_at"]/60 for r in cases if category(r)==name]
             timeline.scatter(times,[i+(j-(len(selected)-1)/2)*.13]*len(times),c=colors[j%len(colors)],
                              marker=symbols[j%len(symbols)],s=35,linewidths=1.2,alpha=.95)
-    timeline.set_yticks([0,1],[".4",".6"]);timeline.set_ylim(1.4,-.43)
+    timeline.set_yticks([0,1],versions);timeline.set_ylim(1.4,-.43)
     timeline.set_xlim(-.5,comparison["duration_seconds"]/60+.5)
     timeline.set_title("Terminal time of each failed task",loc="left",fontweight="bold",fontsize=11)
     timeline.set_xlabel("Minutes after start of the same frozen workload")
@@ -76,4 +75,5 @@ def draw(old,new,destination):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("previous",type=Path);p.add_argument("candidate",type=Path);p.add_argument("output",type=Path)
-    a=p.parse_args();draw(a.previous,a.candidate,a.output)
+    p.add_argument("--versions",nargs=2,metavar=("PREVIOUS","CANDIDATE"),default=(".4",".6"))
+    a=p.parse_args();draw(a.previous,a.candidate,a.output,a.versions)
