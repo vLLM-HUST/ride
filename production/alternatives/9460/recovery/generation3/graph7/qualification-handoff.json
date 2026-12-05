@@ -1,0 +1,41 @@
+{
+  "hashes": {
+    "completed-workload/manifest": "a766e5b9dd49dc2c93f91bf35c937fc716d0f67badc0664f08806feec11d4785",
+    "independent-workload": "cc4ad1593ab282b603069b21b2cf525f609fcbbd8dee13c4089dbbade5fbc825",
+    "operate_dual-start": "b16b413576cc0553613a4d8d0dd8cab442213d3137a93ff4282a5ed4d07ea987",
+    "p8": "09be8089533e8b68378b597e534661fb671675af60b5e8693f9c1e7453466d58",
+    "p8-uninstalled": "c1e07cebea74a432b11ce91bf3163839956dde3a5df65e58ecbccc0421389773",
+    "released-drivers": "63d4b292e25d69bd5d906bb6d0563a5b75969e2d9619fd3c31933012d1234205",
+    "request-candidate": "ba79eaf50f80e0654e60999ba32d88456665ddd3b7aa3df99ff8aedeec753599",
+    "stopped": "14339fabb6b454dbd0925402b63ec885b37d547f7196d674f856440c24862ff5"
+  },
+  "management_job": "ride-9460-control-dd35c4587df1fbcb2c0d",
+  "model_job": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f",
+  "owner_sha256": "e66eda55ffb0511c74c125b0db283f8e31136aab692d829a79267d533891857d",
+  "physical": [
+    {
+      "host": "host-192-168-0-4",
+      "pci": "0000:01:00.0",
+      "pod_uid": "954ff73c-2403-4cad-8456-79be1a8091c2"
+    },
+    {
+      "host": "host-192-168-0-4",
+      "pci": "0000:c2:00.0",
+      "pod_uid": "12253675-09b7-4c79-85de-df86ab364ecf"
+    },
+    {
+      "host": "host-192-168-0-5",
+      "pci": "0000:41:00.0",
+      "pod_uid": "bca471e6-3561-4b68-8165-92de124311b3"
+    },
+    {
+      "host": "host-192-168-0-5",
+      "pci": "0000:c1:00.0",
+      "pod_uid": "8359ddbf-089c-4193-9440-741cc3ef8a32"
+    }
+  ],
+  "private_run": "ride-9460-private-aaf2ac4617c8",
+  "result": "FAIL",
+  "runtime": "42266440b61d43beb4ac4055c29e7197",
+  "source_study": "prod-0b907a863a156a35"
+}
