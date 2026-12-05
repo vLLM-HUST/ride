@@ -5,13 +5,13 @@ from pathlib import Path
 from zipfile import ZipFile
 
 
-def load(path):
+def load(path, *, wheel_directory=None):
     path=Path(path)
     descriptor=json.loads(path.read_bytes())
     name=descriptor["wheel"]
     if Path(name).name!=name or not name.startswith("vllm_hust_thunderagent_controller-") or not name.endswith("-py3-none-any.whl"):
         raise ValueError("Unexpected Request wheel name")
-    wheel=path.parent/name
+    wheel=(path.parent if wheel_directory is None else Path(wheel_directory))/name
     if hashlib.sha256(wheel.read_bytes()).hexdigest()!=descriptor["sha256"] or descriptor["engine_sampler"]!="replica-registry":
         raise ValueError("Request artifact or sampler differs from the candidate descriptor")
     with ZipFile(wheel) as package:

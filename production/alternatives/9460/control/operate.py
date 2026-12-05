@@ -43,10 +43,8 @@ def main():
     frozen=ROOT/"release-request.json"
     if frozen.is_file():
         from candidate import load
-        expected=json.loads(frozen.read_bytes())
-        source=ROOT.parents[2]/"wheels"/"9460-request-metrics6.json"
-        descriptor,wheel=load(source)
-        if descriptor!=expected or pins.get(wheel.name)!=descriptor["sha256"]:
+        descriptor,wheel=load(frozen,wheel_directory=ROOT.parents[2]/"wheels")
+        if pins.get(wheel.name)!=descriptor["sha256"]:
             raise ValueError("Release Request wheel and management lock must agree")
         registry["wheels/"+wheel.name]=wheel
     manifest={name:hashlib.sha256(f.read_bytes()).hexdigest() for name,f in registry.items()}
