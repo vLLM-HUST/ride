@@ -1,0 +1,168 @@
+{
+  "model_job": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f",
+  "application": "ride-v01-9460-dual-qualification-metrics7-d8010000",
+  "request_endpoint": "http://127.0.0.1:18701",
+  "controllers": {
+    "request": {
+      "id": "prod-0b907a863a156a35-trace7r2-mixed-request",
+      "job_id": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-47673d63"
+    },
+    "kv": {
+      "id": "prod-0b907a863a156a35-trace7r2-mixed-kv",
+      "job_id": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-7f0bff2e"
+    },
+    "instance": {
+      "id": "prod-0b907a863a156a35-trace7r2-mixed-instance",
+      "job_id": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-5f9c6180"
+    }
+  },
+  "scope": "/workspace/home/ride-production-260/mixed-study/ride-9460-private-aaf2ac4617c8/prod-0b907a863a156a35/study/trace7r2/prod-0b907a863a156a35-trace7r2",
+  "traffic": {
+    "application": "ride-v01-9460-dual-qualification-metrics7-d8010000",
+    "deployment": "LLMServer:qwen-7b",
+    "deployed_at": 1796435457.2862735,
+    "target": 1,
+    "replicas": [
+      {
+        "replica_id": "oswcuw1s",
+        "state": "RUNNING",
+        "node_id": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+        "node_ip": "10.244.0.32",
+        "actor_id": "4661e5d0ffa915cffc0da72336010000",
+        "pid": 136008
+      }
+    ],
+    "ready": 1
+  },
+  "small": {
+    "application": "ride-v01-9460-dual-qualification-metrics7-d8010000",
+    "deployment": "LLMServer:qwen-0_5b",
+    "deployed_at": 1796435457.2862735,
+    "target": 1,
+    "replicas": [
+      {
+        "replica_id": "lm42cerc",
+        "state": "RUNNING",
+        "node_id": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+        "node_ip": "10.244.2.27",
+        "actor_id": "d8db0a5be3c04381cde9613136010000",
+        "pid": 158013
+      }
+    ],
+    "ready": 1
+  },
+  "warmup": {
+    "response": {
+      "id": "chatcmpl-prod-0b907a863a156a35-trace7r2-mixed-warm",
+      "object": "chat.completion",
+      "created": 1796435807,
+      "model": "qwen-7b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Grass can be many different colors depending on the species and",
+            "refusal": null,
+            "annotations": null,
+            "audio": null,
+            "function_call": null,
+            "tool_calls": [],
+            "reasoning": null
+          },
+          "logprobs": null,
+          "finish_reason": "length",
+          "stop_reason": null,
+          "token_ids": null,
+          "routed_experts": null
+        }
+      ],
+      "service_tier": null,
+      "system_fingerprint": "vllm-0.23.0-c1f68472",
+      "usage": {
+        "prompt_tokens": 34,
+        "total_tokens": 46,
+        "completion_tokens": 12,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "prompt_logprobs": null,
+      "prompt_token_ids": null,
+      "prompt_text": null,
+      "kv_transfer_params": null
+    },
+    "action": {
+      "before": {
+        "schema": "ride.object/v1",
+        "object": {
+          "kind": "Instance",
+          "name": "ride-v01-9460-dual-qualification-metrics7",
+          "uid": null
+        },
+        "owner_id": "prod-0b907a863a156a35-trace7r2-mixed-request",
+        "owner_uid": "1e7a19762d044e7bbd222525d9546a03",
+        "resource_version": "1e7a19762d044e7bbd222525d9546a03:0",
+        "observed_at": 1796435806.826614,
+        "state": {
+          "phase": "inactive",
+          "job_id": null
+        },
+        "observations": {
+          "drained": false,
+          "remaining_programs": 0,
+          "inflight_requests": 0,
+          "unknown_requests": 0
+        }
+      },
+      "receipt": {
+        "schema": "ride.action-result/v1",
+        "operation_id": "prod-0b907a863a156a35-trace7r2-mixed-activate",
+        "actor_id": "prod-0b907a863a156a35-trace7r2-mixed",
+        "owner_id": "prod-0b907a863a156a35-trace7r2-mixed-request",
+        "owner_uid": "1e7a19762d044e7bbd222525d9546a03",
+        "action": "activate",
+        "target": {
+          "kind": "Instance",
+          "name": "ride-v01-9460-dual-qualification-metrics7",
+          "uid": null
+        },
+        "object": {
+          "kind": "Instance",
+          "name": "ride-v01-9460-dual-qualification-metrics7",
+          "uid": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f"
+        },
+        "resource_version": "1e7a19762d044e7bbd222525d9546a03:1",
+        "recorded_at": 1796435806.9315624,
+        "before_resource_version": "1e7a19762d044e7bbd222525d9546a03:0",
+        "request_sha256": "6c0428de5441355f8cee735ed7afd126ca5fc084c2d1108860e3d5be2923c035",
+        "result": {
+          "replica": "ride-v01-9460-dual-qualification-metrics7",
+          "job_id": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f",
+          "activated": true
+        }
+      },
+      "after": {
+        "schema": "ride.object/v1",
+        "object": {
+          "kind": "Instance",
+          "name": "ride-v01-9460-dual-qualification-metrics7",
+          "uid": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f"
+        },
+        "owner_id": "prod-0b907a863a156a35-trace7r2-mixed-request",
+        "owner_uid": "1e7a19762d044e7bbd222525d9546a03",
+        "resource_version": "1e7a19762d044e7bbd222525d9546a03:1",
+        "observed_at": 1796435806.95665,
+        "state": {
+          "phase": "active",
+          "job_id": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f"
+        },
+        "observations": {
+          "drained": false,
+          "remaining_programs": 0,
+          "inflight_requests": 1,
+          "unknown_requests": 0
+        }
+      }
+    }
+  }
+}

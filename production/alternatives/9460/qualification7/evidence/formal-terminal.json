@@ -1,0 +1,20 @@
+{
+  "job": "ride-mixed-aaf2ac4617c8-metrics7-run",
+  "status": "SUCCEEDED",
+  "start_time": 1796437047953,
+  "end_time": 1796440757492,
+  "options": {
+    "--expected-run": "ride-9460-private-aaf2ac4617c8",
+    "--expected-model-job": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f",
+    "--expected-runtime": "42266440b61d43beb4ac4055c29e7197",
+    "--operation": "metrics7-run",
+    "--manifest-sha256": "1d32989cf46e05906f7a16c8bb65d54a17e141ba5cce95d1a6afc2b05a2f3db3"
+  },
+  "result": {
+    "run": "prod-0b907a863a156a35",
+    "private_run": "ride-9460-private-aaf2ac4617c8",
+    "root": "/workspace/home/ride-production-260/mixed-study/ride-9460-private-aaf2ac4617c8/prod-0b907a863a156a35/study",
+    "action": "run",
+    "seal": "1d32989cf46e05906f7a16c8bb65d54a17e141ba5cce95d1a6afc2b05a2f3db3"
+  }
+}

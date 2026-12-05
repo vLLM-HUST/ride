@@ -1,0 +1,192 @@
+{
+  "manifest_sha256": "1d32989cf46e05906f7a16c8bb65d54a17e141ba5cce95d1a6afc2b05a2f3db3",
+  "actions": [
+    {
+      "action": "request.hold_and_release",
+      "elapsed_start": 3.012753963470459,
+      "elapsed_end": 4.393856525421143,
+      "application_client_lifetimes": 2,
+      "positive_token_streams": 0,
+      "interrupted_streams_observed": [],
+      "first_overlap": null,
+      "previous_completed": null,
+      "first_subsequent": {
+        "program_id": "mixed-94319-2",
+        "round": 0,
+        "client_request": "mixed-94319-2-0",
+        "response_sse_id": "chatcmpl-mixed-94319-2-0",
+        "first_token": 6.904624794144183,
+        "last_token": 10.573730420088395
+      }
+    },
+    {
+      "action": "capacity.up",
+      "elapsed_start": 330.00090503692627,
+      "elapsed_end": 467.4406154155731,
+      "application_client_lifetimes": 227,
+      "positive_token_streams": 226,
+      "interrupted_streams_observed": [],
+      "first_overlap": {
+        "program_id": "mixed-94319-111",
+        "round": 0,
+        "client_request": "mixed-94319-111-0",
+        "response_sse_id": "chatcmpl-mixed-94319-111-0",
+        "first_token": 326.4426759229973,
+        "last_token": 330.31559174507856
+      },
+      "previous_completed": {
+        "program_id": "mixed-94319-101",
+        "round": 2,
+        "client_request": "mixed-94319-101-2",
+        "response_sse_id": "chatcmpl-mixed-94319-101-2",
+        "first_token": 325.72632619109936,
+        "last_token": 329.5286309150979
+      },
+      "first_subsequent": {
+        "program_id": "mixed-94319-224",
+        "round": 0,
+        "client_request": "mixed-94319-224-0",
+        "response_sse_id": "chatcmpl-mixed-94319-224-0",
+        "first_token": 472.9927074711304,
+        "last_token": 476.86209993902594
+      }
+    },
+    {
+      "action": "kv.reset",
+      "elapsed_start": 930.0003454685211,
+      "elapsed_end": 936.1614589691162,
+      "application_client_lifetimes": 16,
+      "positive_token_streams": 16,
+      "interrupted_streams_observed": [],
+      "first_overlap": {
+        "program_id": "mixed-94319-441",
+        "round": 0,
+        "client_request": "mixed-94319-441-0",
+        "response_sse_id": "chatcmpl-mixed-94319-441-0",
+        "first_token": 926.5336193342227,
+        "last_token": 930.3305799001828
+      },
+      "previous_completed": {
+        "program_id": "mixed-94319-431",
+        "round": 2,
+        "client_request": "mixed-94319-431-2",
+        "response_sse_id": "chatcmpl-mixed-94319-431-2",
+        "first_token": 926.0406493651681,
+        "last_token": 929.9060801730957
+      },
+      "first_subsequent": {
+        "program_id": "mixed-94319-449",
+        "round": 0,
+        "client_request": "mixed-94319-449-0",
+        "response_sse_id": "chatcmpl-mixed-94319-449-0",
+        "first_token": 936.5103356891777,
+        "last_token": 940.3561627990566
+      }
+    },
+    {
+      "action": "mod.restart",
+      "elapsed_start": 1470.0012247562408,
+      "elapsed_end": 1482.9425835609436,
+      "application_client_lifetimes": 11,
+      "positive_token_streams": 11,
+      "interrupted_streams_observed": [],
+      "first_overlap": {
+        "program_id": "mixed-94319-740",
+        "round": 0,
+        "client_request": "mixed-94319-740-0",
+        "response_sse_id": "chatcmpl-mixed-94319-740-0",
+        "first_token": 1466.8468269370496,
+        "last_token": 1470.532461679075
+      },
+      "previous_completed": {
+        "program_id": "mixed-94319-739",
+        "round": 0,
+        "client_request": "mixed-94319-739-0",
+        "response_sse_id": "chatcmpl-mixed-94319-739-0",
+        "first_token": 1463.5169928870164,
+        "last_token": 1467.0753110831138
+      },
+      "first_subsequent": {
+        "program_id": "mixed-94319-745",
+        "round": 0,
+        "client_request": "mixed-94319-745-0",
+        "response_sse_id": "chatcmpl-mixed-94319-745-0",
+        "first_token": 1483.5672710780054,
+        "last_token": 1487.2825301322155
+      }
+    },
+    {
+      "action": "replica.replace",
+      "elapsed_start": 2100.0013720989227,
+      "elapsed_end": 2254.403267145157,
+      "application_client_lifetimes": 240,
+      "positive_token_streams": 240,
+      "interrupted_streams_observed": [
+        {
+          "program_id": "mixed-94319-1079",
+          "round": 0,
+          "client_request": "mixed-94319-1079-0",
+          "response_sse_id": "chatcmpl-mixed-94319-1079-0",
+          "first_token": 2101.0227499250323,
+          "last_token": 2101.391263123136
+        }
+      ],
+      "first_overlap": {
+        "program_id": "mixed-94319-1078",
+        "round": 0,
+        "client_request": "mixed-94319-1078-0",
+        "response_sse_id": "chatcmpl-mixed-94319-1078-0",
+        "first_token": 2097.6849373651203,
+        "last_token": 2101.2631578950677
+      },
+      "previous_completed": {
+        "program_id": "mixed-94319-1075",
+        "round": 2,
+        "client_request": "mixed-94319-1075-2",
+        "response_sse_id": "chatcmpl-mixed-94319-1075-2",
+        "first_token": 2096.2376027770806,
+        "last_token": 2099.8451910810545
+      },
+      "first_subsequent": {
+        "program_id": "mixed-94319-1202",
+        "round": 0,
+        "client_request": "mixed-94319-1202-0",
+        "response_sse_id": "chatcmpl-mixed-94319-1202-0",
+        "first_token": 2254.978553382214,
+        "last_token": 2259.0440627390053
+      }
+    },
+    {
+      "action": "capacity.down",
+      "elapsed_start": 2820.001019001007,
+      "elapsed_end": 2825.428905725479,
+      "application_client_lifetimes": 14,
+      "positive_token_streams": 14,
+      "interrupted_streams_observed": [],
+      "first_overlap": {
+        "program_id": "mixed-94319-1502",
+        "round": 0,
+        "client_request": "mixed-94319-1502-0",
+        "response_sse_id": "chatcmpl-mixed-94319-1502-0",
+        "first_token": 2817.3699369002134,
+        "last_token": 2821.2153208700474
+      },
+      "previous_completed": {
+        "program_id": "mixed-94319-1501",
+        "round": 0,
+        "client_request": "mixed-94319-1501-0",
+        "response_sse_id": "chatcmpl-mixed-94319-1501-0",
+        "first_token": 2816.09095869516,
+        "last_token": 2819.780150606064
+      },
+      "first_subsequent": {
+        "program_id": "mixed-94319-1501",
+        "round": 2,
+        "client_request": "mixed-94319-1501-2",
+        "response_sse_id": "chatcmpl-mixed-94319-1501-2",
+        "first_token": 2825.700878404081,
+        "last_token": 2829.620716096135
+      }
+    }
+  ]
+}

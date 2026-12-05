@@ -1,0 +1,122 @@
+{
+  "job": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-8f30c814",
+  "identity": {
+    "ride_managed.py": "8ec68b2b59a11b137caa9b102429deb669951f79c73282188e3d816c9c17e07f",
+    "ride_managed_original.py": "210b17a0c369f0d60862b2b785b3b3772a875d3b4d53bef52b55fa658eb4d111",
+    "ride_membership.py": "96270c75f7f7c78a0700d5b24c3969546b96a4446b6f6f8bba43b059e7be37e1",
+    "upstream_resume_timeout.py": "c1c42b799a89ab90b3ea8af29ca06b0310ad5220f7eac66b54d9f7270b3c9d60",
+    "workload_observer.py": "48a133c61a643c291cb06acaa1abf4eaf3f3da0d0e6e01e6a28427316d5044ca",
+    "workload_api.py": "f02b85e7248f9e7f787b781f5035663746fe7134568953ec895e77d3fa4abfd3",
+    "stateless_routing.py": "9404ce27120acac0faa72b39f7c4e70814a46a5be0017db19d7538d6d139d1dd",
+    "identity.py": "5d97128d258b494bbce9564eb93bc5d7e13f61c56fc970c532e64483d2ea83bb",
+    "delivery_trace.py": "3cb38f257355690451c6038153d60b337795e589bbf6c8144f399d82bab2b605",
+    "control_api.py": "6a127e5ec38145bb57bf5fa1b0f3521d31ace6a984fcfc25524ea9d2dc945f38",
+    "ray_metrics.py": "7b5fa31a548369535eeec2bea0994055c16198bf855cbfbb23e7da7a28967ecf",
+    "geometry.py": "5c97cdb4ecc0ec570ff662a414d114217aa61f8071b2c9d8094ea1e637649893",
+    "geometry_server.py": "683972161a7e3e9d7a5efc57ad6f65d7aa4e0e2df28bb9d7602173064cfd2f08",
+    "requests.py": "ec10af5ebf6b2c8e14bd6267a6ab42b5cec36855801e4019c44cf68d3b042547",
+    "sse_terminal.py": "a0fa98e25c33f2989c786d682a07e1621c6a3ace2e1b77d5692f28d7a59cc89b",
+    "request_id.py": "a37ba97cfd942a6d4901c1ab82e63413248db8c9e73ffcad9abea111fe011004"
+  },
+  "action": {
+    "schema": "ride.action-result/v1",
+    "operation_id": "prod-0b907a863a156a35-mixed-precheck-activate",
+    "actor_id": "prod-0b907a863a156a35-mixed",
+    "owner_id": "prod-0b907a863a156a35-mixed-precheck",
+    "owner_uid": "2d023ffe3d2c44e7b18c1408fad46089",
+    "action": "activate",
+    "target": {
+      "kind": "Instance",
+      "name": "ride-v01-9460-dual-qualification-metrics7",
+      "uid": null
+    },
+    "object": {
+      "kind": "Instance",
+      "name": "ride-v01-9460-dual-qualification-metrics7",
+      "uid": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f"
+    },
+    "resource_version": "2d023ffe3d2c44e7b18c1408fad46089:1",
+    "recorded_at": 1796436971.6567056,
+    "before_resource_version": "2d023ffe3d2c44e7b18c1408fad46089:0",
+    "request_sha256": "ef709e0d5626e94e585b5bd314c2da6264ea57b134920aa8f34ee9825b23a8ce",
+    "result": {
+      "replica": "ride-v01-9460-dual-qualification-metrics7",
+      "job_id": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f",
+      "activated": true
+    }
+  },
+  "real_engine": {
+    "application": "ride-v01-9460-dual-qualification-metrics7-d8010000",
+    "deployment": "LLMServer:qwen-7b",
+    "model": "qwen-7b",
+    "deployed_at": 1796435457.2862735,
+    "replicas": [
+      {
+        "replica_id": "zq8ggbja",
+        "worker_id": "f942a090608e96da8444d99567764f37016b6b57a7e810c9bc4473a8",
+        "node_id": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+        "actor_id": "57acf8f3c0b394d94583e0d936010000",
+        "pid": 142116,
+        "block_size": 128,
+        "num_gpu_blocks": 993
+      }
+    ],
+    "dynamic_source": "replica-registry",
+    "geometry_source": "engine-init-record",
+    "kv_capacity_tokens": 127104,
+    "kv_usage_fraction": 0.0,
+    "running_requests": 0,
+    "waiting_requests": 0,
+    "sampled_at": 1796436984.9807174
+  },
+  "after": {
+    "application": "ride-v01-9460-dual-qualification-metrics7-d8010000",
+    "deployment": "LLMServer:qwen-7b",
+    "model": "qwen-7b",
+    "deployed_at": 1796435457.2862735,
+    "replicas": [
+      {
+        "replica_id": "zq8ggbja",
+        "worker_id": "f942a090608e96da8444d99567764f37016b6b57a7e810c9bc4473a8",
+        "node_id": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+        "actor_id": "57acf8f3c0b394d94583e0d936010000",
+        "pid": 142116,
+        "block_size": 128,
+        "num_gpu_blocks": 993
+      }
+    ],
+    "dynamic_source": "replica-registry",
+    "geometry_source": "engine-init-record",
+    "kv_capacity_tokens": 127104,
+    "kv_usage_fraction": 0.0,
+    "running_requests": 0,
+    "waiting_requests": 0,
+    "sampled_at": 1796436987.2287927
+  },
+  "responses": {
+    "chat": {
+      "request_id": "prod-0b907a863a156a35-mixed-precheck1-chat",
+      "model": "qwen-7b",
+      "text": "Sure! One of the planets in our solar system is Mars",
+      "usage": {
+        "prompt_tokens": 33,
+        "total_tokens": 45,
+        "completion_tokens": 12
+      }
+    },
+    "program": {
+      "request_id": "prod-0b907a863a156a35-mixed-precheck1-program",
+      "model": "qwen-7b",
+      "text": "Sure! One of the planets in our solar system is Mars",
+      "usage": {
+        "prompt_tokens": 33,
+        "total_tokens": 45,
+        "completion_tokens": 12
+      }
+    }
+  },
+  "release": {
+    "program_id": "prod-0b907a863a156a35-mixed-precheck1",
+    "released": true
+  }
+}
