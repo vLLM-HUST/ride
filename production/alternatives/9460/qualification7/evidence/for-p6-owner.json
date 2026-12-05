@@ -1,0 +1,284 @@
+{
+  "schema": "ride.9460.p5-to-p6/v1",
+  "source": {
+    "private_run": "ride-9460-private-aaf2ac4617c8",
+    "runtime": "42266440b61d43beb4ac4055c29e7197",
+    "management_job": "ride-9460-control-dd35c4587df1fbcb2c0d",
+    "model_job": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f",
+    "source_study": "prod-0b907a863a156a35",
+    "result": "FAIL",
+    "hashes": {
+      "completed-workload/manifest": "a766e5b9dd49dc2c93f91bf35c937fc716d0f67badc0664f08806feec11d4785",
+      "stopped": "14339fabb6b454dbd0925402b63ec885b37d547f7196d674f856440c24862ff5",
+      "independent-workload": "cc4ad1593ab282b603069b21b2cf525f609fcbbd8dee13c4089dbbade5fbc825",
+      "p8": "09be8089533e8b68378b597e534661fb671675af60b5e8693f9c1e7453466d58",
+      "p8-uninstalled": "c1e07cebea74a432b11ce91bf3163839956dde3a5df65e58ecbccc0421389773",
+      "released-drivers": "63d4b292e25d69bd5d906bb6d0563a5b75969e2d9619fd3c31933012d1234205",
+      "request-candidate": "ba79eaf50f80e0654e60999ba32d88456665ddd3b7aa3df99ff8aedeec753599",
+      "operate_dual-start": "b16b413576cc0553613a4d8d0dd8cab442213d3137a93ff4282a5ed4d07ea987"
+    },
+    "physical": [
+      {
+        "host": "host-192-168-0-4",
+        "pci": "0000:01:00.0",
+        "pod_uid": "954ff73c-2403-4cad-8456-79be1a8091c2"
+      },
+      {
+        "host": "host-192-168-0-4",
+        "pci": "0000:c2:00.0",
+        "pod_uid": "12253675-09b7-4c79-85de-df86ab364ecf"
+      },
+      {
+        "host": "host-192-168-0-5",
+        "pci": "0000:41:00.0",
+        "pod_uid": "bca471e6-3561-4b68-8165-92de124311b3"
+      },
+      {
+        "host": "host-192-168-0-5",
+        "pci": "0000:c1:00.0",
+        "pod_uid": "8359ddbf-089c-4193-9440-741cc3ef8a32"
+      }
+    ]
+  },
+  "runtime": "42266440b61d43beb4ac4055c29e7197",
+  "management_job": "ride-9460-control-dd35c4587df1fbcb2c0d",
+  "generation": "ride-9460-private-aaf2ac4617c8",
+  "jobs": {
+    "bound": {
+      "ride-9460-control-dd35c4587df1fbcb2c0d": "RUNNING",
+      "ride-p6-bootstrap-aaf2ac4617c8-d880f4c6ea98": "RUNNING",
+      "ride-stock-controls-aaf2ac4617c8-d880f4c6ea98": "RUNNING"
+    },
+    "active": [
+      "ride-9460-control-dd35c4587df1fbcb2c0d",
+      "ride-p6-bootstrap-aaf2ac4617c8-d880f4c6ea98",
+      "ride-stock-controls-aaf2ac4617c8-d880f4c6ea98"
+    ],
+    "apps": []
+  },
+  "registered": {
+    "generation": "ride-9460-private-aaf2ac4617c8",
+    "management_job": "ride-9460-control-dd35c4587df1fbcb2c0d",
+    "runtime": "42266440b61d43beb4ac4055c29e7197",
+    "apps": [],
+    "resources": [
+      {
+        "kind": "model_services",
+        "id": "ride-v01-9460-dual-qualification-metrics7",
+        "job": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f",
+        "registered_state": "STOPPED",
+        "ray_state": "STOPPED",
+        "validation": "bound-terminal"
+      },
+      {
+        "kind": "controllers",
+        "id": "system-observer",
+        "job": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-8cf37b5e",
+        "registered_state": "STOPPED",
+        "ray_state": "STOPPED",
+        "validation": "observer-specific-precondition"
+      },
+      {
+        "kind": "controllers",
+        "id": "prod-0b907a863a156a35-trace7-mixed-precheck",
+        "job": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-13ab4624",
+        "registered_state": "STOPPED",
+        "ray_state": "STOPPED",
+        "validation": "bound-terminal"
+      },
+      {
+        "kind": "controllers",
+        "id": "prod-0b907a863a156a35-trace7-mixed-precheck-cancel",
+        "job": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-c3d4bf93",
+        "registered_state": "STOPPED",
+        "ray_state": "STOPPED",
+        "validation": "bound-terminal"
+      },
+      {
+        "kind": "controllers",
+        "id": "prod-0b907a863a156a35-trace7-mixed-request",
+        "job": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-c0594bce",
+        "registered_state": "STOPPED",
+        "ray_state": "STOPPED",
+        "validation": "bound-terminal"
+      },
+      {
+        "kind": "controllers",
+        "id": "prod-0b907a863a156a35-trace7r2-mixed-precheck",
+        "job": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-b6772b63",
+        "registered_state": "STOPPED",
+        "ray_state": "STOPPED",
+        "validation": "bound-terminal"
+      },
+      {
+        "kind": "controllers",
+        "id": "prod-0b907a863a156a35-trace7r2-mixed-precheck-cancel",
+        "job": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-01cdf8d3",
+        "registered_state": "STOPPED",
+        "ray_state": "STOPPED",
+        "validation": "bound-terminal"
+      },
+      {
+        "kind": "controllers",
+        "id": "prod-0b907a863a156a35-trace7r2-mixed-request",
+        "job": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-47673d63",
+        "registered_state": "STOPPED",
+        "ray_state": "STOPPED",
+        "validation": "bound-terminal"
+      },
+      {
+        "kind": "controllers",
+        "id": "prod-0b907a863a156a35-trace7r2-mixed-kv",
+        "job": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-7f0bff2e",
+        "registered_state": "STOPPED",
+        "ray_state": "STOPPED",
+        "validation": "bound-terminal"
+      },
+      {
+        "kind": "controllers",
+        "id": "prod-0b907a863a156a35-trace7r2-mixed-instance",
+        "job": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-5f9c6180",
+        "registered_state": "STOPPED",
+        "ray_state": "STOPPED",
+        "validation": "bound-terminal"
+      },
+      {
+        "kind": "controllers",
+        "id": "prod-0b907a863a156a35-mixed-precheck",
+        "job": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-8f30c814",
+        "registered_state": "STOPPED",
+        "ray_state": "STOPPED",
+        "validation": "bound-terminal"
+      },
+      {
+        "kind": "controllers",
+        "id": "prod-0b907a863a156a35-mixed-precheck-cancel",
+        "job": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-2a6cb1df",
+        "registered_state": "STOPPED",
+        "ray_state": "STOPPED",
+        "validation": "bound-terminal"
+      },
+      {
+        "kind": "controllers",
+        "id": "prod-0b907a863a156a35-mixed-request",
+        "job": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cb1b9606",
+        "registered_state": "STOPPED",
+        "ray_state": "STOPPED",
+        "validation": "bound-terminal"
+      },
+      {
+        "kind": "controllers",
+        "id": "prod-0b907a863a156a35-mixed-kv",
+        "job": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-4cc6c549",
+        "registered_state": "STOPPED",
+        "ray_state": "STOPPED",
+        "validation": "bound-terminal"
+      },
+      {
+        "kind": "controllers",
+        "id": "prod-0b907a863a156a35-mixed-instance",
+        "job": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-85d35a54",
+        "registered_state": "STOPPED",
+        "ray_state": "STOPPED",
+        "validation": "bound-terminal"
+      },
+      {
+        "kind": "controllers",
+        "id": "review-metrics7-p8",
+        "job": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-5de7534f",
+        "registered_state": "STOPPED",
+        "ray_state": "STOPPED",
+        "validation": "bound-terminal"
+      }
+    ]
+  },
+  "physical": {
+    "unix": 1796441024.885498,
+    "private_run": "ride-9460-private-aaf2ac4617c8",
+    "study": "prod-0b907a863a156a35",
+    "idle": true,
+    "devices": [
+      {
+        "pod": "ray-admin-myc-ride-prod-260-ride-npu-peer-worker-mnbj4",
+        "pod_uid": "954ff73c-2403-4cad-8456-79be1a8091c2",
+        "host": "host-192-168-0-4",
+        "ip": "10.244.0.32",
+        "pci": "0000:01:00.0",
+        "processes": [],
+        "raw": "+------------------------------------------------------------------------------------------------------------------+\n| npu-smi 26.1.1                              Version: 26.1.1                                                      |\n+---------------------------+---------------+----------------------------------------------------------------------+\n| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |\n| Chip                      | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |\n+===========================+===============+======================================================================+\n| 1     910B2               | OK            | 94.5                 34                      0    / 0                |\n| 0                         | 0000:01:00.0  | 0                    0    / 0                3425 / 65536            |\n+===========================+===============+======================================================================+\n+---------------------------+---------------+----------------------------------------------------------------------+\n| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |\n+===========================+===============+======================================================================+\n| No running processes found in NPU 1                                                                              |\n+===========================+===============+======================================================================+\n",
+        "raw_sha256": "536d7c8acad9078ed0cf92a842affc82e70e6f4d3d9326fb996b7c5da42c95fe"
+      },
+      {
+        "pod": "ray-admin-myc-ride-prod-260-ride-npu-peer-worker-9mwg8",
+        "pod_uid": "12253675-09b7-4c79-85de-df86ab364ecf",
+        "host": "host-192-168-0-4",
+        "ip": "10.244.0.33",
+        "pci": "0000:c2:00.0",
+        "processes": [],
+        "raw": "+------------------------------------------------------------------------------------------------------------------+\n| npu-smi 26.1.1                              Version: 26.1.1                                                      |\n+---------------------------+---------------+----------------------------------------------------------------------+\n| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |\n| Chip                      | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |\n+===========================+===============+======================================================================+\n| 2     910B2               | OK            | 92.2                 33                      0    / 0                |\n| 0                         | 0000:C2:00.0  | 0                    0    / 0                3424 / 65536            |\n+===========================+===============+======================================================================+\n+---------------------------+---------------+----------------------------------------------------------------------+\n| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |\n+===========================+===============+======================================================================+\n| No running processes found in NPU 2                                                                              |\n+===========================+===============+======================================================================+\n",
+        "raw_sha256": "aa4ef355cc88344daa421df34a001b7ca04ed42db5792573dad8b1081e14f0c6"
+      },
+      {
+        "pod": "ray-admin-myc-ride-prod-260-npu-worker-worker-9sxcs",
+        "pod_uid": "bca471e6-3561-4b68-8165-92de124311b3",
+        "host": "host-192-168-0-5",
+        "ip": "10.244.2.27",
+        "pci": "0000:41:00.0",
+        "processes": [],
+        "raw": "+------------------------------------------------------------------------------------------------------------------+\n| npu-smi 26.1.1                              Version: 26.1.1                                                      |\n+---------------------------+---------------+----------------------------------------------------------------------+\n| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |\n| Chip                      | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |\n+===========================+===============+======================================================================+\n| 5     910B2               | OK            | 98.7                 36                      0    / 0                |\n| 0                         | 0000:41:00.0  | 0                    0    / 0                3421 / 65536            |\n+===========================+===============+======================================================================+\n+---------------------------+---------------+----------------------------------------------------------------------+\n| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |\n+===========================+===============+======================================================================+\n| No running processes found in NPU 5                                                                              |\n+===========================+===============+======================================================================+\n",
+        "raw_sha256": "b08fbd126d9073d79c47ac28d63d47797f7567f64e5a895c3e99b8149d4556f6"
+      },
+      {
+        "pod": "ray-admin-myc-ride-prod-260-head-vxcw8",
+        "pod_uid": "8359ddbf-089c-4193-9440-741cc3ef8a32",
+        "host": "host-192-168-0-5",
+        "ip": "10.244.2.26",
+        "pci": "0000:c1:00.0",
+        "processes": [],
+        "raw": "+------------------------------------------------------------------------------------------------------------------+\n| npu-smi 26.1.1                              Version: 26.1.1                                                      |\n+---------------------------+---------------+----------------------------------------------------------------------+\n| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |\n| Chip                      | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |\n+===========================+===============+======================================================================+\n| 0     910B2               | OK            | 90.8                 36                      0    / 0                |\n| 0                         | 0000:C1:00.0  | 0                    0    / 0                3431 / 65536            |\n+===========================+===============+======================================================================+\n+---------------------------+---------------+----------------------------------------------------------------------+\n| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |\n+===========================+===============+======================================================================+\n| No running processes found in NPU 0                                                                              |\n+===========================+===============+======================================================================+\n",
+        "raw_sha256": "ebbc920dd92e77cc14045fa8fab727eaad23e49bc97b4c3cbf785e76ac2e840f"
+      }
+    ]
+  },
+  "placement": {
+    "pods": {
+      "ray-admin-myc-ride-prod-260-head-vxcw8": {
+        "uid": "8359ddbf-089c-4193-9440-741cc3ef8a32",
+        "raycluster_uid": "d78af184-4292-470a-91a7-1b631a1de800",
+        "node": "host-192-168-0-5",
+        "kind": "head",
+        "ip": "10.244.2.26"
+      },
+      "ray-admin-myc-ride-prod-260-npu-worker-worker-9sxcs": {
+        "uid": "bca471e6-3561-4b68-8165-92de124311b3",
+        "raycluster_uid": "d78af184-4292-470a-91a7-1b631a1de800",
+        "node": "host-192-168-0-5",
+        "kind": "worker",
+        "ip": "10.244.2.27"
+      },
+      "ray-admin-myc-ride-prod-260-ride-npu-peer-worker-9mwg8": {
+        "uid": "12253675-09b7-4c79-85de-df86ab364ecf",
+        "raycluster_uid": "d78af184-4292-470a-91a7-1b631a1de800",
+        "node": "host-192-168-0-4",
+        "kind": "worker",
+        "ip": "10.244.0.33"
+      },
+      "ray-admin-myc-ride-prod-260-ride-npu-peer-worker-mnbj4": {
+        "uid": "954ff73c-2403-4cad-8456-79be1a8091c2",
+        "raycluster_uid": "d78af184-4292-470a-91a7-1b631a1de800",
+        "node": "host-192-168-0-4",
+        "kind": "worker",
+        "ip": "10.244.0.32"
+      }
+    },
+    "outer_ray": "2.48.0",
+    "owner_job": "ride-9460-private-aaf2ac4617c8",
+    "owner_driver": "09000000",
+    "status": "RUNNING",
+    "started": 1796392607510,
+    "private_gcs": "10.244.2.26:18379"
+  },
+  "window_returned": true,
+  "handoff_to": "graph7",
+  "released": true
+}

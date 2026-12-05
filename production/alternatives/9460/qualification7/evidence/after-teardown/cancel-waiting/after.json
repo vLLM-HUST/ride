@@ -1,0 +1,19 @@
+{
+  "unix": 1796440943.405782,
+  "telemetry": "WAITING_FOR_NEW_REPLICA_METRICS",
+  "handoff": {
+    "verified": [
+      "makhn124"
+    ],
+    "pending": [
+      "475l0pwh"
+    ]
+  },
+  "member": "active",
+  "active": 0,
+  "unknown": 1,
+  "waiting": 0,
+  "selected": {
+    "ride-v01-9460-dual-qualification-metrics7": 999
+  }
+}

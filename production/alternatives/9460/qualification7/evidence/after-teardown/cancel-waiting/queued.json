@@ -1,0 +1,20 @@
+{
+  "request_id": "prod-0b907a863a156a35-mixed-queue-cancel",
+  "unix": 1796440943.286779,
+  "telemetry": "WAITING_FOR_NEW_REPLICA_METRICS",
+  "handoff": {
+    "verified": [
+      "makhn124"
+    ],
+    "pending": [
+      "475l0pwh"
+    ]
+  },
+  "member": "active",
+  "active": 1,
+  "unknown": 1,
+  "waiting": 1,
+  "selected": {
+    "ride-v01-9460-dual-qualification-metrics7": 999
+  }
+}

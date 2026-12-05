@@ -1,0 +1,33 @@
+{
+  "runtime": "42266440b61d43beb4ac4055c29e7197",
+  "observations": [
+    {
+      "port": 18675,
+      "job": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-78bb59e3",
+      "http": 200,
+      "status": "STOPPED"
+    },
+    {
+      "port": 8265,
+      "job": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-78bb59e3",
+      "http": 404
+    },
+    {
+      "port": 18675,
+      "job": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-5de7534f",
+      "http": 200,
+      "status": "STOPPED"
+    },
+    {
+      "port": 8265,
+      "job": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-5de7534f",
+      "http": 404
+    }
+  ],
+  "real_model_request_ids": [
+    "614c33bb7f064b8d8794e65160756df9",
+    "5c98d426883444608140b89b5faaf07e"
+  ],
+  "operation": "c2b7c8dee6f24c359dd95717575c963e",
+  "physical_uninstall": "NOT RUN"
+}

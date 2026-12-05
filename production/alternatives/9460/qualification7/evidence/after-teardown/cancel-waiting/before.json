@@ -1,0 +1,12 @@
+{
+  "unix": 1796440803.335385,
+  "telemetry": "READY",
+  "handoff": {},
+  "member": "active",
+  "active": 0,
+  "unknown": 1,
+  "waiting": 0,
+  "selected": {
+    "ride-v01-9460-dual-qualification-metrics7": 999
+  }
+}

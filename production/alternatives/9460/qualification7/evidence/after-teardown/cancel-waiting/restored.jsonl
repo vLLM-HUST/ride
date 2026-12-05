@@ -1,0 +1,1 @@
+{"arm": "request", "index": 0, "scheduled": 0, "start": 1.3819895684719086e-05, "unix": 1796440945.5717123, "first_token": 0.13904679799452424, "outcome": "ok", "status": 200, "usage": {"prompt_tokens": 39, "total_tokens": 71, "completion_tokens": 32}, "done": true, "end": 2.0142367179505527}

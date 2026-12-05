@@ -1,0 +1,10 @@
+{
+  "request_id": "prod-0b907a863a156a35-mixed-precheck0-chat",
+  "model": "qwen-7b",
+  "text": "Sure! One of the planets in our solar system is Mars",
+  "usage": {
+    "prompt_tokens": 33,
+    "total_tokens": 45,
+    "completion_tokens": 12
+  }
+}

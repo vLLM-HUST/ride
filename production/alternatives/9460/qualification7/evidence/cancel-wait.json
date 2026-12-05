@@ -1,0 +1,1 @@
+{"job": "ride-mixed-aaf2ac4617c8-metrics7-cancel-wait-reconnect", "result": {"run": "prod-0b907a863a156a35", "private_run": "ride-9460-private-aaf2ac4617c8", "root": "/workspace/home/ride-production-260/mixed-study/ride-9460-private-aaf2ac4617c8/prod-0b907a863a156a35/study", "action": "cancel-wait"}}

@@ -1,0 +1,90 @@
+{
+  "before": {
+    "application": "ride-v01-9460-dual-qualification-metrics7-d8010000",
+    "deployment": "LLMServer:qwen-7b",
+    "deployed_at": 1796435457.2862735,
+    "target": 1,
+    "replicas": [
+      {
+        "replica_id": "makhn124",
+        "state": "RUNNING",
+        "node_id": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+        "node_ip": "10.244.2.26",
+        "actor_id": "c0462908ce5ccc4f42bf92e736010000",
+        "pid": 499396
+      }
+    ],
+    "ready": 1
+  },
+  "receipt": {
+    "operation_id": "prod-0b907a863a156a35-mixed-queue-cancel-capacity-2",
+    "actor_id": "prod-0b907a863a156a35-mixed",
+    "owner_id": "prod-0b907a863a156a35-mixed-instance",
+    "owner_uid": "30c18eb9cdf35a6f4dd6daa1fccf50ab63118149657b232970943050fee5e59f",
+    "target": {
+      "kind": "InstancePool",
+      "name": "LLMServer:qwen-7b",
+      "uid": "1796435457.2862735"
+    },
+    "action": "set_capacity",
+    "schema": "ride.action-result/v1",
+    "request_sha256": "0c53d3487fdb62fa4f4a38bc4376e09fe661c8ec2fbfe88af9d2ce143f3bba74",
+    "before_resource_version": "2",
+    "resource_version": "3",
+    "object": {
+      "kind": "InstancePool",
+      "name": "LLMServer:qwen-7b",
+      "uid": "1796435457.2862735"
+    },
+    "recorded_at": 1796440803.8084435,
+    "result": {
+      "status": "ACCEPTED",
+      "before": {
+        "application": "ride-v01-9460-dual-qualification-metrics7-d8010000",
+        "deployment": "LLMServer:qwen-7b",
+        "deployed_at": 1796435457.2862735,
+        "target": 1,
+        "replicas": [
+          {
+            "replica_id": "makhn124",
+            "state": "RUNNING",
+            "node_id": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+            "node_ip": "10.244.2.26",
+            "actor_id": "c0462908ce5ccc4f42bf92e736010000",
+            "pid": 499396
+          }
+        ],
+        "ready": 1
+      },
+      "target": 2,
+      "reply": {
+        "message": "Scaling request received. Deployment will get scaled asynchronously."
+      }
+    }
+  },
+  "after": {
+    "application": "ride-v01-9460-dual-qualification-metrics7-d8010000",
+    "deployment": "LLMServer:qwen-7b",
+    "deployed_at": 1796435457.2862735,
+    "target": 2,
+    "replicas": [
+      {
+        "replica_id": "makhn124",
+        "state": "RUNNING",
+        "node_id": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+        "node_ip": "10.244.2.26",
+        "actor_id": "c0462908ce5ccc4f42bf92e736010000",
+        "pid": 499396
+      },
+      {
+        "replica_id": "475l0pwh",
+        "state": "RUNNING",
+        "node_id": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+        "node_ip": "10.244.0.33",
+        "actor_id": "6062ecccf5d83400385a062436010000",
+        "pid": 156102
+      }
+    ],
+    "ready": 2
+  }
+}
