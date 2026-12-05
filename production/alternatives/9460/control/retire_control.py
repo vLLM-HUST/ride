@@ -94,7 +94,7 @@ def reconciled(scope, status, dashboard_status, applications):
             if any(e.get("event")=="stop" and e.get("job")==row["job_id"] and e.get("terminal")=="STOPPED" for e in events):
                 identities.append(identity)
         study=scope.parents[2]/"mixed-study"/scope.parent.name
-        removed_paths = (f for layout in ("fixture","handoff/fixture","single-program/fixture","trace7/fixture")
+        removed_paths = (f for layout in ("fixture","handoff/fixture","single-program/fixture","trace7/fixture","trace7r2/fixture")
                          for f in study.glob("*/study/"+layout+"/*-removed.json"))
         for f in removed_paths:
             fx=load(f.parent/"scope.json")

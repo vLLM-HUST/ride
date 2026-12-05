@@ -73,9 +73,10 @@ def main():
     p=argparse.ArgumentParser();p.add_argument("action",choices=("start","fault","remove"));p.add_argument("source",type=Path);p.add_argument("output",type=Path)
     args=p.parse_args(); root=args.output;ready=read(args.source/"ready.json")
     check(ready["request_wheel_sha256"]==TRACE_WHEEL,"wrong source wheel")
-    dedicated=root/(args.source.name+"-trace7")
+    label=root.name;check(label in {"trace7","trace7r2"},"unknown trace fixture")
+    dedicated=root/(args.source.name+"-"+label)
     if args.action=="start":
-        scope=isolated_scope(args.source,root,"trace7")
+        scope=isolated_scope(args.source,root,label)
         try:
             setup(scope,root,scope.name,18701)
             op=Operator(read(root/"operator.json"),root)

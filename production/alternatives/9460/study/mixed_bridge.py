@@ -156,7 +156,7 @@ def execute(args,active,token):
         if args.action.startswith("trace7-"):
             check(args.require_engine_sampler and args.request_wheel_sha256=="3f0983558847059fbb4156ff06d1c3a86aa590f6775f3249cab8ab8483fa7234",
                   "qualification requires the exact .7 candidate")
-            cli=["trace_seven.py",args.action.removeprefix("trace7-"),str(run),str(root/"trace7")]
+            cli=["trace_seven.py",args.action.removeprefix("trace7-"),str(run),str(root/"trace7r2")]
         elif args.action=="single-program":
             check(args.require_engine_sampler and args.request_wheel_sha256 and not (root/"mixed-plan.json").exists(),
                   "supplement requires its own model epoch and candidate")

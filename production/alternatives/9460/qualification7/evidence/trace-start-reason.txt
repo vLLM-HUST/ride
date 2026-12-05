@@ -1,0 +1,5 @@
+    check(all(identity["source_sha256"].get(n)==h for n,h in verify_stream.items()) and
+    raise ValueError(reason)
+ValueError: new formal Request Mod lacks verified stream accounting
+subprocess.CalledProcessError: Command '['/workspace/home/ride-production-260/venv/bin/python', '/workspace/home/ride-production-260/p6-capsules/b2a4e61fa147d4abbed519d61252e0fca2eca681d7de0ed7923d76872cf1ba4a/production/serving/trace_seven.py', 'start', '/workspace/home/ride-production-260/mixed-study/ride-9460-privat
+

@@ -12,7 +12,7 @@ def need(test,reason):
 def verify(folder):
     manifest=json.loads((folder/"manifest.json").read_bytes())
     def row(name):
-        rel="trace7/"+name+".json";data=(folder/rel).read_bytes()
+        rel="trace7r2/"+name+".json";data=(folder/rel).read_bytes()
         need(hashlib.sha256(data).hexdigest()==manifest["sha256"][rel],"export digest mismatch")
         return json.loads(data)
     initial=row("ready");before=row("fault-before");flow=row("interrupted-stream");ledger=row("ledger-observed")

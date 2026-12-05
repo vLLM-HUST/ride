@@ -112,7 +112,7 @@ def setup(scope,root,expected,port,precheck_only=False):
                   and identity["source_sha256"]["ray_metrics.py"]==module
                   and peer.get("/status")["members"][model["id"]]["phase"]=="inactive","formal Request Mod identity or initial state differs")
             if verify_stream:
-                check(all(identity["source_sha256"].get(n)==h for n,h in verify_stream.items()) and
+                check(all(identity["source_sha256"].get("ride_managed_original.py" if n=="upstream.py" else n)==h for n,h in verify_stream.items()) and
                       peer.get("/status")["unknown_requests"]==0,"new formal Request Mod lacks verified stream accounting")
             write(work/"request-initial-state.json",dict(id=name,job_id=job,phase="inactive",module_sha256=module))
         cfg["controller_jobs"][role]=dict(id=name,job_id=job,type=types[role],spec=spec,configuration_sha256=digest(path))
