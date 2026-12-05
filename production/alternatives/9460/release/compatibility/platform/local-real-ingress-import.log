@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/tmp/ride9460-fastapi.o6cUd6/venv-min/lib/python3.12/site-packages/ray/llm/_internal/serve/core/ingress/ingress.py", line 24, in <module>
+    from ray.llm._internal.common.utils.lora_utils import (
+  File "/tmp/ride9460-fastapi.o6cUd6/venv-min/lib/python3.12/site-packages/ray/llm/_internal/common/utils/lora_utils.py", line 25, in <module>
+    from ray.llm._internal.common.utils.cloud_utils import (
+  File "/tmp/ride9460-fastapi.o6cUd6/venv-min/lib/python3.12/site-packages/ray/llm/_internal/common/utils/cloud_utils.py", line 22, in <module>
+    from ray.llm._internal.common.utils.cloud_filesystem import (
+  File "/tmp/ride9460-fastapi.o6cUd6/venv-min/lib/python3.12/site-packages/ray/llm/_internal/common/utils/cloud_filesystem/__init__.py", line 7, in <module>
+    from ray.llm._internal.common.utils.cloud_filesystem.azure_filesystem import (
+  File "/tmp/ride9460-fastapi.o6cUd6/venv-min/lib/python3.12/site-packages/ray/llm/_internal/common/utils/cloud_filesystem/azure_filesystem.py", line 11, in <module>
+    from ray.llm._internal.common.utils.cloud_filesystem.pyarrow_filesystem import (
+  File "/tmp/ride9460-fastapi.o6cUd6/venv-min/lib/python3.12/site-packages/ray/llm/_internal/common/utils/cloud_filesystem/pyarrow_filesystem.py", line 12, in <module>
+    import pyarrow.fs as pa_fs
+ModuleNotFoundError: No module named 'pyarrow'
+exit=1

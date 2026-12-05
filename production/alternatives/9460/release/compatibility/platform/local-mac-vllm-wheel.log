@@ -1,0 +1,5 @@
+error: No solution found when resolving dependencies
+  cause: Because vllm==0.23.0 has no usable wheels and you require vllm==0.23.0, we can conclude that your requirements are unsatisfiable.
+
+hint: Wheels are required for `vllm` because building from source is disabled for all packages (i.e., with `--no-build`)
+exit=1

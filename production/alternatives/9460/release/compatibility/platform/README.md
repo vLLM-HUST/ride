@@ -28,3 +28,9 @@ python -m pip install --require-hashes -r release.lock && python -m pip check
 ```
 
 [历史 CPU 和实际模型入口对照](../README.md) · [OpenAiIngress 原始响应](../../../serving/real-ingress-ab-with-compat.log)
+
+### macOS 上的真实 OpenAiIngress 补验
+
+现成的隔离环境中，Ray 2.60.0、FastAPI 0.133.0 和 Starlette 1.0.1 三项版本一致。直接执行上游 OpenAiIngress import 在 pyarrow.fs 失败，现场盘点同时缺 vLLM、PyTorch。独立调用 uv 的本机二进制解析器确认 vLLM 0.23.0 无 macOS ARM64 可用 wheel。没有改动现有临时环境的依赖。实际 OpenAiIngress 目录路由和跨进程测试在这个组合仍为 **BLOCKED / 未执行 HTTP**。[三项版本、引擎依赖与退出码](local-catalog-attempt.log) · [上游直接 import traceback](local-real-ingress-import.log) · [本机 wheel 解析](local-mac-vllm-wheel.log)
+
+已经提供真实目录探针。在有独立、受支持的 0.23 构建环境时运行 `python production/alternatives/9460/release/compatibility/platform/local_catalog.py`。它使用版本锁和项目已有的 compat023，创建独立 CPU Ray 实例与 loopback 端口，通过实际 OpenAiIngress 访问 `/v1/models` 与单模型详情，并记录真实 Replica PID 与 driver PID。探针以一张测试模型目录记录验证 HTTP，不加载权重、不产生 token；同一软件组合的真实 NPU 模型生成和干净安装仍需独立执行。
