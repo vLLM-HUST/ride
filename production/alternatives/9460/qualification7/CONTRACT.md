@@ -23,3 +23,5 @@ python3.12 "$BASE/continue_qualification.py" "$EVIDENCE" --trace-handoff-file "$
 当前阶段状态从 `qualification-commands.jsonl`、阶段的 `.exit`、已提交 Ray Job 和 Serve Dashboard 共同核对。恢复前确认原协调进程已经退出，避免两个协调进程同时写证据。若 `finish` 中途失败，先核对 `final-operations.jsonl` 和实际登记的 Job，再处理缺失的子步骤。每个业务失败均保留。
 
 `return_window.py` 在 61 分钟正式原件、SDK 两代实机状态、两模型退役和四卡物理原件齐备后，重新读取管理面与 Ray Job 列表。仅保留同一管理 Job 及两项获授权的零卡等待 Job；数据一致后原子发布 `for-p6-owner.json`。P6 持卡人通过 `study/publish_graph7.py` 独立复核并获得四卡。最后的双模型授权服务以 P6 持卡人确认的、已归档的 `graph7/final-handoff.json` SHA-256 为输入，运行方法见 [发布指南](../release/README.md)。
+
+本次第一次等待正式窗口时，SSH 在第 18 分钟由远端断开。首次导出只含 546/1997 个任务。它保留在 `evidence/transport-interruption-at-18-minutes/`。当时同一个 Ray Job 仍是 RUNNING，由该 Job 持有的 `qualification.lock` 拒绝了提前发起的三个后续操作。错误栈为 `fcntl.flock(LOCK_EX|LOCK_NB)` 返回 EAGAIN。恢复走同一个正式 Job，原先的客户端和 trace 继续运行。处理该已归档的中断时，上一条恢复命令额外传入 `--post-run-attempt reconnect`，为待执行的审计和卸载使用新的操作 ID。外部观察器同时检查 Job 的实际 generation、模型 Job、Runtime、事件 ID 和 workload seal；只有该 Job 的 Ray Dashboard 状态进入终态，才准许进入审计和资源回收。
