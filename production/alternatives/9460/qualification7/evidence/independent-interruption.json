@@ -1,0 +1,28 @@
+{
+  "model_job": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f",
+  "application": "ride-v01-9460-dual-qualification-metrics7-d8010000",
+  "controllers": {
+    "request": {
+      "id": "prod-0b907a863a156a35-trace7r2-mixed-request",
+      "job_id": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-47673d63"
+    },
+    "kv": {
+      "id": "prod-0b907a863a156a35-trace7r2-mixed-kv",
+      "job_id": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-7f0bff2e"
+    },
+    "instance": {
+      "id": "prod-0b907a863a156a35-trace7r2-mixed-instance",
+      "job_id": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-5f9c6180"
+    }
+  },
+  "interrupted": "chatcmpl-prod-0b907a863a156a35-trace7r2-mixed-kill-during-stream",
+  "client_outcome": "FAILED",
+  "request_ledger": {
+    "sqlite_unknown": 1,
+    "live_unknown": 1,
+    "inflight": 0
+  },
+  "actor_before": "4661e5d0ffa915cffc0da72336010000",
+  "actor_after": "57acf8f3c0b394d94583e0d936010000",
+  "replacement_output": 12
+}
