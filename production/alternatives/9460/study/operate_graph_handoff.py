@@ -2,7 +2,10 @@
 import argparse
 import hashlib
 import json
+import os
+import tempfile
 from pathlib import Path
+from read_transport import retry
 from operate import DEPLOY,HERE,K,call,install
 
 
@@ -32,20 +35,35 @@ def main():
                 rec=transfers[group,item["key"],filename]
                 if sha(folder/filename)!=rec["sha256"]:raise ValueError("original local window changed")
     if sha(d/"frozen.json")!=seal or not (d/"stock.tar.gz").is_file():raise ValueError("required paired archive or seal missing")
-    head,cap=install({name:HERE/name for name in ("graph_handoff.py","shape.py","devices.py")})
-    result=call([*K,"exec",head,"-c","ray-head","--",DEPLOY+"/venv/bin/python",cap+"/graph_handoff.py",
+    head,cap=retry(lambda:install({name:HERE/name for name in ("graph_handoff.py","shape.py","devices.py")}))
+    result=retry(lambda:call([*K,"exec",head,"-c","ray-head","--",DEPLOY+"/venv/bin/python",cap+"/graph_handoff.py",
                  "--expected-run",manager["private_run"],"--expected-runtime",manager["runtime"],
-                 "--management-job",manager["management_job"],"--manifest-sha256",seal],capture_output=True)
+                 "--management-job",manager["management_job"],"--manifest-sha256",seal],capture_output=True))
     row=json.loads(result.stdout)
     proof=d/"post-campaign-state.json"
+    def save(path,value):
+        with tempfile.NamedTemporaryFile(mode="w",dir=d,delete=False) as fp:
+            try:
+                json.dump(value,fp,sort_keys=True,indent=2);fp.write("\n");fp.flush();os.fsync(fp.fileno())
+                os.link(fp.name,path)
+            finally:os.unlink(fp.name)
     if proof.exists():
-        if proof.is_symlink() or read(proof)!=row:raise ValueError("live vacancy receipt changed")
+        if proof.is_symlink():raise ValueError("linked vacancy receipt")
+        earlier=read(proof)
+        def identity(v):
+            fields={k:x for k,x in v.items() if k!="devices"}
+            fields["devices"]=[(r["uid"],r["host"],r["pci"],r["processes"]) for r in v["devices"]]
+            return fields
+        if identity(earlier)!=identity(row):raise ValueError("live owner or device inventory changed")
+        row=earlier
     else:
-        with proof.open("x") as fp:json.dump(row,fp,sort_keys=True,indent=2);fp.write("\n")
+        save(proof,row)
     row["evidence"]={n:sha(d/n) for n in ("post-campaign-state.json","runtime.json","frozen.json","freeze-receipt.json","stock.tar.gz",
                          "window-originals/transfers.jsonl","observation/first-window.json","observation/observation.jsonl")}
     path=d/"final-handoff.json"
-    with path.open("x") as fp:json.dump(row,fp,sort_keys=True,indent=2);fp.write("\n")
+    if path.exists():
+        if path.is_symlink() or read(path)!=row:raise ValueError("final evidence changed")
+    else:save(path,row)
     print(json.dumps(dict(receipt=str(path),sha256=sha(path))))
 
 

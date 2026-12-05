@@ -31,7 +31,7 @@ def main():
     while True:
         try:
             row=json.loads(call([*K,"exec",head,"-c","ray-head","--",DEPLOY+"/venv/bin/python",script,"status",*common],capture_output=True).stdout)
-        except subprocess.CalledProcessError:
+        except (subprocess.CalledProcessError,json.JSONDecodeError):
             time.sleep(90);continue
         matrix=row.get("matrix") or {}
         if row["job"]!=receipt["job"] or row.get("frozen_sha256")!=seal:

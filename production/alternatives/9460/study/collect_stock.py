@@ -9,6 +9,7 @@ import subprocess
 import time
 import tarfile
 import tempfile
+from read_transport import retry, stream_to
 from operate import DEPLOY,HERE,K,call,install
 from stock_archive import eligible
 
@@ -22,7 +23,7 @@ def main():
     args=parser.parse_args()
     target=args.target
     if target.exists():raise FileExistsError(target)
-    head,cap=install({"stock_archive.py":HERE/"stock_archive.py"})
+    head,cap=retry(lambda:install({"stock_archive.py":HERE/"stock_archive.py"}))
     remote=[*K,"exec",head,"-c","ray-head","--",DEPLOY+"/venv/bin/python"]
     identity=["--expected-run",args.expected_run,"--expected-runtime",args.expected_runtime]
     if args.wait_for:
@@ -49,7 +50,7 @@ def main():
                     raise RuntimeError("stock campaign terminated before successful collection")
                 time.sleep(60)
     with tempfile.NamedTemporaryFile(dir=target.parent) as tmp:
-        call([*remote,cap+"/stock_archive.py",*identity],stdout=tmp)
+        stream_to(call,[*remote,cap+"/stock_archive.py",*identity],tmp)
         tmp.flush();os.fsync(tmp.fileno())
         files={};manifest=None
         with tarfile.open(tmp.name,"r|gz") as archive:

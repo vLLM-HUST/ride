@@ -46,7 +46,7 @@ def main():
             head,=[p["metadata"]["name"] for p in pods["items"] if not p["metadata"].get("deletionTimestamp") and
                    any(r["uid"]=="d78af184-4292-470a-91a7-1b631a1de800" for r in p["metadata"]["ownerReferences"])]
             raw=call([*K,"exec",head,"-c","ray-head","--",DEPLOY+"/venv/bin/python","-c",SOURCE,source,str(offset)],capture_output=True).stdout
-        except subprocess.CalledProcessError:
+        except (subprocess.CalledProcessError,json.JSONDecodeError):
             time.sleep(60);continue
         chunk=b"".join(members(raw))
         if chunk:

@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import sys
 
+from read_transport import retry
 from operate import DEPLOY, HERE, K, REPO, call, install
 
 SCRIPT = """
@@ -33,9 +34,9 @@ def main():
     p.add_argument("--expected-runtime",required=True)
     p.add_argument("--manifest-sha256",required=True)
     args=p.parse_args()
-    head,cap=install()
-    result=call([*K,"exec","-i",head,"-c","ray-head","--",DEPLOY+"/venv/bin/python","-",cap,
-                 args.expected_run,args.expected_runtime,args.manifest_sha256],input=SCRIPT.encode(),capture_output=True)
+    head,cap=retry(install)
+    result=retry(lambda:call([*K,"exec","-i",head,"-c","ray-head","--",DEPLOY+"/venv/bin/python","-",cap,
+                 args.expected_run,args.expected_runtime,args.manifest_sha256],input=SCRIPT.encode(),capture_output=True))
     raw=json.loads(result.stdout)["manifest"].encode()
     if hashlib.sha256(raw).hexdigest()!=args.manifest_sha256:raise ValueError("local digest differs")
     value=json.loads(raw)

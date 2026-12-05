@@ -105,8 +105,8 @@ def main():
                     with journal.open("a") as out:
                         out.write(json.dumps(dict(epoch=time.time(),group=group,key=key,file=name,bytes=len(data),sha256=digest))+"\n")
                     completed.add((group,key,name))
-        except subprocess.CalledProcessError as exc:
-            print(json.dumps(dict(epoch=time.time(),error="workspace connection failed",code=exc.returncode)),file=sys.stderr,flush=True)
+        except (subprocess.CalledProcessError,json.JSONDecodeError) as exc:
+            print(json.dumps(dict(epoch=time.time(),error="workspace connection failed",code=getattr(exc,"returncode",None))),file=sys.stderr,flush=True)
             if args.once:raise
         if args.once:return
         time.sleep(args.interval_seconds)

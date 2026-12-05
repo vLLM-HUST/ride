@@ -7,6 +7,7 @@ import subprocess
 import sys
 import time
 
+from read_transport import retry
 from operate import DEPLOY,HERE,K,call,install
 
 
@@ -18,7 +19,7 @@ def main():
     args=parser.parse_args()
     dest=args.destination.resolve()
     dest.mkdir(mode=0o700,parents=True,exist_ok=True)
-    head,source=install({name:HERE/name for name in ("variant.py","supervisor.py","shape.py","first_window.py")})
+    head,source=retry(lambda:install({name:HERE/name for name in ("variant.py","supervisor.py","shape.py","first_window.py")}))
     prefix=[*K,"exec",head,"-c","ray-head","--",DEPLOY+"/venv/bin/python"]
     common=["--expected-run",args.expected_run,"--expected-runtime",args.expected_runtime]
     previous=None
@@ -38,8 +39,7 @@ def main():
             if matrix.get("completed",0)>0:
                 evidence=["--expected-run",args.expected_run,"--expected-binding",row["binding"],"--manifest-sha256",row["frozen_sha256"]]
                 if not (dest/"first-window.json").is_file():
-                    inspected=call([*prefix,source+"/first_window.py",*evidence],capture_output=True)
-                    receipt=json.loads(inspected.stdout)
+                    receipt=retry(lambda:json.loads(call([*prefix,source+"/first_window.py",*evidence],capture_output=True).stdout))
                     if receipt["binding"]!=row["binding"]:raise ValueError("first window belongs to a different campaign")
                     with (dest/"first-window.json").open("x") as fp:json.dump(receipt,fp,indent=2)
                 if matrix["phase"] in ("FINISHED","FINISHED_WITH_NEGATIVE_RESULTS"):

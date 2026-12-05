@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 import tarfile
 from tempfile import NamedTemporaryFile
+from read_transport import retry, stream_to
 from operate import DEPLOY,HERE,K,call,install
 
 
@@ -13,9 +14,9 @@ def main():
     if len(sys.argv)<3:raise SystemExit("collect_matrix.py DESTINATION --expected-run ... --expected-binding ... --manifest-sha256 ...")
     target=Path(sys.argv[1])
     if target.exists():raise FileExistsError(target)
-    head,capsule=install({"archive.py":HERE/"archive.py"})
+    head,capsule=retry(lambda:install({"archive.py":HERE/"archive.py"}))
     with NamedTemporaryFile(dir=target.parent) as temp:
-        call([*K,"exec",head,"-c","ray-head","--",DEPLOY+"/venv/bin/python",capsule+"/archive.py",*sys.argv[2:]],stdout=temp)
+        stream_to(call,[*K,"exec",head,"-c","ray-head","--",DEPLOY+"/venv/bin/python",capsule+"/archive.py",*sys.argv[2:]],temp)
         temp.flush();os.fsync(temp.fileno())
         seen={}
         manifest=None
@@ -29,7 +30,9 @@ def main():
                     manifest=json.load(stream)
                     if seen!=manifest["files"]:raise ValueError("local evidence manifest mismatch")
                 else:
-                    seen[entry.name]={"sha256":hashlib.file_digest(stream,"sha256").hexdigest(),"bytes":entry.size}
+                    digest=hashlib.sha256()
+                    for chunk in iter(lambda:stream.read(1024*1024),b""):digest.update(chunk)
+                    seen[entry.name]={"sha256":digest.hexdigest(),"bytes":entry.size}
         if not manifest or seen!=manifest["files"] or seen["frozen.json"]["sha256"]!=manifest["seal"] or seen["binding.json"]["sha256"]!=manifest["binding"]:
             raise ValueError("invalid archive seals")
         os.link(temp.name,target)

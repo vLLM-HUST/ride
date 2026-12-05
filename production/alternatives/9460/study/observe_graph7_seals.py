@@ -6,6 +6,7 @@ import subprocess
 import sys
 import time
 
+from read_transport import retry
 from operate import DEPLOY,HERE,K,REPO,call,install
 from publish_graph7 import GEN,LOCK,OUT,RUNTIME
 
@@ -46,11 +47,15 @@ def main():
         if row.get("binding") and not (OUT/"pilot-seal.json").exists():
             export("collect_graph_probe.py",OUT/"stock-graph-probe","pilot-seal.json")
         if row.get("binding") and row.get("matrix") and not (OUT/"calibration-access-finished.json").is_file():
-            head,cap=install({"calibration_access.py":HERE/"calibration_access.py"})
-            with (OUT/"live-calibration-access.log").open("ab") as log:
-                call([*K,"exec",head,"-c","ray-head","--",DEPLOY+"/venv/bin/python",cap+"/calibration_access.py",
-                      *common,"--expected-binding",row["binding"]],stdout=log)
-            (OUT/"calibration-access-finished.json").write_text(json.dumps(dict(binding=row["binding"]))+"\n")
+            head,cap=retry(lambda:install({n:HERE/n for n in ("calibration_access.py","calibration_access_owner.py")}))
+            command=[*K,"exec",head,"-c","ray-head","--",DEPLOY+"/venv/bin/python",cap+"/calibration_access_owner.py",
+                     "start",*common,"--expected-binding",row["binding"]]
+            status=retry(lambda:json.loads(call(command,capture_output=True).stdout))
+            while status["exit_code"] is None:
+                time.sleep(30)
+                status=retry(lambda:json.loads(call(command,capture_output=True).stdout))
+            if status["exit_code"]:raise RuntimeError("calibration access collector failed: "+str(status))
+            (OUT/"calibration-access-finished.json").write_text(json.dumps(status)+"\n")
         if row.get("frozen_sha256"):
             export("collect_frozen.py",OUT/"frozen.json","freeze-receipt.json",["--manifest-sha256",row["frozen_sha256"]])
             return

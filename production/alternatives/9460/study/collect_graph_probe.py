@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import sys
 
+from read_transport import retry
 from operate import DEPLOY, K, call, install
 
 FILES = ("model-job.json", "application-owner.json", "effective-stock-engine.json", "requests.json",
@@ -46,10 +47,10 @@ def main():
     parser.add_argument("--expected-run", required=True)
     parser.add_argument("--expected-runtime", required=True)
     args = parser.parse_args()
-    head, capsule = install()
+    head, capsule = retry(install)
     script = "FILES = " + repr(FILES) + "\n" + REMOTE
-    result = call([*K, "exec", "-i", head, "-c", "ray-head", "--", DEPLOY + "/venv/bin/python",
-                   "-", capsule, args.expected_run, args.expected_runtime], input=script.encode(), capture_output=True)
+    result = retry(lambda:call([*K, "exec", "-i", head, "-c", "ray-head", "--", DEPLOY + "/venv/bin/python",
+                   "-", capsule, args.expected_run, args.expected_runtime], input=script.encode(), capture_output=True))
     row = json.loads(result.stdout)
     dest = args.destination.resolve()
     dest.mkdir(mode=0o700, parents=True, exist_ok=True)
