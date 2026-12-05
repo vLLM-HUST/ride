@@ -64,6 +64,7 @@ site_inputs = [
     "study/mixed-evidence/metrics6cross-final-join.json",
     "recovery/generation3/graph6/stock-calibration-windows.json",
     "audit/request7/native-result.json","audit/request7/wheel-review.json",
+    "qualification7/evidence/independent-interruption.json",
     "recovery/generation3/graph6/retired.json",
     "recovery/generation3/graph6/frozen.json","recovery/generation3/graph6/freeze-receipt.json",
     "recovery/generation3/graph6/observation/first-window.json",
@@ -126,6 +127,7 @@ links="".join(f"<li>{anchor(str(Path(p).relative_to('production')))} <code>{h[:1
 <p>独立的图执行候选在每秒 0.5 个请求时 60/60 按时，原生默认路由端到端 P95 由 7.310 秒降至 1.477 秒。原生默认及调优路由的独立校准分别在每秒 4、8 个请求处首次不达标。这些结果量化了引擎执行方式和校准范围，正式四组对照另行计数。</p>
 <p>正式矩阵的基准速率已冻结在 4 请求/秒。原生单副本首窗 144/144 按时，端到端 P95 为 1.543 秒。旧版 .6 已封存 7/324 个主窗，附加对照 0/162；限流层首窗 144 次成功生成中，0 次通过原生副本 ID 匹配。P6 该候选 FAIL，策略收益待定。</p>
 <p>后继 .7 的请求追踪独立专项已通过。客户端 144/144 个流与原生 LLMServer 的 144 次完成逐一对应。策略收益仍需同一候选的完整性能对照。</p>
+<p>在同一 .7 应用的 7B 模型输出首个 token 后，强制终止其副本。客户端流中断，限流层在线状态和 SQLite 均记录 1 个结果未知的请求，在途数回到 0；新副本在另一次请求中生成 12 个 token。原流计为失败。{anchor("alternatives/9460/qualification7/evidence/independent-interruption.json")}</p>
 <h2>9460 逐项判定</h2><table><tr><th>合同项</th><th>完整门槛</th></tr>{site_gates}</table>
 <p>第三方 Mod 已在同一 Runtime 通过重启、动作去重和物理卸载后的真实模型调用。生产依赖仍有冲突。当前候选、已完成的子项和原件见 {anchor('alternatives/9460/report.html')}。实验值按 NPU 秒与物理节点记录，9455 的 A6000 历史结果单列。</p>
 <h2>9455 历史资格快照</h2><p>以下状态对应旧候选及旧硬件。</p>
