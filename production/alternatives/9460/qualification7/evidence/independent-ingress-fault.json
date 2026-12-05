@@ -1,0 +1,56 @@
+{
+  "model_job": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f",
+  "study": "prod-0b907a863a156a35",
+  "application": "ride-v01-9460-dual-qualification-metrics7-d8010000",
+  "victim": {
+    "replica_id": "6o6yc566",
+    "state": "RUNNING",
+    "node_id": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+    "node_ip": "10.244.0.32",
+    "actor_id": "d4b815beaa02603b5dbd05d036010000",
+    "pid": 142480
+  },
+  "class_actor_error_same_entry": true,
+  "messages": [
+    {
+      "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+      "source": "proxy_10.244.2.26.log",
+      "entry_line": 50020,
+      "line_count": 96,
+      "matched_ids": [
+        "mixed-94319-1079-0"
+      ],
+      "sha256": "adf8c139d1592a13c04a90ee3a0d00bc907c4b9b41b1a5631b4970af87a58659"
+    },
+    {
+      "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+      "source": "replica_ride-v01-9460-dual-qualification-metrics7-d8010000_OpenAiIngress_gxmjoga4.log",
+      "entry_line": 2397,
+      "line_count": 157,
+      "matched_ids": [
+        "mixed-94319-1079-0"
+      ],
+      "sha256": "fa62bad5fea01bb20d225f67a3ddb65c969471d4fa9007b150096aa0a45b3eaf"
+    },
+    {
+      "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+      "source": "replica_ride-v01-9460-dual-qualification-metrics7-d8010000_OpenAiIngress_gxmjoga4.log",
+      "entry_line": 2554,
+      "line_count": 157,
+      "matched_ids": [
+        "mixed-94319-1079-0"
+      ],
+      "sha256": "2c7674dae895d024605aa02564a36436a9d4b0e451bef9c5df46456ba2359918"
+    },
+    {
+      "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+      "source": "replica_ride-v01-9460-dual-qualification-metrics7-d8010000_OpenAiIngress_gxmjoga4.log",
+      "entry_line": 2711,
+      "line_count": 100,
+      "matched_ids": [
+        "mixed-94319-1079-0"
+      ],
+      "sha256": "b43488c3de9d7ee00cfb41149aa9bb9e2cdf91a09cb7f1c0b961c3be07189452"
+    }
+  ]
+}

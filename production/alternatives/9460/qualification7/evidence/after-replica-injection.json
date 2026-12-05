@@ -1,0 +1,29 @@
+{
+  "utc": "2026-12-05T02:53:40.187553+00:00",
+  "model_job": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f",
+  "application": "ride-v01-9460-dual-qualification-metrics7-d8010000",
+  "controller": "prod-0b907a863a156a35-mixed-request",
+  "controller_job": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cb1b9606",
+  "source": "ec10af5ebf6b2c8e14bd6267a6ab42b5cec36855801e4019c44cf68d3b042547",
+  "persisted_unknown": 1,
+  "public_unknown": 1,
+  "persisted_inflight": 5,
+  "public_inflight": 5,
+  "observed_requests": 2199,
+  "interrupted": [
+    {
+      "program_id": "mixed-94319-1079",
+      "round": 0,
+      "request_id": "mixed-94319-1079-0",
+      "response_request_id": "mixed-94319-1079-0",
+      "response_id": "chatcmpl-mixed-94319-1079-0",
+      "first_token": 2101.0227499250323,
+      "last_token": 2101.391263123136,
+      "http_status": 200,
+      "finish_reason": null,
+      "saw_done": false,
+      "saw_usage": false,
+      "outcome": "incomplete"
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "model": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f",
+  "study": "prod-0b907a863a156a35",
+  "victim": {
+    "replica_id": "6o6yc566",
+    "state": "RUNNING",
+    "node_id": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+    "node_ip": "10.244.0.32",
+    "actor_id": "d4b815beaa02603b5dbd05d036010000",
+    "pid": 142480
+  },
+  "requests": [
+    "chatcmpl-mixed-94319-1079-0",
+    "mixed-94319-1079-0"
+  ],
+  "readbacks": [
+    {
+      "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+      "scanned": [
+        "proxy_10.244.2.26.log",
+        "replica_ride-v01-9460-dual-qualification-metrics7-d8010000_OpenAiIngress_gxmjoga4.log"
+      ],
+      "records": [
+        {
+          "path": "proxy_10.244.2.26.log",
+          "start_line": 50020,
+          "lines": 96,
+          "ids": [
+            "mixed-94319-1079-0"
+          ],
+          "markers": [
+            {
+              "line": 50020,
+              "ids": [
+                "mixed-94319-1079-0"
+              ],
+              "injected_actor": false,
+              "injected_replica": false,
+              "actor_died": false
+            },
+            {
+              "line": 50108,
+              "ids": [],
+              "injected_actor": false,
+              "injected_replica": false,
+              "actor_died": true
+            },
+            {
+              "line": 50110,
+              "ids": [],
+              "injected_actor": true,
+              "injected_replica": false,
+              "actor_died": false
+            },
+            {
+              "line": 50112,
+              "ids": [],
+              "injected_actor": false,
+              "injected_replica": true,
+              "actor_died": false
+            }
+          ],
+          "ids_in_entry_header": [
+            "mixed-94319-1079-0"
+          ],
+          "actor_in_same_entry": true,
+          "replica_in_same_entry": true,
+          "exception_types": [
+            "ActorDiedError"
+          ],
+          "line_sha256": "adf8c139d1592a13c04a90ee3a0d00bc907c4b9b41b1a5631b4970af87a58659"
+        },
+        {
+          "path": "proxy_10.244.2.26.log",
+          "start_line": 50116,
+          "lines": 1,
+          "ids": [
+            "mixed-94319-1079-0"
+          ],
+          "markers": [
+            {
+              "line": 50116,
+              "ids": [
+                "mixed-94319-1079-0"
+              ],
+              "injected_actor": false,
+              "injected_replica": false,
+              "actor_died": false
+            }
+          ],
+          "ids_in_entry_header": [
+            "mixed-94319-1079-0"
+          ],
+          "actor_in_same_entry": false,
+          "replica_in_same_entry": false,
+          "exception_types": [],
+          "line_sha256": "b0a613274ffe0bce2c3a943147a2ea7a3e00d26750df1102253acdc2e45f7898"
+        },
+        {
+          "path": "replica_ride-v01-9460-dual-qualification-metrics7-d8010000_OpenAiIngress_gxmjoga4.log",
+          "start_line": 2397,
+          "lines": 157,
+          "ids": [
+            "mixed-94319-1079-0"
+          ],
+          "markers": [
+            {
+              "line": 2397,
+              "ids": [
+                "mixed-94319-1079-0"
+              ],
+              "injected_actor": false,
+              "injected_replica": false,
+              "actor_died": false
+            },
+            {
+              "line": 2471,
+              "ids": [],
+              "injected_actor": false,
+              "injected_replica": false,
+              "actor_died": true
+            },
+            {
+              "line": 2473,
+              "ids": [],
+              "injected_actor": true,
+              "injected_replica": false,
+              "actor_died": false
+            },
+            {
+              "line": 2475,
+              "ids": [],
+              "injected_actor": false,
+              "injected_replica": true,
+              "actor_died": false
+            },
+            {
+              "line": 2546,
+              "ids": [],
+              "injected_actor": false,
+              "injected_replica": false,
+              "actor_died": true
+            },
+            {
+              "line": 2548,
+              "ids": [],
+              "injected_actor": true,
+              "injected_replica": false,
+              "actor_died": false
+            },
+            {
+              "line": 2550,
+              "ids": [],
+              "injected_actor": false,
+              "injected_replica": true,
+              "actor_died": false
+            }
+          ],
+          "ids_in_entry_header": [
+            "mixed-94319-1079-0"
+          ],
+          "actor_in_same_entry": true,
+          "replica_in_same_entry": true,
+          "exception_types": [
+            "ActorDiedError"
+          ],
+          "line_sha256": "fa62bad5fea01bb20d225f67a3ddb65c969471d4fa9007b150096aa0a45b3eaf"
+        },
+        {
+          "path": "replica_ride-v01-9460-dual-qualification-metrics7-d8010000_OpenAiIngress_gxmjoga4.log",
+          "start_line": 2554,
+          "lines": 157,
+          "ids": [
+            "mixed-94319-1079-0"
+          ],
+          "markers": [
+            {
+              "line": 2554,
+              "ids": [
+                "mixed-94319-1079-0"
+              ],
+              "injected_actor": false,
+              "injected_replica": false,
+              "actor_died": false
+            },
+            {
+              "line": 2628,
+              "ids": [],
+              "injected_actor": false,
+              "injected_replica": false,
+              "actor_died": true
+            },
+            {
+              "line": 2630,
+              "ids": [],
+              "injected_actor": true,
+              "injected_replica": false,
+              "actor_died": false
+            },
+            {
+              "line": 2632,
+              "ids": [],
+              "injected_actor": false,
+              "injected_replica": true,
+              "actor_died": false
+            },
+            {
+              "line": 2703,
+              "ids": [],
+              "injected_actor": false,
+              "injected_replica": false,
+              "actor_died": true
+            },
+            {
+              "line": 2705,
+              "ids": [],
+              "injected_actor": true,
+              "injected_replica": false,
+              "actor_died": false
+            },
+            {
+              "line": 2707,
+              "ids": [],
+              "injected_actor": false,
+              "injected_replica": true,
+              "actor_died": false
+            }
+          ],
+          "ids_in_entry_header": [
+            "mixed-94319-1079-0"
+          ],
+          "actor_in_same_entry": true,
+          "replica_in_same_entry": true,
+          "exception_types": [
+            "ActorDiedError"
+          ],
+          "line_sha256": "2c7674dae895d024605aa02564a36436a9d4b0e451bef9c5df46456ba2359918"
+        },
+        {
+          "path": "replica_ride-v01-9460-dual-qualification-metrics7-d8010000_OpenAiIngress_gxmjoga4.log",
+          "start_line": 2711,
+          "lines": 100,
+          "ids": [
+            "mixed-94319-1079-0"
+          ],
+          "markers": [
+            {
+              "line": 2711,
+              "ids": [
+                "mixed-94319-1079-0"
+              ],
+              "injected_actor": false,
+              "injected_replica": false,
+              "actor_died": false
+            },
+            {
+              "line": 2803,
+              "ids": [],
+              "injected_actor": false,
+              "injected_replica": false,
+              "actor_died": true
+            },
+            {
+              "line": 2805,
+              "ids": [],
+              "injected_actor": true,
+              "injected_replica": false,
+              "actor_died": false
+            },
+            {
+              "line": 2807,
+              "ids": [],
+              "injected_actor": false,
+              "injected_replica": true,
+              "actor_died": false
+            }
+          ],
+          "ids_in_entry_header": [
+            "mixed-94319-1079-0"
+          ],
+          "actor_in_same_entry": true,
+          "replica_in_same_entry": true,
+          "exception_types": [
+            "ActorDiedError"
+          ],
+          "line_sha256": "b43488c3de9d7ee00cfb41149aa9bb9e2cdf91a09cb7f1c0b961c3be07189452"
+        },
+        {
+          "path": "replica_ride-v01-9460-dual-qualification-metrics7-d8010000_OpenAiIngress_gxmjoga4.log",
+          "start_line": 2811,
+          "lines": 1,
+          "ids": [
+            "mixed-94319-1079-0"
+          ],
+          "markers": [
+            {
+              "line": 2811,
+              "ids": [
+                "mixed-94319-1079-0"
+              ],
+              "injected_actor": false,
+              "injected_replica": false,
+              "actor_died": false
+            }
+          ],
+          "ids_in_entry_header": [
+            "mixed-94319-1079-0"
+          ],
+          "actor_in_same_entry": false,
+          "replica_in_same_entry": false,
+          "exception_types": [],
+          "line_sha256": "d30c0ec05a156d93d3f19daefd244c0f8a3a7be111a55462d84e6f6b68753eb4"
+        }
+      ]
+    },
+    {
+      "node": "adb641ab0fc5ac5b986fdbf22a9ad4a01b887cc0a486e11a87c77bb6",
+      "scanned": [],
+      "records": []
+    },
+    {
+      "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+      "scanned": [],
+      "records": []
+    },
+    {
+      "node": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+      "scanned": [],
+      "records": []
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-05T02:48:26.978116+00:00",
+  "model_job": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f",
+  "application": "ride-v01-9460-dual-qualification-metrics7-d8010000",
+  "controller": "prod-0b907a863a156a35-mixed-request",
+  "controller_job": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cb1b9606",
+  "source": "ec10af5ebf6b2c8e14bd6267a6ab42b5cec36855801e4019c44cf68d3b042547",
+  "persisted_unknown": 0,
+  "public_unknown": 0,
+  "persisted_inflight": 3,
+  "public_inflight": 3,
+  "observed_requests": 1986,
+  "interrupted": []
+}

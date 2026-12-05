@@ -27,12 +27,12 @@ def entries(run,application,node_ip,victim,identifiers,records):
     return out
 
 
-def audit(folder):
+def audit(folder, target_path=None, model_path=None, freeze_path=None):
     import shlex,subprocess
     source=json.loads((folder/"ingress-fault-entry-lines.json").read_bytes())
-    target=json.loads((folder/"after-handoff/handoff/mixed-target.json").read_bytes())
-    live=json.loads((folder/"operate_dual-status.json").read_bytes())
-    freeze=json.loads((folder/"operate_mixed-freeze.json").read_bytes())["result"]
+    target=json.loads((target_path or folder/"after-handoff/handoff/mixed-target.json").read_bytes())
+    live=json.loads((model_path or folder/"operate_dual-status.json").read_bytes())
+    freeze=json.loads((freeze_path or folder/"operate_mixed-freeze.json").read_bytes())["result"]
     if target["model_job"]!=source["model"] or source["model"]!=live["job"] or source["study"]!=freeze["run"]:
         raise ValueError("scope mismatch")
     ids=source["requests"]
@@ -60,4 +60,11 @@ if __name__=="__main__":
     if sys.argv[1:2]==["--worker"]:
         print(json.dumps(entries(*sys.argv[2:5],*(json.loads(x) for x in sys.argv[5:]))))
     else:
-        result=audit(Path(sys.argv[1]));print(json.dumps(result,indent=2));raise SystemExit(0 if result["messages"] else 2)
+        import argparse
+        cli=argparse.ArgumentParser(description=__doc__)
+        cli.add_argument("folder",type=Path)
+        for name in ("target","model","freeze"): cli.add_argument("--"+name,type=Path)
+        args=cli.parse_args()
+        result=audit(args.folder,args.target,args.model,args.freeze)
+        print(json.dumps(result,indent=2))
+        raise SystemExit(0 if result["messages"] else 2)
