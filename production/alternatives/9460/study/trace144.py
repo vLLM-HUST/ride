@@ -104,6 +104,9 @@ def main():
     model,=[r for r in state["model_services"] if r["job_id"]==a.model_job and r["ready"]]
     endpoint=request["endpoint"].rstrip("/")
     check(urlsplit(endpoint).hostname in {"127.0.0.1","localhost"},"nonlocal Request Mod")
+    contract=read(HERE/"trace144-contract.json")
+    check(contract["candidate_wheel_sha256"]==EXPECTED_WHEEL and contract["workload"]==dict(requests=144,input_tokens=512,
+          output_tokens=128,seed=93101,offered_requests_per_s=1.2,business_timeout=-1,stream=True),"different fixed trace contract")
     descriptor=read(CANDIDATE)
     identity=get(endpoint+"/identity")
     check(descriptor["sha256"]==EXPECTED_WHEEL and all(identity["source_sha256"].get(name)==expected
@@ -128,7 +131,7 @@ def main():
     keep(folder/"before.json",before)
     expected=dict(generation=a.expected_run,runtime=a.expected_runtime,app=a.application,request_job=a.request_job,model_job=a.model_job,
                   request_endpoint=endpoint,model_endpoint=model["endpoint"],application=a.application,deployment=before["deployment"],
-                  candidate=VARIANT,source_sha256=identity["source_sha256"],model=MODEL,sample_size=144,seed=93101,rate=1.2,
+                  candidate=VARIANT,contract_sha256=sha(HERE/"trace144-contract.json"),source_sha256=identity["source_sha256"],model=MODEL,sample_size=144,seed=93101,rate=1.2,
                   input_tokens=512,output_tokens=128,business_timeout=-1)
     keep(folder/"run.json",expected)
     check(not (folder/"requests.jsonl").exists(),"attempt already started; evidence immutable")
