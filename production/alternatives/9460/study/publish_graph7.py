@@ -81,9 +81,21 @@ def main():
     save("runtime.json",dict(private_run=GEN,runtime=RUNTIME,management_job=MANAGER))
     save("qualification-handoff.json",receipt)
     env=dict(os.environ,RIDE_P6_CANDIDATE_LOCK=str(LOCK),RIDE_P6_ENGINE_PROFILE=str(HERE/"ascend-decode-graph7.json"))
-    result=subprocess.run([sys.executable,str(HERE/"operate_variant.py"),"handoff","--expected-run",GEN,
-                           "--expected-runtime",RUNTIME],check=True,env=env)
-    done=dict(released=True,runtime=RUNTIME,previous_model=receipt["model_job"],exit_code=result.returncode)
+    command=[sys.executable,str(HERE/"operate_variant.py")]
+    common=["--expected-run",GEN,"--expected-runtime",RUNTIME]
+    original=json.loads((OUT/"bootstrap-submit.json").read_bytes())
+    # Lost SSH acknowledgement after a write must never start another model or another Job.
+    for attempt in range(9):
+        try:
+            status=json.loads(subprocess.check_output([*command,"status",*common],env=env))
+            require(status["job"]==original["job"] and status["variant"]==original["variant"],"unexpected live candidate")
+            if not status["handoff"]:
+                subprocess.run([*command,"handoff",*common],check=True,env=env)
+            break
+        except subprocess.CalledProcessError:
+            if attempt==8:raise
+            time.sleep(20)
+    done=dict(released=True,runtime=RUNTIME,previous_model=receipt["model_job"],exit_code=0)
     save("handoff-published.json",done)
     print(json.dumps(done))
 
