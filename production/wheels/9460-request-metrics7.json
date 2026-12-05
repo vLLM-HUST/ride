@@ -1,0 +1,20 @@
+{
+  "wheel": "vllm_hust_thunderagent_controller-0.1.5+ridev01.7-py3-none-any.whl",
+  "sha256": "3f0983558847059fbb4156ff06d1c3a86aa590f6775f3249cab8ab8483fa7234",
+  "source_commit": "bbb4934c115125de900abba266bcaa76fb5f2298",
+  "source_sha256": {
+    "ray_metrics.py": "7b5fa31a548369535eeec2bea0994055c16198bf855cbfbb23e7da7a28967ecf",
+    "geometry.py": "5c97cdb4ecc0ec570ff662a414d114217aa61f8071b2c9d8094ea1e637649893",
+    "geometry_server.py": "683972161a7e3e9d7a5efc57ad6f65d7aa4e0e2df28bb9d7602173064cfd2f08",
+    "requests.py": "ec10af5ebf6b2c8e14bd6267a6ab42b5cec36855801e4019c44cf68d3b042547",
+    "sse_terminal.py": "a0fa98e25c33f2989c786d682a07e1621c6a3ace2e1b77d5692f28d7a59cc89b",
+    "identity.py": "5d97128d258b494bbce9564eb93bc5d7e13f61c56fc970c532e64483d2ea83bb",
+    "stateless_routing.py": "9404ce27120acac0faa72b39f7c4e70814a46a5be0017db19d7538d6d139d1dd",
+    "ride_membership.py": "96270c75f7f7c78a0700d5b24c3969546b96a4446b6f6f8bba43b059e7be37e1",
+    "request_id.py": "a37ba97cfd942a6d4901c1ab82e63413248db8c9e73ffcad9abea111fe011004",
+    "upstream.py": "210b17a0c369f0d60862b2b785b3b3772a875d3b4d53bef52b55fa658eb4d111"
+  },
+  "metrics_type": "ray-serve-vllm",
+  "engine_sampler": "replica-registry",
+  "geometry_source": "engine-init-record"
+}

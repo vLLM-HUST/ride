@@ -1,0 +1,9 @@
+{
+  "ride_kv_controller-0.1.4-py3-none-any.whl": "e77342c676953e81e51b9f88f958dc7ff39a6449daeca33daf018c5cfb678a06",
+  "ride_instance_controller-0.1.7+serve260.4-py3-none-any.whl": "df824956ef395e3cc37b55e01880623600ba29de2a06aecf42e54c54f726d4e1",
+  "ride_serve_kv_mod-0.1.2rc4-py3-none-any.whl": "07bc92f4da675cb2064db0074a9d8d42fd85af0b799fad8b071d8e08f1f36d3e",
+  "ride_control_plane-0.3.5rc2-py3-none-any.whl": "8f321afd4c10d2f03d22485b3bb10657e560c7a45e9b70bf1c8630817f299ce5",
+  "ride_runtime_observer-0.1.0-py3-none-any.whl": "d2c189ad7727396186a4e0f8e2c0235c08fe8b4aea2258f59bfc88c2f3fc241b",
+  "ride_readiness_history_mod-0.1.0-py3-none-any.whl": "246a5ec9873f06a94ea54d9e8744ca2c02e87fc2b2ffcf0387102dfaf5d6d5e3",
+  "vllm_hust_thunderagent_controller-0.1.5+ridev01.7-py3-none-any.whl": "3f0983558847059fbb4156ff06d1c3a86aa590f6775f3249cab8ab8483fa7234"
+}
