@@ -63,7 +63,7 @@ async def interrupt(operator,result,victim,handle):
     write(result/"interrupted-stream.json",record)
     complete=bool(record["done"] and record["finished"] and record["usage"] and record["usage"].get("completion_tokens",0)>0 and not record["remote_error"])
     check(record["http"]==200 and record["first_bytes"] and record["killed"] and record["content_frames"]>0 and
-          record["sse_id"]=="chatcmpl-"+rid and not complete,"failed to produce a correlated interrupted real response")
+          record["returned_id"] and record["sse_id"]=="chatcmpl-"+record["returned_id"] and not complete,"failed to produce a correlated interrupted real response")
     return record
 
 

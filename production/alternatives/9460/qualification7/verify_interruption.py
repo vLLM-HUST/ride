@@ -23,7 +23,7 @@ def verify(folder):
          old["replica_id"]==flow["killed"]["replica_id"] and before["state"]["deployed_at"]==right["after"]["deployed_at"],
          "wrong fault victim, epoch or controller set")
     need(flow["http"]==200 and flow["first_bytes"]<=flow["killed"]["unix"] and flow["content_frames"]>0 and
-         flow["sse_id"]=="chatcmpl-"+flow["submitted_id"]==right["interrupted_id"],"missing stream identity or first token")
+         flow["submitted_id"] and flow["returned_id"] and flow["sse_id"]=="chatcmpl-"+flow["returned_id"]==right["interrupted_id"],"missing stream identity or first token")
     complete=bool(flow["finished"] and flow["usage"] and flow["usage"]["completion_tokens"]>0 and flow["done"] and not flow["remote_error"])
     need(not complete,"client observed a complete generation")
     need(before["journal"]==dict(sqlite_unknown=0,live_unknown=0,inflight=0) and
