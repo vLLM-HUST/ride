@@ -35,3 +35,21 @@ python3 "$study/collect_graph_probe.py" "$state/stock-graph-probe" --expected-ru
 ```sh
 python3.12 production/alternatives/9460/study/window_progress.py production/alternatives/9460/recovery/generation3/graph6/window-originals
 ```
+
+## .7 独立执行与中断恢复
+
+`.7` 使用 `ascend-decode-graph7.json`，固化独立的限流层 wheel 与原实验协议。工作区仍为 `admin/myc-ride-prod-260`，管理 Runtime 为 `42266440b61d43beb4ac4055c29e7197`。四卡交接、绑定及窗口原件位于 `../recovery/generation3/graph7/`。此候选在两台物理服务器的四张 Ascend 910B 上验收，不能直接外推到 A6000。
+
+- 两个 Ray Job 的原始提交回执为 `bootstrap-submit.json` 与 `stock-submit.json`。源编号和工作区均可在专属 Ray Dashboard 核对。额度中断后这两个 Job 独立运行。
+- `qualification7/return_window.py` 核对先前双模型、P5 全分母、同模型 SDK 卸载后的实际推理、四卡驱动、未退役作业后，将唯一交接信号原子写入其证据目录。只有 `publish_graph7.py` 成功读回此信号和同一实时管理 Runtime，才放行四卡。
+- 486 个正式窗口中有 324 个主要对照和 162 个原生代理设置对照。前置校准与图模式验证独立归档。第一份绑定回执在 `observation/observation.jsonl`，冻结后以 `freeze-receipt.json` 核对 manifest。正式请求 ID 在每个新窗口结束时与其模型副本日志关联。
+- `start_graph7_readers.py` 可恢复本机只读证据进程。工作区上的服务和测量 Job 保持既有身份。归档遇 SSH 中断会重新获取、校验原始内容。判定测量进程终态时读远端 Jobs API。模型/控制器身份、工作负载、设备或文件哈希不匹配时保留错误。
+- `start_engine_observer.py` 可验证或恢复脱离 SSH 会话的单一引擎采样进程。指标边界见 `ENGINE_TIMELINE.md`；本地已观察到的样本保存在 `engine-timeline.jsonl.gz`，真实读数缺项保留为空。 `inspect_engine_boundaries.py` 可按实际副本身份核对正式窗前后的可观察积压。
+- `operate_graph_handoff.py` 需要所有已冻结窗口、两个真实终态、原始服务清空和四个真实驱动进程表，同时核验本地原件。 `final-handoff.json` 基于这些数据生成，单独的 `final-service-owner.json` 授权同一工作区上的默认持续服务。两者缺失时禁止预先收回正在测量的卡。
+
+从仓库根目录可重复运行以下只读恢复命令。
+
+```sh
+python3 production/alternatives/9460/study/start_graph7_readers.py
+python3 production/alternatives/9460/study/start_engine_observer.py
+```
