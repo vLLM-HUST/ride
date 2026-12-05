@@ -85,6 +85,13 @@ def main():
             run("measure","run",root,"--key",key,"--manifest-sha256",args.manifest_sha256,
                 "--model",NAME,"--tokenizer",model["model_source"],"--endpoint",arm["endpoint"],"--ray-address",active["gcs"])
             run("access_records",root/key,"--ray-address",active["gcs"])
+            if "request_id.py" in ready.get("versions",{}).get("request_mod",{}).get("source_sha256",{}):
+                from audit import access_counts
+                from measure import records
+                before=read(root/key/"before.json")
+                successful={r["request"] for r in records(root/key/"requests.jsonl") if r["outcome"]=="ok"}
+                actual_replicas={r["replica_id"]:r for r in before["replicas"] if r["state"]=="RUNNING"}
+                access_counts(read(root/key/"replica-access.json")["servers"],ready["application"],before["deployment"],successful,actual_replicas)
         finally:
             if (root/("setup-"+key)).exists():run("capacity_arm","remove",root,"--key",key)
         done.append(key)

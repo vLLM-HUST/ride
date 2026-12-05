@@ -1,0 +1,12 @@
+{
+  "name": "ascend-full-decode-only",
+  "platform_source_sha256": "30c75952f784c4d047d7202dd7f68c8fc7c22bb975853a5048fb51ffcbe1f2a8",
+  "parent_request_lock_sha256": "8f8c8c9dc4d72b95285cb03f3e0a952e2bc24dde74fe5f6c345a79670955c2d2",
+  "protocol_sha256": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+  "engine_kwargs": {
+    "enforce_eager": false,
+    "compilation_config": {
+      "cudagraph_mode": "FULL_DECODE_ONLY"
+    }
+  }
+}

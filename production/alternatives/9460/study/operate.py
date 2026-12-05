@@ -46,6 +46,8 @@ def collect(extra=None):
                     "ride_membership.py":"ride_managed/membership.py",
                     "stateless_routing.py":"serving/stateless_routing.py",
                     "requests.py":"serving/requests.py",
+                    "request_id.py":"serving/request_id.py",
+                    "upstream.py":"ride_managed/upstream.py",
                     "sse_terminal.py":"serving/sse_terminal.py",
                     "identity.py":"observability/identity.py",
                     "request_id.py":"serving/request_id.py",
@@ -65,7 +67,7 @@ def collect(extra=None):
                               log_engine_metrics=False,disable_log_stats=False,verify_sse_termination="sse_terminal.py" in sources)
         if os.getenv("RIDE_P6_ENGINE_PROFILE"):
             requested=Path(os.environ["RIDE_P6_ENGINE_PROFILE"]).resolve()
-            if requested!=(HERE/"ascend-decode-graph.json").resolve():
+            if requested not in {(HERE/n).resolve() for n in ("ascend-decode-graph.json","ascend-decode-graph7.json")}:
                 raise ValueError("unexpected engine execution profile")
             profile_bytes=requested.read_bytes()
             profile=json.loads(profile_bytes)
