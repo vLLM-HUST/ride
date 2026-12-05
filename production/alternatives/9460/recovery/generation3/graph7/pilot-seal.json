@@ -1,0 +1,15 @@
+{
+  "candidate": "d880f4c6ea98105ecb216a7fb30fd1a70f6875a272041fe4af5cb8a34b84782f",
+  "private_run": "ride-9460-private-aaf2ac4617c8",
+  "runtime": "42266440b61d43beb4ac4055c29e7197",
+  "files": {
+    "model-job.json": "00c753dea9fedabab70feab29a1ed3227acb4b95ed91f7e1405db19bb8139ed6",
+    "application-owner.json": "753b47469e71fe18e2ab5e6fd6e4b8b8b151ab38198841cfaf611bad1c719f18",
+    "effective-stock-engine.json": "ec5b17fe745d32691dd48302525a042b0e37e542a4a7b1f769a5892ea23cf7e8",
+    "requests.json": "a58d447fb7788ae51c966d9608bd63564d982bfbf9554c13e91be940cb0eb292",
+    "graph-replay.json": "17b29abaf7d66547d02badb20fbd2a1c4999ae3198c5f9290cd9c8e4d2479239",
+    "physical-before.json": "b5c83c1e817b67ab516e6a9fac55eb98a9cdbd3f8d71d04ee335f5852e28710d",
+    "physical-after.json": "1abeb28e00c0404d4ff1e061c72458a7089d89931bc27822b9a03b163d3775db"
+  },
+  "complete": true
+}
