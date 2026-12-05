@@ -1,0 +1,22 @@
+{
+  "observe_variant": {
+    "existing": false,
+    "pid": 72722
+  },
+  "collect_stock": {
+    "existing": false,
+    "pid": 72724
+  },
+  "observe_graph7_seals": {
+    "existing": false,
+    "pid": 72726
+  },
+  "close_graph7": {
+    "existing": false,
+    "pid": 72727
+  },
+  "mirror_engine_timeline": {
+    "existing": false,
+    "pid": 72736
+  }
+}
