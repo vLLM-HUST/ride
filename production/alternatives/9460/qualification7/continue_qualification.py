@@ -18,7 +18,7 @@ def read(path):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("evidence",type=Path);p.add_argument("--trace-handoff-file",type=Path,required=True)
+    p.add_argument("--post-run-attempt",choices=["initial","reconnect"],default="initial");p.add_argument("evidence",type=Path);p.add_argument("--trace-handoff-file",type=Path,required=True)
     p.add_argument("--accepted-sha256",required=True);a=p.parse_args();folder=a.evidence.resolve()
     if hashlib.sha256(a.trace_handoff_file.read_bytes()).hexdigest()!=a.accepted_sha256:
         raise ValueError("controlled trace handoff moved")
@@ -53,7 +53,12 @@ def main():
     call("independent-interruption",HERE/"verify_interruption.py",[folder/"trace7-evidence"],False)
     mixed("calibrate");mixed("setup");mixed("freeze");seal=read(folder/"freeze.json")["result"]["seal"]
     option=["--manifest-sha256",seal]
-    mixed("run",option,False);mixed("audit",option,False);export("completed-workload")
+    mixed("run",option,False)
+    # An SSH exit code describes the local transport. The original Ray Job may still hold the qualification lock.
+    call("formal-terminal", HERE/"observe_job.py", [folder])
+    suffix="" if a.post_run_attempt=="initial" else "-reconnect"
+    call("audit",AREA/"study/operate_mixed.py",["audit",*args,"--operation","metrics7-audit"+suffix,*option],False)
+    export("completed-workload")
     call("independent-workload",AREA/"study/inspect_mixed.py",[folder/"completed-workload",*option],False)
     for name,data in (("operate_dual-start.json",start),("request-candidate.json",lock)):
         dest=folder/name
@@ -61,7 +66,7 @@ def main():
         elif read(dest)!=data:raise ValueError("qualification identity collision")
     call("finish",AREA/"control/finish_qualification.py",["--generation",gen,"--runtime",manager["runtime"],
         "--revision","metrics7","--model-7b","/workspace/home/ride-production-260/models/Qwen2.5-7B-Instruct",
-        "--capsule",capsule["capsule"],"--candidate-lock",LOCK,"--out",folder])
+        "--operation-suffix",suffix,"--capsule",capsule["capsule"],"--candidate-lock",LOCK,"--out",folder])
 
 
 if __name__=="__main__":main()

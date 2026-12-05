@@ -17,6 +17,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for key in ("generation","runtime","revision","model-7b","capsule","candidate-lock","out"):
         parser.add_argument("--"+key,required=True)
+    parser.add_argument("--operation-suffix",choices=["","-reconnect"],default="")
     args=parser.parse_args()
     folder=Path(args.out)
     evidence=folder/"completed-workload"
@@ -39,8 +40,8 @@ def main():
             raise RuntimeError(name+" failed; see scoped operation receipt")
         return result.returncode
     mixed=HERE.parent/"study/operate_mixed.py"
-    run("cancel-wait",mixed,["cancel-wait",*common,"--operation",args.revision+"-cancel-wait"],required=False)
-    run("removed",mixed,["remove",*common,"--operation",args.revision+"-remove"])
+    run("cancel-wait",mixed,["cancel-wait",*common,"--operation",args.revision+"-cancel-wait"+args.operation_suffix],required=False)
+    run("removed",mixed,["remove",*common,"--operation",args.revision+"-remove"+args.operation_suffix])
     base=["--generation",args.generation,"--runtime",args.runtime,"--model-job",job,"--model-service",started["id"],
           "--operation",args.revision+"-p8","--capsule",args.capsule]
     if run("p8",HERE/"operate_sdk_acceptance.py",base,required=False)==0:
