@@ -1,0 +1,23 @@
+{
+  "runtime": "42266440b61d43beb4ac4055c29e7197",
+  "model_job": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f",
+  "request_job": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-47673d63",
+  "requests": 144,
+  "distinct_native_calls": 144,
+  "replica": {
+    "actor_id": "d8db0a5be3c04381cde9613136010000",
+    "node_id": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+    "node_ip": "10.244.2.27",
+    "pid": 158013,
+    "replica_id": "lm42cerc",
+    "state": "RUNNING",
+    "worker_id": "fe5a71904d63558d8fe8ae508024ca797e54ca5beb7de8f364e75d4f"
+  },
+  "originals": {
+    "run.json": "142c41f71fd4e1a9770f161789a48566ec39fd4c6f474af9afc82802af76dac4",
+    "before.json": "17dec22cb03ee0a2e31033c81d243060d1bff8b87207a057ed456e5123a57930",
+    "after.json": "17dec22cb03ee0a2e31033c81d243060d1bff8b87207a057ed456e5123a57930",
+    "requests.jsonl": "93093c71b76fd2b2b5eed710d3599f33f7678625bcbee785e03a72a112b0e0b4",
+    "replica-access.json": "e386cea14c510cee2e594f4d48ce51056faca4f2838015afe8a38f9e40cd9d8b"
+  }
+}
