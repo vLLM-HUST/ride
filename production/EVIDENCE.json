@@ -322,7 +322,7 @@
     "production/serving/historical.json": "deb8090b33c415c3d2c06ed412478b456727d37609e50ec04f54f8e47127da06",
     "production/serving/mixed-calibration.json": "090012bdb36e28ed1c5d0353c1a7bf23fa7d8d865940918bad50348541fb79b9",
     "production/serving/protocol.json": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
-    "production/alternatives/9460/summary.json": "8bae7c1ddc5b44cd57f17a78aa910d99aa5e23593f506442fdf29894f84b358c",
+    "production/alternatives/9460/summary.json": "98ab52aaf07f0f84a169b150ba5f2d8a6eb74703e66f4c18195c749dc5a7f5a5",
     "production/alternatives/9460/study/mixed-evidence/first-formal-audit.json": "f4e90f03867601fe8b39000905e314b18e17b06025c135bcac9f4ad9ea0ddf3f",
     "production/alternatives/9460/study/mixed-evidence/metrics4-final-independent.json": "c31133b017cb3311f314fe04a796b313d22bed04281f8d4022730494c1a364bf",
     "production/alternatives/9460/study/mixed-evidence/metrics4-final-turns.json": "d6c0af07934a96479d419cd95978fe8003ce181ce3bd788ca0ea056d389fa546",
@@ -338,6 +338,7 @@
     "production/alternatives/9460/control/evidence/recovered-9460/metrics6cross/p7-mixed-inspector.jsonl": "b63baaa7513f5cb5f79c13f37a54dbcfbb5d12234c269a854bba8e82fa116e1a",
     "production/alternatives/9460/study/mixed-evidence/metrics6cross-final-join.json": "e26b0b5260ccbe85ed7234697f2f0b408d824be64d87b75ebc5c4e9404c132c3",
     "production/alternatives/9460/recovery/generation3/graph6/stock-calibration-windows.json": "1a2bcd8d69e7d410622210c821c89715ba5e06fcaef45f9adf212eee206e408a",
+    "production/alternatives/9460/recovery/generation3/graph6/retired.json": "b49ca1cc981fb142ba48c89c0eb1f8ad6fab56b25c3b4852973c159140093e05",
     "production/alternatives/9460/recovery/generation3/graph6/frozen.json": "72f009123a3b0de3e4ca71c282d6d0f6e4d5ccd21477d2024ef344702791e405",
     "production/alternatives/9460/recovery/generation3/graph6/freeze-receipt.json": "5f766097cb2c706b5f780958edbbdf879f3907957060259310999eb8137f7af9",
     "production/alternatives/9460/recovery/generation3/graph6/observation/first-window.json": "59c0fbfadb41b1fe23ce7f09b0792d9b59c1732fca528c9e58cc74c8ec3b7435",
@@ -564,7 +565,7 @@
         }
       },
       "P6": {
-        "status": "NOT RUN",
+        "status": "FAIL",
         "assertions": [
           "independent calibration split and source/config/trace hashes signed off before formal runs",
           "same-input same-hardware native Ray, all-off, no-op and actual Mod comparisons with >=3 interleaved repetitions",
@@ -572,7 +573,7 @@
           "all-off low-load median E2E P95 overhead <=5 percent and high-load median deadline goodput loss <=5 percent; separately report high-load streaming P95; no-op bound frozen before formal execution",
           "no claim of positive policy performance without a passing preregistered per-policy threshold and mechanism evidence"
         ],
-        "assessment_scope": "Full graph matrix pending independent final audit",
+        "assessment_scope": "Retired .6 graph campaign, request IDs missing at model boundary",
         "evidence": "recovery/generation3/metrics6-unbracketed-release.json",
         "stock_graph_calibration": {
           "results": {
@@ -598,7 +599,10 @@
           "base_rate": 4,
           "windows": 324
         },
-        "first_graph_window": "recovery/generation3/graph6/observation/first-window.json"
+        "first_graph_window": "recovery/generation3/graph6/observation/first-window.json",
+        "graph_completed": 7,
+        "stock_completed": 0,
+        "retirement": "recovery/generation3/graph6/retired.json"
       },
       "P7": {
         "status": "PASS",

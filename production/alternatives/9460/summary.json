@@ -966,7 +966,7 @@
       }
     },
     "P6": {
-      "status": "NOT RUN",
+      "status": "FAIL",
       "assertions": [
         "independent calibration split and source/config/trace hashes signed off before formal runs",
         "same-input same-hardware native Ray, all-off, no-op and actual Mod comparisons with >=3 interleaved repetitions",
@@ -974,7 +974,7 @@
         "all-off low-load median E2E P95 overhead <=5 percent and high-load median deadline goodput loss <=5 percent; separately report high-load streaming P95; no-op bound frozen before formal execution",
         "no claim of positive policy performance without a passing preregistered per-policy threshold and mechanism evidence"
       ],
-      "assessment_scope": "Full graph matrix pending independent final audit",
+      "assessment_scope": "Retired .6 graph campaign, request IDs missing at model boundary",
       "evidence": "recovery/generation3/metrics6-unbracketed-release.json",
       "stock_graph_calibration": {
         "results": {
@@ -1000,7 +1000,10 @@
         "base_rate": 4,
         "windows": 324
       },
-      "first_graph_window": "recovery/generation3/graph6/observation/first-window.json"
+      "first_graph_window": "recovery/generation3/graph6/observation/first-window.json",
+      "graph_completed": 7,
+      "stock_completed": 0,
+      "retirement": "recovery/generation3/graph6/retired.json"
     },
     "P7": {
       "status": "PASS",
