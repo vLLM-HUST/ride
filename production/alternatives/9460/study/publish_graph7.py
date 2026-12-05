@@ -1,11 +1,13 @@
 """Release the queued .7 matrix only after same-runtime soak, SDK, teardown and physical receipts."""
 import argparse
+import fcntl
 import hashlib
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
+import time
 
 from operate import HERE, REPO
 
@@ -54,8 +56,21 @@ def source_receipt(folder):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder",type=Path)
+    p.add_argument("--wait-for-owner",action="store_true",help="wait without touching either active application")
     args=p.parse_args()
+    owner_path=args.folder/"for-p6-owner.json"
+    if args.wait_for_owner:
+        while not owner_path.is_file():
+            time.sleep(15)
+    owner=json.loads(owner_path.read_bytes())
+    require(owner["generation"] == GEN and owner["runtime"] == RUNTIME and owner["management_job"] == MANAGER and
+            owner["handoff_to"] == "graph7" and owner["released"] is True,"missing explicit P5 owner handoff")
     receipt=source_receipt(args.folder)
+    receipt["owner_sha256"]=hashlib.sha256(owner_path.read_bytes()).hexdigest()
+    lock=(OUT/".publish.lock").open("a")
+    fcntl.flock(lock,fcntl.LOCK_EX)
+    if (OUT/"handoff-published.json").is_file():
+        return
     def save(name,record):
         path=OUT/name
         if path.exists():
@@ -68,7 +83,9 @@ def main():
     env=dict(os.environ,RIDE_P6_CANDIDATE_LOCK=str(LOCK),RIDE_P6_ENGINE_PROFILE=str(HERE/"ascend-decode-graph7.json"))
     result=subprocess.run([sys.executable,str(HERE/"operate_variant.py"),"handoff","--expected-run",GEN,
                            "--expected-runtime",RUNTIME],check=True,env=env)
-    print(json.dumps(dict(released=True,runtime=RUNTIME,previous_model=receipt["model_job"],exit_code=result.returncode)))
+    done=dict(released=True,runtime=RUNTIME,previous_model=receipt["model_job"],exit_code=result.returncode)
+    save("handoff-published.json",done)
+    print(json.dumps(done))
 
 
 if __name__ == "__main__":
