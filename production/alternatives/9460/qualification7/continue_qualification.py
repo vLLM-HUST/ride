@@ -66,7 +66,7 @@ def main():
         elif read(dest)!=data:raise ValueError("qualification identity collision")
     call("finish",AREA/"control/finish_qualification.py",["--generation",gen,"--runtime",manager["runtime"],
         "--revision","metrics7","--model-7b","/workspace/home/ride-production-260/models/Qwen2.5-7B-Instruct",
-        "--operation-suffix",suffix,"--capsule",capsule["capsule"],"--candidate-lock",LOCK,"--out",folder])
+        "--operation-suffix="+suffix,"--capsule",capsule["capsule"],"--candidate-lock",LOCK,"--out",folder])
 
 
 if __name__=="__main__":main()
