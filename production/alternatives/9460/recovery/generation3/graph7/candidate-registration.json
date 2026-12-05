@@ -1,0 +1,10 @@
+{
+  "candidate_wheel": "vllm_hust_thunderagent_controller-0.1.5+ridev01.7-py3-none-any.whl",
+  "wheel_sha256": "3f0983558847059fbb4156ff06d1c3a86aa590f6775f3249cab8ab8483fa7234",
+  "source_commit": "bbb4934c115125de900abba266bcaa76fb5f2298",
+  "official_descriptor_sha256": "8f8c8c9dc4d72b95285cb03f3e0a952e2bc24dde74fe5f6c345a79670955c2d2",
+  "trace_contract_sha256": "7328cd169633682fc4c5fe0846b09ca06fe3c3ce0ef04177f0afd5b7d43c0ed9",
+  "graph_profile_sha256": "bfc92fd6fcb712ee0a4ceefa9e23843432364ac7d8cb549c05225ab0522f05a7",
+  "formal_protocol_sha256": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+  "raw_matrix_semantics": "fresh native/default and tuned stock calibration, instrumented native calibration, then a new frozen manifest; .6 results are retained separately"
+}
