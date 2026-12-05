@@ -1,0 +1,23 @@
+[
+  {
+    "actor": "1af983dc59270f69be09b8a001020000",
+    "base_is_stock": false,
+    "declared_methods": [],
+    "engine": {
+      "capture_sizes": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "compilation_mode": "VLLM_COMPILE",
+      "enforce_eager": false,
+      "graph_mode": "FULL_DECODE_ONLY"
+    },
+    "method_overrides": [],
+    "module": "ray.llm._internal.serve.core.server.llm_server",
+    "name": "LLMServer",
+    "source": "7532e90e689b46bdd47f3f889f47bb579d9fd1e4a635118ce00d38490748ceb5",
+    "stock": true
+  }
+]
