@@ -1,0 +1,5 @@
+# Independent review of the shipped request-ID wheel
+
+`review_wheel.py CONTROLLER_CHECKOUT` extracts the locked wheel, compares every Python module against Git, and imports from the extracted bytes. Its asynchronous probes check allowlisted targets, POST only, two concurrent supplying/omitting clients, local cancellation, and context cleanup. The real TCP suite in the pinned controller commit ran with the extracted wheel directory first on PYTHONPATH, against two local Uvicorn listeners. The model in this test is a test server. See `wheel-review.json` and `tcp.log`.
+
+One valid ASCII X-Request-ID is retained, up to 128 bytes. Control-plane endpoints, metrics scrapes and unrelated outbound destinations do not get that client value. A client-supplied ID is a correlation label; repeated IDs across distinct requests are permitted by the HTTP adapter. Exact benchmark joins must separately check uniqueness at the client and replica. HTTP cancellation removes this task's correlation context; model-side cancellation and post-first-token recovery require separate real-engine evidence.

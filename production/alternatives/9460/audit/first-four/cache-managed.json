@@ -1,0 +1,17 @@
+{
+  "worker-97665761c9e758022cd7dcbe815ba272d55d8a87cc04cb9d83fd935d-36010000-94019.err": {
+    "lines": 534,
+    "items": [
+      {
+        "line": 41,
+        "sha256": "d81980c7e5baa2526a529f424417757124231393742277a9fff4c0df0d55a847",
+        "enable_prefix_caching": "True",
+        "enforce_eager": "False"
+      }
+    ]
+  },
+  "worker-97665761c9e758022cd7dcbe815ba272d55d8a87cc04cb9d83fd935d-36010000-94019.out": {
+    "lines": 9,
+    "items": []
+  }
+}

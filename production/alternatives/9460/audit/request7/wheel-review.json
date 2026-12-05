@@ -1,0 +1,30 @@
+{
+  "wheel_sha256": "3f0983558847059fbb4156ff06d1c3a86aa590f6775f3249cab8ab8483fa7234",
+  "source": "bbb4934c115125de900abba266bcaa76fb5f2298",
+  "python_files_compared": 74,
+  "header_observations": {
+    "cancel": [
+      "first.one",
+      null,
+      null,
+      null
+    ],
+    "concurrent": [
+      "second:two",
+      null,
+      null,
+      null,
+      "second:two"
+    ],
+    "concurrent_outside": null,
+    "absent": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "absent_outside": null,
+    "cancel_outside": null
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "frozen_sha256": "72f009123a3b0de3e4ca71c282d6d0f6e4d5ccd21477d2024ef344702791e405",
+  "windows": {
+    "r0-n1-m0-ray-default": {
+      "arm": {
+        "endpoint": "http://127.0.0.1:18671/ride-v01-9460-p6",
+        "application": "ride-v01-9460-p6-5f010000",
+        "deployment": "LLMServer:qwen-0_5b",
+        "model": "qwen-0.5b",
+        "arm": "ray-default",
+        "replicas": 1,
+        "workspace": "admin/myc-ride-prod-260",
+        "runtime": "http://127.0.0.1:18676",
+        "runtime_id": "28a98815558048fb8d65e739b0646e4d",
+        "model_job": "ride-native-prod-90838597114ad70e"
+      }
+    },
+    "r0-n1-m0-ride-off": {
+      "runtime": {
+        "workspace": "admin/myc-ride-prod-260",
+        "run_id": "28a98815558048fb8d65e739b0646e4d",
+        "mods": [],
+        "model_jobs": [
+          "ride-model-admin-myc-ride-prod-260-28a98815558048fb8d65e739b0646e4d-3ad02f9e"
+        ]
+      },
+      "arm": {
+        "endpoint": "http://127.0.0.1:18671/ride-v01-9460-p6",
+        "application": "ride-v01-9460-p6-7c010000",
+        "deployment": "LLMServer:qwen-0_5b",
+        "model": "qwen-0.5b",
+        "arm": "ride-off",
+        "replicas": 1,
+        "workspace": "admin/myc-ride-prod-260",
+        "runtime": "http://127.0.0.1:18676",
+        "runtime_id": "28a98815558048fb8d65e739b0646e4d",
+        "model_job": "ride-model-admin-myc-ride-prod-260-28a98815558048fb8d65e739b0646e4d-3ad02f9e"
+      }
+    },
+    "r0-n1-m0-ride-noop": {
+      "runtime": {
+        "workspace": "admin/myc-ride-prod-260",
+        "run_id": "28a98815558048fb8d65e739b0646e4d",
+        "mods": [
+          {
+            "type": "serve-kv",
+            "id": "prod-92520329f9bb63f5-perf-observer",
+            "job_id": "ride-controller-admin-myc-ride-prod-260-28a98815558048fb8d65e739b0646e4d-009d2b31",
+            "endpoint": "http://127.0.0.1:18675",
+            "ready": true
+          }
+        ],
+        "model_jobs": [
+          "ride-model-admin-myc-ride-prod-260-28a98815558048fb8d65e739b0646e4d-3ad02f9e"
+        ]
+      },
+      "arm": {
+        "endpoint": "http://127.0.0.1:18671/ride-v01-9460-p6",
+        "application": "ride-v01-9460-p6-7c010000",
+        "deployment": "LLMServer:qwen-0_5b",
+        "model": "qwen-0.5b",
+        "arm": "ride-noop",
+        "replicas": 1,
+        "workspace": "admin/myc-ride-prod-260",
+        "runtime": "http://127.0.0.1:18676",
+        "runtime_id": "28a98815558048fb8d65e739b0646e4d",
+        "model_job": "ride-model-admin-myc-ride-prod-260-28a98815558048fb8d65e739b0646e4d-3ad02f9e"
+      },
+      "owned": [
+        {
+          "id": "prod-92520329f9bb63f5-perf-observer",
+          "job_id": "ride-controller-admin-myc-ride-prod-260-28a98815558048fb8d65e739b0646e4d-009d2b31"
+        }
+      ]
+    },
+    "r0-n1-m0-ride-request": {
+      "runtime": {
+        "workspace": "admin/myc-ride-prod-260",
+        "run_id": "28a98815558048fb8d65e739b0646e4d",
+        "mods": [
+          {
+            "type": "request-throttling-managed",
+            "id": "prod-92520329f9bb63f5-perf-request",
+            "job_id": "ride-controller-admin-myc-ride-prod-260-28a98815558048fb8d65e739b0646e4d-fcca4f02",
+            "endpoint": "http://127.0.0.1:18701",
+            "ready": true
+          }
+        ],
+        "model_jobs": [
+          "ride-model-admin-myc-ride-prod-260-28a98815558048fb8d65e739b0646e4d-3ad02f9e"
+        ]
+      },
+      "arm": {
+        "endpoint": "http://127.0.0.1:18701",
+        "application": "ride-v01-9460-p6-7c010000",
+        "deployment": "LLMServer:qwen-0_5b",
+        "model": "qwen-0.5b",
+        "arm": "ride-request",
+        "replicas": 1,
+        "workspace": "admin/myc-ride-prod-260",
+        "runtime": "http://127.0.0.1:18676",
+        "runtime_id": "28a98815558048fb8d65e739b0646e4d",
+        "model_job": "ride-model-admin-myc-ride-prod-260-28a98815558048fb8d65e739b0646e4d-3ad02f9e"
+      },
+      "activate": {
+        "schema": "ride.action-result/v1",
+        "operation_id": "r0-n1-m0-ride-request-activate",
+        "actor_id": "prod-92520329f9bb63f5-benchmark",
+        "owner_id": "prod-92520329f9bb63f5-perf-request",
+        "owner_uid": "e774dc1aacd34b0a87b7fcde59d50572",
+        "action": "activate",
+        "target": {
+          "kind": "Instance",
+          "name": "ride-v01-9460-p6",
+          "uid": null
+        },
+        "object": {
+          "kind": "Instance",
+          "name": "ride-v01-9460-p6",
+          "uid": "ride-model-admin-myc-ride-prod-260-28a98815558048fb8d65e739b0646e4d-3ad02f9e"
+        },
+        "resource_version": "e774dc1aacd34b0a87b7fcde59d50572:1",
+        "recorded_at": 1796420372.8745618,
+        "before_resource_version": "e774dc1aacd34b0a87b7fcde59d50572:0",
+        "request_sha256": "32c698da8efe41790856fc9ff0281eb56e62e74acd0ff11b622d36a8310e1e98",
+        "result": {
+          "replica": "ride-v01-9460-p6",
+          "job_id": "ride-model-admin-myc-ride-prod-260-28a98815558048fb8d65e739b0646e4d-3ad02f9e",
+          "activated": true
+        }
+      },
+      "owned": [
+        {
+          "id": "prod-92520329f9bb63f5-perf-request",
+          "job_id": "ride-controller-admin-myc-ride-prod-260-28a98815558048fb8d65e739b0646e4d-fcca4f02"
+        }
+      ],
+      "health": {
+        "member": {
+          "job_id": "ride-model-admin-myc-ride-prod-260-28a98815558048fb8d65e739b0646e4d-3ad02f9e",
+          "phase": "active"
+        },
+        "identity": {
+          "id": "prod-92520329f9bb63f5-perf-request",
+          "role": "requests",
+          "version": "0.1.5",
+          "protocol_version": "1",
+          "configuration_sha256": "1176d97c7159713f519c084ed1e5fd8eb50cbb6c47445f7fb6fc2c1391fe4838",
+          "implementation": {
+            "implementation": "pinned-original-scheduler-with-explicit-managed-membership",
+            "upstream_commit": "7ddc8610270e56d3b109eed8796b3a4360fc67c9",
+            "router_class": "ThunderAgent.scheduler.router.MultiBackendRouter",
+            "router_file": "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ThunderAgent/scheduler/router.py",
+            "loaded_sources": [
+              {
+                "file": "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ThunderAgent/__init__.py",
+                "sha256": "24265371d18325083a0ca84884700d10cac59446f0e1d145a2aabf4a30e9b5dc"
+              },
+              {
+                "file": "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ThunderAgent/__main__.py",
+                "sha256": "d50898b5e84764fb14f5ad1c199662e4d5d2c8ff260d031959c4275060785f87"
+              },
+              {
+                "file": "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ThunderAgent/app.py",
+                "sha256": "1001e9c094aef8d075739a057a955fd0b2263ba8b34403413a95543cf15f0438"
+              },
+              {
+                "file": "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ThunderAgent/backend/__init__.py",
+                "sha256": "cc84c7636b52ed080ac3aa942e254bce03331a413bad7989b24cca860b73c566"
+              },
+              {
+                "file": "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ThunderAgent/backend/metrics_base.py",
+                "sha256": "151a56327898d3e5bbbfc31b0d40f41f69ccba054222678c82a961cd30dc4d6e"
+              },
+              {
+                "file": "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ThunderAgent/backend/sglang_metrics.py",
+                "sha256": "114be95d1768416d15e1ec2c5f68d18b7aaeb5999e19f0be72671574318e4b0d"
+              },
+              {
+                "file": "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ThunderAgent/backend/skyrl_metrics.py",
+                "sha256": "46c49818905cf05cdc6d7566dd37589707b7f3a8b224720dc906076e2fbf68ef"
+              },
+              {
+                "file": "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ThunderAgent/backend/state.py",
+                "sha256": "b0a6167497c46df9f945f0da0be704d5a646edcadbe7cd17dbe95a806da988a1"
+              },
+              {
+                "file": "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ThunderAgent/backend/vllm_metrics.py",
+                "sha256": "75adfd57571129ea852a407e8fb5e494c65dc7702076b7a091ac278d8e7081d7"
+              },
+              {
+                "file": "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ThunderAgent/config.py",
+                "sha256": "e25b39d20d98a99091c0f113801273433b89a365a3c9e70091e83cee5a719e79"
+              },
+              {
+                "file": "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ThunderAgent/profile/__init__.py",
+                "sha256": "c359e59ef4aab1530b358a156fd07fa5328df6b95d26bb1d3495cefce6ddc9aa"
+              },
+              {
+                "file": "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ThunderAgent/profile/state.py",
+                "sha256": "33c2bc752dac68c1c75e5d00c74a15a4eacb00215cc0f4105da03c67d55c3885"
+              },
+              {
+                "file": "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ThunderAgent/program/__init__.py",
+                "sha256": "5d6091c8de6767956b2d14612d13ed404d5b87503ef71f5c0e32a826265daad4"
+              },
+              {
+                "file": "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ThunderAgent/program/state.py",
+                "sha256": "bd7664a37abf4c45cd1cb77bc321d290a8110db66636fc2dd0361aa34ae6e441"
+              },
+              {
+                "file": "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ThunderAgent/scheduler/__init__.py",
+                "sha256": "ed3d8b071e55d3be439b25d2a64cd5f974d96982c77348957476140112014d6d"
+              },
+              {
+                "file": "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ThunderAgent/scheduler/router.py",
+                "sha256": "87f946f62a4e8c81fe7939aa6a2a16bcf1ba554bd5b6c110f166a943a7bde752"
+              },
+              {
+                "file": "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ThunderAgent/scheduler/vllm_request_processor.py",
+                "sha256": "623512cbbdeea95eef601ce0ecd6322296d339a3f13a4cd9ae6cf9ef19286dc6"
+              }
+            ],
+            "backends": [
+              "http://127.0.0.1:18671/ride-v01-9460-p6"
+            ],
+            "scheduling_enabled": true,
+            "use_acting_token_decay": false,
+            "scheduler_interval_seconds": 1,
+            "metrics_interval_seconds": 1,
+            "resume_timeout_adaptation": {
+              "variant": "upstream-resume-timeout-parameter-only",
+              "timeout_seconds": -1.0,
+              "ordering_changed": false,
+              "timeout_action": "disabled; no timeout-driven forced resume"
+            },
+            "transport": {
+              "timeout_seconds": -1,
+              "request_retries": 0,
+              "max_keepalive_connections": 0
+            },
+            "common_token_protocol": {
+              "protocol": "streaming-token-ids-with-original-program-lifecycle-v1",
+              "upstream_commit": "7ddc8610270e56d3b109eed8796b3a4360fc67c9",
+              "original_sources": {
+                "app.py": "1001e9c094aef8d075739a057a955fd0b2263ba8b34403413a95543cf15f0438",
+                "backend/state.py": "b0a6167497c46df9f945f0da0be704d5a646edcadbe7cd17dbe95a806da988a1",
+                "scheduler/router.py": "87f946f62a4e8c81fe7939aa6a2a16bcf1ba554bd5b6c110f166a943a7bde752",
+                "scheduler/vllm_request_processor.py": "623512cbbdeea95eef601ce0ecd6322296d339a3f13a4cd9ae6cf9ef19286dc6"
+              },
+              "adapter_sha256": "9dd5dba72b99bd902748997ca83e654b03630c6a68064b346ebe039ae1353a01",
+              "original_proxy_file": "/workspace/home/ride-production-260/venv/lib/python3.12/site-packages/ThunderAgent/scheduler/router.py",
+              "policy_modified": false,
+              "runtime_qualified": false
+            },
+            "ride_managed": {
+              "variant": "predeclared-pool-membership-with-global-drain",
+              "scheduler_core_modified": false,
+              "availability_gate_added": true,
+              "ordinary_request_routing": "least-inflight with response-stream lifetime accounting",
+              "drain_scope": "global program and inflight drain",
+              "request_state_recovery": "refuse startup with unreleased programs or unknown inflight effects"
+            }
+          },
+          "source_sha256": {
+            "ride_managed.py": "8ec68b2b59a11b137caa9b102429deb669951f79c73282188e3d816c9c17e07f",
+            "ride_managed_original.py": "ff4aeb3e8438d64507aeb6f3966aee3323af2b5214693b1d3bf16a968bbf7a6e",
+            "ride_membership.py": "96270c75f7f7c78a0700d5b24c3969546b96a4446b6f6f8bba43b059e7be37e1",
+            "upstream_resume_timeout.py": "c1c42b799a89ab90b3ea8af29ca06b0310ad5220f7eac66b54d9f7270b3c9d60",
+            "workload_observer.py": "48a133c61a643c291cb06acaa1abf4eaf3f3da0d0e6e01e6a28427316d5044ca",
+            "workload_api.py": "f02b85e7248f9e7f787b781f5035663746fe7134568953ec895e77d3fa4abfd3",
+            "stateless_routing.py": "9404ce27120acac0faa72b39f7c4e70814a46a5be0017db19d7538d6d139d1dd",
+            "identity.py": "92f1180d8a6d6b879419e45c4890bb0537dfc44263d1101cf2e68c530f5906af",
+            "delivery_trace.py": "3cb38f257355690451c6038153d60b337795e589bbf6c8144f399d82bab2b605",
+            "control_api.py": "6a127e5ec38145bb57bf5fa1b0f3521d31ace6a984fcfc25524ea9d2dc945f38",
+            "ray_metrics.py": "7b5fa31a548369535eeec2bea0994055c16198bf855cbfbb23e7da7a28967ecf",
+            "geometry.py": "5c97cdb4ecc0ec570ff662a414d114217aa61f8071b2c9d8094ea1e637649893",
+            "geometry_server.py": "683972161a7e3e9d7a5efc57ad6f65d7aa4e0e2df28bb9d7602173064cfd2f08",
+            "requests.py": "02d7e040279b4ab517a720f70e715892e69b766c89de9518b036f920e0dc7015",
+            "sse_terminal.py": "a0fa98e25c33f2989c786d682a07e1621c6a3ace2e1b77d5692f28d7a59cc89b"
+          },
+          "hardware_qualified": false,
+          "performance_qualified": false
+        },
+        "backend": "http://127.0.0.1:18671/ride-v01-9460-p6"
+      },
+      "log_id_evidence": {
+        "client_ids": [],
+        "uuids": [],
+        "same_line_pairs": []
+      },
+      "http_access_200_count": 144,
+      "logs_size_bytes": 113218,
+      "successful_post_lines_sha256": "a1d1f0c08d3f7dac3b5fdb984f65b1a4606350d1871219de70c1478415462810"
+    }
+  }
+}

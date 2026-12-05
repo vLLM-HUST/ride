@@ -1,0 +1,7 @@
+# Four initial .6 windows
+
+The native, no-Mod and no-op windows each contain 144 distinct client IDs in calls completed by their one model replica. The request arm returned 144 successful generations. Its model worker logged 144 calls with generated UUIDs, and none carries an original client ID. The Mod access log contains no mapping from client ID to model UUID. Do not attribute individual requests by timestamp or array index. This breaks the frozen request-route gate.
+
+Recompute with `python3 production/alternatives/9460/audit/first-four/verify.py`. Each window had a 120 s arrival period plus 45 s drain, 512 input and 128 completion tokens, seed 93101, 144 of 144 scheduled arrivals within the 5 s deadline. The resource integral covers allocated NPU seconds within the window, including idle time. It excludes model setup, compilation, host CPU and network cost. TPOT is elapsed time between first and last content chunks divided by output tokens minus one.
+
+All requests were ordinary Chat. The native replica was on host 5. The three managed windows shared the same warmed replica on host 4 and reused inputs. Prefix caching was enabled but window-specific cache hits were not captured. The source's three seeds overlap in the prompt random-number inputs; matching input recipes does not guarantee bit-identical outputs. See `result.json` for paired counts and `runtime.json` for actual endpoints and Mod membership. No policy performance conclusion follows from these windows.
