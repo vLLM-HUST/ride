@@ -63,6 +63,7 @@ site_inputs = [
     "control/evidence/recovered-9460/metrics6cross/p7-mixed-inspector.jsonl",
     "study/mixed-evidence/metrics6cross-final-join.json",
     "recovery/generation3/graph6/stock-calibration-windows.json",
+    "recovery/generation3/graph7/freeze-receipt.json","recovery/generation3/graph7/first-four-independent.json",
     "audit/request7/native-result.json","audit/request7/wheel-review.json",
     "qualification7/evidence/independent-interruption.json","qualification7/evidence/independent-workload.json",
     "qualification7/evidence/paired6-7.json","qualification7/evidence/independent-ingress-fault.json",
@@ -133,6 +134,7 @@ links="".join(f"<li>{anchor(str(Path(p).relative_to('production')))} <code>{h[:1
 <p>.7 正式混跑完成 61 分钟，1,997 个任务均有终态，六次控制动作均有独立效果证据。与 .6 相同，999 个 Chat 全部完成，998 个 Program 中有一个在首轮中断，余下两轮未发出。3,991 次实际请求含 3,990 条完整生成。同一请求、模型副本和 ActorDiedError 已在原生异常日志中匹配。严格长稳判定 FAIL。{anchor("alternatives/9460/qualification7/evidence/paired6-7.json")}</p>
 {embedded_figure("qualification7/evidence/paired6-7.svg")}
 <p>.7 同代的独立第三方 Mod 完成实机装卸，物理卸载后模型继续生成 16 个 token。定向卸载应用后，四张卡的驱动进程表均已确认释放，四卡随后交给 P6。{anchor("alternatives/9460/qualification7/evidence/independent-p8.json")} · {anchor("alternatives/9460/qualification7/evidence/p8-uninstalled.json")} · {anchor("alternatives/9460/qualification7/evidence/for-p6-owner.json")}</p>
+<p>.7 正式性能矩阵以每秒 4 个请求为基准，首组四臂各 144 条全部按时。每秒 1.2 个请求时，原生与限流层的首 token P95 分别为 130 和 192 毫秒，端到端 P95 为 1.573 和 1.553 秒。当前样本为单种子、单副本，策略收益仍待完整验收。{anchor("alternatives/9460/recovery/generation3/graph7/first-four-independent.json")}</p>
 <h2>9460 逐项判定</h2><table><tr><th>合同项</th><th>完整门槛</th></tr>{site_gates}</table>
 <p>第三方 Mod 已在同一 Runtime 通过重启、动作去重和物理卸载后的真实模型调用。生产依赖仍有冲突。当前候选、已完成的子项和原件见 {anchor('alternatives/9460/report.html')}。实验值按 NPU 秒与物理节点记录，9455 的 A6000 历史结果单列。</p>
 <h2>9455 历史资格快照</h2><p>以下状态对应旧候选及旧硬件。</p>

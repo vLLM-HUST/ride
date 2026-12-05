@@ -172,7 +172,12 @@ def main():
     if trace7['requests']!=144 or trace7['distinct_native_calls']!=trace7['requests']:
         raise ValueError('Independent .7 request attribution is incomplete')
     candidate7_mixed=read(HERE/"qualification7/evidence/independent-workload.json")
-    out=dict(candidate7_mixed=candidate7_mixed,candidate7_trace=trace7,maintenance_lifecycle=lifecycle_path,eager_calibration=calibration['results'],same_job_closure=joined,current_formal_mixed=current,revised_formal_mixed=revised_mixed,first_formal_mixed=mixed,restored_dual=restored,recovered_hardware=recovery,independent_sdk=sdk,archived_dual_readback=dual, target='9460',contract_sha256=digest,policy='Original gate criteria and numerical thresholds retained',
+    graph7="recovery/generation3/graph7/"
+    frozen7=read(HERE/graph7/"freeze-receipt.json")
+    first7=read(HERE/graph7/"first-four-independent.json")["rows"]
+    candidate7_performance=dict(workload=frozen7, first_four=[r["verified"] for r in first7],
+                                source=graph7+"first-four-independent.json", final_verdict_pending=True)
+    out=dict(candidate7_performance=candidate7_performance,candidate7_mixed=candidate7_mixed,candidate7_trace=trace7,maintenance_lifecycle=lifecycle_path,eager_calibration=calibration['results'],same_job_closure=joined,current_formal_mixed=current,revised_formal_mixed=revised_mixed,first_formal_mixed=mixed,restored_dual=restored,recovered_hardware=recovery,independent_sdk=sdk,archived_dual_readback=dual, target='9460',contract_sha256=digest,policy='Original gate criteria and numerical thresholds retained',
              release='INCOMPLETE',runtime=runtime['dashboard'],instance=runtime['release']['run'],verified_model=model['repository'],
              physical_hosts=sorted({p['node'] for p in gpu_reads}),latest_serve_state=last,client_inference=inference,gates=gates)
     (HERE/'summary.json').write_text(json.dumps(out,indent=2,ensure_ascii=False)+'\n')
@@ -200,6 +205,7 @@ def main():
 <h2>原生单副本校准</h2><img style="max-width:100%" alt="三种原生配置的全部到达与 5 秒期限" src="recovery/generation3/metrics6-qualification/eager-calibration.png"><p>最低档每秒 0.5 个请求，512 个输入 token、128 个输出 token。三条原生路径各完成 60/60，均为 0/60 满足 5 秒。端到端 P95 分别为默认路由 7.310 秒、调优路由 7.174 秒、带指标采集的原生路由 7.053 秒。eager 模式未取得可持续基准速率，正式窗口 0/324、附加窗口 0/162。<a href="recovery/generation3/metrics6-unbracketed-release.json">三组完整分母及核销</a></p>
 <h2>原生图执行校准</h2><p>同一模型 worker 的日志实读图捕获和回放。最低档下默认路由 60/60 在 5 秒内完成，端到端 P95 为 1.477 秒。默认路由每秒 2 个请求时 240/240 按时，每秒 4 个时 475/480，低于 99%。调优路由每秒 4 个时 480/480 按时，每秒 8 个时仅 40/960。两条校准曲线各运行一次，分别由完整原始到达核对，不能用来推断 Mod 收益。<a href="recovery/generation3/graph6/stock-calibration-windows.json">逐窗分母与尾延迟</a> · <a href="recovery/generation3/graph6/stock-graph-probe/graph-replay.json">引擎执行证据</a></p>
 <h2>正式性能对照</h2><p>主原生校准在每秒 4 请求达到 480/480 按时，8 请求时达到 32/960。基准值固定为 4 请求/秒。首个正式窗口每秒 1.2 请求，原生单副本 144/144 按时，端到端 P95 为 1.543 秒。原合同规划 324 个主对照窗口、162 个附加 stock 窗口，共 611,712 个到达。旧版 .6 已在 7/324 个主窗后停止，附加原生窗 0/162。限流层首窗 144/144 完成，但转发时丢失请求 ID，只有 0/144 可与模型副本精确关联。P6 该候选 FAIL。<a href="recovery/generation3/graph6/frozen.json">正式计划</a> · <a href="recovery/generation3/graph6/observation/first-window.json">首次正式核验</a> · <a href="study/GRAPH_EXECUTION.md">本地逐窗核查命令</a></p>
+<h2>.7 正式性能对照</h2><p>冻结基准速率每秒 4 个请求。第一组单副本、每秒 1.2 个请求，四臂均有 144/144 个按时完成，原生与限流层的首 token P95 分别为 130 和 192 毫秒。完整矩阵与三次交错重复决定最终判定。<a href="recovery/generation3/graph7/first-four-independent.json">首组逐臂数据</a> · <a href="recovery/generation3/graph7/freeze-receipt.json">本代冻结回执</a></p>
 <h2>.7 正式长稳</h2><p>61 分钟内，1,997 个任务全部入账，完成 1,996 个。999 个 Chat 全部完成。998 个 Program 中有一个在强制替换 7B 副本时失去首轮流，两轮后续请求未发出。六个动作均有实机效果证据，60/60 个受检分钟有成功流量。严格长稳判定 FAIL。<a href="qualification7/evidence/independent-workload.json">完整分母及动作</a> · <a href="qualification7/evidence/independent-ingress-fault.json">原生故障归因</a></p>
 <h2>.7 请求追踪资格</h2><p>修复版本在 9460 的双模型应用独立生成了 144 条流。客户端的 144 个请求标识全部在同一真实模型副本的原生成功调用中各出现一次。每条返回 128 个输出 token 和终止标记。本项核验请求归属，P1–P9 表保留此前注明的候选身份。<a href="audit/request7/native-result.json">独立核验及原件摘要</a> · <a href="qualification7/CONTRACT.md">后继候选实测协议</a></p>
 <h2>原合同的完整门槛</h2><table><tr><th>门槛</th><th>完整验收</th><th>第一项断言</th></tr>{rows}</table><p><a href="summary.json">全部逐项断言和实测机器信息</a> · <a href="qualification/README.md">硬件映射及 NPU 成本口径</a> · <a href="../../ACCEPTANCE.yaml">冻结合同</a></p></html>""")

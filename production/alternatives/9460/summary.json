@@ -1,4 +1,139 @@
 {
+  "candidate7_performance": {
+    "workload": {
+      "sha256": "8f4faec87c542c9f35cc069bbad4a48e4b597b82f228ade3e64b2f7fc54ebc63",
+      "base_rate": 4,
+      "windows": 324
+    },
+    "first_four": [
+      {
+        "arm": "ray-default",
+        "arrival_seconds": 120,
+        "arrivals": 144,
+        "completed": 144,
+        "counts": {
+          "v8gzfw7q": 144
+        },
+        "drain_seconds": 45,
+        "end_p95": 1.5725387788067238,
+        "endpoint": "http://127.0.0.1:18671/ride-v01-9460-p6",
+        "failures": 0,
+        "goodput": 0.8727272727272727,
+        "key": "r0-n1-m0-ray-default",
+        "npu_seconds": 164.99668955802917,
+        "observed_physical_hosts": [
+          "host-192-168-0-5"
+        ],
+        "offered_rate": 1.2,
+        "on_time": 144,
+        "phase": "formal",
+        "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+        "rate": 1.2,
+        "replicas": 1,
+        "seed": 93101,
+        "start": 1796445200.365758,
+        "sustainable": true,
+        "tokens": 18432,
+        "tpot_p95": 0.011426528763597992,
+        "ttft_p95": 0.13034005362229095
+      },
+      {
+        "arm": "ride-off",
+        "arrival_seconds": 120,
+        "arrivals": 144,
+        "completed": 144,
+        "counts": {
+          "lxhzmr0v": 144
+        },
+        "drain_seconds": 45,
+        "end_p95": 1.6431925787279908,
+        "endpoint": "http://127.0.0.1:18671/ride-v01-9460-p6",
+        "failures": 0,
+        "goodput": 0.8727272727272727,
+        "key": "r0-n1-m0-ride-off",
+        "npu_seconds": 164.99631476402283,
+        "observed_physical_hosts": [
+          "host-192-168-0-5"
+        ],
+        "offered_rate": 1.2,
+        "on_time": 144,
+        "phase": "formal",
+        "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+        "rate": 1.2,
+        "replicas": 1,
+        "seed": 93101,
+        "start": 1796445611.6483006,
+        "sustainable": true,
+        "tokens": 18432,
+        "tpot_p95": 0.011941611772315123,
+        "ttft_p95": 0.1219339494903835
+      },
+      {
+        "arm": "ride-noop",
+        "arrival_seconds": 120,
+        "arrivals": 144,
+        "completed": 144,
+        "counts": {
+          "lxhzmr0v": 144
+        },
+        "drain_seconds": 45,
+        "end_p95": 1.586574184941128,
+        "endpoint": "http://127.0.0.1:18671/ride-v01-9460-p6",
+        "failures": 0,
+        "goodput": 0.8727272727272727,
+        "key": "r0-n1-m0-ride-noop",
+        "npu_seconds": 164.9907169342041,
+        "observed_physical_hosts": [
+          "host-192-168-0-5"
+        ],
+        "offered_rate": 1.2,
+        "on_time": 144,
+        "phase": "formal",
+        "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+        "rate": 1.2,
+        "replicas": 1,
+        "seed": 93101,
+        "start": 1796445834.76026,
+        "sustainable": true,
+        "tokens": 18432,
+        "tpot_p95": 0.011547024031793038,
+        "ttft_p95": 0.12092830132072052
+      },
+      {
+        "arm": "ride-request",
+        "arrival_seconds": 120,
+        "arrivals": 144,
+        "completed": 144,
+        "counts": {
+          "lxhzmr0v": 144
+        },
+        "drain_seconds": 45,
+        "end_p95": 1.553428946373363,
+        "endpoint": "http://127.0.0.1:18701",
+        "failures": 0,
+        "goodput": 0.8727272727272727,
+        "key": "r0-n1-m0-ride-request",
+        "npu_seconds": 164.99543976783752,
+        "observed_physical_hosts": [
+          "host-192-168-0-5"
+        ],
+        "offered_rate": 1.2,
+        "on_time": 144,
+        "phase": "formal",
+        "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+        "rate": 1.2,
+        "replicas": 1,
+        "seed": 93101,
+        "start": 1796446060.968168,
+        "sustainable": true,
+        "tokens": 18432,
+        "tpot_p95": 0.011042476400703662,
+        "ttft_p95": 0.1918002863724979
+      }
+    ],
+    "source": "recovery/generation3/graph7/first-four-independent.json",
+    "final_verdict_pending": true
+  },
   "candidate7_mixed": {
     "status": "FAIL",
     "arrivals": 1997,
