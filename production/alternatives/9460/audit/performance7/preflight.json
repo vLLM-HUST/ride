@@ -1,0 +1,37 @@
+{
+  "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+  "formal_seal": null,
+  "primary_windows": 324,
+  "stock_windows_per_mode": 81,
+  "fixed_window_seconds": 165,
+  "minimum_measurement_hours": 22.275,
+  "primary_arm_orders": [
+    [
+      "ray-default",
+      "ride-off",
+      "ride-noop",
+      "ride-request"
+    ],
+    [
+      "ride-off",
+      "ride-noop",
+      "ride-request",
+      "ray-default"
+    ],
+    [
+      "ride-noop",
+      "ride-request",
+      "ray-default",
+      "ride-off"
+    ]
+  ],
+  "stock_orders": [
+    "all 81 tuned 0",
+    "all 81 default 1"
+  ],
+  "example_prompt_seed_overlap_at_144": [
+    138,
+    132,
+    138
+  ]
+}
