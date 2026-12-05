@@ -97,3 +97,9 @@ python3.12 production/alternatives/9460/release/final_service.py --accept-handof
 ```sh
 python3.12 production/alternatives/9460/release/final_service.py --artifact-set v7 --accept-handoff-sha256 "${HANDOFF_SHA:?需要 graph7 持卡方明确交接的 SHA-256}"
 ```
+
+P6 持卡人在 `graph7/final-service-owner.json` 写入 `handoff_to=serving`、`released=true`、实际 generation、Runtime、管理 Job 和已复核的 `final_handoff_sha256` 后，通过原子重命名交接。若主机中断且之前的等待进程已退出，下面的一次性命令可恢复等待。它在交接前仅读本机文件，收到的 SHA-256 与最终原件一致时，才执行上述 `v7` 验收与发布。
+
+```sh
+python3.12 production/alternatives/9460/release/await_final_service.py --wait
+```
