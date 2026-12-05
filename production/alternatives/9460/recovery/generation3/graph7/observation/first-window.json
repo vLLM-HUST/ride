@@ -1,0 +1,46 @@
+{
+  "private_run": "ride-9460-private-aaf2ac4617c8",
+  "binding": "735d36a7908298fee433b77d15068206d4a9e2cd2eb03238eef414705a2b016a",
+  "manifest": "8f4faec87c542c9f35cc069bbad4a48e4b597b82f228ade3e64b2f7fc54ebc63",
+  "job": "r0-n1-m0-ray-default",
+  "verified": {
+    "key": "r0-n1-m0-ray-default",
+    "phase": "formal",
+    "rate": 1.2,
+    "seed": 93101,
+    "arm": "ray-default",
+    "replicas": 1,
+    "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+    "arrival_seconds": 120,
+    "drain_seconds": 45,
+    "arrivals": 144,
+    "completed": 144,
+    "failures": 0,
+    "on_time": 144,
+    "sustainable": true,
+    "goodput": 0.8727272727272727,
+    "end_p95": 1.5725387788067238,
+    "ttft_p95": 0.13034005362229095,
+    "tpot_p95": 0.011426528763597992,
+    "tokens": 18432,
+    "offered_rate": 1.2,
+    "start": 1796445200.365758,
+    "endpoint": "http://127.0.0.1:18671/ride-v01-9460-p6",
+    "counts": {
+      "v8gzfw7q": 144
+    },
+    "npu_seconds": 164.99668955802917,
+    "observed_physical_hosts": [
+      "host-192-168-0-5"
+    ]
+  },
+  "evidence_sha256": {
+    "requests.jsonl": "04b0a95b3ee06ea61df10b7f809c7cfac486325f3da7e483d8ef216e32513ebc",
+    "resources.jsonl": "20e31cea99e17f5410d5bf94ba47ec44709fa6278380d6f3bb048d4b7da2aca8",
+    "replica-access.json": "8d7d196aee28214e08ae0f75cd2b965bd86d1d5fadebaf860d167df92f3d4231",
+    "run.json": "cc1af0f6abeac8a3030cbb4cd48e83bd57f6a58a73e34a9435405b7647b3a698",
+    "before.json": "3d11df4122cfafc477d4382c623d015dad0c62f3437797c8ca00c97e5069e60f",
+    "after.json": "8ab6fa78dd1470479529464a609e780d6046c804daa6cfac2627e4a2aa24686a",
+    "npu-attestation.json": "5e1333f4433732444e6d712d0dffde816f5965f2fa31354d832bcc073ee49b8d"
+  }
+}
