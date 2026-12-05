@@ -33,3 +33,9 @@
 故障后的恢复顺序为专属四卡重新绑定、双模型、公开 SDK、无 Mod 混合校准、三 Mod 联合混跑及故障注入、定向释放、P6 四卡校准与 324 窗口、独立审计及最终干净发布。协调器通过工作区持久状态防止同时占用四卡。依赖可解性单列，Ray Serve 和 vLLM-Ascend 的现有 FastAPI 声明没有交集。完整门槛、适用模型与证据身份见[硬件变更记录](alternatives/9460/qualification/amendment.json)和[兼容性记录](alternatives/9460/release/compatibility/README.md)。
 
 第三代 .6 的双模型与三 Mod 联合阶段已收尾。同一轨迹 1,997/1,997 项入账，1,996 项完成，故障注入截断 1 个 Program 首轮，后两轮未发。P5 FAIL。原模型 Job 上另行实测排队取消、引擎取消、第三方 Mod 物理卸载后继续生成，并定向卸载 Serve 应用，四张 NPU 驱动均无运行进程。四卡随后交接给独立的 P4 和 P6 Job；当前窗口进度从各 Job 的持久回执恢复。[同一 Job 的核验](alternatives/9460/study/mixed-evidence/metrics6cross-final-join.json) · [四卡运行入口](alternatives/9460/study/P6_HANDOFF.md)
+
+### .7 恢复检查点（9460，2026-12-05）
+
+.7 同应用双模型的 144 个请求均可追溯到原生副本。强制终止 7B 副本后，客户端流失败，在线计数与 SQLite 各记录一次结果未知，新副本完成新请求。独立 7B 校准与正式冻结均已完成。61 分钟三 Mod 混跑在 10:17 启动，冻结摘要为 `1d32989cf46e05906f7a16c8bb65d54a17e141ba5cce95d1a6afc2b05a2f3db3`。长稳结论以完整任务、轮次和动作原件为准。[启动与冻结回执](alternatives/9460/qualification7/evidence/freeze.json) · [恢复顺序与原件](alternatives/9460/qualification7/CONTRACT.md)
+
+P5 / SDK 交回四张卡后，由同代两个待命 Job 接力，重新校准 0.5B。主矩阵 324 窗与补充 stock 162 窗单独记账。中断恢复时，先核对三个身份：9460 私有 Ray 代际、.7 Runtime、正式冻结摘要。逐窗核对客户端、原生调用、设备秒及失败；保留 .6 的负例。[逐项复核和性能解释边界](alternatives/9460/audit/performance7/README.md)
