@@ -1,0 +1,17 @@
+{
+  "application": "ride-v01-9460-dual-qualification-metrics7-d8010000",
+  "deployment": "LLMServer:qwen-0_5b",
+  "epoch": 1796435457.2862735,
+  "replicas": [
+    {
+      "actor_id": "d8db0a5be3c04381cde9613136010000",
+      "node_id": "721123bded2170a6d78a0fbdc1e467431362f6dcceb99f1dba1423da",
+      "node_ip": "10.244.2.27",
+      "pid": 158013,
+      "replica_id": "lm42cerc",
+      "state": "RUNNING",
+      "worker_id": "fe5a71904d63558d8fe8ae508024ca797e54ca5beb7de8f364e75d4f"
+    }
+  ],
+  "target": 1
+}
