@@ -36,7 +36,7 @@ def inspect(root, descriptor):
         evidence = load(phase + "-generations.json")
         accounting = load(phase + "-accounting.json")
         job = evidence["job"]
-        verify(all(evidence["identity"][n]==h for n,h in sources.items()), "installed resource differs from release descriptor")
+        verify(all(evidence["identity"]["ride_managed_original.py" if n=="upstream.py" else n]==h for n,h in sources.items()), "installed resource differs from release descriptor")
         verify(accounting["job"] == job and accounting["live_unknown"] == accounting["sqlite_unknown"] == accounting["inflight"] == 0,
                "normal completion left an ambiguous request")
         verify(set(evidence["responses"]) == {"chat", "program"}, "missing traffic path")
