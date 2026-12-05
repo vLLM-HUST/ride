@@ -27,10 +27,11 @@ def main():
     c.add_argument("--state",type=Path,required=True)
     c.add_argument("--expected-run",required=True);c.add_argument("--campaign",required=True)
     c.add_argument("--coder-config",type=Path,default=Path.home()/".config/coder-9460")
+    c.add_argument("--artifact-set",choices=("v6","v7"),default="v6")
     args=c.parse_args()
     owner=read(args.state/"owner.json")
     require(owner["run"]==args.expected_run and owner["campaign"]==args.campaign and
-            owner["lock"]==artifacts("v6")[0] and not (args.state/"service.remove-model.json").exists(),
+            owner["lock"]==artifacts(args.artifact_set)[0] and not (args.state/"service.remove-model.json").exists(),
             "service campaign or artifact differs, or removal already started")
     live=read(args.state/"service.live.json")["result"]
     require(live["job"]==read(args.state/"service.deploy.json")["result"]["job_id"],"unexpected active service Job")

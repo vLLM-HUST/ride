@@ -26,7 +26,7 @@ def main():
     buffer = io.BytesIO(data)
     with tarfile.open(fileobj=buffer,mode="a") as bundle:
         included = set()
-        for lock in ("artifacts.json","artifacts6.json"):
+        for lock in ("artifacts.json","artifacts6.json","artifacts7.json"):
             lock_bytes = subprocess.check_output(["git","show",f"{revision}:{release/lock}"],cwd=root)
             for version in json.loads(lock_bytes)["versions"].values():
                 for name,expected in version["files"].items():
@@ -47,7 +47,7 @@ def main():
         with tarfile.open(archive,"r:xz") as bundle:
             bundle.extractall(checkout,filter="data")
         subprocess.run([sys.executable,"production/verify.py","--offline"],cwd=checkout,check=True)
-        for artifact_set in ("legacy","v6"):
+        for artifact_set in ("legacy","v6","v7"):
             subprocess.run([sys.executable,str(release/"lifecycle.py"),"verify-artifacts",
                             "--artifact-set",artifact_set],cwd=checkout,check=True)
     file.write_bytes(packed)

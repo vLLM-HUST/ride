@@ -28,7 +28,7 @@ def digest(raw):
 
 
 def artifacts(name="legacy"):
-    locks={"legacy":"artifacts.json","v6":"artifacts6.json"}
+    locks={"legacy":"artifacts.json","v6":"artifacts6.json","v7":"artifacts7.json"}
     raw=(HERE/locks[name]).read_bytes()
     versions=json.loads(raw)["versions"]
     require(versions["baseline"]["files"][str(CONTROL/"manage.py")]!=versions["candidate"]["files"][str(CONTROL/"manage.py")],
@@ -124,7 +124,7 @@ def steps(action, versions=None):
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("action",choices=("verify-artifacts","run","serve","status","stop"))
-    cli.add_argument("--artifact-set",choices=("legacy","v6"),default="legacy")
+    cli.add_argument("--artifact-set",choices=("legacy","v6","v7"),default="legacy")
     cli.add_argument("--state",type=Path)
     cli.add_argument("--expected-run")
     cli.add_argument("--campaign")
