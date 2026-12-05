@@ -1,0 +1,49 @@
+{
+  "actor": "853b80443b04ee9ec68f053f36010000",
+  "application": "myc-ride-9460-p6-19ed5ccbd9d1",
+  "deployment": "LLMServer:qwen-0_5b",
+  "epoch": 1796441092.3435116,
+  "node": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+  "pid": 153191,
+  "records": {
+    "capture": [
+      {
+        "file": "worker-cc230bf8e5758fcf0d990bb6c2fb6dc6c3639db3c0f5f5d33efc40d4-36010000-153191.err",
+        "line": 93,
+        "line_sha256": "1bbebe52783ca281e7f87e48a39f38f31ae05f44c011bf559fe21aed61ab66b4",
+        "message": "Graph capturing finished in 2 secs, took 0.39 GiB"
+      }
+    ],
+    "replay": [
+      {
+        "file": "worker-cc230bf8e5758fcf0d990bb6c2fb6dc6c3639db3c0f5f5d33efc40d4-36010000-153191.err",
+        "line": 109,
+        "line_sha256": "f9963f3d1783a8fa14f996522dd0b6bc3d69959b3d5cea12941ebca4a233a0ce",
+        "message": "Replaying aclgraph"
+      }
+    ],
+    "requests": {
+      "myc-9460-1796441208859089812": [
+        {
+          "file": "serve/replica_myc-ride-9460-p6-19ed5ccbd9d1_LLMServer_qwen-0_5b_pgqipmfq.log",
+          "line": 6,
+          "line_sha256": "379bd283d898211f3b69e9be3ce3b891f14d0c6ea2d09efe00deada8d0a7d1d4"
+        }
+      ],
+      "myc-9460-1796441209251606837": [
+        {
+          "file": "serve/replica_myc-ride-9460-p6-19ed5ccbd9d1_LLMServer_qwen-0_5b_pgqipmfq.log",
+          "line": 7,
+          "line_sha256": "c49a9e4d5b84240f7391dae6bbe03a67cfaba1f9424f6f65d50c6a362be17f62"
+        }
+      ]
+    }
+  },
+  "replica": "pgqipmfq",
+  "request_ids": [
+    "myc-9460-1796441208859089812",
+    "myc-9460-1796441209251606837"
+  ],
+  "scope": "One worker captured and entered replay; both successful request IDs reached this same replica. The one-time replay log has no per-request field.",
+  "worker": "cc230bf8e5758fcf0d990bb6c2fb6dc6c3639db3c0f5f5d33efc40d4"
+}
