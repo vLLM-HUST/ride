@@ -68,7 +68,7 @@ def main():
         except ValueError:actual=set()
         if expected<=actual:break
         time.sleep(60)
-    if not (OUT/"final-handoff.json").is_file():
+    if not (OUT/"final-service-owner.json").is_file():
         print(run("operate_graph_handoff.py",str(OUT)).decode(),flush=True)
 
 

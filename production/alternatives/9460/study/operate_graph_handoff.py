@@ -64,7 +64,13 @@ def main():
     if path.exists():
         if path.is_symlink() or read(path)!=row:raise ValueError("final evidence changed")
     else:save(path,row)
-    print(json.dumps(dict(receipt=str(path),sha256=sha(path))))
+    signed=dict(handoff_to="serving",released=True,generation=row["generation"],runtime=row["runtime"],
+                management_job=row["management_job"],final_handoff_sha256=sha(path))
+    operator=d/"final-service-owner.json"
+    if operator.exists():
+        if operator.is_symlink() or read(operator)!=signed:raise ValueError("different final service handoff")
+    else:save(operator,signed)
+    print(json.dumps(dict(receipt=str(path),sha256=signed["final_handoff_sha256"],owner_sha256=sha(operator))))
 
 
 if __name__=="__main__":main()
