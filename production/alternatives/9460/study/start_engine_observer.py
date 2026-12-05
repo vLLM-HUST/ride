@@ -10,6 +10,8 @@ from pathlib import Path
 script=Path(sys.argv[1]);sys.path.insert(0,str(script.parent))
 from bridge import ARTIFACT,VARIANT,check,current,private
 active,_=current(sys.argv[2]);home=private(ARTIFACT/active['run'])
+if (home/'stock-controls/completed.json').is_file():
+ print(json.dumps(dict(complete=True,variant=VARIANT)));sys.exit(0)
 argv=[sys.executable,str(script),'--expected-run',sys.argv[2],'--expected-runtime',sys.argv[3]]
 def same(p):
  try:return (p/'cmdline').read_bytes().rstrip(b'\\0').split(b'\\0')==[os.fsencode(x) for x in argv]

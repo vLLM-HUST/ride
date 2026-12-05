@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import time
 import zlib
 
@@ -39,6 +40,7 @@ def main():
     variant=json.loads((OUT/"bootstrap-submit.json").read_bytes())["variant"]
     source=f"{DEPLOY}/p6-candidates/{variant}/{GEN}/engine-timeline.jsonl.gz"
     target=OUT/"engine-timeline.jsonl.gz";journal=OUT/"engine-timeline-transfers.jsonl"
+    no_growth_since=time.monotonic()
     while True:
         offset=target.stat().st_size if target.exists() else 0
         try:
@@ -50,9 +52,17 @@ def main():
             time.sleep(60);continue
         chunk=b"".join(members(raw))
         if chunk:
+            no_growth_since=time.monotonic()
             with target.open("ab") as f:f.write(chunk)
             with journal.open("a") as f:
                 print(json.dumps(dict(epoch=time.time(),offset=offset,bytes=len(chunk),sha256=hashlib.sha256(chunk).hexdigest())),file=f)
+        if not chunk and time.monotonic()-no_growth_since>180:
+            status=subprocess.run([sys.executable,str(HERE/"start_engine_observer.py")],capture_output=True)
+            with (OUT/"engine-observer-recovery.jsonl").open("a") as f:
+                record=dict(epoch=time.time(),exit_code=status.returncode)
+                if not status.returncode:record.update(json.loads(status.stdout))
+                print(json.dumps(record),file=f)
+            no_growth_since=time.monotonic()
         if (OUT/"final-handoff.json").is_file() and not raw:break
         time.sleep(2 if len(chunk)>3*1024*1024 else 120)
 
