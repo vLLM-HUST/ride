@@ -105,7 +105,14 @@ def main():
     write(root/"fault-before.json",dict(model_job=ready["job"],application=ready["application"],state=old,journal=accounting(op.peer,state,0)))
     record=asyncio.run(interrupt(op,root,victim,handle))
     def settled():
-        journal=accounting(op.peer,state,1)
+        import sqlite3
+        with sqlite3.connect(Path(state).as_uri()+"?mode=ro",uri=True) as db:
+            data,=[v for (raw,) in db.execute("select value from metadata") if raw.startswith("{") and "unknown_requests" in (v:=json.loads(raw))]
+        live=op.peer.get("/status")
+        if live["active_requests"] or data["inflight"]:return None
+        journal=dict(sqlite_unknown=data["unknown_requests"],live_unknown=live["unknown_requests"],inflight=live["active_requests"])
+        write(root/"ledger-observed.json",journal)
+        check(journal["sqlite_unknown"]==journal["live_unknown"]==1,"interrupted response was not conserved as unknown")
         return journal
     # The API and SQLite must both conserve unknown work after the callback.
     write(root/"fault-ledger.json",wait_until(settled,30))
