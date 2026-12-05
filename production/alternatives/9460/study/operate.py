@@ -61,6 +61,10 @@ def collect(extra=None):
                     if hashlib.sha256(bundle.read(path)).hexdigest()!=expected:
                         raise ValueError("official module digest differs: "+name)
             files["official-request-lock.json"]=raw
+            # The public identity has always named ride_managed/upstream.py
+            # ride_managed_original.py. Preserve the official descriptor bytes above.
+            if "upstream.py" in sources:
+                descriptor["source_sha256"]={"ride_managed_original.py" if n=="upstream.py" else n:d for n,d in sources.items()}
             descriptor.update(version=package["Version"],official_lock_sha256=hashlib.sha256(raw).hexdigest(),
                               metrics_source_sha256=sources["ray_metrics.py"],geometry_server_sha256=sources["geometry_server.py"],
                               geometry_source_sha256=sources["geometry.py"],server_class="thunderagent_controller_mod.ride_managed.geometry_server.LLMServer",

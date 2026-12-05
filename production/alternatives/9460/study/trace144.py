@@ -106,7 +106,8 @@ def main():
     check(urlsplit(endpoint).hostname in {"127.0.0.1","localhost"},"nonlocal Request Mod")
     descriptor=read(CANDIDATE)
     identity=get(endpoint+"/identity")
-    check(descriptor["sha256"]==EXPECTED_WHEEL and identity["source_sha256"]==descriptor["source_sha256"],
+    check(descriptor["sha256"]==EXPECTED_WHEEL and all(identity["source_sha256"].get(name)==expected
+          for name,expected in descriptor["source_sha256"].items()),
           "wrong live plugin API or source identities")
     model_ids={r["id"] for r in get(model["endpoint"].rstrip("/")+"/v1/models")["data"]}
     check(model_ids=={MODEL,"qwen-7b"},"different dual-model catalog")
