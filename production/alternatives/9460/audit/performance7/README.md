@@ -23,3 +23,9 @@
 - `python3 production/alternatives/9460/audit/performance7/review.py` 检查正式协议、调度生成及已存在的实际 seal。
 - `python3 production/alternatives/9460/audit/performance7/review.py --window DIRECTORY` 从七份镜像原件读取计划和终态、物理节点分布、重复调用、分母、分位数和 NPU-seconds。窗口复核仅针对使用该 9460 profile 的原件。独立脚本不调用正式 audit/measure，也不访问设备。
 - 代码入口为 `production/ACCEPTANCE.yaml`、`production/serving/{protocol.json,measure.py,audit.py,capacity_arm.py,access_records.py}`、`benchmarks/v01/chat.py` 和 `production/alternatives/9460/study/{supervisor.py,formal.py,shadow.py,stock_archive.py}`。至少 486 ×165 秒 = 22 小时 16 分 30 秒固定测量时间，另有校准、部署、切换、取证和清理。
+
+逐窗图从同一代冻结清单、镜像传输摘要和原始客户端、设备及副本记录重算。每个点对应一次独立实测，仅在该负载有三个不同种子时绘制中位数和范围。JSON 含失败分母和请求归属异常。命令在仓库根目录执行，输出目录由调用者指定。
+
+```sh
+python production/alternatives/9460/audit/performance7/plot_windows.py production/alternatives/9460/recovery/generation3/graph7 /tmp/ride-9460-graph7-curves
+```
