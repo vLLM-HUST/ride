@@ -1,0 +1,49 @@
+{
+  "audit": {
+    "job": "ride-mixed-aaf2ac4617c8-metrics7-audit",
+    "status": "FAILED",
+    "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+    "driver": null,
+    "stack": [
+      "File \"/workspace/home/ride-production-260/p6-capsules/796c846d0b044f4886174d0f3ca7c545f537eca37abc4de6bf2137a61d4f2263/mixed_bridge.py\", line 220, in <module>",
+      "File \"/workspace/home/ride-production-260/p6-capsules/796c846d0b044f4886174d0f3ca7c545f537eca37abc4de6bf2137a61d4f2263/mixed_bridge.py\", line 198, in main",
+      "File \"/workspace/home/ride-production-260/p6-capsules/796c846d0b044f4886174d0f3ca7c545f537eca37abc4de6bf2137a61d4f2263/mixed_bridge.py\", line 155, in execute",
+      "BlockingIOError: [Errno 11] Resource temporarily unavailable"
+    ]
+  },
+  "remove": {
+    "job": "ride-mixed-aaf2ac4617c8-metrics7-remove",
+    "status": "FAILED",
+    "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+    "driver": null,
+    "stack": [
+      "File \"/workspace/home/ride-production-260/p6-capsules/796c846d0b044f4886174d0f3ca7c545f537eca37abc4de6bf2137a61d4f2263/mixed_bridge.py\", line 220, in <module>",
+      "File \"/workspace/home/ride-production-260/p6-capsules/796c846d0b044f4886174d0f3ca7c545f537eca37abc4de6bf2137a61d4f2263/mixed_bridge.py\", line 198, in main",
+      "File \"/workspace/home/ride-production-260/p6-capsules/796c846d0b044f4886174d0f3ca7c545f537eca37abc4de6bf2137a61d4f2263/mixed_bridge.py\", line 155, in execute",
+      "BlockingIOError: [Errno 11] Resource temporarily unavailable"
+    ]
+  },
+  "cancel-wait": {
+    "job": "ride-mixed-aaf2ac4617c8-metrics7-cancel-wait",
+    "status": "FAILED",
+    "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+    "driver": null,
+    "stack": [
+      "File \"/workspace/home/ride-production-260/p6-capsules/796c846d0b044f4886174d0f3ca7c545f537eca37abc4de6bf2137a61d4f2263/mixed_bridge.py\", line 220, in <module>",
+      "File \"/workspace/home/ride-production-260/p6-capsules/796c846d0b044f4886174d0f3ca7c545f537eca37abc4de6bf2137a61d4f2263/mixed_bridge.py\", line 198, in main",
+      "File \"/workspace/home/ride-production-260/p6-capsules/796c846d0b044f4886174d0f3ca7c545f537eca37abc4de6bf2137a61d4f2263/mixed_bridge.py\", line 155, in execute",
+      "BlockingIOError: [Errno 11] Resource temporarily unavailable"
+    ]
+  },
+  "run": {
+    "job": "ride-mixed-aaf2ac4617c8-metrics7-run",
+    "status": "RUNNING",
+    "node": "c2f01831189435e4294a02ecc74490715776c4ad18fd85d51ef11ab8",
+    "driver": {
+      "id": "f8010000",
+      "node_ip_address": "10.244.2.26",
+      "pid": "472597"
+    },
+    "stack": []
+  }
+}

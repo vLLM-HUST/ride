@@ -1,0 +1,26 @@
+{
+  "model_job": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f",
+  "application": "ride-v01-9460-dual-qualification-metrics7-d8010000",
+  "state": {
+    "application": "ride-v01-9460-dual-qualification-metrics7-d8010000",
+    "deployment": "LLMServer:qwen-7b",
+    "deployed_at": 1796435457.2862735,
+    "target": 1,
+    "replicas": [
+      {
+        "replica_id": "oswcuw1s",
+        "state": "RUNNING",
+        "node_id": "c643192cb5f58a63851beff527383e95b7a3c1e09b65ad9c6234e816",
+        "node_ip": "10.244.0.32",
+        "actor_id": "4661e5d0ffa915cffc0da72336010000",
+        "pid": 136008
+      }
+    ],
+    "ready": 1
+  },
+  "journal": {
+    "sqlite_unknown": 0,
+    "live_unknown": 0,
+    "inflight": 0
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "status": "FAIL",
+  "arrivals": 1997,
+  "recorded_tasks": 546,
+  "complete_denominator": false,
+  "failed_tasks": 0,
+  "task_outcomes": {
+    "chat": {
+      "completed": 275
+    },
+    "program": {
+      "completed": 271
+    }
+  },
+  "request_outcomes": {
+    "ok": 1092
+  },
+  "successful_requests": 1092,
+  "successful_minutes": 18,
+  "all_60_minutes_busy": false,
+  "effects": [
+    {
+      "operation": "request.hold_and_release",
+      "mechanism": "PASS",
+      "overlapped_by_successful_traffic": true,
+      "overlap_count": 2,
+      "first_overlapping_request": "mixed-94319-0-0",
+      "post_count": 1090,
+      "status": "PASS"
+    },
+    {
+      "operation": "capacity.up",
+      "mechanism": "PASS",
+      "overlapped_by_successful_traffic": true,
+      "overlap_count": 227,
+      "first_overlapping_request": "mixed-94319-111-0",
+      "post_count": 650,
+      "status": "PASS"
+    },
+    {
+      "operation": "kv.reset",
+      "mechanism": "PASS",
+      "overlapped_by_successful_traffic": true,
+      "overlap_count": 16,
+      "first_overlapping_request": "mixed-94319-441-0",
+      "post_count": 200,
+      "status": "PASS"
+    },
+    {
+      "operation": "mod.restart",
+      "mechanism": "FAIL",
+      "overlapped_by_successful_traffic": false,
+      "status": "FAIL",
+      "reason": "missing or duplicated action"
+    },
+    {
+      "operation": "replica.replace",
+      "mechanism": "FAIL",
+      "overlapped_by_successful_traffic": false,
+      "status": "FAIL",
+      "reason": "missing or duplicated action"
+    },
+    {
+      "operation": "capacity.down",
+      "mechanism": "FAIL",
+      "overlapped_by_successful_traffic": false,
+      "status": "FAIL",
+      "reason": "missing or duplicated action"
+    }
+  ],
+  "hashes": {
+    "mixed-plan.json": "1d32989cf46e05906f7a16c8bb65d54a17e141ba5cce95d1a6afc2b05a2f3db3",
+    "mixed-target.json": "cbee828af5e2221d87873f680b77be4ae843e352c9d68789b8a9b154aa61959e",
+    "mixed.jsonl": "e964dc2a37d4d0ca2e5a7e2877039e87ce1ee36c2e117157d58d757d395c4106",
+    "mixed-run/traffic/run.json": "fffe88fbfa12437289714e05e43198620ef22e0be01d88c360fedb1a7894cfb8",
+    "mixed-run/traffic/programs.jsonl": "3a33610a4adeb3565f836cc218d49126e1c6881ba71cf9539202665dbc1b8265",
+    "mixed-run/traffic/requests.jsonl": "66b47c7bd2160c12009599a18b4f98672f6cf01dcb1bf2f9d069dbf1adf3ad3a",
+    "mixed-run/effects.jsonl": "a8b2f57da6d07984480bbfffcd9332f49aa6a210f6b287817bbe865ca22ba8dd"
+  }
+}

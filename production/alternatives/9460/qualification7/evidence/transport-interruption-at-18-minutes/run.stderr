@@ -1,0 +1,17 @@
+
+Authorized users only. All activities may be monitored and reported.
+
+Authorized users only. All activities may be monitored and reported.
+Connection to 223.111.149.209 closed by remote host.
+Traceback (most recent call last):
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/alternatives/9460/study/operate_mixed.py", line 37, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/alternatives/9460/study/operate_mixed.py", line 34, in main
+    call([*K,"exec",head,"-c","ray-head","--",DEPLOY+"/venv/bin/python",capsule+"/mixed_bridge.py","--submit",*cli])
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/alternatives/9460/study/operate.py", line 21, in call
+    return subprocess.run([*SSH,shlex.join(cmd)],check=True,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=8', 'npc-tohk-209', 'kubectl -n coder-workspaces exec ray-admin-myc-ride-prod-260-head-vxcw8 -c ray-head -- /workspace/home/ride-production-260/venv/bin/python /workspace/home/ride-production-260/p6-capsules/796c846d0b044f4886174d0f3ca7c545f537eca37abc4de6bf2137a61d4f2263/mixed_bridge.py --submit run --expected-run ride-9460-private-aaf2ac4617c8 --expected-runtime 42266440b61d43beb4ac4055c29e7197 --expected-model-job ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f --operation metrics7-run --request-wheel-sha256 3f0983558847059fbb4156ff06d1c3a86aa590f6775f3249cab8ab8483fa7234 --require-engine-sampler --require-geometry --require-request-metrics --manifest-sha256 1d32989cf46e05906f7a16c8bb65d54a17e141ba5cce95d1a6afc2b05a2f3db3']' returned non-zero exit status 255.

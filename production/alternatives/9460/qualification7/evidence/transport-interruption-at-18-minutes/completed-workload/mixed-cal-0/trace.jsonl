@@ -1,0 +1,15 @@
+{"kind": "chat", "program_id": "mixed-80501-0", "offset": 0.0, "rounds": 1, "initial": 384, "growth": 64, "output": 64, "seed": 16693537650040891699, "rewrite_prefix": false, "act": []}
+{"kind": "program", "program_id": "mixed-80501-1", "offset": 8.0, "rounds": 3, "initial": 384, "growth": 64, "output": 64, "seed": 12623809271456753780, "rewrite_prefix": false, "act": [3, 0.5]}
+{"kind": "chat", "program_id": "mixed-80501-2", "offset": 16.0, "rounds": 1, "initial": 384, "growth": 64, "output": 64, "seed": 14563933938748104752, "rewrite_prefix": false, "act": []}
+{"kind": "program", "program_id": "mixed-80501-3", "offset": 24.0, "rounds": 3, "initial": 384, "growth": 64, "output": 64, "seed": 11606189507948614024, "rewrite_prefix": false, "act": [3, 3]}
+{"kind": "chat", "program_id": "mixed-80501-4", "offset": 32.0, "rounds": 1, "initial": 384, "growth": 64, "output": 64, "seed": 17584421023712178838, "rewrite_prefix": false, "act": []}
+{"kind": "program", "program_id": "mixed-80501-5", "offset": 40.0, "rounds": 3, "initial": 384, "growth": 64, "output": 64, "seed": 8358980800672535802, "rewrite_prefix": false, "act": [3, 3]}
+{"kind": "chat", "program_id": "mixed-80501-6", "offset": 48.0, "rounds": 1, "initial": 384, "growth": 64, "output": 64, "seed": 2036388932000836583, "rewrite_prefix": false, "act": []}
+{"kind": "program", "program_id": "mixed-80501-7", "offset": 56.0, "rounds": 3, "initial": 384, "growth": 64, "output": 64, "seed": 4204758118462100073, "rewrite_prefix": false, "act": [0.5, 0.5]}
+{"kind": "chat", "program_id": "mixed-80501-8", "offset": 64.0, "rounds": 1, "initial": 384, "growth": 64, "output": 64, "seed": 5281314863486385690, "rewrite_prefix": false, "act": []}
+{"kind": "program", "program_id": "mixed-80501-9", "offset": 72.0, "rounds": 3, "initial": 384, "growth": 64, "output": 64, "seed": 4926393724136934536, "rewrite_prefix": false, "act": [1, 0.5]}
+{"kind": "chat", "program_id": "mixed-80501-10", "offset": 80.0, "rounds": 1, "initial": 384, "growth": 64, "output": 64, "seed": 10770444149871020933, "rewrite_prefix": false, "act": []}
+{"kind": "program", "program_id": "mixed-80501-11", "offset": 88.0, "rounds": 3, "initial": 384, "growth": 64, "output": 64, "seed": 2489542409838863931, "rewrite_prefix": false, "act": [1, 3]}
+{"kind": "chat", "program_id": "mixed-80501-12", "offset": 96.0, "rounds": 1, "initial": 384, "growth": 64, "output": 64, "seed": 8448108852155505377, "rewrite_prefix": false, "act": []}
+{"kind": "program", "program_id": "mixed-80501-13", "offset": 104.0, "rounds": 3, "initial": 384, "growth": 64, "output": 64, "seed": 1880605658271553562, "rewrite_prefix": false, "act": [3, 0.5]}
+{"kind": "chat", "program_id": "mixed-80501-14", "offset": 112.0, "rounds": 1, "initial": 384, "growth": 64, "output": 64, "seed": 14336165324338643265, "rewrite_prefix": false, "act": []}

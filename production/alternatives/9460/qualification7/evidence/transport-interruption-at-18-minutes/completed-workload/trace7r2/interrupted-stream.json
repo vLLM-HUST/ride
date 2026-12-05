@@ -1,0 +1,19 @@
+{
+  "submitted_id": "prod-0b907a863a156a35-trace7r2-mixed-kill-during-stream",
+  "first_bytes": 1796436047.8911448,
+  "returned_id": "prod-0b907a863a156a35-trace7r2-mixed-kill-during-stream",
+  "sse_id": "chatcmpl-prod-0b907a863a156a35-trace7r2-mixed-kill-during-stream",
+  "finished": null,
+  "done": false,
+  "usage": null,
+  "frames": 2,
+  "content_frames": 1,
+  "remote_error": null,
+  "reader_error": null,
+  "killed": {
+    "actor_id": "4661e5d0ffa915cffc0da72336010000",
+    "replica_id": "oswcuw1s",
+    "unix": 1796436047.8919306
+  },
+  "http": 200
+}

@@ -1,0 +1,132 @@
+{
+  "job": "ride-controller-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-8f30c814",
+  "program": "prod-0b907a863a156a35-mixed-precheck-drain",
+  "turns": [
+    {
+      "id": "chatcmpl-e9d7f9e8-cbf5-4876-af92-1e02bfe87520",
+      "text": "Sure, here is the list of numbers from one to one hundred, each on its own line:\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n68\n69\n70\n71\n72\n73\n74\n75\n76\n77\n78\n79\n80\n81\n82",
+      "terminal_received": true,
+      "usage": {
+        "prompt_tokens": 42,
+        "total_tokens": 298,
+        "completion_tokens": 256
+      }
+    },
+    {
+      "id": "chatcmpl-339501a4-cae9-4fb2-a851-047f26851d9c",
+      "text": "The first number in the list is 1.",
+      "terminal_received": true,
+      "usage": {
+        "prompt_tokens": 313,
+        "total_tokens": 324,
+        "completion_tokens": 11
+      }
+    }
+  ],
+  "release": {
+    "program_id": "prod-0b907a863a156a35-mixed-precheck-drain",
+    "released": true
+  },
+  "after": {
+    "schema": "ride.object/v1",
+    "object": {
+      "kind": "Instance",
+      "name": "ride-v01-9460-dual-qualification-metrics7",
+      "uid": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f"
+    },
+    "owner_id": "prod-0b907a863a156a35-mixed-precheck",
+    "owner_uid": "2d023ffe3d2c44e7b18c1408fad46089",
+    "resource_version": "2d023ffe3d2c44e7b18c1408fad46089:2",
+    "observed_at": 1796437003.0251703,
+    "state": {
+      "phase": "draining",
+      "job_id": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f"
+    },
+    "observations": {
+      "drained": true,
+      "remaining_programs": 0,
+      "inflight_requests": 0,
+      "unknown_requests": 0
+    }
+  },
+  "journal": {
+    "sqlite_unknown": 0,
+    "live_unknown": 0,
+    "inflight": 0
+  },
+  "before": {
+    "schema": "ride.object/v1",
+    "object": {
+      "kind": "Instance",
+      "name": "ride-v01-9460-dual-qualification-metrics7",
+      "uid": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f"
+    },
+    "owner_id": "prod-0b907a863a156a35-mixed-precheck",
+    "owner_uid": "2d023ffe3d2c44e7b18c1408fad46089",
+    "resource_version": "2d023ffe3d2c44e7b18c1408fad46089:1",
+    "observed_at": 1796436987.7751737,
+    "state": {
+      "phase": "active",
+      "job_id": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f"
+    },
+    "observations": {
+      "drained": false,
+      "remaining_programs": 1,
+      "inflight_requests": 1,
+      "unknown_requests": 0
+    }
+  },
+  "drain": {
+    "schema": "ride.action-result/v1",
+    "operation_id": "prod-0b907a863a156a35-mixed-precheck-drain",
+    "actor_id": "prod-0b907a863a156a35-mixed",
+    "owner_id": "prod-0b907a863a156a35-mixed-precheck",
+    "owner_uid": "2d023ffe3d2c44e7b18c1408fad46089",
+    "action": "drain",
+    "target": {
+      "kind": "Instance",
+      "name": "ride-v01-9460-dual-qualification-metrics7",
+      "uid": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f"
+    },
+    "object": {
+      "kind": "Instance",
+      "name": "ride-v01-9460-dual-qualification-metrics7",
+      "uid": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f"
+    },
+    "resource_version": "2d023ffe3d2c44e7b18c1408fad46089:2",
+    "recorded_at": 1796436987.781826,
+    "before_resource_version": "2d023ffe3d2c44e7b18c1408fad46089:1",
+    "request_sha256": "3fc9d1ad64e3ab1cd570e0ce544260ca021a3bd110faa66315c1dbdd4dd89d96",
+    "result": {
+      "replica": "ride-v01-9460-dual-qualification-metrics7",
+      "job_id": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f",
+      "scope": "conservative global program drain",
+      "drained": false,
+      "remaining_programs": 1,
+      "inflight_requests": 1,
+      "unknown_requests": 0
+    }
+  },
+  "during": {
+    "schema": "ride.object/v1",
+    "object": {
+      "kind": "Instance",
+      "name": "ride-v01-9460-dual-qualification-metrics7",
+      "uid": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f"
+    },
+    "owner_id": "prod-0b907a863a156a35-mixed-precheck",
+    "owner_uid": "2d023ffe3d2c44e7b18c1408fad46089",
+    "resource_version": "2d023ffe3d2c44e7b18c1408fad46089:2",
+    "observed_at": 1796436987.794517,
+    "state": {
+      "phase": "draining",
+      "job_id": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f"
+    },
+    "observations": {
+      "drained": false,
+      "remaining_programs": 1,
+      "inflight_requests": 1,
+      "unknown_requests": 0
+    }
+  }
+}
