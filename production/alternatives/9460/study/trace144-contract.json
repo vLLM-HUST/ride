@@ -1,0 +1,10 @@
+{
+  "purpose": "Observe the exact submitted client X-Request-ID on each genuine Ray Serve LLMServer access record after the .6 correlation failure.",
+  "hardware": "private 9460 Ray 2.60.0, existing two-host four-NPU workspace",
+  "model": "qwen-0.5b in the .7 dual-model Serve application",
+  "candidate_wheel_sha256": "3f0983558847059fbb4156ff06d1c3a86aa590f6775f3249cab8ab8483fa7234",
+  "workload": {"requests": 144, "input_tokens": 512, "output_tokens": 128, "seed": 93101, "offered_requests_per_s": 1.2, "business_timeout": -1, "stream": true},
+  "requires": ["one .7 official Request endpoint and verified live source hashes", "no other benchmark load until this check completes", "single identified qwen-0.5b Ready model replica for the entire probe"],
+  "acceptance": ["144 unique sent X-Request-ID values", "144 HTTP 200 responses with a content delta, one engine response ID, exact 512/128 token counts and SSE [DONE]", "144 exact same client IDs on successful native LLMServer CALL chat OK or POST 200 access records", "application epoch, deployment and Ray actor remain unchanged", "every join is attributed to the live model replica and its Ray node"],
+  "metric_scope": "functional trace correlation only; this run is excluded from the formal capacity and policy performance results"
+}
