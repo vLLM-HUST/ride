@@ -54,6 +54,7 @@ def source_receipt(folder):
 
 
 def main():
+    if (OUT/"USER_STOP.json").exists():raise SystemExit("This campaign was stopped by its owner.")
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder",type=Path)
     p.add_argument("--wait-for-owner",action="store_true",help="wait without touching either active application")

@@ -2,7 +2,7 @@
 import json
 import os
 from operate import DEPLOY,HERE,K,call,install
-from publish_graph7 import GEN,LOCK,RUNTIME
+from publish_graph7 import GEN,LOCK,OUT,RUNTIME
 
 REMOTE="""
 import json,os,subprocess,sys
@@ -28,6 +28,7 @@ print(json.dumps(dict(pid=pid,source=script.parent.name,run=active['run'],runtim
 """
 
 if __name__=="__main__":
+    if (OUT/"USER_STOP.json").exists():raise SystemExit("This campaign was stopped by its owner.")
     os.environ.update(RIDE_P6_CANDIDATE_LOCK=str(LOCK),RIDE_P6_ENGINE_PROFILE=str(HERE/"ascend-decode-graph7.json"))
     head,cap=install({"engine_observer.py":HERE/"engine_observer.py"})
     call([*K,"exec",head,"-c","ray-head","--",DEPLOY+"/venv/bin/python","-c",REMOTE,cap+"/engine_observer.py",GEN,RUNTIME])

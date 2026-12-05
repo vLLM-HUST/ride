@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/alternatives/9460/control/read_devices.py", line 48, in <module>
+    if __name__=="__main__":main()
+  File "/Users/myc/workspace/ride-ray-serve-llm-reference/production/alternatives/9460/control/read_devices.py", line 27, in main
+    raise ValueError("Physical placement changed")
+ValueError: Physical placement changed

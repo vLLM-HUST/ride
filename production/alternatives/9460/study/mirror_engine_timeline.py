@@ -36,6 +36,7 @@ def members(data):
 
 
 def main():
+    if (OUT/"USER_STOP.json").exists():raise SystemExit("This campaign was stopped by its owner.")
     while not (OUT/"handoff-published.json").is_file():time.sleep(30)
     variant=json.loads((OUT/"bootstrap-submit.json").read_bytes())["variant"]
     source=f"{DEPLOY}/p6-candidates/{variant}/{GEN}/engine-timeline.jsonl.gz"

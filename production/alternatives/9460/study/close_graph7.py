@@ -12,6 +12,7 @@ from publish_graph7 import GEN,LOCK,OUT,RUNTIME
 
 
 def main():
+    if (OUT/"USER_STOP.json").exists():raise SystemExit("This campaign was stopped by its owner.")
     os.environ.update(RIDE_P6_CANDIDATE_LOCK=str(LOCK),RIDE_P6_ENGINE_PROFILE=str(HERE/"ascend-decode-graph7.json"))
     common=["--expected-run",GEN,"--expected-runtime",RUNTIME]
     def run(name,*args):
