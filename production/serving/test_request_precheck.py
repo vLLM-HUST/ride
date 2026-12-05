@@ -71,13 +71,13 @@ def test_stream_candidates_match_frozen_wheel_descriptors():
     import json
     import hashlib
     from pathlib import Path
-    from stream_precheck import HANDOFF_WHEEL, HANDOFF_MODULE, STREAM_CANDIDATES, WHEEL
+    from stream_precheck import HANDOFF_WHEEL, HANDOFF_MODULE, STREAM_CANDIDATES, WHEEL,TRACE_WHEEL
 
     folder = Path(__file__).resolve().parents[1] / "wheels"
-    for version, pin in ((5, WHEEL), (6, HANDOFF_WHEEL)):
+    for version, pin in ((5, WHEEL), (6, HANDOFF_WHEEL), (7, TRACE_WHEEL)):
         row = json.loads((folder / f"9460-request-metrics{version}.json").read_bytes())
         assert row["sha256"] == pin == hashlib.sha256((folder / row["wheel"]).read_bytes()).hexdigest()
         assert all(row["source_sha256"][name] == digest for name, digest in STREAM_CANDIDATES[pin].items())
-        if version == 6:
+        if version >= 6:
             assert row["source_sha256"]["ray_metrics.py"] == HANDOFF_MODULE
             assert {"ride_membership.py", "stateless_routing.py"} <= STREAM_CANDIDATES[pin].keys()

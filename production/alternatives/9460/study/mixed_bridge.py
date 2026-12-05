@@ -153,7 +153,11 @@ def execute(args,active,token):
         print("RIDE_MIXED "+json.dumps(result));return
     with (root.parent/"qualification.lock").open("a") as guard:
         fcntl.flock(guard,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        if args.action=="single-program":
+        if args.action.startswith("trace7-"):
+            check(args.require_engine_sampler and args.request_wheel_sha256=="3f0983558847059fbb4156ff06d1c3a86aa590f6775f3249cab8ab8483fa7234",
+                  "qualification requires the exact .7 candidate")
+            cli=["trace_seven.py",args.action.removeprefix("trace7-"),str(run),str(root/"trace7")]
+        elif args.action=="single-program":
             check(args.require_engine_sampler and args.request_wheel_sha256 and not (root/"mixed-plan.json").exists(),
                   "supplement requires its own model epoch and candidate")
             os.environ["RIDE_DIAGNOSTIC_DASHBOARD_TOKEN_FILE"]=active["token_file"]
@@ -186,7 +190,7 @@ def execute(args,active,token):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("action",choices=("check","single-program","native-writer","calibrate","precheck","handoff","cancel-wait","setup","freeze","run","audit","remove","cancel"));p.add_argument("--submit",action="store_true")
+    p.add_argument("action",choices=("check","trace7-start","trace7-fault","trace7-remove","single-program","native-writer","calibrate","precheck","handoff","cancel-wait","setup","freeze","run","audit","remove","cancel"));p.add_argument("--submit",action="store_true")
     for k in ("expected-run","expected-runtime","expected-model-job","operation"):p.add_argument("--"+k,required=True)
     p.add_argument("--request-wheel-sha256")
     p.add_argument("--manifest-sha256");p.add_argument("--require-request-metrics",action="store_true");p.add_argument("--require-geometry",action="store_true");p.add_argument("--require-engine-sampler",action="store_true");args=p.parse_args()

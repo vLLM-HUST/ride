@@ -13,6 +13,7 @@ HASHES={"requests.py":"d87ce99b8e724b61e2e07f4a099498db5ff61264a70064349c2d7de79
 
 
 HANDOFF_WHEEL="a4b5b14152689bb6f213516013d2c367a4898efc73e595cb09b636b9cf3a9df0"
+TRACE_WHEEL="3f0983558847059fbb4156ff06d1c3a86aa590f6775f3249cab8ab8483fa7234"
 HANDOFF_MODULE="7b5fa31a548369535eeec2bea0994055c16198bf855cbfbb23e7da7a28967ecf"
 STREAM_CANDIDATES={
     WHEEL: HASHES,
@@ -22,6 +23,14 @@ STREAM_CANDIDATES={
         "ride_membership.py": "96270c75f7f7c78a0700d5b24c3969546b96a4446b6f6f8bba43b059e7be37e1",
     }),
 }
+
+STREAM_CANDIDATES[TRACE_WHEEL]=dict(STREAM_CANDIDATES[HANDOFF_WHEEL], **{
+    "requests.py":"ec10af5ebf6b2c8e14bd6267a6ab42b5cec36855801e4019c44cf68d3b042547",
+    "identity.py":"5d97128d258b494bbce9564eb93bc5d7e13f61c56fc970c532e64483d2ea83bb",
+    "request_id.py":"a37ba97cfd942a6d4901c1ab82e63413248db8c9e73ffcad9abea111fe011004",
+    "upstream.py":"210b17a0c369f0d60862b2b785b3b3772a875d3b4d53bef52b55fa658eb4d111",
+})
+
 
 
 def accounting(peer,path,expected):
@@ -108,7 +117,7 @@ def early_close(runtime,work,request,spec,cfg,metrics,stream_hashes):
         peer=PeerClient(c["endpoint"],token=Path(c["control_token_file"]).read_text().strip(),timeout=8)
         ident=peer.get("/identity")
         check(ident["id"]==name and ident["configuration_sha256"]==owned["configuration_sha256"] and
-              all(ident["source_sha256"].get(n)==h for n,h in stream_hashes.items()),"wrong cancellation fixture")
+              all(ident["source_sha256"].get("ride_managed_original.py" if n=="upstream.py" else n)==h for n,h in stream_hashes.items()),"wrong cancellation fixture")
         state=StateClient(peer);before=state.observe_instance(target)
         check(before["state"]["phase"]=="inactive" and accounting(peer,c["state_file"],0),"cancellation fixture must have a fresh journal")
         ack=state.apply(make_action(before,"activate",dict(replica=target,job_id=cfg["model_job"],endpoint=cfg["model_endpoint"]),

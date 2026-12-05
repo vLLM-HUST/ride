@@ -7,7 +7,7 @@ import time
 
 from hooks import wait_until
 from measure import check,digest,write
-from stream_precheck import HANDOFF_MODULE,HANDOFF_WHEEL,STREAM_CANDIDATES
+from stream_precheck import HANDOFF_MODULE,HANDOFF_WHEEL,TRACE_WHEEL,STREAM_CANDIDATES
 
 WHEEL="a2d95e8a9f7b575c4aa738b0a119646e6569888c3bed4fb996dac13c01b255c2"
 MODULE="d63323ef4fc59a909c609b5ab172231687ece76e3502eb343a3e0b5f4c1140c7"
@@ -45,14 +45,15 @@ def binding(ready,gcs,application,deployment,model,dashboard,traffic=None):
         check(traffic.get("log_engine_metrics") is False and traffic.get("engine_kwargs",{}).get("disable_log_stats") is False,
               "native engine registry must record statistics for the sampler")
         metrics["engine_sampler"]="replica-registry"
-        hashes.update({"ray_metrics.py":HANDOFF_MODULE if pin==HANDOFF_WHEEL else SAMPLER_MODULE,"geometry_server.py":SAMPLER_SERVER})
+        hashes.update({"ray_metrics.py":HANDOFF_MODULE if pin in (HANDOFF_WHEEL,TRACE_WHEEL) else SAMPLER_MODULE,"geometry_server.py":SAMPLER_SERVER})
     check(pin in (WHEEL,GEOMETRY_WHEEL,SAMPLER_WHEEL,*STREAM_CANDIDATES) and ready["request_metrics"]==metrics,"wrong Request artifact or telemetry target")
     directory=Path(ready["request_overlay"])
     expected=Path("/workspace/home/ride-production-260/control/request-overlays")/pin
     check(directory==expected and directory.resolve()==expected and
           all(digest(directory/"thunderagent_controller_mod/ride_managed"/n)==h for n,h in hashes.items()),"Request overlay differs from stage")
     if pin in STREAM_CANDIDATES:
-        check(all(digest(directory/"thunderagent_controller_mod"/("ride_managed/membership.py" if n=="ride_membership.py" else "serving/"+n))==h
+        check(all(digest(directory/"thunderagent_controller_mod"/({"ride_membership.py":"ride_managed/membership.py","upstream.py":"ride_managed/upstream.py",
+                          "identity.py":"observability/identity.py"}.get(n,"serving/"+n)))==h
                   for n,h in STREAM_CANDIDATES[pin].items()),
               "wrong stream outcome implementation on the overlay")
     # Ray's authenticated workers inherit the private token; do not serialize it in a spec or journal.
@@ -155,7 +156,7 @@ def qualify(runtime,work,configuration,spec,cfg,metrics,module=MODULE,verify_str
             check(identity["id"]==name and identity["configuration_sha256"]==owned["configuration_sha256"]
                   and identity["source_sha256"]["ray_metrics.py"]==module,"live Request code or config differs")
             if verify_stream:
-                check(all(identity["source_sha256"].get(n)==h for n,h in verify_stream.items()),"stream accounting source differs")
+                check(all(identity["source_sha256"].get("ride_managed_original.py" if n=="upstream.py" else n)==h for n,h in verify_stream.items()),"stream accounting source differs")
             state=StateClient(peer);before=state.observe_instance(service)
             if not attempt:
                 check(before["state"]["phase"]=="inactive","precheck journal is not fresh")

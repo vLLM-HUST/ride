@@ -226,17 +226,11 @@ async def exercise(cfg, out):
     return rows
 
 
-def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", type=Path, required=True)
-    parser.add_argument("--study",type=Path,required=True)
-    args=parser.parse_args()
-    source=args.source
-    out=args.study/"handoff"
+def isolated_scope(source,out,label):
     out.mkdir(mode=0o700)
     # Use fresh controller IDs, action keys, SQLite, output and writer credentials.
     # The managed application and both actual model Jobs remain untouched.
-    scope=out/(source.name+"-handoff")
+    scope=out/(source.name+"-"+label)
     scope.mkdir(mode=0o700)
     ready=read(source/"ready.json")
     check(ready["run"]==source.name,"different source run")
@@ -253,11 +247,22 @@ def main():
                 dest.write(src.read_bytes())
     os.environ["RIDE_RUN_DIR"]=str(scope)
     import ray
-    from fixture import setup, remove
     from mixed_target import prepare
     gcs=read(scope/"head.json")
     ray.init(address=gcs,ignore_reinit_error=True,logging_level="ERROR")
     prepare(ray,scope,out,ready,read(scope/"models.json"),gcs,create=True)
+    return scope
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", type=Path, required=True)
+    parser.add_argument("--study",type=Path,required=True)
+    args=parser.parse_args()
+    source=args.source
+    out=args.study/"handoff"
+    from fixture import setup,remove
+    scope=isolated_scope(source,out,"handoff")
     try:
         setup(scope,out,scope.name,18701)
         asyncio.run(exercise(read(out/"operator.json"),out))
