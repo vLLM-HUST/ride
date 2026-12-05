@@ -1,4 +1,92 @@
 {
+  "candidate7_mixed": {
+    "status": "FAIL",
+    "arrivals": 1997,
+    "recorded_tasks": 1997,
+    "complete_denominator": true,
+    "failed_tasks": 1,
+    "task_outcomes": {
+      "chat": {
+        "completed": 999
+      },
+      "program": {
+        "completed": 997,
+        "error": 1
+      }
+    },
+    "request_outcomes": {
+      "ok": 3990,
+      "incomplete": 1
+    },
+    "successful_requests": 3990,
+    "successful_minutes": 60,
+    "all_60_minutes_busy": true,
+    "effects": [
+      {
+        "operation": "request.hold_and_release",
+        "mechanism": "PASS",
+        "overlapped_by_successful_traffic": true,
+        "overlap_count": 2,
+        "first_overlapping_request": "mixed-94319-0-0",
+        "post_count": 3988,
+        "status": "PASS"
+      },
+      {
+        "operation": "capacity.up",
+        "mechanism": "PASS",
+        "overlapped_by_successful_traffic": true,
+        "overlap_count": 227,
+        "first_overlapping_request": "mixed-94319-111-0",
+        "post_count": 3548,
+        "status": "PASS"
+      },
+      {
+        "operation": "kv.reset",
+        "mechanism": "PASS",
+        "overlapped_by_successful_traffic": true,
+        "overlap_count": 16,
+        "first_overlapping_request": "mixed-94319-441-0",
+        "post_count": 3098,
+        "status": "PASS"
+      },
+      {
+        "operation": "mod.restart",
+        "mechanism": "PASS",
+        "overlapped_by_successful_traffic": true,
+        "overlap_count": 11,
+        "first_overlapping_request": "mixed-94319-740-0",
+        "post_count": 2502,
+        "status": "PASS"
+      },
+      {
+        "operation": "replica.replace",
+        "mechanism": "PASS",
+        "overlapped_by_successful_traffic": true,
+        "overlap_count": 240,
+        "first_overlapping_request": "mixed-94319-1078-0",
+        "post_count": 1596,
+        "status": "PASS"
+      },
+      {
+        "operation": "capacity.down",
+        "mechanism": "PASS",
+        "overlapped_by_successful_traffic": true,
+        "overlap_count": 14,
+        "first_overlapping_request": "mixed-94319-1502-0",
+        "post_count": 982,
+        "status": "PASS"
+      }
+    ],
+    "hashes": {
+      "mixed-plan.json": "1d32989cf46e05906f7a16c8bb65d54a17e141ba5cce95d1a6afc2b05a2f3db3",
+      "mixed-target.json": "cbee828af5e2221d87873f680b77be4ae843e352c9d68789b8a9b154aa61959e",
+      "mixed.jsonl": "e964dc2a37d4d0ca2e5a7e2877039e87ce1ee36c2e117157d58d757d395c4106",
+      "mixed-run/traffic/run.json": "fffe88fbfa12437289714e05e43198620ef22e0be01d88c360fedb1a7894cfb8",
+      "mixed-run/traffic/programs.jsonl": "40a1209ca48ee2dc259ceb63f8621e185508249e4a5fdef191980f0233e8bfbb",
+      "mixed-run/traffic/requests.jsonl": "f5da9017ed951777dcd173889b81d1837680c25613dcf6d292ec24d71bea3d0a",
+      "mixed-run/effects.jsonl": "9bb4a04b2c0f4353c8ecb11e94f244b6c0031b5efff9263575c2976d4f50477a"
+    }
+  },
   "candidate7_trace": {
     "runtime": "42266440b61d43beb4ac4055c29e7197",
     "model_job": "ride-model-admin-myc-ride-prod-260-42266440b61d43beb4ac4055c29e7197-cde8929f",
