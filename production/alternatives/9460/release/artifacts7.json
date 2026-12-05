@@ -27,18 +27,18 @@
       "model_7b": "/workspace/home/ride-production-260/models/Qwen2.5-7B-Instruct"
     },
     "candidate": {
-      "commit": "04ec2796f9a3c9679868726314cce283238307f3",
+      "commit": "840a7a0946aa4a3ddc12b3bf6b148d3135f74265",
       "files": {
         "production/alternatives/9460/control/dual-artifacts.json": "c4d853d653136009f35ecbeacb37b0d25e491ff4ee01b62019a299b092290cd0",
         "production/alternatives/9460/control/dual_models.py": "da3b03c984351ed370c5c684bc037a0b71f6571c7576b19d197ccc109a16710a",
         "production/alternatives/9460/control/manage.py": "3706e0b573280230fa1b5725a7cee97fdef549f5902b479809aef4138bef73fa",
         "production/alternatives/9460/control/mod_lifecycle.py": "991a9842addfb9f62e123e68d32baebb48c4b8ab39204b165e4754f02bba06c9",
-        "production/alternatives/9460/control/operate.py": "d518997bc502b54dbcf8f7f81ceb614b15bf03a0f1cd49e2b5b4b8ddbdff6d06",
+        "production/alternatives/9460/control/operate.py": "ef1902f733deb4d7ac517dca2625284a0f5e71ead533b5eb155c5b4a19532365",
         "production/alternatives/9460/control/operate_dual.py": "6f43c249cbbedda8d830a66b448c33e54913d5fdf32358f36b6c949a683e9528",
         "production/alternatives/9460/control/retire_control.py": "a4a04dff64834ed96b0e4a8a21a8e2ebc0d6fcc229c2ff5b030593c867ed4413",
         "production/alternatives/9460/control/wheels/ride_runtime_observer-0.1.0-py3-none-any.whl": "d2c189ad7727396186a4e0f8e2c0235c08fe8b4aea2258f59bfc88c2f3fc241b",
         "production/review/dist/ride_readiness_history_mod-0.1.0-py3-none-any.whl": "246a5ec9873f06a94ea54d9e8744ca2c02e87fc2b2ffcf0387102dfaf5d6d5e3",
-        "production/alternatives/9460/control/candidate.py": "b4d4a78c52f35088a9d26aaee59c2490c84f0d7f321426e55ea71f5c0e536fa6",
+        "production/alternatives/9460/control/candidate.py": "711a90d505471101a807c4bc773129f0782c025e7841c7de5b5729129e604290",
         "production/alternatives/9460/control/stage_request_metrics.py": "88c55352f2ba4225f219ae5b2c6c978ba8f5655e2df06432aac70ea0b9394a5e",
         "production/wheels/9460-request-metrics7.json": "8f8c8c9dc4d72b95285cb03f3e0a952e2bc24dde74fe5f6c345a79670955c2d2",
         "production/wheels/vllm_hust_thunderagent_controller-0.1.5+ridev01.7-py3-none-any.whl": "3f0983558847059fbb4156ff06d1c3a86aa590f6775f3249cab8ab8483fa7234",
