@@ -118,6 +118,34 @@ def retire(evidence,h):
     keep(evidence/"vacant.json",vacancy(RUN))
 
 
+def accept_seven(state,evidence):
+    """Exercise a complete .7 maintenance, cleanly remove it, then permit a separate service."""
+    saved=evidence/"acceptance";saved.mkdir(mode=0o700,exist_ok=True)
+    acceptance=state.parent/"ride7accept"
+    args=["--expected-run",RUN,"--campaign","ride7accept","--state",str(acceptance)]
+    flags=["--artifact-set","v7",*args]
+    tool=HERE/"lifecycle.py"
+    if not (saved/"checked-client.json").exists():
+        subprocess.run([sys.executable,str(tool),"run",*flags],check=True,stdout=sys.stderr)
+        live=json_cli(tool,"status",*flags)
+        job=read(acceptance/"service.deploy.json")["result"]["job_id"]
+        verify_live(live,job,True)
+        client=json_cli(HERE/"client.py","--artifact-set","v7",*args)
+        require(client["model_job"]==job and client["application"]==live["application"] and
+                set(client["responses"])==set(live["models"]),"pre-publication client identity differs")
+        keep(saved/"checked-client.json",client)
+    subprocess.run([sys.executable,str(tool),"stop",*flags],check=True,stdout=sys.stderr)
+    removed=read(acceptance/"service.released.json")["result"]
+    require(not removed["applications"] and not removed["submitted_jobs"] and removed["available_npu"]==4,".7 acceptance service still active")
+    physical=json_cli(AREA/"control/read_devices.py","--expected-run",RUN,"--target",TARGET,"--require-idle")
+    if not (saved/"devices-after.json").exists():keep(saved/"devices-after.json",physical)
+    for phase in ("baseline","upgrade","rollback","service"):
+        for step in ("manager","mods-off","deploy","live","remove-model","remove-manager","released"):
+            filename=phase+"."+step+".json";keep(saved/filename,read(acceptance/filename))
+    keep(evidence/"acceptance-complete.json",dict(state=str(acceptance),campaign="ride7accept",run=RUN,
+            lock=artifacts("v7")[0],closed_job=read(acceptance/"service.deploy.json")["result"]["job_id"]))
+
+
 def publish(state,digest,version="v6"):
     current=version=="v7"
     study=STUDY.parent/("graph7" if current else "graph6")
@@ -137,6 +165,7 @@ def publish(state,digest,version="v6"):
         keep(evidence/"owner.json",dict(generation=RUN,runtime=runtime,manager=manager,seal=seal,
              handoff_sha256=digest,release_lock=lock,campaign=campaign))
         if not (evidence/"vacant.json").exists():retire(evidence,h)
+        if current and not (evidence/"acceptance-complete.json").exists():accept_seven(state,evidence)
         args=["--expected-run",RUN,"--campaign",campaign,"--state",str(state)]
         release=["--artifact-set",version,*args]
         subprocess.run([sys.executable,str(HERE/"lifecycle.py"),"serve",*release],check=True,stdout=sys.stderr)
@@ -167,11 +196,14 @@ def publish(state,digest,version="v6"):
             coder_forward='coder --global-config "$HOME/.config/coder-9460" port-forward admin/myc-ride-prod-260 --tcp 127.0.0.1:19460:18671',
             status=shlex.join([sys.executable,str(HERE/"lifecycle.py"),"status",*release]),
             stop=shlex.join([sys.executable,str(HERE/"lifecycle.py"),"stop",*release]),
-            previous_tested_stop="maintenance6/receipts/service.released.json",contact=read(evidence/"client.json")["responses"])
+            previous_tested_stop="acceptance/service.released.json" if current else "maintenance6/receipts/service.released.json",contact=read(evidence/"client.json")["responses"])
         keep(evidence/"service.json",result)
         # Share only generated outputs and public operating commands. Management credentials stay in the workspace.
         published=HERE/"evidence"/("longterm7" if current else "longterm6")
         published.mkdir(parents=True,exist_ok=True)
+        if current:
+            for f in (evidence/"acceptance").glob("*.json"):
+                dest=published/"acceptance";dest.mkdir(exist_ok=True);keep(dest/f.name,read(f))
         for name in ("owner.json","client.json","live.json","qwen-0.5b.json","qwen-7b.json","service.json","devices-before.json","vacant.json"):
             keep(published/name,read(evidence/name))
         usage="# 9460 团队模型服务\n\n"

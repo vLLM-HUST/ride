@@ -89,3 +89,9 @@ python3.12 production/alternatives/9460/release/final_service.py --accept-handof
 ```
 
 入口核对主实验、stock 实验、负例与缺失窗口、原始证据哈希、实验 Job 的实际终态、授权管理 Job 和四个物理 NPU 的进程。核销后使用既有 `serve` 命令重建安全默认的 .6 双模型，全程不启动研究策略。随后在 Mac 上经 Coder 端口转发调用两个模型并保留真实 token 和文本。操作状态位于 `~/.local/state/ride/releases/ride6service`。通过后，团队使用说明、入口、定向停止命令及外部客户端原始回执将写入 `production/alternatives/9460/release/evidence/longterm6/`。此前的 `ride6maint` 已停止；其证据保存在独立目录。
+
+当前 .7 使用 `--artifact-set v7`，接受 `generation3/graph7/final-handoff.json` 的 SHA-256。其管理 Runtime、清单和服务目录与 .6 分开。该入口先在 `ride7accept` 实际运行基线、升级 .7、回滚、默认服务、Mac Coder 调用、定向卸载和四卡物理核销，再在 `ride7service` 启动授权用户使用的全新实例。端点及已验收的停止命令将在 `release/evidence/longterm7/USAGE.md` 生成。两次操作的状态目录须保留。
+
+```sh
+python3.12 production/alternatives/9460/release/final_service.py --artifact-set v7 --accept-handoff-sha256 "${HANDOFF_SHA:?需要 graph7 持卡方明确交接的 SHA-256}"
+```
