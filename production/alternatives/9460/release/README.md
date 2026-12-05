@@ -54,7 +54,9 @@ python3 production/alternatives/9460/release/client.py --expected-run "$RUN" --c
 
 ### .6 已知的流式故障边界
 
-在这份 wheel 的 9460 正式混跑中，杀副本窗口出现了 HTTP 200、已返回首 token、随后缺少用量与 `[DONE]` 的请求。同一限流层的 HTTP 状态和 SQLite 当时均报告 `unknown_requests=0`。使用相同 wheel 在隔离的 Uvicorn 实验中复现了 HTTP 正常 EOF、SSE 不完整时的错误记账。后续源码 `e83d6ff` 将这种状态保守记为未知，尚未取得真机重复验收。部署、回滚和 P6 工具仍固定本文所列的 .6 wheel。客户端须验证完整流，生产发布判定继续保留此失败。[真机读回](../study/mixed-evidence/metrics6cross-live-incomplete.json) · [隔离复现](../study/mixed-evidence/metrics6-eof-regression.json)
+在这份 wheel 的 9460 正式混跑中，杀副本窗口出现了 HTTP 200、已返回首 token、随后缺少用量与 `[DONE]` 的请求。同一限流层的 HTTP 状态和 SQLite 当时均报告 `unknown_requests=0`。使用相同 wheel 在隔离的 Uvicorn 实验中复现了 HTTP 正常 EOF、SSE 不完整时的错误记账。后续源码 `e83d6ff` 将这种状态保守记为未知。.7 已在真实 7B 首个内容帧之后终止副本，客户端缺少完成标记与用量；API 和 SQLite 的未知请求均从 0 增至 1，替换后的副本真实生成 12 个 token。[.7 客户端与双账本核对](../qualification7/evidence/independent-interruption.json)
+
+本节的历史部署、回滚和 P6 操作继续绑定所列的 .6 wheel。客户端须验证完整流，生产发布判定继续保留此失败。[真机读回](../study/mixed-evidence/metrics6cross-live-incomplete.json) · [隔离复现](../study/mixed-evidence/metrics6-eof-regression.json)
 
 ### 验证公开停止入口并留下新部署
 
