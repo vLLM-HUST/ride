@@ -61,3 +61,32 @@ def test_team_endpoint_binds_actual_catalog_application_and_port():
     assert endpoint(actual,19460)=="http://127.0.0.1:19460/"+actual["endpoint"].split("/")[-1]+"/v1"
     with pytest.raises(ValueError):endpoint(dict(actual,application="wrong"),19460)
     with pytest.raises(ValueError):endpoint(dict(actual,endpoint="http://unrelated.invalid:18671/ride-v01-9460-dual"),19460)
+
+
+def test_v7_operator_stages_the_wheel_in_its_own_lock(tmp_path):
+    import subprocess
+    import sys
+    _, versions = artifacts("v7")
+    materialize(versions["candidate"], tmp_path)
+    # Exercise the frozen operator all the way to the outbound upload boundary.
+    probe = """
+import hashlib, io, json, sys, tarfile
+from types import SimpleNamespace
+import operate
+job = {'metadata': {'name': 'ray-admin-myc-ride-prod-260-head-test'}, 'status': {'phase': 'Running'}}
+expected = json.loads((operate.ROOT/'release-request.json').read_text())
+def intercept(command, raw=None):
+    if raw is None:
+        return SimpleNamespace(stdout=json.dumps({'items':[job]}).encode())
+    with tarfile.open(fileobj=io.BytesIO(raw), mode='r:*') as bundle:
+        wheel = bundle.extractfile('wheels/'+expected['wheel']).read()
+        assert hashlib.sha256(wheel).hexdigest() == expected['sha256']
+    print(expected['wheel'])
+    raise SystemExit(0)
+operate.invoke = intercept
+sys.argv = ['operate.py','stage','--expected-run','isolated-test']
+operate.main()
+"""
+    output = subprocess.check_output([sys.executable, "-c", probe], cwd=tmp_path/CONTROL, text=True)
+    assert versions["candidate"]["request_descriptor"].endswith("metrics7.json")
+    assert "+ridev01.7-" in output
