@@ -1,0 +1,407 @@
+{
+  "arrivals": 3720,
+  "claim": "preliminary one-replica calibration; no policy comparison",
+  "independent_repeats": 1,
+  "rows": [
+    {
+      "by_replica": {
+        "pgd509fx": 60
+      },
+      "inputs": {
+        "arm": "ray-default",
+        "arrival_seconds": 120,
+        "drain_seconds": 45,
+        "key": "cal-0",
+        "phase": "calibration",
+        "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+        "rate": 0.5,
+        "replicas": 1,
+        "seed": 74000
+      },
+      "key": "cal-0",
+      "mode": 1,
+      "raw": {
+        "after.json": "17713d95debaeedaec52adcfa0a8170817935e4fd13f04d4bf13182944b9a9ad",
+        "before.json": "d4ccff6440326fabb9408ba3e68ebc6ae4f646a8c7585589cd40ccdc1a40b602",
+        "npu-attestation.json": "6fc8d0d87de179e3a17d98fa2205c715871d9d388fee021f44665a69b56ea065",
+        "replica-access.json": "08b1d368b79c14f96437214c57b2d36bfe3c05d521a1bf4a14d744752b526a5f",
+        "requests.jsonl": "a83b0a0514ecb898e68e4e9f4a0faa7ae14f818e89648d94432a7dc79af8ffc9",
+        "resources.jsonl": "86b69281b9e832adf59f19783a265dc76c28e8c73a66eed2e3577b2626d312c0",
+        "run.json": "1fadcfca6b8a687a72747732b768d521779bc5aebbef9c905c6f712e7848e164"
+      },
+      "result": {
+        "arrivals": 60,
+        "completed": 60,
+        "end_p95": 1.4467221349477768,
+        "failures": 0,
+        "goodput": 0.36363636363636365,
+        "offered_rate": 0.5,
+        "on_time": 60,
+        "sustainable": true,
+        "tokens": 7680,
+        "tpot_p95": 0.010373329125916746,
+        "ttft_p95": 0.12967654899694026
+      }
+    },
+    {
+      "by_replica": {
+        "pgd509fx": 120
+      },
+      "inputs": {
+        "arm": "ray-default",
+        "arrival_seconds": 120,
+        "drain_seconds": 45,
+        "key": "cal-1",
+        "phase": "calibration",
+        "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+        "rate": 1,
+        "replicas": 1,
+        "seed": 74000
+      },
+      "key": "cal-1",
+      "mode": 1,
+      "raw": {
+        "after.json": "d05f89f31546292ed8fa60fded39260d659eeb01a8e0f448c7808e7ae036e7c9",
+        "before.json": "d806ace6ab9dd699beaae4a2bf67ce0cfba98c77f11c2e38e9b0581172ee29b8",
+        "npu-attestation.json": "6fc8d0d87de179e3a17d98fa2205c715871d9d388fee021f44665a69b56ea065",
+        "replica-access.json": "c009c77970833a8c4ccdaa7a2cd7e7fe198d8dea568118721275e1888bfca574",
+        "requests.jsonl": "43ac7caa465e7464844e7ef31b48a96362018748ed5edbd5a392f75ff14bcd06",
+        "resources.jsonl": "60ef9649dc3b6c4dbf22ff624ef08f003afa6892aab387a7db36bd637c667fb5",
+        "run.json": "235ed0c57b38950c8d384f57f49e9b78dfbefea48251039f5e5432de7e06d719"
+      },
+      "result": {
+        "arrivals": 120,
+        "completed": 120,
+        "end_p95": 1.5044643429573625,
+        "failures": 0,
+        "goodput": 0.7272727272727273,
+        "offered_rate": 1,
+        "on_time": 120,
+        "sustainable": true,
+        "tokens": 15360,
+        "tpot_p95": 0.010914076313992419,
+        "ttft_p95": 0.12171216099523008
+      }
+    },
+    {
+      "by_replica": {
+        "pgd509fx": 240
+      },
+      "inputs": {
+        "arm": "ray-default",
+        "arrival_seconds": 120,
+        "drain_seconds": 45,
+        "key": "cal-2",
+        "phase": "calibration",
+        "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+        "rate": 2,
+        "replicas": 1,
+        "seed": 74000
+      },
+      "key": "cal-2",
+      "mode": 1,
+      "raw": {
+        "after.json": "d977c821c494df9e70d7e1129531fc23336c064ede9be189c1812546905b68e2",
+        "before.json": "2fbab0167ca65e2fe7fcb6fe7c5ebe22e99a7af001496c270c5311dc59617da9",
+        "npu-attestation.json": "6fc8d0d87de179e3a17d98fa2205c715871d9d388fee021f44665a69b56ea065",
+        "replica-access.json": "87dd260188fbffc8d3f672fde8ae2c43aca703a661510d311a0643cfae271936",
+        "requests.jsonl": "723166c80d5f96c0167d5b7c6e358cf03797b83055155e36e5dbca857be35e4d",
+        "resources.jsonl": "0cb4eefe6d90f1326789669864cfe0db07caf2bb0b3b3c167593c7e22882bac2",
+        "run.json": "71d85efe5dbbc6ccaa9570ccda15dc9057c5922afc5d0f99018ae7ade48e1419"
+      },
+      "result": {
+        "arrivals": 240,
+        "completed": 240,
+        "end_p95": 1.6034265749622136,
+        "failures": 0,
+        "goodput": 1.4545454545454546,
+        "offered_rate": 2,
+        "on_time": 240,
+        "sustainable": true,
+        "tokens": 30720,
+        "tpot_p95": 0.011688187518560393,
+        "ttft_p95": 0.12276841001585126
+      }
+    },
+    {
+      "by_replica": {
+        "pgd509fx": 480
+      },
+      "inputs": {
+        "arm": "ray-default",
+        "arrival_seconds": 120,
+        "drain_seconds": 45,
+        "key": "cal-3",
+        "phase": "calibration",
+        "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+        "rate": 4,
+        "replicas": 1,
+        "seed": 74000
+      },
+      "key": "cal-3",
+      "mode": 1,
+      "raw": {
+        "after.json": "098056bf6881481d34faeba0067ff76e17b8fd34930281a2f732157c4caee22b",
+        "before.json": "3bba99e5a6791199595399cb5dded74759b0e908e4d06b78fc0a6f380bbd02cd",
+        "npu-attestation.json": "6fc8d0d87de179e3a17d98fa2205c715871d9d388fee021f44665a69b56ea065",
+        "replica-access.json": "d19e4493d3598612815b6b0aa5a907fcc150a7d8796f217b41fef8e4fedabdd4",
+        "requests.jsonl": "56c763631a37900208cd19aff0db95b41b76f96904daac0ec96120f38e74b674",
+        "resources.jsonl": "4ff22fe834665e40370d5edf2a7e5233837d50d516c6577a1bb91004c67bb064",
+        "run.json": "2fb2953fc4452ff6188fcc752321e0b73367fa1e7b51c8e4f89f06254e86b89e"
+      },
+      "result": {
+        "arrivals": 480,
+        "completed": 480,
+        "end_p95": 1.786535409046337,
+        "failures": 0,
+        "goodput": 2.909090909090909,
+        "offered_rate": 4,
+        "on_time": 480,
+        "sustainable": true,
+        "tokens": 61440,
+        "tpot_p95": 0.013121575652438355,
+        "ttft_p95": 0.12413272703997791
+      }
+    },
+    {
+      "by_replica": {
+        "pgd509fx": 784
+      },
+      "inputs": {
+        "arm": "ray-default",
+        "arrival_seconds": 120,
+        "drain_seconds": 45,
+        "key": "cal-4",
+        "phase": "calibration",
+        "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+        "rate": 8,
+        "replicas": 1,
+        "seed": 74000
+      },
+      "key": "cal-4",
+      "mode": 1,
+      "raw": {
+        "after.json": "d4b3fa47b8ead6e3742a190ce123cdbcae58420c3910ffa5e82d1500146f6e70",
+        "before.json": "63c9b96a7dcfdcabce3a937b5c1c6051b1962f4cca8e336c3d4acdd0be59df99",
+        "npu-attestation.json": "6fc8d0d87de179e3a17d98fa2205c715871d9d388fee021f44665a69b56ea065",
+        "replica-access.json": "48642eafd46673d688166f9cbef11610db39b4091d8431ed8931b0f19434e436",
+        "requests.jsonl": "4cb5f455e4c6813515cc8ab4c59daf7475868cf462d29b80bf3f4b6d66e57e36",
+        "resources.jsonl": "afb8fec2b01a368044636a593ba266e1b90d5526993818fa7e6c58166173dc78",
+        "run.json": "1551a076210fad02e633b8c9ab58fb0b5f8dcdacb1699a6ad7191fbb89e198cd"
+      },
+      "result": {
+        "arrivals": 960,
+        "completed": 784,
+        "end_p95": 64.16860245307907,
+        "failures": 176,
+        "goodput": 0.24242424242424243,
+        "offered_rate": 8,
+        "on_time": 40,
+        "sustainable": false,
+        "tokens": 100352,
+        "tpot_p95": 0.012976333007627116,
+        "ttft_p95": 62.622638227185234
+      }
+    },
+    {
+      "by_replica": {
+        "kd9dximk": 60
+      },
+      "inputs": {
+        "arm": "ray-default",
+        "arrival_seconds": 120,
+        "drain_seconds": 45,
+        "key": "cal-0",
+        "phase": "calibration",
+        "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+        "rate": 0.5,
+        "replicas": 1,
+        "seed": 74000
+      },
+      "key": "cal-0",
+      "mode": 0,
+      "raw": {
+        "after.json": "ef103556359ead4822d417145c3424848c9d7b34e9fbc80a4aa56f36a662c827",
+        "before.json": "30d5fde4e87286a5376e06fcd946ba0fb5703bb731cc1e3e04dd8bf98eb9ea78",
+        "npu-attestation.json": "380fb04affdafe31bdcc722dc4a430dd683eb8f29778116595ea08cf14c12fee",
+        "replica-access.json": "19c5fef178d2640686e62103759c733135d1b69fe0f4d688ad3955c954991b28",
+        "requests.jsonl": "76583ef495a1658700a4fdcb14ff5997b48407ff1105813011fbc910f3534dad",
+        "resources.jsonl": "d1a1456467b1eeb208a7ba74d8625cd9cb32b14f78b7e16fc60d2367d7fa8b89",
+        "run.json": "18fe1cefe2ba158213972ee97952390fd3ba76ae218a755fd2695aa351f4aa55"
+      },
+      "result": {
+        "arrivals": 60,
+        "completed": 60,
+        "end_p95": 1.522408541990444,
+        "failures": 0,
+        "goodput": 0.36363636363636365,
+        "offered_rate": 0.5,
+        "on_time": 60,
+        "sustainable": true,
+        "tokens": 7680,
+        "tpot_p95": 0.010995158637822496,
+        "ttft_p95": 0.12745893304236233
+      }
+    },
+    {
+      "by_replica": {
+        "kd9dximk": 120
+      },
+      "inputs": {
+        "arm": "ray-default",
+        "arrival_seconds": 120,
+        "drain_seconds": 45,
+        "key": "cal-1",
+        "phase": "calibration",
+        "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+        "rate": 1,
+        "replicas": 1,
+        "seed": 74000
+      },
+      "key": "cal-1",
+      "mode": 0,
+      "raw": {
+        "after.json": "9bb4509c85075529ffd4536c12c689a2b9929ee178d0e1f904392dfb56476b65",
+        "before.json": "f2768cf021cff70d2d28c7fb2f931ac6fad09d40cb474d94421d647c7fb1cd45",
+        "npu-attestation.json": "380fb04affdafe31bdcc722dc4a430dd683eb8f29778116595ea08cf14c12fee",
+        "replica-access.json": "454f8494d7eaa22db4b5ea253b3b76e4f9032edc8cb092e4db104b607f2f584c",
+        "requests.jsonl": "53c64e3cc7f4bde61cc436c97241e1f358b639d5636b901d271999a6ac9bef1f",
+        "resources.jsonl": "282cc98fc4075d8ee78a9ec839ed1ccd595b776c83307c060f29805b038fa8f0",
+        "run.json": "352b778998165c462488563be627ec678e39fdc0ae1294bdce21d781fa815570"
+      },
+      "result": {
+        "arrivals": 120,
+        "completed": 120,
+        "end_p95": 1.4949660359416157,
+        "failures": 0,
+        "goodput": 0.7272727272727273,
+        "offered_rate": 1,
+        "on_time": 120,
+        "sustainable": true,
+        "tokens": 15360,
+        "tpot_p95": 0.010806927165955188,
+        "ttft_p95": 0.12154443887993693
+      }
+    },
+    {
+      "by_replica": {
+        "kd9dximk": 240
+      },
+      "inputs": {
+        "arm": "ray-default",
+        "arrival_seconds": 120,
+        "drain_seconds": 45,
+        "key": "cal-2",
+        "phase": "calibration",
+        "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+        "rate": 2,
+        "replicas": 1,
+        "seed": 74000
+      },
+      "key": "cal-2",
+      "mode": 0,
+      "raw": {
+        "after.json": "4fe882b3b63d0a408a4b137aa6b07ddece188666dc1e96ab1031038311b21c47",
+        "before.json": "8c1ed95a70c8c7d684c3c9a875ad7aa538fa59d5366d445ac0cdc22d63c95e9f",
+        "npu-attestation.json": "380fb04affdafe31bdcc722dc4a430dd683eb8f29778116595ea08cf14c12fee",
+        "replica-access.json": "b881e93552a827eb4978ed3a7de1d4f8521e2ad7c84e32b6833eed814db9f61f",
+        "requests.jsonl": "c290fc2086036922ddf8ec3702db03f05e764e6bbd31043bbfff0a3f2b928766",
+        "resources.jsonl": "a1879544799cdf995b1f86311bf5f339b7118c22a2290e52d78f8362b7f429da",
+        "run.json": "b44e99b8529ed6494f16802ecd18dda87335cef79bab5b3358ac8c661f7cc329"
+      },
+      "result": {
+        "arrivals": 240,
+        "completed": 240,
+        "end_p95": 1.599290968151763,
+        "failures": 0,
+        "goodput": 1.4545454545454546,
+        "offered_rate": 2,
+        "on_time": 240,
+        "sustainable": true,
+        "tokens": 30720,
+        "tpot_p95": 0.011646566503703243,
+        "ttft_p95": 0.12556707812473178
+      }
+    },
+    {
+      "by_replica": {
+        "kd9dximk": 480
+      },
+      "inputs": {
+        "arm": "ray-default",
+        "arrival_seconds": 120,
+        "drain_seconds": 45,
+        "key": "cal-3",
+        "phase": "calibration",
+        "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+        "rate": 4,
+        "replicas": 1,
+        "seed": 74000
+      },
+      "key": "cal-3",
+      "mode": 0,
+      "raw": {
+        "after.json": "23ee0f3f2e48247ff5117cab9f6555d2898b1d752de1e1134626c42ab10da6ed",
+        "before.json": "d8fbbf5fd4c9093462179deaa7dec9432979b46ce059984eb3f147367dc80043",
+        "npu-attestation.json": "380fb04affdafe31bdcc722dc4a430dd683eb8f29778116595ea08cf14c12fee",
+        "replica-access.json": "13c610bc8c669f3557a33d75ca8f7962c992d576fb0bac4a73c8c590d1fec2bb",
+        "requests.jsonl": "1770d97bc49906b7afc752b1a0271ad50976751e02e9c6be12a38437adf9d372",
+        "resources.jsonl": "f80b6cb6c5bdd4ff97c029098d321eecfd514380767d9f2210c105cb059c914f",
+        "run.json": "fc3167c67db5c783f312d85a9687a60b22d00dc008aa40600278c9b4ac2ac1a8"
+      },
+      "result": {
+        "arrivals": 480,
+        "completed": 480,
+        "end_p95": 1.7749614790081978,
+        "failures": 0,
+        "goodput": 2.909090909090909,
+        "offered_rate": 4,
+        "on_time": 480,
+        "sustainable": true,
+        "tokens": 61440,
+        "tpot_p95": 0.013013969259849918,
+        "ttft_p95": 0.12438365397974849
+      }
+    },
+    {
+      "by_replica": {
+        "kd9dximk": 789
+      },
+      "inputs": {
+        "arm": "ray-default",
+        "arrival_seconds": 120,
+        "drain_seconds": 45,
+        "key": "cal-4",
+        "phase": "calibration",
+        "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+        "rate": 8,
+        "replicas": 1,
+        "seed": 74000
+      },
+      "key": "cal-4",
+      "mode": 0,
+      "raw": {
+        "after.json": "3a5a0c2ca7af90139da5fff299f1dbba2fee37ce5aedb6068152aec36b4e3f9c",
+        "before.json": "3c21c6a9d9b08198fd50afdc7537f602ec960d5deb43fae5d524bc05e469a1ed",
+        "npu-attestation.json": "380fb04affdafe31bdcc722dc4a430dd683eb8f29778116595ea08cf14c12fee",
+        "replica-access.json": "e0825725ff2eed7091061211192bf3745730560e3b0f30e68e071660bc4a03f7",
+        "requests.jsonl": "15234f87aae09f47eb54ed758268cbf22c285061d516025b5f28deafbd41237e",
+        "resources.jsonl": "71c1493b5c4b3fc5f5b7f143f538a59788658300f08bdee1aba6350547a451cc",
+        "run.json": "064de16639e7ed9174b70ac6c5c51a429629f8bc19f3f4b4d93bb7149ad02c96"
+      },
+      "result": {
+        "arrivals": 960,
+        "completed": 789,
+        "end_p95": 63.395178554113954,
+        "failures": 171,
+        "goodput": 0.24242424242424243,
+        "offered_rate": 8,
+        "on_time": 40,
+        "sustainable": false,
+        "tokens": 100992,
+        "tpot_p95": 0.012671743345439551,
+        "ttft_p95": 61.803976259194314
+      }
+    }
+  ]
+}
