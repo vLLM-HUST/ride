@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Users/myc/.local/state/ride/qualification7/production/alternatives/9460/control/operate.py", line 97, in <module>
+    main()
+  File "/Users/myc/.local/state/ride/qualification7/production/alternatives/9460/control/operate.py", line 48, in main
+    descriptor,wheel=load(source)
+                     ^^^^^^^^^^^^
+  File "/Users/myc/.local/state/ride/qualification7/production/alternatives/9460/control/candidate.py", line 10, in load
+    descriptor=json.loads(path.read_bytes())
+                          ^^^^^^^^^^^^^^^^^
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/myc/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/myc/.local/state/ride/qualification7/production/wheels/9460-request-metrics6.json'
