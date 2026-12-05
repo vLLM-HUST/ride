@@ -1,0 +1,173 @@
+{
+  "rows": [
+    {
+      "raw": {
+        "after.json": "8ab6fa78dd1470479529464a609e780d6046c804daa6cfac2627e4a2aa24686a",
+        "before.json": "3d11df4122cfafc477d4382c623d015dad0c62f3437797c8ca00c97e5069e60f",
+        "npu-attestation.json": "5e1333f4433732444e6d712d0dffde816f5965f2fa31354d832bcc073ee49b8d",
+        "replica-access.json": "8d7d196aee28214e08ae0f75cd2b965bd86d1d5fadebaf860d167df92f3d4231",
+        "requests.jsonl": "04b0a95b3ee06ea61df10b7f809c7cfac486325f3da7e483d8ef216e32513ebc",
+        "resources.jsonl": "20e31cea99e17f5410d5bf94ba47ec44709fa6278380d6f3bb048d4b7da2aca8",
+        "run.json": "cc1af0f6abeac8a3030cbb4cd48e83bd57f6a58a73e34a9435405b7647b3a698"
+      },
+      "verified": {
+        "arm": "ray-default",
+        "arrival_seconds": 120,
+        "arrivals": 144,
+        "completed": 144,
+        "counts": {
+          "v8gzfw7q": 144
+        },
+        "drain_seconds": 45,
+        "end_p95": 1.5725387788067238,
+        "endpoint": "http://127.0.0.1:18671/ride-v01-9460-p6",
+        "failures": 0,
+        "goodput": 0.8727272727272727,
+        "key": "r0-n1-m0-ray-default",
+        "npu_seconds": 164.99668955802917,
+        "observed_physical_hosts": [
+          "host-192-168-0-5"
+        ],
+        "offered_rate": 1.2,
+        "on_time": 144,
+        "phase": "formal",
+        "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+        "rate": 1.2,
+        "replicas": 1,
+        "seed": 93101,
+        "start": 1796445200.365758,
+        "sustainable": true,
+        "tokens": 18432,
+        "tpot_p95": 0.011426528763597992,
+        "ttft_p95": 0.13034005362229095
+      }
+    },
+    {
+      "raw": {
+        "after.json": "513b0622c61ba292e87f0a0591e8bba89fca47fbd7cbbb6f7e19c8739e33362b",
+        "before.json": "05af166043442d628adc29e334966bf267e990463d020cb7e0afbb24e5ecfe4d",
+        "npu-attestation.json": "1e78e27af8ee39f610e26b69a8c08df988c18c0c57af0f0807d6b376d5b44fb4",
+        "replica-access.json": "d04ea78b93467057218ccc0b37cb227c0e4b146f47a991496173e059bfa270a3",
+        "requests.jsonl": "260fc2664a2334601b96a6dfaa5819b37c38269f09dd6e117a89a7bfd5989014",
+        "resources.jsonl": "781525be54551cd81beeac5bb9a5fb73498f207f67085aabd90cae28aa163153",
+        "run.json": "30ff0571796dbd01a7933a46a013529daa26d2e372df23e3baa0fa77c3ed2d72"
+      },
+      "verified": {
+        "arm": "ride-off",
+        "arrival_seconds": 120,
+        "arrivals": 144,
+        "completed": 144,
+        "counts": {
+          "lxhzmr0v": 144
+        },
+        "drain_seconds": 45,
+        "end_p95": 1.6431925787279908,
+        "endpoint": "http://127.0.0.1:18671/ride-v01-9460-p6",
+        "failures": 0,
+        "goodput": 0.8727272727272727,
+        "key": "r0-n1-m0-ride-off",
+        "npu_seconds": 164.99631476402283,
+        "observed_physical_hosts": [
+          "host-192-168-0-5"
+        ],
+        "offered_rate": 1.2,
+        "on_time": 144,
+        "phase": "formal",
+        "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+        "rate": 1.2,
+        "replicas": 1,
+        "seed": 93101,
+        "start": 1796445611.6483006,
+        "sustainable": true,
+        "tokens": 18432,
+        "tpot_p95": 0.011941611772315123,
+        "ttft_p95": 0.1219339494903835
+      }
+    },
+    {
+      "raw": {
+        "after.json": "50619589b614a2cacbca649de651ad13b8464cc9998c4aa58a92b1155f912313",
+        "before.json": "380208a8f13b39edc82292f6a49e9dc6064fb0c7954f9ecfcf771402ead076b8",
+        "npu-attestation.json": "1e78e27af8ee39f610e26b69a8c08df988c18c0c57af0f0807d6b376d5b44fb4",
+        "replica-access.json": "402456d858fd64d925113ce8721febba404957a5a4b63dcbc90ca95ce8f498c2",
+        "requests.jsonl": "5c4cbf46ad8faa6a0d89ace5b5d7014c0eb9d93a3e6d8bd4a56f91efe7f64af6",
+        "resources.jsonl": "c2701e4a234ba96eabd5b6b83268562be4e09b4841d8998f4dd4f5af077dd927",
+        "run.json": "c0d4f114ad65cf30178eaa2cb8d73cc24a72e1225836a294484b17c9f0bbdeac"
+      },
+      "verified": {
+        "arm": "ride-noop",
+        "arrival_seconds": 120,
+        "arrivals": 144,
+        "completed": 144,
+        "counts": {
+          "lxhzmr0v": 144
+        },
+        "drain_seconds": 45,
+        "end_p95": 1.586574184941128,
+        "endpoint": "http://127.0.0.1:18671/ride-v01-9460-p6",
+        "failures": 0,
+        "goodput": 0.8727272727272727,
+        "key": "r0-n1-m0-ride-noop",
+        "npu_seconds": 164.9907169342041,
+        "observed_physical_hosts": [
+          "host-192-168-0-5"
+        ],
+        "offered_rate": 1.2,
+        "on_time": 144,
+        "phase": "formal",
+        "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+        "rate": 1.2,
+        "replicas": 1,
+        "seed": 93101,
+        "start": 1796445834.76026,
+        "sustainable": true,
+        "tokens": 18432,
+        "tpot_p95": 0.011547024031793038,
+        "ttft_p95": 0.12092830132072052
+      }
+    },
+    {
+      "raw": {
+        "after.json": "eb78eb9ddb5672502572fc98c4612635282c0081d69a469be54325829be7ea46",
+        "before.json": "b2fac8ee0bdf29bbbd94f5fdfd481ec0099103f7ed28c4ae4670a20cfa7c1115",
+        "npu-attestation.json": "1e78e27af8ee39f610e26b69a8c08df988c18c0c57af0f0807d6b376d5b44fb4",
+        "replica-access.json": "a8f3245dbaf37a4c1cb5152f717095a9103dde55c1f98ec38cfa31781a99e8cf",
+        "requests.jsonl": "562976dd0e03094022ebe7943b1ab26e4f7a0e56bd71bfac1b1e49c1268af5d0",
+        "resources.jsonl": "fdf4cfa181f387198c7de355dbb976e18852575f01bebdf47f60188ef7e00ac3",
+        "run.json": "2c88396614dede0b87ac1d3f0d633cf53d2019f13812c6cdc4f89bdb55962fd6"
+      },
+      "verified": {
+        "arm": "ride-request",
+        "arrival_seconds": 120,
+        "arrivals": 144,
+        "completed": 144,
+        "counts": {
+          "lxhzmr0v": 144
+        },
+        "drain_seconds": 45,
+        "end_p95": 1.553428946373363,
+        "endpoint": "http://127.0.0.1:18701",
+        "failures": 0,
+        "goodput": 0.8727272727272727,
+        "key": "r0-n1-m0-ride-request",
+        "npu_seconds": 164.99543976783752,
+        "observed_physical_hosts": [
+          "host-192-168-0-5"
+        ],
+        "offered_rate": 1.2,
+        "on_time": 144,
+        "phase": "formal",
+        "protocol": "b4a87dd28de2993b7198e0019475b7004262799599a108dd780f4c26d9df3f12",
+        "rate": 1.2,
+        "replicas": 1,
+        "seed": 93101,
+        "start": 1796446060.968168,
+        "sustainable": true,
+        "tokens": 18432,
+        "tpot_p95": 0.011042476400703662,
+        "ttft_p95": 0.1918002863724979
+      }
+    }
+  ],
+  "seal": "8f4faec87c542c9f35cc069bbad4a48e4b597b82f228ade3e64b2f7fc54ebc63"
+}
