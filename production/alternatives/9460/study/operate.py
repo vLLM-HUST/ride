@@ -50,8 +50,6 @@ def collect(extra=None):
                     "upstream.py":"ride_managed/upstream.py",
                     "sse_terminal.py":"serving/sse_terminal.py",
                     "identity.py":"observability/identity.py",
-                    "request_id.py":"serving/request_id.py",
-                    "upstream.py":"ride_managed/upstream.py",
                     "ray_metrics.py":"ride_managed/ray_metrics.py",
                     "geometry.py":"ride_managed/geometry.py",
                     "geometry_server.py":"ride_managed/geometry_server.py",
