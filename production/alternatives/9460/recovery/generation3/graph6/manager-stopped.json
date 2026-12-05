@@ -1,0 +1,33 @@
+{
+  "job": "ride-9460-control-b3ab05dfa5116718afb9",
+  "observer": "ride-controller-admin-myc-ride-prod-260-28a98815558048fb8d65e739b0646e4d-6fb18599",
+  "management_status": "STOPPED",
+  "observer_status": "STOPPED",
+  "terminal_resources": [
+    {
+      "id": "ride-v01-9460-p6",
+      "job": "ride-model-admin-myc-ride-prod-260-28a98815558048fb8d65e739b0646e4d-821cf28e",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-0f650ee8cb09caa5-perf-request",
+      "job": "ride-controller-admin-myc-ride-prod-260-28a98815558048fb8d65e739b0646e4d-cbcd2a1e",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-92520329f9bb63f5-perf-observer",
+      "job": "ride-controller-admin-myc-ride-prod-260-28a98815558048fb8d65e739b0646e4d-009d2b31",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-92520329f9bb63f5-perf-request",
+      "job": "ride-controller-admin-myc-ride-prod-260-28a98815558048fb8d65e739b0646e4d-fcca4f02",
+      "status": "STOPPED"
+    },
+    {
+      "id": "prod-f0d3bc1be6add934-perf-observer",
+      "job": "ride-controller-admin-myc-ride-prod-260-28a98815558048fb8d65e739b0646e4d-4279e9c8",
+      "status": "STOPPED"
+    }
+  ]
+}
