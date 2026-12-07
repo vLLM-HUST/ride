@@ -1,0 +1,23 @@
+{
+  "key": "r0-n1-m0-ride-request",
+  "seed": 93101,
+  "rate": 1.2,
+  "outcomes": {
+    "ok": 144
+  },
+  "scheduled": 144,
+  "completed": 144,
+  "timely": 144,
+  "missing_native_calls": [],
+  "duplicate_native_calls": {},
+  "node_calls": {
+    "host-192-168-0-5": 144
+  },
+  "non_success_with_server_ok": {},
+  "npu_seconds": 164.99543976783752,
+  "goodput": 0.8727272727272727,
+  "sustainable": true,
+  "end_p95": 1.553428946373363,
+  "ttft_p95": 0.1918002863724979,
+  "tpot_p95": 0.011042476400703662
+}
