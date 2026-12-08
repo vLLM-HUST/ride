@@ -1,0 +1,70 @@
+{
+  "id": "a6000-native",
+  "mode": "dedicated",
+  "root": "/home/yancan/ride/a6000-native",
+  "hardware": "nvidia",
+  "arch": "x86_64",
+  "os_id": "ubuntu",
+  "os_version": "22.04",
+  "device_name": "NVIDIA RTX A6000",
+  "runtime_python": "/usr/bin/python3.10",
+  "nodes": [
+    {
+      "role": "head",
+      "ip": "11.11.11.34",
+      "ssh": "11.11.11.34",
+      "devices": 1,
+      "driver": "580.196.07"
+    },
+    {
+      "role": "worker",
+      "ip": "11.11.11.30",
+      "ssh": "11.11.11.30",
+      "devices": 1,
+      "driver": "575.57.08"
+    },
+    {
+      "role": "worker",
+      "ip": "11.11.11.32",
+      "ssh": "11.11.11.32",
+      "devices": 1,
+      "driver": "550.144.03"
+    },
+    {
+      "role": "worker",
+      "ip": "11.11.11.33",
+      "ssh": "11.11.11.33",
+      "devices": 1,
+      "driver": "550.144.03"
+    }
+  ],
+  "ports": {
+    "gcs": 24730,
+    "dashboard": 24731,
+    "serve": 24732,
+    "management": 24733
+  },
+  "model": {
+    "id": "qwen-onehalf",
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "tp": 1,
+    "replicas": 4,
+    "gpu_memory_utilization": 0.3,
+    "max_model_len": 2048
+  },
+  "lock": "requirements.lock",
+  "lock_sha256": "REPLACE_WITH_LOCK_SHA256",
+  "mods": [],
+  "image": {
+    "repository": "https://11.11.11.31:32050/nvidia-cloud/devbox-vllm",
+    "manifest_sha256": "5ec4779226f0fa877acfcceabd23d7b89ee0b40365235ad4b716e59934789e29",
+    "engine": "0.30.1rc1.dev535+gd2125ea68",
+    "cuda_api": 13000
+  },
+  "instance_controller": {
+    "enabled": true,
+    "maximum": 4
+  },
+  "digest_pinned_private_registry": true
+}

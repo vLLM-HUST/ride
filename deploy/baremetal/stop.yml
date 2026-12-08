@@ -1,0 +1,28 @@
+---
+- name: Remove the explicitly owned Ray user units
+  hosts: all
+  order: reverse_inventory
+  serial: 1
+  gather_facts: true
+  tasks:
+    - name: Read ownership stamp
+      ansible.builtin.slurp:
+        src: "{{ ride_root }}/unit-owner"
+      register: stamp
+    - name: Check exact deployment ownership
+      ansible.builtin.assert:
+        that: "(stamp.content | b64decode) == owner_id"
+    - name: Stop and disable the recorded unit
+      ansible.builtin.systemd_service:
+        scope: user
+        name: "{{ unit }}"
+        enabled: false
+        state: stopped
+    - name: Remove the unit definition
+      ansible.builtin.file:
+        path: "{{ unit_dir }}/{{ unit }}"
+        state: absent
+    - name: Reload unit definitions
+      ansible.builtin.systemd_service:
+        scope: user
+        daemon_reload: true

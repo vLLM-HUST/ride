@@ -1,0 +1,17 @@
+{
+  "revision": 1, "minimum_initial_physical_hosts": 2, "preferred_hosts": 4,
+  "initial_state": "Linux with working accelerator drivers; no preinstalled Ray, RIDE or inference runtime",
+  "record_separately": ["NVIDIA", "Ascend 910B"],
+  "gates": {
+    "G1": "Independent physical hosts, device identities, capacity, runtime and network profiles",
+    "G2": "Locked user environment installed on clean nodes, device computation verified",
+    "G3": "Live Ray nodes match physical addresses and per-host accelerator counts",
+    "G4": "Runtime, native model and configured Mod Jobs ready with attributable IDs",
+    "G5": "Actual generated tokens, model execution on two physical nodes and attributable device processes",
+    "G6": "Second apply preserves cluster, Job, replica and physical process identities",
+    "G7": "Replica and worker fault recovery under real requests, document Head recovery boundary",
+    "G8": "Add a distinct host without replacing existing healthy nodes or Jobs",
+    "G9": "Scoped uninstall, independent resource readback, repeat from clean inventory",
+    "G10": "Independent human operator executes the guide and supplies original receipts"
+  }
+}

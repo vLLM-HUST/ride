@@ -1,0 +1,41 @@
+{
+  "id": "research-native",
+  "mode": "dedicated",
+  "root": "/srv/ride/research-native",
+  "hardware": "ascend910b",
+  "arch": "aarch64",
+  "os_id": "ubuntu",
+  "os_version": "22.04",
+  "runtime_python": "/usr/bin/python3.11",
+  "nodes": [
+    {
+      "role": "head",
+      "ip": "192.0.2.10",
+      "ssh": "research-head",
+      "devices": 1
+    },
+    {
+      "role": "worker",
+      "ip": "192.0.2.11",
+      "ssh": "research-worker",
+      "devices": 1
+    }
+  ],
+  "ports": {
+    "gcs": 6379,
+    "dashboard": 8265,
+    "serve": 8000,
+    "management": 19100
+  },
+  "model": {
+    "id": "qwen",
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "REPLACE_WITH_MODEL_COMMIT",
+    "tp": 1,
+    "replicas": 2
+  },
+  "lock": "requirements.lock",
+  "lock_sha256": "REPLACE_WITH_LOCK_SHA256",
+  "mods": [],
+  "cann_version": "REPLACE_WITH_QUALIFIED_CANN"
+}

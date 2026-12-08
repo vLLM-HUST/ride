@@ -1,0 +1,74 @@
+---
+- name: Install the locked native engine environment on a physical host
+  hosts: all
+  gather_facts: false
+  any_errors_fatal: true
+  tasks:
+    - name: Inspect target directory
+      ansible.builtin.stat:
+        path: "{{ root }}"
+      register: dest
+    - name: Read existing deployment identity
+      ansible.builtin.slurp:
+        src: "{{ root }}/owned-by"
+      when: dest.stat.exists
+      register: existing
+    - name: Refuse to adopt other directories
+      ansible.builtin.assert:
+        that: ["not dest.stat.islnk", "(existing.content | b64decode) == owner_id"]
+      when: dest.stat.exists
+    - name: Make the user-owned installation
+      ansible.builtin.file:
+        path: "{{ root }}/{{ item }}"
+        state: directory
+        mode: '0700'
+      loop: ['', 'models', 'tmp']
+    - name: Persist ownership
+      ansible.builtin.copy:
+        dest: "{{ root }}/owned-by"
+        content: "{{ owner_id }}"
+        mode: '0600'
+    - name: Stage runtime, lifecycle adapter and public probe
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/{{ item }}"
+        dest: "{{ root }}/{{ item }}"
+        mode: '0600'
+      loop: [image_node.py, image_app.py, baremetal.py, probe.py]
+    - name: Stage protected shared configuration
+      ansible.builtin.copy:
+        src: "{{ operator_state }}/{{ item }}"
+        dest: "{{ root }}/{{ item }}"
+        mode: '0600'
+      loop: [cluster.json, ray.token, instance.token, management.token]
+      no_log: true
+    - name: Stage physical placement
+      ansible.builtin.copy:
+        content: "{{ placement | to_nice_json }}"
+        dest: "{{ root }}/node.json"
+        mode: '0600'
+    - name: Transfer immutable assets from head using rsync
+      delegate_to: localhost
+      ansible.builtin.command:
+        argv:
+          - rsync
+          - '-rlt'
+          - '--partial'
+          - '-e'
+          - "{{ rsync_ssh }}"
+          - "{{ assets }}/{{ item.source }}"
+          - "{{ ansible_host }}:{{ root }}/{{ item.destination }}"
+      loop:
+        - {source: engine.sqfs, destination: engine.sqfs}
+        - {source: engine.sha256, destination: engine.sha256}
+        - {source: 'tools/fuse/', destination: 'fuse/'}
+        - {source: 'overlay/', destination: 'overlay/'}
+        - {source: "{{ model_asset }}/", destination: "models/{{ model_revision }}/"}
+    - name: Verify rootfs and mount it read-only
+      ansible.builtin.command:
+        argv: [/usr/bin/python3, "{{ root }}/image_node.py", mount, "{{ root }}"]
+    - name: Check model bytes and run engine-side real device computation
+      ansible.builtin.command:
+        argv: [/usr/bin/python3, "{{ root }}/image_node.py", prepare, "{{ root }}"]
+      register: identity
+    - ansible.builtin.debug:
+        var: identity.stdout

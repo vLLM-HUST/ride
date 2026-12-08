@@ -1,0 +1,10 @@
+{
+ "scope":"four separate bare-metal hosts; real Ray Serve LLM; no external engines",
+ "A":{"required":["initial Ray, RIDE, model runtime absent","one apply from head","four live physical nodes","four TP1 replicas one per A6000","generation joined to replica actor, physical host and GPU UUID","second apply preserves identities"]},
+ "B":{"required":["three-node service generating","fourth joins through repeat apply","first three Job and replica identities retained","fourth serves a real request"]},
+ "C":{"required":["Instance Controller receipts and independent live readback at four, two and four replicas","memory and process release","concurrent generation on multiple replicas","scoped replica fault and worker fault recover"]},
+ "D":{"required":["unchanged deployment code","Qwen2.5-1.5B-Instruct configuration","model catalog and generated tokens","physical device evidence"]},
+ "budgets":{"tp":1,"replicas":4,"max_model_len":2048,"gpu_memory_utilization":0.30},
+ "models":{"Qwen/Qwen2.5-0.5B-Instruct":"7ae557604adf67be50417f59c2c2f167def9a775","Qwen/Qwen2.5-1.5B-Instruct":"989aa7980e4cf806f80c7fef2b1adb7bc71aa306"},
+ "head":"tm4","workers":["jm","tm2","tm3"],"incremental_worker":"tm3"
+}

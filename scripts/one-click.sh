@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if [[ "${1:-}" == baremetal ]]; then
+  shift
+  exec "${RIDE_PYTHON:-python3}" "$root/deploy/baremetal/baremetal.py" "$@"
+fi
 if [[ $# -ge 2 && "$1" == production-* ]]; then
   exec "${RIDE_PYTHON:-python3}" "$root/production/deployment/release.py" "${1#production-}" "${@:2}"
 fi

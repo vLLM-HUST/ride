@@ -51,7 +51,12 @@ def validate_plan(plan):
     if ray.get('mode') not in ('existing', 'bootstrap'):
         raise ValueError('Explicit Ray mode required')
     RideClient(ray['address']); RideClient(management['endpoint'])
-    validate_resources(management)
+    if management.get('node_ip'):
+        if urlsplit(management['endpoint']).hostname != '127.0.0.1' or management['listen'].split(':')[0] != '127.0.0.1':
+            raise ValueError('A separate management placement requires loopback HTTP')
+        validate_resources(dict(management, endpoint='http://' + management['node_ip']))
+    else:
+        validate_resources(management)
     if not Path(management['state_file']).is_absolute():
         raise ValueError('Management state_file must be persistent absolute path')
     if not management.get('resources') or not any(
@@ -76,7 +81,13 @@ def validate_plan(plan):
                 raise ValueError('Explicit type required; deployment controls startup order')
             if 'job_name_prefix' in spec and (not isinstance(spec['job_name_prefix'], str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,79}', spec['job_name_prefix'])):
                 raise ValueError('Invalid explicit Ray Job name prefix')
-            RideClient(spec['endpoint'])
+            endpoint = spec['endpoint']
+            if kind == 'model_services' and spec['type'] == 'ray-serve-llm':
+                parsed = urlsplit(endpoint)
+                if parsed.path != '/' + name or parsed.query or parsed.fragment:
+                    raise ValueError('Native model endpoint must use the application route')
+                endpoint = parsed._replace(path='').geturl()
+            RideClient(endpoint)
             validate_resources(spec)
             if spec['endpoint'] in endpoints:
                 raise ValueError('Service endpoints must be distinct')
@@ -173,7 +184,10 @@ class Deployment:
         if self.management_factory is RideClient:
             # Management operations have a finite probe deadline. Inference
             # clients and Controller business waits are outside this client.
-            return RideClient(self.plan['management']['endpoint'], timeout=min(self.timeout, 10))
+            config = self.plan['management']
+            token_file = config.get('management_token_file')
+            token = Path(token_file).read_text().strip() if token_file else None
+            return RideClient(config['endpoint'], token=token, timeout=min(self.timeout, 10))
         return self.management_factory(self.plan['management']['endpoint'])
 
     def wait(self, observe, expected, label):
@@ -206,6 +220,9 @@ class Deployment:
                       ray_address=self.plan['ray']['address'],
                       state_file=self.plan['management']['state_file'],
                       model_services=[], controllers=[])
+        for key in ('management_token_file','production_writes','connect_ray'):
+            if key in self.plan['management']:
+                config[key] = self.plan['management'][key]
         staging = self.root / 'management'
         staging.mkdir(exist_ok=True)
         path = staging / 'ride-deployment.json'

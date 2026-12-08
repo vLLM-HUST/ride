@@ -64,6 +64,9 @@ def main(argv=None):
                 if host not in ("127.0.0.1", "localhost") or config.get("deployment") != "ray":
                     raise ValueError("Production management requires loopback and Ray")
             from .runtime import Runtime
+            if config.get("connect_ray"):
+                import ray
+                ray.init(address="auto", namespace=config["name"])
             runtime=Runtime(config)
             try:
                 for kind in ('model_services','controllers'):

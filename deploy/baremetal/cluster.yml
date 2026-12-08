@@ -1,0 +1,79 @@
+---
+- name: Run Ray with dedicated per-cluster systemd user units
+  hosts: all
+  order: inventory
+  serial: 1
+  gather_facts: true
+  tasks:
+    - name: Require a persistent user manager
+      ansible.builtin.command:
+        argv: [loginctl, show-user, --property=Linger, --value]
+      register: linger
+      failed_when: linger.stdout != 'yes'
+      changed_when: false
+    - name: Find raylets before starting a new unit
+      ansible.builtin.command: pgrep -x raylet
+      failed_when: false
+      changed_when: false
+      register: raylet
+    - name: Inspect our unit
+      ansible.builtin.command:
+        argv: [systemctl, --user, is-active, "{{ unit }}"]
+      register: active
+      changed_when: false
+      failed_when: false
+    - name: Refuse to adopt an existing Ray process
+      ansible.builtin.assert:
+        that: [ "raylet.rc == 1 or active.stdout == 'active'" ]
+    - name: Inspect existing unit definition
+      ansible.builtin.stat:
+        path: "{{ unit_dir }}/{{ unit }}"
+      register: definition
+    - name: Read deployment ownership before touching an existing unit
+      ansible.builtin.slurp:
+        src: "{{ ride_root }}/unit-owner"
+      register: stamp
+      when: definition.stat.exists or active.stdout == 'active'
+    - name: Refuse unowned unit
+      ansible.builtin.assert:
+        that: "(stamp.content | b64decode) == owner_id"
+      when: definition.stat.exists or active.stdout == 'active'
+    - name: Persist ownership before installing unit
+      ansible.builtin.copy:
+        content: "{{ owner_id }}"
+        dest: "{{ ride_root }}/unit-owner"
+        mode: '0600'
+    - name: Prepare unit directory
+      ansible.builtin.file:
+        path: "{{ unit_dir }}"
+        state: directory
+        mode: '0700'
+    - name: Install dedicated Ray unit
+      ansible.builtin.copy:
+        content: |
+          [Unit]
+          Description=RIDE {{ cluster_id }} Ray {{ inventory_hostname }}
+          [Service]
+          Type=simple
+          Environment="PATH={{ ride_root }}/env/bin:/usr/local/bin:/usr/bin:/bin"
+          Environment="RAY_SERVE_LLM_ROUTER_HTTP_TIMEOUT=-1"
+          ExecStart={{ ride_root }}/env/bin/ray start --block --node-ip-address={{ node_ip }} {{ ray_arguments }}
+          KillMode=control-group
+          Restart=on-failure
+          RestartSec=5
+          [Install]
+          WantedBy=default.target
+        dest: "{{ unit_dir }}/{{ unit }}"
+        mode: '0600'
+    - name: Start only the named unit
+      ansible.builtin.systemd_service:
+        scope: user
+        name: "{{ unit }}"
+        enabled: true
+        daemon_reload: true
+        state: started
+    - name: Wait for control port before adding workers
+      ansible.builtin.wait_for:
+        host: "{{ head_ip }}"
+        port: "{{ gcs_port }}"
+        timeout: 120
