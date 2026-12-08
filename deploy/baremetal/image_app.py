@@ -123,8 +123,11 @@ def main():
         if action=="rollback":desired=read(state/"previous-model.json");target=desired["replicas"]
         active=read(appstate) if appstate.exists() else None
         if active and {k:v for k,v in active["model"].items() if k!="replicas"}!={k:v for k,v in desired.items() if k!="replicas"}:
+            # Older journals can still contain the initial capacity after a scale action.
+            _, _, capacity = describe()
+            previous = dict(active["model"], replicas=capacity.observe()["target"])
             retire(active)
-            write(state/"previous-model.json",active["model"])
+            write(state/"previous-model.json", previous)
             active=None
             appstate.unlink()
         if not active:
@@ -138,7 +141,10 @@ def main():
             active["management_job"]=deployment.management_submission()["submission_id"]
         finally:deployment.close()
         active["mod_job"]=ensure_mod()["job_id"];write(appstate,active)
-        print(json.dumps(scale(target)));return
+        settled = scale(target)
+        active["model"] = dict(desired, replicas=settled["target"])
+        write(appstate, active)
+        print(json.dumps(settled));return
     if action=="fault-replica":
         from ray.util.state import get_actor
         actual,dep,cap=describe()
@@ -182,6 +188,11 @@ def main():
         with concurrent.futures.ThreadPoolExecutor(16) as pool: responses=list(pool.map(request,range(32)))
         record={"nodes":nodes(),"app":actual,"deployment":dep,"capacity":cap.observe(),"requests":responses,"mod":client.controllers.describe(mod)}
         write(state/("verify-"+uuid.uuid4().hex+".json"),record)
+        observed = record["capacity"]
+        required = c["model"]["replicas"]
+        if not (record["nodes"] and record["mod"]["ready"] and
+                observed["target"] == observed["ready"] == len(observed["replicas"]) == required):
+            raise RuntimeError(f"Acceptance expected {required} Ready replicas, observed {observed}")
         print(json.dumps(record));return
     raise ValueError(action)
 
