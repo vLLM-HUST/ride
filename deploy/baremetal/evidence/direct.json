@@ -1,0 +1,38 @@
+[
+  {
+    "port": 50007,
+    "rc": 255,
+    "stdout": "",
+    "stderr": "Connection timed out during banner exchange\nConnection to UNKNOWN port 65535 timed out\n"
+  },
+  {
+    "port": 50030,
+    "rc": 255,
+    "stdout": "",
+    "stderr": "Connection timed out during banner exchange\nConnection to UNKNOWN port 65535 timed out\n"
+  },
+  {
+    "port": 50031,
+    "rc": 255,
+    "stdout": "",
+    "stderr": "Connection timed out during banner exchange\nConnection to UNKNOWN port 65535 timed out\n"
+  },
+  {
+    "port": 50032,
+    "rc": 255,
+    "stdout": "",
+    "stderr": "Connection timed out during banner exchange\nConnection to UNKNOWN port 65535 timed out\n"
+  },
+  {
+    "port": 50033,
+    "rc": 255,
+    "stdout": "",
+    "stderr": "Connection timed out during banner exchange\nConnection to UNKNOWN port 65535 timed out\n"
+  },
+  {
+    "port": 50034,
+    "rc": 255,
+    "stdout": "",
+    "stderr": "Connection timed out during banner exchange\nConnection to UNKNOWN port 65535 timed out\n"
+  }
+]

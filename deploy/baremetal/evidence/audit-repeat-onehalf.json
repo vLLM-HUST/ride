@@ -1,0 +1,303 @@
+{
+  "accepted": true,
+  "replicas": [
+    {
+      "replica_id": "7rc2tc6f",
+      "actor_id": "33e4485ea66a93c32f0b823d02000000",
+      "pid": 2727054,
+      "host": "tm2",
+      "node_ip": "11.11.11.32",
+      "gpu_uuid": "GPU-a1a8d289-2757-7c59-2f62-c18b6313beaa",
+      "request_ids": [
+        "ride-accept-1073785cf6694b409d99875d33e13324",
+        "ride-accept-3eab4fb0c7584aed89e688be48493d73",
+        "ride-accept-4a67677fa2154c30bdd0afdd1188cf99",
+        "ride-accept-5eaa2ee187524b6ab97a856e36231137",
+        "ride-accept-6149ebab4607458aafa91e81954cb4a8",
+        "ride-accept-82c76b11f8ec405c85aea9f2e790790c",
+        "ride-accept-b9a9495158e644afa749aa34a6f95f01"
+      ],
+      "device_processes": [
+        {
+          "gpu_uuid": "GPU-a1a8d289-2757-7c59-2f62-c18b6313beaa",
+          "pid": 2740190,
+          "memory_mib": "13822",
+          "in_project_image": true
+        }
+      ]
+    },
+    {
+      "replica_id": "xilfe1fh",
+      "actor_id": "dfba23f1f74ed08b4d66c63a02000000",
+      "pid": 2034416,
+      "host": "jm",
+      "node_ip": "11.11.11.30",
+      "gpu_uuid": "GPU-4d611587-c1f5-9f74-a585-a7fc97665b8a",
+      "request_ids": [
+        "ride-accept-073f43c53a064b1a8b4c6c7f5fc38748",
+        "ride-accept-3f4da460de814c3bb07f22f298c74981",
+        "ride-accept-4ae8b77a90d04624b5df0ea4d1e5541f",
+        "ride-accept-6a88facf111e498d89350724112118d6",
+        "ride-accept-8a36ee09060540128678c743102aa978",
+        "ride-accept-963075e96ffa4f6f98d6485964876dd8",
+        "ride-accept-bdbdb6843e9f4fb3aebcaabc6b345a5f",
+        "ride-accept-e6d4c05e88a0428e8535028cecb06f13"
+      ],
+      "device_processes": [
+        {
+          "gpu_uuid": "GPU-4d611587-c1f5-9f74-a585-a7fc97665b8a",
+          "pid": 2037984,
+          "memory_mib": "13782",
+          "in_project_image": true
+        }
+      ]
+    },
+    {
+      "replica_id": "3flo0mc9",
+      "actor_id": "77ed3158fb19b60a030acb3102000000",
+      "pid": 922753,
+      "host": "tm4",
+      "node_ip": "11.11.11.34",
+      "gpu_uuid": "GPU-bd39cf18-24d2-f0ea-f260-77ec997a76a6",
+      "request_ids": [
+        "ride-accept-1bfc373ac30942b080c60dbeca6316a3",
+        "ride-accept-2e04b25c774944c3acbffa74f3ee76f5",
+        "ride-accept-2e86840b08094fae8eadc559e900a724",
+        "ride-accept-3f2cc7ef73144511ac48e9b276ae92ef",
+        "ride-accept-91212857a8224cab8895d7f38a8789b6",
+        "ride-accept-9e627327a6924721aa021f2a79b55e5f",
+        "ride-accept-df56a1a46f634e4e920d2045b82ebe94"
+      ],
+      "device_processes": [
+        {
+          "gpu_uuid": "GPU-bd39cf18-24d2-f0ea-f260-77ec997a76a6",
+          "pid": 928918,
+          "memory_mib": "13782",
+          "in_project_image": true
+        }
+      ]
+    },
+    {
+      "replica_id": "09xnhm2x",
+      "actor_id": "f6c25e321bf4a264bbd2982802000000",
+      "pid": 2579706,
+      "host": "tm3",
+      "node_ip": "11.11.11.33",
+      "gpu_uuid": "GPU-bcba43a6-eda3-826e-cf0c-2eda4c2e5240",
+      "request_ids": [
+        "ride-accept-08a0a1079cbb4473857bedf679905099",
+        "ride-accept-131bd55eab324add90b7ac1c5fbe0f4a",
+        "ride-accept-8b0da9edae7542958aa761beb52fe239",
+        "ride-accept-a3828b0596c0413fafa520c776e5c972",
+        "ride-accept-aa9569ebf40f43ae97250c7ffb341b2a",
+        "ride-accept-ad629ff0c28a435cbcf9076c4be00ebc",
+        "ride-accept-c60d6df7fa554dfab456e9e0aaae010a",
+        "ride-accept-e8aee62c4e1344bfa29f0304f4859117",
+        "ride-accept-fa321c41d4934ed49ca448dbd938f994",
+        "ride-accept-fa8f5de9be8e4d32a9dbc8bfb3fec4e1"
+      ],
+      "device_processes": [
+        {
+          "gpu_uuid": "GPU-bcba43a6-eda3-826e-cf0c-2eda4c2e5240",
+          "pid": 2584034,
+          "memory_mib": "13822",
+          "in_project_image": true
+        }
+      ]
+    }
+  ],
+  "source": {
+    "11.11.11.34": {
+      "hostname": "tm4",
+      "gpu": [
+        "GPU-bd39cf18-24d2-f0ea-f260-77ec997a76a6, NVIDIA RTX A6000, 13792"
+      ],
+      "processes": [
+        {
+          "gpu_uuid": "GPU-bd39cf18-24d2-f0ea-f260-77ec997a76a6",
+          "pid": 928918,
+          "memory_mib": "13782",
+          "in_project_image": true
+        }
+      ],
+      "matches": [
+        {
+          "file": "worker-606e6603154d96bf6a1629be894296d37d05845ab9aed56bc2f9cc58-02000000-922753.err",
+          "line": "INFO 2026-12-08 10:01:13,259 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf 3flo0mc9 ride-accept-3f2cc7ef73144511ac48e9b276ae92ef -- CALL chat OK 1467.9ms"
+        },
+        {
+          "file": "worker-606e6603154d96bf6a1629be894296d37d05845ab9aed56bc2f9cc58-02000000-922753.err",
+          "line": "INFO 2026-12-08 10:01:13,671 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf 3flo0mc9 ride-accept-df56a1a46f634e4e920d2045b82ebe94 -- CALL chat OK 1903.2ms"
+        },
+        {
+          "file": "worker-606e6603154d96bf6a1629be894296d37d05845ab9aed56bc2f9cc58-02000000-922753.err",
+          "line": "INFO 2026-12-08 10:01:13,672 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf 3flo0mc9 ride-accept-2e86840b08094fae8eadc559e900a724 -- CALL chat OK 1891.1ms"
+        },
+        {
+          "file": "worker-606e6603154d96bf6a1629be894296d37d05845ab9aed56bc2f9cc58-02000000-922753.err",
+          "line": "INFO 2026-12-08 10:01:13,724 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf 3flo0mc9 ride-accept-2e04b25c774944c3acbffa74f3ee76f5 -- CALL chat OK 1954.5ms"
+        },
+        {
+          "file": "worker-606e6603154d96bf6a1629be894296d37d05845ab9aed56bc2f9cc58-02000000-922753.err",
+          "line": "INFO 2026-12-08 10:01:13,726 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf 3flo0mc9 ride-accept-91212857a8224cab8895d7f38a8789b6 -- CALL chat OK 1941.0ms"
+        },
+        {
+          "file": "worker-606e6603154d96bf6a1629be894296d37d05845ab9aed56bc2f9cc58-02000000-922753.err",
+          "line": "INFO 2026-12-08 10:01:14,214 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf 3flo0mc9 ride-accept-9e627327a6924721aa021f2a79b55e5f -- CALL chat OK 912.6ms"
+        },
+        {
+          "file": "worker-606e6603154d96bf6a1629be894296d37d05845ab9aed56bc2f9cc58-02000000-922753.err",
+          "line": "INFO 2026-12-08 10:01:14,548 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf 3flo0mc9 ride-accept-1bfc373ac30942b080c60dbeca6316a3 -- CALL chat OK 771.0ms"
+        }
+      ]
+    },
+    "11.11.11.30": {
+      "hostname": "jm",
+      "gpu": [
+        "GPU-4d611587-c1f5-9f74-a585-a7fc97665b8a, NVIDIA RTX A6000, 13792"
+      ],
+      "processes": [
+        {
+          "gpu_uuid": "GPU-4d611587-c1f5-9f74-a585-a7fc97665b8a",
+          "pid": 2037984,
+          "memory_mib": "13782",
+          "in_project_image": true
+        }
+      ],
+      "matches": [
+        {
+          "file": "worker-c6689b92cf18d8b4cc33e1044825b166ca0eeea3fa6661176a0fa1b0-02000000-2034416.err",
+          "line": "INFO 2026-12-08 10:01:13,218 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf xilfe1fh ride-accept-4ae8b77a90d04624b5df0ea4d1e5541f -- CALL chat OK 1436.6ms"
+        },
+        {
+          "file": "worker-c6689b92cf18d8b4cc33e1044825b166ca0eeea3fa6661176a0fa1b0-02000000-2034416.err",
+          "line": "INFO 2026-12-08 10:01:13,315 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf xilfe1fh ride-accept-6a88facf111e498d89350724112118d6 -- CALL chat OK 1517.7ms"
+        },
+        {
+          "file": "worker-c6689b92cf18d8b4cc33e1044825b166ca0eeea3fa6661176a0fa1b0-02000000-2034416.err",
+          "line": "INFO 2026-12-08 10:01:13,729 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf xilfe1fh ride-accept-073f43c53a064b1a8b4c6c7f5fc38748 -- CALL chat OK 1939.1ms"
+        },
+        {
+          "file": "worker-c6689b92cf18d8b4cc33e1044825b166ca0eeea3fa6661176a0fa1b0-02000000-2034416.err",
+          "line": "INFO 2026-12-08 10:01:14,065 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf xilfe1fh ride-accept-8a36ee09060540128678c743102aa978 -- CALL chat OK 816.2ms"
+        },
+        {
+          "file": "worker-c6689b92cf18d8b4cc33e1044825b166ca0eeea3fa6661176a0fa1b0-02000000-2034416.err",
+          "line": "INFO 2026-12-08 10:01:14,237 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf xilfe1fh ride-accept-bdbdb6843e9f4fb3aebcaabc6b345a5f -- CALL chat OK 812.6ms"
+        },
+        {
+          "file": "worker-c6689b92cf18d8b4cc33e1044825b166ca0eeea3fa6661176a0fa1b0-02000000-2034416.err",
+          "line": "INFO 2026-12-08 10:01:14,577 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf xilfe1fh ride-accept-963075e96ffa4f6f98d6485964876dd8 -- CALL chat OK 815.8ms"
+        },
+        {
+          "file": "worker-c6689b92cf18d8b4cc33e1044825b166ca0eeea3fa6661176a0fa1b0-02000000-2034416.err",
+          "line": "INFO 2026-12-08 10:01:14,602 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf xilfe1fh ride-accept-3f4da460de814c3bb07f22f298c74981 -- CALL chat OK 767.4ms"
+        },
+        {
+          "file": "worker-c6689b92cf18d8b4cc33e1044825b166ca0eeea3fa6661176a0fa1b0-02000000-2034416.err",
+          "line": "INFO 2026-12-08 10:01:14,675 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf xilfe1fh ride-accept-e6d4c05e88a0428e8535028cecb06f13 -- CALL chat OK 832.1ms"
+        }
+      ]
+    },
+    "11.11.11.32": {
+      "hostname": "tm2",
+      "gpu": [
+        "GPU-a1a8d289-2757-7c59-2f62-c18b6313beaa, NVIDIA RTX A6000, 13838"
+      ],
+      "processes": [
+        {
+          "gpu_uuid": "GPU-a1a8d289-2757-7c59-2f62-c18b6313beaa",
+          "pid": 2740190,
+          "memory_mib": "13822",
+          "in_project_image": true
+        }
+      ],
+      "matches": [
+        {
+          "file": "worker-b29ed03c3836b7569f85af2b2117ce794bf5ef315610b4a63899d32b-02000000-2727054.err",
+          "line": "INFO 2026-12-08 10:01:13,307 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf 7rc2tc6f ride-accept-1073785cf6694b409d99875d33e13324 -- CALL chat OK 1569.5ms"
+        },
+        {
+          "file": "worker-b29ed03c3836b7569f85af2b2117ce794bf5ef315610b4a63899d32b-02000000-2727054.err",
+          "line": "INFO 2026-12-08 10:01:13,453 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf 7rc2tc6f ride-accept-4a67677fa2154c30bdd0afdd1188cf99 -- CALL chat OK 1712.6ms"
+        },
+        {
+          "file": "worker-b29ed03c3836b7569f85af2b2117ce794bf5ef315610b4a63899d32b-02000000-2727054.err",
+          "line": "INFO 2026-12-08 10:01:13,957 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf 7rc2tc6f ride-accept-82c76b11f8ec405c85aea9f2e790790c -- CALL chat OK 854.3ms"
+        },
+        {
+          "file": "worker-b29ed03c3836b7569f85af2b2117ce794bf5ef315610b4a63899d32b-02000000-2727054.err",
+          "line": "INFO 2026-12-08 10:01:14,058 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf 7rc2tc6f ride-accept-6149ebab4607458aafa91e81954cb4a8 -- CALL chat OK 715.3ms"
+        },
+        {
+          "file": "worker-b29ed03c3836b7569f85af2b2117ce794bf5ef315610b4a63899d32b-02000000-2727054.err",
+          "line": "INFO 2026-12-08 10:01:14,133 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf 7rc2tc6f ride-accept-b9a9495158e644afa749aa34a6f95f01 -- CALL chat OK 840.3ms"
+        },
+        {
+          "file": "worker-b29ed03c3836b7569f85af2b2117ce794bf5ef315610b4a63899d32b-02000000-2727054.err",
+          "line": "INFO 2026-12-08 10:01:14,342 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf 7rc2tc6f ride-accept-5eaa2ee187524b6ab97a856e36231137 -- CALL chat OK 855.5ms"
+        },
+        {
+          "file": "worker-b29ed03c3836b7569f85af2b2117ce794bf5ef315610b4a63899d32b-02000000-2727054.err",
+          "line": "INFO 2026-12-08 10:01:14,557 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf 7rc2tc6f ride-accept-3eab4fb0c7584aed89e688be48493d73 -- CALL chat OK 858.3ms"
+        }
+      ]
+    },
+    "11.11.11.33": {
+      "hostname": "tm3",
+      "gpu": [
+        "GPU-bcba43a6-eda3-826e-cf0c-2eda4c2e5240, NVIDIA RTX A6000, 13838"
+      ],
+      "processes": [
+        {
+          "gpu_uuid": "GPU-bcba43a6-eda3-826e-cf0c-2eda4c2e5240",
+          "pid": 2584034,
+          "memory_mib": "13822",
+          "in_project_image": true
+        }
+      ],
+      "matches": [
+        {
+          "file": "worker-ea2fbcb9182624c023751c0211e26923f4656ef4911463b4a6202276-02000000-2579706.err",
+          "line": "INFO 2026-12-08 10:01:13,081 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf 09xnhm2x ride-accept-fa8f5de9be8e4d32a9dbc8bfb3fec4e1 -- CALL chat OK 1348.7ms"
+        },
+        {
+          "file": "worker-ea2fbcb9182624c023751c0211e26923f4656ef4911463b4a6202276-02000000-2579706.err",
+          "line": "INFO 2026-12-08 10:01:13,338 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf 09xnhm2x ride-accept-a3828b0596c0413fafa520c776e5c972 -- CALL chat OK 1596.9ms"
+        },
+        {
+          "file": "worker-ea2fbcb9182624c023751c0211e26923f4656ef4911463b4a6202276-02000000-2579706.err",
+          "line": "INFO 2026-12-08 10:01:13,389 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf 09xnhm2x ride-accept-fa321c41d4934ed49ca448dbd938f994 -- CALL chat OK 1637.2ms"
+        },
+        {
+          "file": "worker-ea2fbcb9182624c023751c0211e26923f4656ef4911463b4a6202276-02000000-2579706.err",
+          "line": "INFO 2026-12-08 10:01:13,543 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf 09xnhm2x ride-accept-08a0a1079cbb4473857bedf679905099 -- CALL chat OK 1799.1ms"
+        },
+        {
+          "file": "worker-ea2fbcb9182624c023751c0211e26923f4656ef4911463b4a6202276-02000000-2579706.err",
+          "line": "INFO 2026-12-08 10:01:13,729 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf 09xnhm2x ride-accept-ad629ff0c28a435cbcf9076c4be00ebc -- CALL chat OK 1987.3ms"
+        },
+        {
+          "file": "worker-ea2fbcb9182624c023751c0211e26923f4656ef4911463b4a6202276-02000000-2579706.err",
+          "line": "INFO 2026-12-08 10:01:13,733 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf 09xnhm2x ride-accept-8b0da9edae7542958aa761beb52fe239 -- CALL chat OK 1990.8ms"
+        },
+        {
+          "file": "worker-ea2fbcb9182624c023751c0211e26923f4656ef4911463b4a6202276-02000000-2579706.err",
+          "line": "INFO 2026-12-08 10:01:14,289 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf 09xnhm2x ride-accept-131bd55eab324add90b7ac1c5fbe0f4a -- CALL chat OK 862.3ms"
+        },
+        {
+          "file": "worker-ea2fbcb9182624c023751c0211e26923f4656ef4911463b4a6202276-02000000-2579706.err",
+          "line": "INFO 2026-12-08 10:01:14,403 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf 09xnhm2x ride-accept-c60d6df7fa554dfab456e9e0aaae010a -- CALL chat OK 825.9ms"
+        },
+        {
+          "file": "worker-ea2fbcb9182624c023751c0211e26923f4656ef4911463b4a6202276-02000000-2579706.err",
+          "line": "INFO 2026-12-08 10:01:14,540 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf 09xnhm2x ride-accept-e8aee62c4e1344bfa29f0304f4859117 -- CALL chat OK 820.0ms"
+        },
+        {
+          "file": "worker-ea2fbcb9182624c023751c0211e26923f4656ef4911463b4a6202276-02000000-2579706.err",
+          "line": "INFO 2026-12-08 10:01:14,577 ride-v01-a6000-native-2a000000_LLMServer:qwen-onehalf 09xnhm2x ride-accept-aa9569ebf40f43ae97250c7ffb341b2a -- CALL chat OK 791.6ms"
+        }
+      ]
+    }
+  }
+}

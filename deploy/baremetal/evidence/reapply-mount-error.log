@@ -1,0 +1,61 @@
+
+PLAY [Install the locked native engine environment on a physical host] *********
+
+TASK [Inspect target directory] ************************************************
+ok: [n0]
+ok: [n1]
+ok: [n2]
+ok: [n3]
+
+TASK [Read existing deployment identity] ***************************************
+ok: [n0]
+ok: [n1]
+ok: [n3]
+ok: [n2]
+
+TASK [Refuse to adopt other directories] ***************************************
+ok: [n0] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+ok: [n1] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+ok: [n2] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+ok: [n3] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [Make the user-owned installation] ****************************************
+ok: [n0] => (item=)
+ok: [n2] => (item=)
+ok: [n3] => (item=)
+ok: [n1] => (item=)
+ok: [n0] => (item=models)
+ok: [n3] => (item=models)
+ok: [n2] => (item=models)
+ok: [n1] => (item=models)
+An exception occurred during task execution. To see the full traceback, use -vvv. The error was: OSError: [Errno 38] Function not implemented: b'/home/yancan/ride/a6000-native/engine'
+failed: [n0] (item=engine) => {"ansible_loop_var": "item", "changed": false, "item": "engine", "module_stderr": "Connection to 11.11.11.34 closed.\r\n", "module_stdout": "Traceback (most recent call last):\r\n  File \"/home/yancan/.ansible/tmp/ansible-tmp-1796719727.195559-783835-280302874202638/AnsiballZ_file.py\", line 107, in <module>\r\n    _ansiballz_main()\r\n  File \"/home/yancan/.ansible/tmp/ansible-tmp-1796719727.195559-783835-280302874202638/AnsiballZ_file.py\", line 99, in _ansiballz_main\r\n    invoke_module(zipped_mod, temp_path, ANSIBALLZ_PARAMS)\r\n  File \"/home/yancan/.ansible/tmp/ansible-tmp-1796719727.195559-783835-280302874202638/AnsiballZ_file.py\", line 47, in invoke_module\r\n    runpy.run_module(mod_name='ansible.modules.file', init_globals=dict(_module_fqn='ansible.modules.file', _modlib_path=modlib_path),\r\n  File \"/usr/lib/python3.10/runpy.py\", line 224, in run_module\r\n    return _run_module_code(code, init_globals, run_name, mod_spec)\r\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\r\n    _run_code(code, mod_globals, init_globals,\r\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\r\n    exec(code, run_globals)\r\n  File \"/tmp/ansible_ansible.builtin.file_payload_ruoq0irf/ansible_ansible.builtin.file_payload.zip/ansible/modules/file.py\", line 988, in <module>\r\n  File \"/tmp/ansible_ansible.builtin.file_payload_ruoq0irf/ansible_ansible.builtin.file_payload.zip/ansible/modules/file.py\", line 974, in main\r\n  File \"/tmp/ansible_ansible.builtin.file_payload_ruoq0irf/ansible_ansible.builtin.file_payload.zip/ansible/modules/file.py\", line 681, in ensure_directory\r\n  File \"/tmp/ansible_ansible.builtin.file_payload_ruoq0irf/ansible_ansible.builtin.file_payload.zip/ansible/module_utils/basic.py\", line 1100, in set_fs_attributes_if_different\r\n  File \"/tmp/ansible_ansible.builtin.file_payload_ruoq0irf/ansible_ansible.builtin.file_payload.zip/ansible/module_utils/basic.py\", line 860, in set_mode_if_different\r\nOSError: [Errno 38] Function not implemented: b'/home/yancan/ride/a6000-native/engine'\r\n", "msg": "MODULE FAILURE\nSee stdout/stderr for the exact error", "rc": 1}
+An exception occurred during task execution. To see the full traceback, use -vvv. The error was: OSError: [Errno 38] Function not implemented: b'/home/yancan/ride/a6000-native/engine'
+failed: [n3] (item=engine) => {"ansible_loop_var": "item", "changed": false, "item": "engine", "module_stderr": "Connection to 11.11.11.33 closed.\r\n", "module_stdout": "Traceback (most recent call last):\r\n  File \"/home/yancan/.ansible/tmp/ansible-tmp-1796719727.3070655-783842-175561303075935/AnsiballZ_file.py\", line 107, in <module>\r\n    _ansiballz_main()\r\n  File \"/home/yancan/.ansible/tmp/ansible-tmp-1796719727.3070655-783842-175561303075935/AnsiballZ_file.py\", line 99, in _ansiballz_main\r\n    invoke_module(zipped_mod, temp_path, ANSIBALLZ_PARAMS)\r\n  File \"/home/yancan/.ansible/tmp/ansible-tmp-1796719727.3070655-783842-175561303075935/AnsiballZ_file.py\", line 47, in invoke_module\r\n    runpy.run_module(mod_name='ansible.modules.file', init_globals=dict(_module_fqn='ansible.modules.file', _modlib_path=modlib_path),\r\n  File \"/usr/lib/python3.10/runpy.py\", line 224, in run_module\r\n    return _run_module_code(code, init_globals, run_name, mod_spec)\r\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\r\n    _run_code(code, mod_globals, init_globals,\r\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\r\n    exec(code, run_globals)\r\n  File \"/tmp/ansible_ansible.builtin.file_payload_zi2o5zf9/ansible_ansible.builtin.file_payload.zip/ansible/modules/file.py\", line 988, in <module>\r\n  File \"/tmp/ansible_ansible.builtin.file_payload_zi2o5zf9/ansible_ansible.builtin.file_payload.zip/ansible/modules/file.py\", line 974, in main\r\n  File \"/tmp/ansible_ansible.builtin.file_payload_zi2o5zf9/ansible_ansible.builtin.file_payload.zip/ansible/modules/file.py\", line 681, in ensure_directory\r\n  File \"/tmp/ansible_ansible.builtin.file_payload_zi2o5zf9/ansible_ansible.builtin.file_payload.zip/ansible/module_utils/basic.py\", line 1100, in set_fs_attributes_if_different\r\n  File \"/tmp/ansible_ansible.builtin.file_payload_zi2o5zf9/ansible_ansible.builtin.file_payload.zip/ansible/module_utils/basic.py\", line 860, in set_mode_if_different\r\nOSError: [Errno 38] Function not implemented: b'/home/yancan/ride/a6000-native/engine'\r\n", "msg": "MODULE FAILURE\nSee stdout/stderr for the exact error", "rc": 1}
+An exception occurred during task execution. To see the full traceback, use -vvv. The error was: OSError: [Errno 38] Function not implemented: b'/home/yancan/ride/a6000-native/engine'
+failed: [n2] (item=engine) => {"ansible_loop_var": "item", "changed": false, "item": "engine", "module_stderr": "Connection to 11.11.11.32 closed.\r\n", "module_stdout": "Traceback (most recent call last):\r\n  File \"/home/yancan/.ansible/tmp/ansible-tmp-1796719727.5460534-783839-55030200484262/AnsiballZ_file.py\", line 107, in <module>\r\n    _ansiballz_main()\r\n  File \"/home/yancan/.ansible/tmp/ansible-tmp-1796719727.5460534-783839-55030200484262/AnsiballZ_file.py\", line 99, in _ansiballz_main\r\n    invoke_module(zipped_mod, temp_path, ANSIBALLZ_PARAMS)\r\n  File \"/home/yancan/.ansible/tmp/ansible-tmp-1796719727.5460534-783839-55030200484262/AnsiballZ_file.py\", line 47, in invoke_module\r\n    runpy.run_module(mod_name='ansible.modules.file', init_globals=dict(_module_fqn='ansible.modules.file', _modlib_path=modlib_path),\r\n  File \"/usr/lib/python3.10/runpy.py\", line 224, in run_module\r\n    return _run_module_code(code, init_globals, run_name, mod_spec)\r\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\r\n    _run_code(code, mod_globals, init_globals,\r\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\r\n    exec(code, run_globals)\r\n  File \"/tmp/ansible_ansible.builtin.file_payload_6j2dwwjk/ansible_ansible.builtin.file_payload.zip/ansible/modules/file.py\", line 988, in <module>\r\n  File \"/tmp/ansible_ansible.builtin.file_payload_6j2dwwjk/ansible_ansible.builtin.file_payload.zip/ansible/modules/file.py\", line 974, in main\r\n  File \"/tmp/ansible_ansible.builtin.file_payload_6j2dwwjk/ansible_ansible.builtin.file_payload.zip/ansible/modules/file.py\", line 681, in ensure_directory\r\n  File \"/tmp/ansible_ansible.builtin.file_payload_6j2dwwjk/ansible_ansible.builtin.file_payload.zip/ansible/module_utils/basic.py\", line 1100, in set_fs_attributes_if_different\r\n  File \"/tmp/ansible_ansible.builtin.file_payload_6j2dwwjk/ansible_ansible.builtin.file_payload.zip/ansible/module_utils/basic.py\", line 860, in set_mode_if_different\r\nOSError: [Errno 38] Function not implemented: b'/home/yancan/ride/a6000-native/engine'\r\n", "msg": "MODULE FAILURE\nSee stdout/stderr for the exact error", "rc": 1}
+An exception occurred during task execution. To see the full traceback, use -vvv. The error was: OSError: [Errno 38] Function not implemented: b'/home/yancan/ride/a6000-native/engine'
+failed: [n1] (item=engine) => {"ansible_loop_var": "item", "changed": false, "item": "engine", "module_stderr": "Connection to 11.11.11.30 closed.\r\n", "module_stdout": "Traceback (most recent call last):\r\n  File \"/home/yancan/.ansible/tmp/ansible-tmp-1796719727.5764618-783836-217157473938753/AnsiballZ_file.py\", line 107, in <module>\r\n    _ansiballz_main()\r\n  File \"/home/yancan/.ansible/tmp/ansible-tmp-1796719727.5764618-783836-217157473938753/AnsiballZ_file.py\", line 99, in _ansiballz_main\r\n    invoke_module(zipped_mod, temp_path, ANSIBALLZ_PARAMS)\r\n  File \"/home/yancan/.ansible/tmp/ansible-tmp-1796719727.5764618-783836-217157473938753/AnsiballZ_file.py\", line 47, in invoke_module\r\n    runpy.run_module(mod_name='ansible.modules.file', init_globals=dict(_module_fqn='ansible.modules.file', _modlib_path=modlib_path),\r\n  File \"/usr/lib/python3.10/runpy.py\", line 224, in run_module\r\n    return _run_module_code(code, init_globals, run_name, mod_spec)\r\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\r\n    _run_code(code, mod_globals, init_globals,\r\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\r\n    exec(code, run_globals)\r\n  File \"/tmp/ansible_ansible.builtin.file_payload_dwq802qg/ansible_ansible.builtin.file_payload.zip/ansible/modules/file.py\", line 988, in <module>\r\n  File \"/tmp/ansible_ansible.builtin.file_payload_dwq802qg/ansible_ansible.builtin.file_payload.zip/ansible/modules/file.py\", line 974, in main\r\n  File \"/tmp/ansible_ansible.builtin.file_payload_dwq802qg/ansible_ansible.builtin.file_payload.zip/ansible/modules/file.py\", line 681, in ensure_directory\r\n  File \"/tmp/ansible_ansible.builtin.file_payload_dwq802qg/ansible_ansible.builtin.file_payload.zip/ansible/module_utils/basic.py\", line 1100, in set_fs_attributes_if_different\r\n  File \"/tmp/ansible_ansible.builtin.file_payload_dwq802qg/ansible_ansible.builtin.file_payload.zip/ansible/module_utils/basic.py\", line 860, in set_mode_if_different\r\nOSError: [Errno 38] Function not implemented: b'/home/yancan/ride/a6000-native/engine'\r\n", "msg": "MODULE FAILURE\nSee stdout/stderr for the exact error", "rc": 1}
+ok: [n0] => (item=tmp)
+ok: [n3] => (item=tmp)
+ok: [n1] => (item=tmp)
+ok: [n2] => (item=tmp)
+
+PLAY RECAP *********************************************************************
+n0                         : ok=3    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+n1                         : ok=3    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+n2                         : ok=3    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+n3                         : ok=3    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+

@@ -1,0 +1,29 @@
+{
+  "command": "command -v bwrap nvidia-container-cli squashfuse squashfuse_ll fuse-overlayfs runc\nbwrap --ro-bind / / --dev-bind /dev /dev --proc /proc -- python3 -c 'import ctypes; print(\"bwrap_cuda\",ctypes.CDLL(\"libcuda.so.1\").cuInit(0))'\ncommand -v nvidia-container-cli >/dev/null && nvidia-container-cli list --libraries 2>/dev/null | head -8\ngetconf GNU_LIBC_VERSION\nfor f in /usr/bin/python3.12 /usr/local/bin/python3.12 /opt/*/bin/python3.12; do test -x \"$f\" && echo \"$f\"; done\n",
+  "nodes": [
+    {
+      "host": "campus-50030",
+      "rc": 1,
+      "out": "/usr/bin/bwrap\n/usr/bin/nvidia-container-cli\n/usr/bin/runc\nbwrap_cuda 0\n/usr/lib/x86_64-linux-gnu/libnvidia-ml.so.575.57.08\n/usr/lib/x86_64-linux-gnu/libnvidia-cfg.so.575.57.08\n/usr/lib/x86_64-linux-gnu/libcuda.so.575.57.08\n/usr/lib/x86_64-linux-gnu/libcudadebugger.so.575.57.08\n/usr/lib/x86_64-linux-gnu/libnvidia-opencl.so.575.57.08\n/usr/lib/x86_64-linux-gnu/libnvidia-gpucomp.so.575.57.08\n/usr/lib/x86_64-linux-gnu/libnvidia-ptxjitcompiler.so.575.57.08\n/usr/lib/x86_64-linux-gnu/libnvidia-allocator.so.575.57.08\nglibc 2.35\n",
+      "err": ""
+    },
+    {
+      "host": "campus-50032",
+      "rc": 1,
+      "out": "/usr/bin/bwrap\n/usr/bin/nvidia-container-cli\n/usr/bin/runc\nbwrap_cuda 0\n/usr/lib/x86_64-linux-gnu/libnvidia-ml.so.550.144.03\n/usr/lib/x86_64-linux-gnu/libnvidia-cfg.so.550.144.03\n/usr/lib/x86_64-linux-gnu/libcuda.so.550.144.03\n/usr/lib/x86_64-linux-gnu/libcudadebugger.so.550.144.03\n/usr/lib/x86_64-linux-gnu/libnvidia-opencl.so.550.144.03\n/usr/lib/x86_64-linux-gnu/libnvidia-gpucomp.so.550.144.03\n/usr/lib/x86_64-linux-gnu/libnvidia-ptxjitcompiler.so.550.144.03\n/usr/lib/x86_64-linux-gnu/libnvidia-allocator.so.550.144.03\nglibc 2.35\n",
+      "err": ""
+    },
+    {
+      "host": "campus-50033",
+      "rc": 1,
+      "out": "/usr/bin/bwrap\n/usr/bin/nvidia-container-cli\n/usr/bin/runc\nbwrap_cuda 0\n/usr/lib/x86_64-linux-gnu/libnvidia-ml.so.550.144.03\n/usr/lib/x86_64-linux-gnu/libnvidia-cfg.so.550.144.03\n/usr/lib/x86_64-linux-gnu/libcuda.so.550.144.03\n/usr/lib/x86_64-linux-gnu/libcudadebugger.so.550.144.03\n/usr/lib/x86_64-linux-gnu/libnvidia-opencl.so.550.144.03\n/usr/lib/x86_64-linux-gnu/libnvidia-gpucomp.so.550.144.03\n/usr/lib/x86_64-linux-gnu/libnvidia-ptxjitcompiler.so.550.144.03\n/usr/lib/x86_64-linux-gnu/libnvidia-allocator.so.550.144.03\nglibc 2.35\n",
+      "err": ""
+    },
+    {
+      "host": "campus-50034",
+      "rc": 1,
+      "out": "/usr/bin/bwrap\n/usr/bin/nvidia-container-cli\n/usr/bin/runc\nbwrap_cuda 0\n/usr/lib/x86_64-linux-gnu/libnvidia-ml.so.580.196.07\n/usr/lib/x86_64-linux-gnu/libnvidia-cfg.so.580.196.07\n/usr/lib/x86_64-linux-gnu/libcuda.so.580.196.07\n/usr/lib/x86_64-linux-gnu/libcudadebugger.so.580.196.07\n/usr/lib/x86_64-linux-gnu/libnvidia-opencl.so.580.196.07\n/usr/lib/x86_64-linux-gnu/libnvidia-gpucomp.so.580.196.07\n/usr/lib/x86_64-linux-gnu/libnvidia-ptxjitcompiler.so.580.196.07\n/usr/lib/x86_64-linux-gnu/libnvidia-allocator.so.580.196.07\nglibc 2.35\n/usr/local/bin/python3.12\n",
+      "err": ""
+    }
+  ]
+}

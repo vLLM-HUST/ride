@@ -1,0 +1,1869 @@
+{
+  "20261208-163120-2shbo_pg": [
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.34",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.30",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.32",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.33",
+      "python3 -"
+    ]
+  ],
+  "20261208-163152-k23z1qmp": [
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.34",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.30",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.32",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.33",
+      "python3 -"
+    ]
+  ],
+  "20261208-163408-mp70ieop": [
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.34",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.30",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.32",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.33",
+      "python3 -"
+    ],
+    [
+      "ansible-playbook",
+      "-i",
+      "/home/yancan/.local/state/ride-images/a6000-native/20261208-163408-mp70ieop/hosts.json",
+      "/home/yancan/.local/share/ride-acceptance/20261208-a6000/cli/image-prepare.yml"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.30",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.30",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.32",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.32",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.33",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.33",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "nodes",
+      "/home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "deploy",
+      "/home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "verify",
+      "/home/yancan/ride/a6000-native"
+    ]
+  ],
+  "20261208-164833-sw6wqc7m": [
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.34",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.30",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.32",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.33",
+      "python3 -"
+    ],
+    [
+      "/home/yancan/.local/share/ride-acceptance/20261208-a6000/operator/bin/ansible-playbook",
+      "-i",
+      "/home/yancan/.local/state/ride-images/a6000-native/20261208-164833-sw6wqc7m/hosts.json",
+      "/home/yancan/.local/share/ride-acceptance/20261208-a6000/cli/image-prepare.yml"
+    ]
+  ],
+  "20261208-164918-cgo35quu": [
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.34",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.30",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.32",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.33",
+      "python3 -"
+    ],
+    [
+      "/home/yancan/.local/share/ride-acceptance/20261208-a6000/operator/bin/ansible-playbook",
+      "-i",
+      "/home/yancan/.local/state/ride-images/a6000-native/20261208-164918-cgo35quu/hosts.json",
+      "/home/yancan/.local/share/ride-acceptance/20261208-a6000/cli/image-prepare.yml"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.30",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.30",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.32",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.32",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.33",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.33",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "nodes",
+      "/home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "deploy",
+      "/home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "verify",
+      "/home/yancan/ride/a6000-native"
+    ]
+  ],
+  "20261208-165104-f1nswit1": [
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "scale",
+      "/home/yancan/ride/a6000-native",
+      "2"
+    ]
+  ],
+  "20261208-165122-npdnhg8_": [
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "scale",
+      "/home/yancan/ride/a6000-native",
+      "4"
+    ]
+  ],
+  "20261208-165622-s3nn3jq2": [
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "fault-replica",
+      "/home/yancan/ride/a6000-native"
+    ]
+  ],
+  "20261208-170145-8caaomjv": [
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "status",
+      "/home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.33",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.33",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py stop /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.33",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.33",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "nodes",
+      "/home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "scale",
+      "/home/yancan/ride/a6000-native",
+      "4"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "status",
+      "/home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "verify",
+      "/home/yancan/ride/a6000-native"
+    ]
+  ],
+  "20261208-170647-7n60an4a": [
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "retire",
+      "/home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.33",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.33",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py uninstall /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.32",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.32",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py uninstall /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.30",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.30",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py uninstall /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py uninstall /home/yancan/ride/a6000-native"
+    ]
+  ],
+  "20261208-170715-ionlmv1f": [
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.34",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.30",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.32",
+      "python3 -"
+    ],
+    [
+      "/home/yancan/.local/share/ride-acceptance/20261208-a6000/operator/bin/ansible-playbook",
+      "-i",
+      "/home/yancan/.local/state/ride-images/a6000-native/20261208-170715-ionlmv1f/hosts.json",
+      "/home/yancan/.local/share/ride-acceptance/20261208-a6000/cli/image-prepare.yml"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.30",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.30",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.32",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.32",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "nodes",
+      "/home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "deploy",
+      "/home/yancan/ride/a6000-native"
+    ]
+  ],
+  "20261208-171855-fn6ah677": [
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "verify",
+      "/home/yancan/ride/a6000-native"
+    ]
+  ],
+  "20261208-172030-waifquqt": [
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.34",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.30",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.32",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.33",
+      "python3 -"
+    ],
+    [
+      "/home/yancan/.local/share/ride-acceptance/20261208-a6000/operator/bin/ansible-playbook",
+      "-i",
+      "/home/yancan/.local/state/ride-images/a6000-native/20261208-172030-waifquqt/hosts.json",
+      "/home/yancan/.local/share/ride-acceptance/20261208-a6000/cli/image-prepare.yml"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.30",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.30",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.32",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.32",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.33",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.33",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "nodes",
+      "/home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "deploy",
+      "/home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "verify",
+      "/home/yancan/ride/a6000-native"
+    ]
+  ],
+  "20261208-173031-j44ny50n": [
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.34",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.30",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.32",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.33",
+      "python3 -"
+    ],
+    [
+      "/home/yancan/.local/share/ride-acceptance/20261208-a6000/operator/bin/ansible-playbook",
+      "-i",
+      "/home/yancan/.local/state/ride-images/a6000-native/20261208-173031-j44ny50n/hosts.json",
+      "/home/yancan/.local/share/ride-acceptance/20261208-a6000/cli/image-prepare.yml"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.30",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.30",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.32",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.32",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.33",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.33",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "nodes",
+      "/home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "deploy",
+      "/home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "verify",
+      "/home/yancan/ride/a6000-native"
+    ]
+  ],
+  "20261208-173912-5ksu4baa": [
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.34",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.30",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.32",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.33",
+      "python3 -"
+    ],
+    [
+      "/home/yancan/.local/share/ride-acceptance/20261208-a6000/operator/bin/ansible-playbook",
+      "-i",
+      "/home/yancan/.local/state/ride-images/a6000-native/20261208-173912-5ksu4baa/hosts.json",
+      "/home/yancan/.local/share/ride-acceptance/20261208-a6000/cli/image-prepare.yml"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.30",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.30",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.32",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.32",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.33",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.33",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "nodes",
+      "/home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "rollback",
+      "/home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "verify",
+      "/home/yancan/ride/a6000-native"
+    ]
+  ],
+  "20261208-174628-imywy1b9": [
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.34",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.30",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.32",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.33",
+      "python3 -"
+    ],
+    [
+      "/home/yancan/.local/share/ride-acceptance/20261208-a6000/operator/bin/ansible-playbook",
+      "-i",
+      "/home/yancan/.local/state/ride-images/a6000-native/20261208-174628-imywy1b9/hosts.json",
+      "/home/yancan/.local/share/ride-acceptance/20261208-a6000/cli/image-prepare.yml"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.30",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.30",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.32",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.32",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.33",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.33",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "nodes",
+      "/home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "deploy",
+      "/home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "verify",
+      "/home/yancan/ride/a6000-native"
+    ]
+  ],
+  "20261208-175311-r1m_nc0z": [
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.34",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.30",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.32",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.33",
+      "python3 -"
+    ],
+    [
+      "/home/yancan/.local/share/ride-acceptance/20261208-a6000/operator/bin/ansible-playbook",
+      "-i",
+      "/home/yancan/.local/state/ride-images/a6000-native/20261208-175311-r1m_nc0z/hosts.json",
+      "/home/yancan/.local/share/ride-acceptance/20261208-a6000/cli/image-prepare.yml"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.30",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.30",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.32",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.32",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.33",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.33",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "nodes",
+      "/home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "deploy",
+      "/home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "verify",
+      "/home/yancan/ride/a6000-native"
+    ]
+  ],
+  "20261208-180122-z4d6_pc4": [
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.34",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.30",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.32",
+      "python3 -"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "-oConnectTimeout=8",
+      "11.11.11.33",
+      "python3 -"
+    ],
+    [
+      "/home/yancan/.local/share/ride-acceptance/20261208-a6000/operator/bin/ansible-playbook",
+      "-i",
+      "/home/yancan/.local/state/ride-images/a6000-native/20261208-180122-z4d6_pc4/hosts.json",
+      "/home/yancan/.local/share/ride-acceptance/20261208-a6000/cli/image-prepare.yml"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.30",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.30",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.32",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.32",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.33",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.33",
+      "/usr/bin/python3 /home/yancan/ride/a6000-native/image_node.py start /home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "nodes",
+      "/home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "rollback",
+      "/home/yancan/ride/a6000-native"
+    ],
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "verify",
+      "/home/yancan/ride/a6000-native"
+    ]
+  ],
+  "20261208-180848-1gwhyz5q": [
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "status",
+      "/home/yancan/ride/a6000-native"
+    ]
+  ],
+  "20261208-180855-45euz0ne": [
+    [
+      "ssh",
+      "-oBatchMode=yes",
+      "-oStrictHostKeyChecking=yes",
+      "-oUserKnownHostsFile=/home/yancan/.local/share/ride-acceptance/20261208-a6000/known_hosts",
+      "11.11.11.34",
+      "cat /home/yancan/ride/a6000-native/owned-by"
+    ],
+    [
+      "/usr/bin/python3",
+      "/home/yancan/ride/a6000-native/image_node.py",
+      "exec",
+      "/home/yancan/ride/a6000-native",
+      "python3",
+      "/home/yancan/ride/a6000-native/image_app.py",
+      "logs",
+      "/home/yancan/ride/a6000-native",
+      "instance"
+    ]
+  ]
+}

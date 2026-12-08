@@ -1,0 +1,35 @@
+{
+  "repository": "ride-ray-serve-llm-reference",
+  "operator": "tm4",
+  "code_on_head": "/home/yancan/.local/share/ride-acceptance/20261208-a6000/cli",
+  "operator_state": "/home/yancan/.local/state/ride-images/a6000-native",
+  "node_root": "/home/yancan/ride/a6000-native",
+  "active_operation": null,
+  "clean_start_evidence": [
+    "a6000-preflight.json",
+    "physical.json",
+    "hosts.json",
+    "cuda.json"
+  ],
+  "cluster_evidence": [
+    "head-mesh.txt",
+    "cluster-nodes.log",
+    "bootstrap-real.log"
+  ],
+  "operator_command": "PATH=$PWD/operator/bin:$PATH python3 cli/baremetal.py apply cli/four-a6000.json --assets $PWD --model-asset 0.5B --known-hosts $PWD/known_hosts",
+  "asset_cache": "/home/yancan/.local/share/ride-acceptance/20261208-a6000",
+  "primary_run": "A first apply; original site and CI services unchanged",
+  "implementation_commit": "ca89e6b882ce7ad73cbaa28e5c0d753c04df716f",
+  "complete": [
+    "first",
+    "repeat",
+    "scale",
+    "fault",
+    "add",
+    "switch",
+    "restore"
+  ],
+  "coordinator": null,
+  "independent_verifier": "review_evidence.py",
+  "tracking_log": "finalize.log"
+}

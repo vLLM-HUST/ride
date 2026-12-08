@@ -1,0 +1,29 @@
+{
+  "command": "du -sh ~/ride/a6000-native/.[e]* ~/ride/a6000-native/engine.sqfs 2>/dev/null\ndf -h / | tail -1\n",
+  "nodes": [
+    {
+      "host": "campus-50030",
+      "rc": 0,
+      "out": "2.9G\t/home/yancan/ride/a6000-native/.engine.sqfs.0XVXAy\n/dev/nvme0n1p2  1.8T  1.6T  145G  92% /\n",
+      "err": ""
+    },
+    {
+      "host": "campus-50032",
+      "rc": 0,
+      "out": "2.9G\t/home/yancan/ride/a6000-native/.engine.sqfs.PeE83a\n/dev/nvme0n1p2  1.8T  1.6T  213G  89% /\n",
+      "err": ""
+    },
+    {
+      "host": "campus-50033",
+      "rc": 0,
+      "out": "2.9G\t/home/yancan/ride/a6000-native/.engine.sqfs.PUN9Do\n/dev/nvme0n1p2  1.8T  1.4T  370G  79% /\n",
+      "err": ""
+    },
+    {
+      "host": "campus-50034",
+      "rc": 0,
+      "out": "6.6G\t/home/yancan/ride/a6000-native/engine.sqfs\n/dev/nvme0n1p2  1.8T  773G  967G  45% /\n",
+      "err": ""
+    }
+  ]
+}

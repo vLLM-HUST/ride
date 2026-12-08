@@ -1,0 +1,29 @@
+{
+  "command": "for f in /etc/docker/certs.d/*/ca.crt /usr/local/share/ca-certificates/* /etc/containerd/certs.d/*/ca.crt; do test -f \"$f\" && ls \"$f\"; done\ncurl --noproxy '*' --max-time 5 -sS -D - -o /dev/null -H 'Accept: application/vnd.docker.distribution.manifest.v2+json' https://11.11.11.31:32050/v2/nvidia-cloud/devbox-vllm/manifests/sha256:5ec4779226f0fa877acfcceabd23d7b89ee0b40365235ad4b716e59934789e29 | head -8\nfor url in 'https://pypi.org/pypi/ray/2.60.0/json' 'https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct' 'https://hf-mirror.com/api/models/Qwen/Qwen2.5-0.5B-Instruct'; do curl --max-time 6 -sS -o /dev/null -w '%{url_effective} %{http_code}\\n' \"$url\"; done\n",
+  "nodes": [
+    {
+      "host": "campus-50030",
+      "rc": 0,
+      "out": "https://pypi.org/pypi/ray/2.60.0/json 200\nhttps://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct 000\nhttps://hf-mirror.com/api/models/Qwen/Qwen2.5-0.5B-Instruct 429\n",
+      "err": "curl: (60) SSL certificate problem: unable to get local issuer certificate\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the web page mentioned above.\ncurl: (28) Failed to connect to huggingface.co port 443 after 3202 ms: Connection timed out\n"
+    },
+    {
+      "host": "campus-50032",
+      "rc": 35,
+      "out": "https://pypi.org/pypi/ray/2.60.0/json 000\nhttps://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct 000\nhttps://hf-mirror.com/api/models/Qwen/Qwen2.5-0.5B-Instruct 000\n",
+      "err": "curl: (60) SSL certificate problem: unable to get local issuer certificate\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the web page mentioned above.\ncurl: (35) error:0A000126:SSL routines::unexpected eof while reading\ncurl: (35) error:0A000126:SSL routines::unexpected eof while reading\ncurl: (35) error:0A000126:SSL routines::unexpected eof while reading\n"
+    },
+    {
+      "host": "campus-50033",
+      "rc": 0,
+      "out": "https://pypi.org/pypi/ray/2.60.0/json 200\nhttps://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct 000\nhttps://hf-mirror.com/api/models/Qwen/Qwen2.5-0.5B-Instruct 429\n",
+      "err": "curl: (60) SSL certificate problem: unable to get local issuer certificate\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the web page mentioned above.\ncurl: (28) Failed to connect to huggingface.co port 443 after 3203 ms: Connection timed out\n"
+    },
+    {
+      "host": "campus-50034",
+      "rc": 0,
+      "out": "https://pypi.org/pypi/ray/2.60.0/json 200\nhttps://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct 000\nhttps://hf-mirror.com/api/models/Qwen/Qwen2.5-0.5B-Instruct 429\n",
+      "err": "curl: (60) SSL certificate problem: unable to get local issuer certificate\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the web page mentioned above.\ncurl: (28) Failed to connect to huggingface.co port 443 after 3202 ms: Connection timed out\n"
+    }
+  ]
+}

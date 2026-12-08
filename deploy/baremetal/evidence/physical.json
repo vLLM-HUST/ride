@@ -1,0 +1,38 @@
+[
+  {
+    "host": "campus-50007",
+    "rc": 0,
+    "out": "user-Super-Server\n0, NVIDIA A100 80GB PCIe, GPU-db6560c0-0cc9-fa26-dd30-864e328c9fee, 41281 MiB, 81920 MiB, 0 %\n1, NVIDIA A100 80GB PCIe, GPU-51dda4bd-0e5a-2bf8-5dde-f0ac9b7b292b, 41281 MiB, 81920 MiB, 0 %\nGPU-db6560c0-0cc9-fa26-dd30-864e328c9fee, 3316937\nGPU-51dda4bd-0e5a-2bf8-5dde-f0ac9b7b292b, 3317502\n",
+    "err": ""
+  },
+  {
+    "host": "campus-50030",
+    "rc": 0,
+    "out": "jm\n0, NVIDIA RTX A6000, GPU-4d611587-c1f5-9f74-a585-a7fc97665b8a, 1 MiB, 46068 MiB, 0 %\n",
+    "err": ""
+  },
+  {
+    "host": "campus-50031",
+    "rc": 0,
+    "out": "tm1\nFailed to initialize NVML: Driver/library version mismatch\nNVML library version: 580.196\nFailed to initialize NVML: Driver/library version mismatch\nNVML library version: 580.196\n",
+    "err": ""
+  },
+  {
+    "host": "campus-50032",
+    "rc": 0,
+    "out": "tm2\n0, NVIDIA RTX A6000, GPU-a1a8d289-2757-7c59-2f62-c18b6313beaa, 11 MiB, 46068 MiB, 0 %\n",
+    "err": ""
+  },
+  {
+    "host": "campus-50033",
+    "rc": 0,
+    "out": "tm3\n0, NVIDIA RTX A6000, GPU-bcba43a6-eda3-826e-cf0c-2eda4c2e5240, 11 MiB, 46068 MiB, 0 %\n",
+    "err": ""
+  },
+  {
+    "host": "campus-50034",
+    "rc": 0,
+    "out": "tm4\n0, NVIDIA RTX A6000, GPU-bd39cf18-24d2-f0ea-f260-77ec997a76a6, 1 MiB, 46068 MiB, 0 %\n",
+    "err": ""
+  }
+]

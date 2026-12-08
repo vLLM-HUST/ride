@@ -1,0 +1,9 @@
+Identity added: /Users/myc/.ssh/id_ed25519 (myc@MYCdeMacBook-Pro.local)
+Lifetime set to 1800 seconds
+tm4 803 3 0 13000
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+AssertionError
+tm2 0 0 0 13000
+tm3 0 0 0 13000
+jm 0 0 0 13000

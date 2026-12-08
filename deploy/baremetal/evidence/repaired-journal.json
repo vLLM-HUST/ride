@@ -1,0 +1,20 @@
+{
+  "active": {
+    "gpu_memory_utilization": 0.3,
+    "id": "qwen-onehalf",
+    "max_model_len": 2048,
+    "replicas": 4,
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "tp": 1
+  },
+  "rollback_target": {
+    "gpu_memory_utilization": 0.3,
+    "id": "qwen-half",
+    "max_model_len": 2048,
+    "replicas": 4,
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "tp": 1
+  }
+}

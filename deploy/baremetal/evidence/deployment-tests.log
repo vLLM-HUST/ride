@@ -1,0 +1,21 @@
+..........127.0.0.1 - - [08/Dec/2026 16:31:27] "GET /api/v1/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:31:27] "GET /api/v1/capabilities HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:31:27] "GET /api/v1/capabilities HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:31:27] "POST /api/v1/model-services/model-a/start HTTP/1.1" 202 -
+127.0.0.1 - - [08/Dec/2026 16:31:27] "GET /api/v1/model-services/model-a HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:31:27] "GET /api/v1/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:31:27] "GET /api/v1/capabilities HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:31:27] "GET /api/v1/model-services/model-a HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:31:27] "GET /api/v1/model-services/model-a HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:31:27] "GET /api/v1/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:31:27] "GET /api/v1/capabilities HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:31:27] "GET /api/v1/model-services/model-a HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:31:27] "GET /api/v1/model-services/model-a HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:31:27] "GET /api/v1/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:31:27] "GET /api/v1/capabilities HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 16:31:27] "POST /api/v1/model-services/model-a/stop HTTP/1.1" 202 -
+..........
+----------------------------------------------------------------------
+Ran 20 tests in 1.928s
+
+OK

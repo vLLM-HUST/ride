@@ -1,0 +1,14 @@
+{
+  "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "files": {
+    "LICENSE": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+    "config.json": "f81ead14ab072d65a07817f83a3ee0e5a1890d10",
+    "generation_config.json": "dfc11073787daf1b0f9c0f1499487ab5f4c93738",
+    "merges.txt": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+    "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "tokenizer.json": "443909a61d429dff23010e5bddd28ff530edda00",
+    "tokenizer_config.json": "07bfe0640cb5a0037f9322287fbfc682806cf672",
+    "vocab.json": "4783fe10ac3adce15ac8f358ef5462739852c569"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "command": "python3 - <<'PY'\nimport ctypes as c\nL=c.CDLL(\"libcuda.so.1\")\nprint(\"cuInit\",L.cuInit(0))\nv=c.c_int()\nprint(\"count\",L.cuDeviceGetCount(c.byref(v)),v.value)\nctx=c.c_void_p()\nr=L.cuCtxCreate_v2(c.byref(ctx),0,0)\nprint(\"context\",r)\nif r==0:\n p=c.c_uint64();print(\"allocate\",L.cuMemAlloc_v2(c.byref(p),4096))\n if p.value:print(\"free\",L.cuMemFree_v2(p))\n print(\"destroy\",L.cuCtxDestroy_v2(ctx))\nPY\nunshare --user --map-root-user true; echo user_namespace_rc=$?\ntest -w /dev/nvidia0; echo device_write_rc=$?\ncurl --noproxy '*' --connect-timeout 4 --max-time 8 -s -o /dev/null -w 'image_manifest_http=%{http_code}\\n' -H 'Accept: application/vnd.docker.distribution.manifest.v2+json' http://11.11.11.31:32050/v2/nvidia-cloud/devbox-vllm/manifests/sha256:5ec4779226f0fa877acfcceabd23d7b89ee0b40365235ad4b716e59934789e29\nls -ld /dev/nvidia0 /dev/nvidiactl\n",
+  "nodes": [
+    {
+      "host": "campus-50030",
+      "rc": 0,
+      "out": "cuInit 0\ncount 0 1\ncontext 0\nallocate 0\nfree 0\ndestroy 0\nuser_namespace_rc=0\ndevice_write_rc=0\nimage_manifest_http=400\ncrw-rw-rw- 1 root root 195,   0 Aug  7 01:06 /dev/nvidia0\ncrw-rw-rw- 1 root root 195, 255 Aug  7 01:06 /dev/nvidiactl\n",
+      "err": ""
+    },
+    {
+      "host": "campus-50032",
+      "rc": 0,
+      "out": "cuInit 0\ncount 0 1\ncontext 0\nallocate 0\nfree 0\ndestroy 0\nuser_namespace_rc=0\ndevice_write_rc=0\nimage_manifest_http=400\ncrw-rw-rw- 1 root root 195,   0 Aug  7 01:07 /dev/nvidia0\ncrw-rw-rw- 1 root root 195, 255 Aug  7 01:07 /dev/nvidiactl\n",
+      "err": ""
+    },
+    {
+      "host": "campus-50033",
+      "rc": 0,
+      "out": "cuInit 0\ncount 0 1\ncontext 0\nallocate 0\nfree 0\ndestroy 0\nuser_namespace_rc=0\ndevice_write_rc=0\nimage_manifest_http=400\ncrw-rw-rw- 1 root root 195,   0 Aug  7 01:07 /dev/nvidia0\ncrw-rw-rw- 1 root root 195, 255 Aug  7 01:07 /dev/nvidiactl\n",
+      "err": ""
+    },
+    {
+      "host": "campus-50034",
+      "rc": 0,
+      "out": "cuInit 0\ncount 0 1\ncontext 0\nallocate 0\nfree 0\ndestroy 0\nuser_namespace_rc=0\ndevice_write_rc=0\nimage_manifest_http=400\ncrw-rw-rw- 1 root root 195,   0 Aug  8 22:09 /dev/nvidia0\ncrw-rw-rw- 1 root root 195, 255 Aug  8 22:09 /dev/nvidiactl\n",
+      "err": ""
+    }
+  ]
+}

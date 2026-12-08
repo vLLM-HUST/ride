@@ -1,0 +1,7 @@
+{'http': 200, 'content_type': 'text/html'} chatcmpl-ride-final-f4c8b8f7b6e94b2fbfcd2613930c364e 4
+Identity added: /Users/myc/.ssh/id_ed25519 (myc@MYCdeMacBook-Pro.local)
+Lifetime set to 1800 seconds
+Identity added: /Users/myc/.ssh/id_ed25519 (myc@MYCdeMacBook-Pro.local)
+Lifetime set to 1800 seconds
+114 238173
+{'first': 'PASS', 'repeat': 'PASS', 'scale': 'PASS', 'fault': 'PASS', 'add': 'PASS', 'switch': 'PASS', 'restore': 'PASS'}

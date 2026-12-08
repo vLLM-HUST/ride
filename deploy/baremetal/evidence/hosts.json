@@ -1,0 +1,26 @@
+[
+  {
+    "host": "campus-50030",
+    "rc": 0,
+    "out": "jm\n11.11.11.30 169.254.3.1 172.18.0.1 172.20.0.1 172.19.0.1 172.21.0.1 172.17.0.1 10.72.5.0 10.72.5.1 2001:250:4000:4139::1c7:d653 \nx86_64\nPRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.5 LTS (Jammy Jellyfish)\"\nuid=1008(yancan) gid=1009(yancan) groups=1009(yancan)\nFilesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p2  1.8T  1.6T  148G  92% /\n/dev/nvme0n1p2  1.8T  1.6T  148G  92% /\ncontainerd\nk3s-agent\n/dev/nvidia0\nPython 3.10.12\n{'ray': False, 'ride': False, 'vllm': False, 'torch': False}\n/usr/bin/docker\n\nLinger=no\n575.57.08\nebf841e015ae4c3fb083445ffc06aea9\n",
+    "err": "ls: cannot access '/data': No such file or directory\nls: cannot access '/data/shared_upload': No such file or directory\nls: cannot access '/models': No such file or directory\nls: cannot access '/workspace': No such file or directory\nls: cannot access '/srv/ride': No such file or directory\ndf: /data: No such file or directory\n"
+  },
+  {
+    "host": "campus-50032",
+    "rc": 0,
+    "out": "tm2\n11.11.11.32 169.254.3.1 172.17.0.1 172.20.0.1 172.18.0.1 172.19.0.1 172.23.0.1 192.168.49.1 172.21.0.1 172.22.0.1 10.72.0.0 10.72.0.1 2001:250:4000:4139::158:ab49 \nx86_64\nPRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.5 LTS (Jammy Jellyfish)\"\nuid=1007(yancan) gid=1007(yancan) groups=1007(yancan)\nFilesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p2  1.8T  1.6T  216G  88% /\n/dev/nvme0n1p2  1.8T  1.6T  216G  88% /\ncontainerd\nkubelet\n/dev/nvidia0\nPython 3.10.12\n{'ray': False, 'ride': False, 'vllm': False, 'torch': False}\n/usr/bin/docker\n\nLinger=no\n550.144.03\n050b486a109540849cb03a66bdadbf9d\n",
+    "err": "ls: cannot access '/data': No such file or directory\nls: cannot access '/data/shared_upload': No such file or directory\nls: cannot access '/models': No such file or directory\nls: cannot access '/workspace': No such file or directory\nls: cannot access '/srv/ride': No such file or directory\ndf: /data: No such file or directory\n"
+  },
+  {
+    "host": "campus-50033",
+    "rc": 0,
+    "out": "tm3\n11.11.11.33 169.254.3.1 172.19.0.1 172.18.0.1 172.17.0.1 10.72.3.0 10.72.3.1 2001:250:4000:4139::12f:9fb9 \nx86_64\nPRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.5 LTS (Jammy Jellyfish)\"\nuid=1006(yancan) gid=1006(yancan) groups=1006(yancan)\nFilesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p2  1.8T  1.4T  373G  79% /\n/dev/nvme0n1p2  1.8T  1.4T  373G  79% /\ncontainerd\nk3s-agent\n/dev/nvidia0\nPython 3.10.12\n{'ray': False, 'ride': False, 'vllm': False, 'torch': False}\n/usr/bin/docker\n\nLinger=no\n550.144.03\n0e9cafe006c7457488185fc3ee61b641\n",
+    "err": "ls: cannot access '/data': No such file or directory\nls: cannot access '/data/shared_upload': No such file or directory\nls: cannot access '/models': No such file or directory\nls: cannot access '/workspace': No such file or directory\nls: cannot access '/srv/ride': No such file or directory\ndf: /data: No such file or directory\n"
+  },
+  {
+    "host": "campus-50034",
+    "rc": 0,
+    "out": "tm4\n11.11.11.34 172.18.0.1 172.17.0.1 172.19.0.1 10.72.1.0 10.72.1.1 \nx86_64\nPRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.5 LTS (Jammy Jellyfish)\"\nuid=1010(yancan) gid=1010(yancan) groups=1010(yancan)\ndrwxr-xr-x 14 root root 4096 Nov 12 22:40 /data\nFilesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p2  1.8T  714G  1.1T  42% /\n/dev/sda1       7.3T  455G  6.5T   7% /data\n/dev/nvme0n1p2  1.8T  714G  1.1T  42% /\ncontainerd\nk3s-agent\n/dev/nvidia0\nPython 3.12.13\n{'ray': False, 'ride': False, 'vllm': False, 'torch': False}\n/usr/bin/docker\n\nLinger=no\n580.196.07\ne28adce55c3848ba9e4ed153847aba41\n",
+    "err": "ls: cannot access '/data/shared_upload': No such file or directory\nls: cannot access '/models': No such file or directory\nls: cannot access '/workspace': No such file or directory\nls: cannot access '/srv/ride': No such file or directory\n"
+  }
+]

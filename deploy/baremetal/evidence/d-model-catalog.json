@@ -1,0 +1,1 @@
+{"data":[{"id":"qwen-onehalf","object":"model","owned_by":"organization-owner","permission":[],"metadata":{"model_id":"qwen-onehalf","input_modality":"text","max_request_context_length":2048}}],"object":"list"}

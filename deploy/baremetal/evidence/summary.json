@@ -1,0 +1,120 @@
+{
+  "conclusion": "四机 A6000 的 A–D 实机验收通过。最后回滚至 Qwen2.5-0.5B-Instruct，再次完成 32 条真实请求。",
+  "architecture": "tm4 是 Head，jm、tm2、tm3 是 Worker。四台均各有一张 A6000。RIDE 管理 Ray Jobs 与 Instance Controller，Ray Serve 创建模型副本。",
+  "endpoints": "Head tm4。集群内 OpenAI 入口 http://11.11.11.34:24732/ride-v01-a6000-native/v1。部署账户通过 SSH 转发访问本机 http://127.0.0.1:24731/ 和 http://127.0.0.1:24732/ride-v01-a6000-native/v1。当前模型为 qwen-half。",
+  "decisions": {
+    "Bare-metal Bootstrap": {
+      "status": "PASS",
+      "reason": "从 tm4 执行，四台独立 Linux 主机均完成软件准备与真实 GPU tensor 计算。原始 Ansible 回执四台 failed=0。"
+    },
+    "Multi-node Ray": {
+      "status": "PASS",
+      "reason": "4 个实时 Node ID、4 个预期内网地址，每个 Node 注册 1.0 GPU。"
+    },
+    "RIDE Runtime": {
+      "status": "PASS",
+      "reason": "RIDE 管理服务提交模型 Job，Instance Controller 经真实状态接口读回 Ready。控制效果由 Native Model Lifecycle 单独判定。"
+    },
+    "Native Model Lifecycle": {
+      "status": "PASS",
+      "reason": "4→2→4 对应两台设备进程退出与新 PID 建立。杀死一个 Serve Actor 后恢复 4 Ready；停止并重启本项目的 tm3 Worker，节点 ID 更新，随后 32 条请求完成。"
+    },
+    "Incremental Deployment": {
+      "status": "PASS",
+      "reason": "三机 32 条请求后，增加 tm3 并完成 32 条生成。原三副本的 Node ID、Actor ID、Replica ID 以及管理的 Mod Job 保持一致。四机分流为tm2 5 条、tm4 10 条、jm 9 条、tm3 8 条。"
+    },
+    "Model Independence": {
+      "status": "PASS",
+      "reason": "仅更改模型配置，/v1/models 返回 qwen-onehalf，32 条真实生成已关联到四张卡。分流为tm4 11 条、tm2 9 条、jm 5 条、tm3 7 条。"
+    }
+  },
+  "receipts": [
+    "a6000-preflight.json",
+    "access.json",
+    "allocation.json",
+    "apply-first.log",
+    "assets.json",
+    "compat-driver.log",
+    "cuda.json",
+    "default-route.json",
+    "deployment-tests.log",
+    "direct.json",
+    "head-mesh.txt",
+    "head-plan.log",
+    "hosts.json",
+    "image-transfer.json",
+    "physical.json",
+    "registry.json",
+    "rootless.json",
+    "cluster-nodes.log",
+    "bootstrap-real.log",
+    "experiment-a-first.json",
+    "first-real-generation.json",
+    "audit-a.json",
+    "reapply.log",
+    "regression.log",
+    "experiment-a-second.json",
+    "reapply-fixed.log",
+    "acceptance-independent.log",
+    "c-two-physical.json",
+    "c-scale-two.log",
+    "reapply-mount-error.log",
+    "c-scale-four.log",
+    "c-four-physical.json",
+    "c-replica-fault.log",
+    "c-worker-fault.log",
+    "c-recovery.json",
+    "c-live-requests.jsonl",
+    "b-uninstall-four.log",
+    "b-three.json",
+    "b-three-verify.log",
+    "audit-b-three.json",
+    "b-add-fourth.log",
+    "incremental-requests.jsonl",
+    "executed-commands.json",
+    "checkpoint.json",
+    "lock-regression.log",
+    "b-four.json",
+    "audit-b-four.json",
+    "d-model-switch.log",
+    "d-model.json",
+    "audit-d-model.json",
+    "d-model-catalog.json",
+    "d-restore.log",
+    "versions.json",
+    "rollback-initial-three.json",
+    "dashboard-auth.json",
+    "final-status.log",
+    "final-controller.log",
+    "final-code-regression.log",
+    "rollback-correct-capacity.log",
+    "rollback-prior-four.json",
+    "audit-rollback-prior-four.json",
+    "d-repeat-switch.log",
+    "repeat-onehalf.json",
+    "audit-repeat-onehalf.json",
+    "repaired-journal.json",
+    "rollback-fixed.log",
+    "final-service.json",
+    "audit-final-service.json",
+    "final-service-catalog.json",
+    "final-public-response.json"
+  ],
+  "gate_reconciliation": {
+    "first": "PASS",
+    "repeat": "PASS",
+    "scale": "PASS",
+    "fault": "PASS",
+    "add": "PASS",
+    "switch": "PASS",
+    "restore": "PASS"
+  },
+  "operational_notes": [
+    "部署从 tm4 发起，复用已安装的 Ubuntu 22.04 与兼容 NVIDIA 驱动。首次部署使用了 Head 上预先准备并校验的镜像、wheel 与模型缓存。空缓存下载全流程尚未独立验收。",
+    "首次重复部署试图给已挂载的只读镜像目录设置权限，Ansible 失败。修正目录创建后，同一组存活副本完成重复部署验收。",
+    "扩入第四台期间，采样的 32 条请求中 32 条返回 HTTP 200。副本与 Worker 故障窗口采样 27 条，27 条返回 HTTP 200，最大耗时 39.14 秒。",
+    "测试的 Worker 故障只停止本集群的一台 Worker 进程，恢复动作重新启动该进程，随后由 Ray Serve 自动恢复副本。主机断电、Head 故障与操作系统重启恢复未测试。",
+    "模型替换采用先排空上一模型、再启动下一模型。共享使用场景需考虑冷启动期间的可用性。",
+    "首次模型回滚仍保留了初建三机时的容量，原始读回为 3 个 Ready 副本。修正后的部署器在替换模型前读取 Serve 的实际目标容量，扩缩后更新本地记录，验收时再次与清单比较。 修复后的第二次模型切换和回滚均已实测，最终 32 条请求全部对应到四个物理副本。"
+  ]
+}

@@ -1,0 +1,1531 @@
+{
+  "app": "ride-v01-a6000-native-2a000000",
+  "capacity": {
+    "application": "ride-v01-a6000-native-2a000000",
+    "deployed_at": 1796723747.2423732,
+    "deployment": "LLMServer:qwen-onehalf",
+    "ready": 4,
+    "replicas": [
+      {
+        "actor_id": "33e4485ea66a93c32f0b823d02000000",
+        "node_id": "27b8dda62a2497bdfed6f914296c6a4d0ea1fd9f2193ee0a7ce4527f",
+        "node_ip": "11.11.11.32",
+        "pid": 2727054,
+        "replica_id": "7rc2tc6f",
+        "state": "RUNNING"
+      },
+      {
+        "actor_id": "dfba23f1f74ed08b4d66c63a02000000",
+        "node_id": "200f8b9c7b25ecac15b577486592efca244ad65eef4820178d60bd42",
+        "node_ip": "11.11.11.30",
+        "pid": 2034416,
+        "replica_id": "xilfe1fh",
+        "state": "RUNNING"
+      },
+      {
+        "actor_id": "77ed3158fb19b60a030acb3102000000",
+        "node_id": "98e89640d10cc7d6f9559f001b67517468c6b359e2d5dd276cb01082",
+        "node_ip": "11.11.11.34",
+        "pid": 922753,
+        "replica_id": "3flo0mc9",
+        "state": "RUNNING"
+      },
+      {
+        "actor_id": "f6c25e321bf4a264bbd2982802000000",
+        "node_id": "94be26953fa042e9a0a26427a42d3bd063c894be65d2b54448c1d230",
+        "node_ip": "11.11.11.33",
+        "pid": 2579706,
+        "replica_id": "09xnhm2x",
+        "state": "RUNNING"
+      }
+    ],
+    "target": 4
+  },
+  "deployment": "LLMServer:qwen-onehalf",
+  "mod": {
+    "controller_ready": true,
+    "endpoint": "http://127.0.0.1:24731",
+    "executor": "ray",
+    "id": "instance-a6000-native",
+    "identity": {
+      "application": "ride-v01-a6000-native-2a000000",
+      "binding": "6ba86cc4807455ba46133919ef7a753dc7bb3137a6b6415e7a7837d912d5b72c",
+      "deployment": "LLMServer:qwen-onehalf"
+    },
+    "job_id": "ride-controller-a6000-native-1baf4d8a507749caa982a0a6658369c6-4ddf7e86",
+    "job_status": "RUNNING",
+    "kind": "controllers",
+    "ready": true,
+    "status": {
+      "application": "ride-v01-a6000-native-2a000000",
+      "binding": "6ba86cc4807455ba46133919ef7a753dc7bb3137a6b6415e7a7837d912d5b72c",
+      "deployed_at": 1796723747.2423732,
+      "deployment": "LLMServer:qwen-onehalf",
+      "ready": 4,
+      "replicas": [
+        {
+          "actor_id": "33e4485ea66a93c32f0b823d02000000",
+          "node_id": "27b8dda62a2497bdfed6f914296c6a4d0ea1fd9f2193ee0a7ce4527f",
+          "node_ip": "11.11.11.32",
+          "pid": 2727054,
+          "replica_id": "7rc2tc6f",
+          "state": "RUNNING"
+        },
+        {
+          "actor_id": "dfba23f1f74ed08b4d66c63a02000000",
+          "node_id": "200f8b9c7b25ecac15b577486592efca244ad65eef4820178d60bd42",
+          "node_ip": "11.11.11.30",
+          "pid": 2034416,
+          "replica_id": "xilfe1fh",
+          "state": "RUNNING"
+        },
+        {
+          "actor_id": "77ed3158fb19b60a030acb3102000000",
+          "node_id": "98e89640d10cc7d6f9559f001b67517468c6b359e2d5dd276cb01082",
+          "node_ip": "11.11.11.34",
+          "pid": 922753,
+          "replica_id": "3flo0mc9",
+          "state": "RUNNING"
+        },
+        {
+          "actor_id": "f6c25e321bf4a264bbd2982802000000",
+          "node_id": "94be26953fa042e9a0a26427a42d3bd063c894be65d2b54448c1d230",
+          "node_ip": "11.11.11.33",
+          "pid": 2579706,
+          "replica_id": "09xnhm2x",
+          "state": "RUNNING"
+        }
+      ],
+      "target": 4
+    },
+    "type": "instance-serve-scaling"
+  },
+  "nodes": {
+    "11.11.11.30": {
+      "gpu": 1.0,
+      "node_id": "200f8b9c7b25ecac15b577486592efca244ad65eef4820178d60bd42"
+    },
+    "11.11.11.32": {
+      "gpu": 1.0,
+      "node_id": "27b8dda62a2497bdfed6f914296c6a4d0ea1fd9f2193ee0a7ce4527f"
+    },
+    "11.11.11.33": {
+      "gpu": 1.0,
+      "node_id": "94be26953fa042e9a0a26427a42d3bd063c894be65d2b54448c1d230"
+    },
+    "11.11.11.34": {
+      "gpu": 1.0,
+      "node_id": "98e89640d10cc7d6f9559f001b67517468c6b359e2d5dd276cb01082"
+    }
+  },
+  "requests": [
+    {
+      "request_id": "ride-accept-4ae8b77a90d04624b5df0ea4d1e5541f",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "\"Planet 0 is an artificial satellite orbiting Earth.\"",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724071,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-4ae8b77a90d04624b5df0ea4d1e5541f",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 13,
+          "completion_tokens_details": null,
+          "prompt_tokens": 38,
+          "prompt_tokens_details": null,
+          "total_tokens": 51
+        }
+      },
+      "server_request_id": "ride-accept-4ae8b77a90d04624b5df0ea4d1e5541f"
+    },
+    {
+      "request_id": "ride-accept-fa8f5de9be8e4d32a9dbc8bfb3fec4e1",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "The Earth is our home in space.",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724071,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-fa8f5de9be8e4d32a9dbc8bfb3fec4e1",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 9,
+          "completion_tokens_details": null,
+          "prompt_tokens": 38,
+          "prompt_tokens_details": null,
+          "total_tokens": 47
+        }
+      },
+      "server_request_id": "ride-accept-fa8f5de9be8e4d32a9dbc8bfb3fec4e1"
+    },
+    {
+      "request_id": "ride-accept-a3828b0596c0413fafa520c776e5c972",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Planet 2 is a fictional planet featured in various science fiction stories and games.",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724071,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-a3828b0596c0413fafa520c776e5c972",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 17,
+          "completion_tokens_details": null,
+          "prompt_tokens": 38,
+          "prompt_tokens_details": null,
+          "total_tokens": 55
+        }
+      },
+      "server_request_id": "ride-accept-a3828b0596c0413fafa520c776e5c972"
+    },
+    {
+      "request_id": "ride-accept-ad629ff0c28a435cbcf9076c4be00ebc",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "As an artificial intelligence language model, I do not have personal opinions or beliefs. However, I can provide you with some information: Planet 3 is the name",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724071,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-ad629ff0c28a435cbcf9076c4be00ebc",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 38,
+          "prompt_tokens_details": null,
+          "total_tokens": 70
+        }
+      },
+      "server_request_id": "ride-accept-ad629ff0c28a435cbcf9076c4be00ebc"
+    },
+    {
+      "request_id": "ride-accept-8b0da9edae7542958aa761beb52fe239",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Unfortunately, you have not provided enough context for me to generate an appropriate response regarding the planet with the number \"4\". Could you please clarify your question or provide",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724071,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-8b0da9edae7542958aa761beb52fe239",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 38,
+          "prompt_tokens_details": null,
+          "total_tokens": 70
+        }
+      },
+      "server_request_id": "ride-accept-8b0da9edae7542958aa761beb52fe239"
+    },
+    {
+      "request_id": "ride-accept-073f43c53a064b1a8b4c6c7f5fc38748",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "As an AI language model, I do not have personal opinions or beliefs. However, I can provide you with factual information that planets like Earth orbit stars in our",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724071,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-073f43c53a064b1a8b4c6c7f5fc38748",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 38,
+          "prompt_tokens_details": null,
+          "total_tokens": 70
+        }
+      },
+      "server_request_id": "ride-accept-073f43c53a064b1a8b4c6c7f5fc38748"
+    },
+    {
+      "request_id": "ride-accept-08a0a1079cbb4473857bedf679905099",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "\"Planet 6 orbits the star HD 189733 and is part of a binary star system.\"",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724071,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-08a0a1079cbb4473857bedf679905099",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 25,
+          "completion_tokens_details": null,
+          "prompt_tokens": 38,
+          "prompt_tokens_details": null,
+          "total_tokens": 63
+        }
+      },
+      "server_request_id": "ride-accept-08a0a1079cbb4473857bedf679905099"
+    },
+    {
+      "request_id": "ride-accept-6a88facf111e498d89350724112118d6",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "\"Planet 7 is the seventh major planet in our solar system.\"",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724071,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-6a88facf111e498d89350724112118d6",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 15,
+          "completion_tokens_details": null,
+          "prompt_tokens": 38,
+          "prompt_tokens_details": null,
+          "total_tokens": 53
+        }
+      },
+      "server_request_id": "ride-accept-6a88facf111e498d89350724112118d6"
+    },
+    {
+      "request_id": "ride-accept-fa321c41d4934ed49ca448dbd938f994",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "There is no evidence to support the existence of a planet beyond Neptune in our solar system.",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724071,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-fa321c41d4934ed49ca448dbd938f994",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 19,
+          "completion_tokens_details": null,
+          "prompt_tokens": 38,
+          "prompt_tokens_details": null,
+          "total_tokens": 57
+        }
+      },
+      "server_request_id": "ride-accept-fa321c41d4934ed49ca448dbd938f994"
+    },
+    {
+      "request_id": "ride-accept-1073785cf6694b409d99875d33e13324",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "There is ongoing speculation that there may be an undiscovered ninth planet beyond Neptune in our solar system.",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724071,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-1073785cf6694b409d99875d33e13324",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 21,
+          "completion_tokens_details": null,
+          "prompt_tokens": 38,
+          "prompt_tokens_details": null,
+          "total_tokens": 59
+        }
+      },
+      "server_request_id": "ride-accept-1073785cf6694b409d99875d33e13324"
+    },
+    {
+      "request_id": "ride-accept-4a67677fa2154c30bdd0afdd1188cf99",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Planet 10 is the tenth known celestial body orbiting our sun after Pluto and its dwarf status has been revoked.",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724071,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-4a67677fa2154c30bdd0afdd1188cf99",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 25,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 64
+        }
+      },
+      "server_request_id": "ride-accept-4a67677fa2154c30bdd0afdd1188cf99"
+    },
+    {
+      "request_id": "ride-accept-df56a1a46f634e4e920d2045b82ebe94",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "I'm sorry, I cannot provide information on \"planet 11\" as there is no such thing in our current astronomical knowledge. The number of planets in",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724071,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-df56a1a46f634e4e920d2045b82ebe94",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-df56a1a46f634e4e920d2045b82ebe94"
+    },
+    {
+      "request_id": "ride-accept-2e04b25c774944c3acbffa74f3ee76f5",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "I'm sorry, but I couldn't find any information on what \"planet 12\" refers to. Could you please provide more context or clarify your question",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724071,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-2e04b25c774944c3acbffa74f3ee76f5",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-2e04b25c774944c3acbffa74f3ee76f5"
+    },
+    {
+      "request_id": "ride-accept-91212857a8224cab8895d7f38a8789b6",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "The dwarf planet Pluto was reclassified as a \"dwarf planet\" in 2006 and is the ninth largest known object in our solar system.",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724071,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-91212857a8224cab8895d7f38a8789b6",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-91212857a8224cab8895d7f38a8789b6"
+    },
+    {
+      "request_id": "ride-accept-2e86840b08094fae8eadc559e900a724",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "I'm sorry, I don't have any specific information about \"planet 14\". Could you please provide more context or clarify your question?",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724071,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-2e86840b08094fae8eadc559e900a724",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 30,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 69
+        }
+      },
+      "server_request_id": "ride-accept-2e86840b08094fae8eadc559e900a724"
+    },
+    {
+      "request_id": "ride-accept-3f2cc7ef73144511ac48e9b276ae92ef",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "\"Planet 15 orbits the star Proxima Centauri.\"",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724071,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-3f2cc7ef73144511ac48e9b276ae92ef",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 15,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 54
+        }
+      },
+      "server_request_id": "ride-accept-3f2cc7ef73144511ac48e9b276ae92ef"
+    },
+    {
+      "request_id": "ride-accept-82c76b11f8ec405c85aea9f2e790790c",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "I'm sorry, I couldn't find any information on \"planet 16\" that is relevant to your question. Could you please provide more context or clarify",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724073,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-82c76b11f8ec405c85aea9f2e790790c",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-82c76b11f8ec405c85aea9f2e790790c"
+    },
+    {
+      "request_id": "ride-accept-8a36ee09060540128678c743102aa978",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "\"Planet 17 is the name given to an exoplanet discovered in 2015 orbiting the star GJ 3470",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724073,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-8a36ee09060540128678c743102aa978",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-8a36ee09060540128678c743102aa978"
+    },
+    {
+      "request_id": "ride-accept-9e627327a6924721aa021f2a79b55e5f",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "As an AI developed by Alibaba Cloud, I'm not aware of any information specifically about \"planet 18.\" Could you please provide more context or clarify your",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724073,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-9e627327a6924721aa021f2a79b55e5f",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-9e627327a6924721aa021f2a79b55e5f"
+    },
+    {
+      "request_id": "ride-accept-b9a9495158e644afa749aa34a6f95f01",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Unfortunately, I'm unable to provide information on the exoplanet known as \"planet 19\" without additional context or verification, as this name is not",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724073,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-b9a9495158e644afa749aa34a6f95f01",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-b9a9495158e644afa749aa34a6f95f01"
+    },
+    {
+      "request_id": "ride-accept-6149ebab4607458aafa91e81954cb4a8",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "The planet 20 is named after the number of moons it has, as it has twenty moons orbiting around it.",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724073,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-6149ebab4607458aafa91e81954cb4a8",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 26,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 65
+        }
+      },
+      "server_request_id": "ride-accept-6149ebab4607458aafa91e81954cb4a8"
+    },
+    {
+      "request_id": "ride-accept-bdbdb6843e9f4fb3aebcaabc6b345a5f",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "I'm sorry, but there is no known planet named \"21\" in our solar system or the universe as we currently understand it. The naming convention for",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724073,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-bdbdb6843e9f4fb3aebcaabc6b345a5f",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-bdbdb6843e9f4fb3aebcaabc6b345a5f"
+    },
+    {
+      "request_id": "ride-accept-131bd55eab324add90b7ac1c5fbe0f4a",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "I'm sorry, but I cannot provide a short sentence about planet 22 as there is no specific information available regarding this celestial body. Planet 22",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724073,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-131bd55eab324add90b7ac1c5fbe0f4a",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-131bd55eab324add90b7ac1c5fbe0f4a"
+    },
+    {
+      "request_id": "ride-accept-5eaa2ee187524b6ab97a856e36231137",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Unfortunately, there isn't any known planet with the designation \"planet 23\" in our solar system or beyond. The number of planets is currently defined as",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724073,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-5eaa2ee187524b6ab97a856e36231137",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-5eaa2ee187524b6ab97a856e36231137"
+    },
+    {
+      "request_id": "ride-accept-c60d6df7fa554dfab456e9e0aaae010a",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "As of my last update in October 2023, there is no confirmed planet with the number 24 according to current astronomical knowledge.",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724073,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-c60d6df7fa554dfab456e9e0aaae010a",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 31,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 70
+        }
+      },
+      "server_request_id": "ride-accept-c60d6df7fa554dfab456e9e0aaae010a"
+    },
+    {
+      "request_id": "ride-accept-963075e96ffa4f6f98d6485964876dd8",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "I'm sorry, but there is no known planet named \"25\" in our solar system or the Milky Way galaxy. The naming convention for planets typically follows",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724073,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-963075e96ffa4f6f98d6485964876dd8",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-963075e96ffa4f6f98d6485964876dd8"
+    },
+    {
+      "request_id": "ride-accept-3eab4fb0c7584aed89e688be48493d73",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "I'm sorry, but I cannot provide information about or reference to any specific celestial body labeled \"planet 26.\" There may be multiple reasons why such an",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724073,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-3eab4fb0c7584aed89e688be48493d73",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-3eab4fb0c7584aed89e688be48493d73"
+    },
+    {
+      "request_id": "ride-accept-e8aee62c4e1344bfa29f0304f4859117",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "I'm sorry, but there seems to be an error in your query. Planet 27 does not exist as it is just a number representing the order of",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724073,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-e8aee62c4e1344bfa29f0304f4859117",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-e8aee62c4e1344bfa29f0304f4859117"
+    },
+    {
+      "request_id": "ride-accept-3f4da460de814c3bb07f22f298c74981",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "I'm sorry, I couldn't find any information about a \"planet 28\". Could you please provide more context or clarify your question?",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724073,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-3f4da460de814c3bb07f22f298c74981",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 30,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 69
+        }
+      },
+      "server_request_id": "ride-accept-3f4da460de814c3bb07f22f298c74981"
+    },
+    {
+      "request_id": "ride-accept-1bfc373ac30942b080c60dbeca6316a3",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "I'm sorry, I don't have any information about planet 29. Could you please provide more context or clarify your question?",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724073,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-1bfc373ac30942b080c60dbeca6316a3",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 28,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 67
+        }
+      },
+      "server_request_id": "ride-accept-1bfc373ac30942b080c60dbeca6316a3"
+    },
+    {
+      "request_id": "ride-accept-aa9569ebf40f43ae97250c7ffb341b2a",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "I'm sorry, but there seems to be a mistake in your question as \"planet 30\" is not a recognized astronomical object or term. Could you",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724073,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-aa9569ebf40f43ae97250c7ffb341b2a",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-aa9569ebf40f43ae97250c7ffb341b2a"
+    },
+    {
+      "request_id": "ride-accept-e6d4c05e88a0428e8535028cecb06f13",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "I'm sorry, but I don't have any specific information or context about \"planet 31\" to provide a meaningful response with a single short sentence.",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796724073,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-e6d4c05e88a0428e8535028cecb06f13",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-onehalf",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-bba6ddea",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-e6d4c05e88a0428e8535028cecb06f13"
+    }
+  ]
+}

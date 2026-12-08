@@ -1,0 +1,69 @@
+Identity added: /Users/myc/.ssh/id_ed25519 (myc@MYCdeMacBook-Pro.local)
+Lifetime set to 1800 seconds
+ls: cannot access '/home/yancan/ride/a6000-native/state/verify-*.json': No such file or directory
+Traceback (most recent call last):
+  File "/tmp/ride-head-ops.py", line 16, in <module>
+    sp.run(['ssh-agent','sh','-c','ssh-add -t 1800 "$HOME/.ssh/id_ed25519" >&2 && exec "$@"','ride-head','ssh','-A',*cmd(50034)[1:],*sys.argv[1:]],check=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ssh-agent', 'sh', '-c', 'ssh-add -t 1800 "$HOME/.ssh/id_ed25519" >&2 && exec "$@"', 'ride-head', 'ssh', '-A', '-oBatchMode=yes', '-oStrictHostKeyChecking=yes', '-oProxyCommand=ssh -oBatchMode=yes -oStrictHostKeyChecking=yes -oProxyCommand=none -W %h:%p campus-via-91-jump', 'campus-50034', 'while ps -p 818472 >/dev/null; do sleep 5; done; test -n "$(ls ~/ride/a6000-native/state/verify-*.json)"']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/tmp/ride-continue-final.py", line 15, in <module>
+    remote('while ps -p 818472 >/dev/null; do sleep 5; done; test -n "$(ls ~/ride/a6000-native/state/verify-*.json)"')
+  File "/tmp/ride-continue-final.py", line 4, in remote
+    return sp.check_output(['python3','/tmp/ride-head-ops.py',text],text=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 424, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '/tmp/ride-head-ops.py', 'while ps -p 818472 >/dev/null; do sleep 5; done; test -n "$(ls ~/ride/a6000-native/state/verify-*.json)"']' returned non-zero exit status 1.
+Identity added: /Users/myc/.ssh/id_ed25519 (myc@MYCdeMacBook-Pro.local)
+Lifetime set to 1800 seconds
+Identity added: /Users/myc/.ssh/id_ed25519 (myc@MYCdeMacBook-Pro.local)
+Lifetime set to 1800 seconds
+Identity added: /Users/myc/.ssh/id_ed25519 (myc@MYCdeMacBook-Pro.local)
+Lifetime set to 1800 seconds
+Identity added: /Users/myc/.ssh/id_ed25519 (myc@MYCdeMacBook-Pro.local)
+Lifetime set to 1800 seconds
+b-add-fourth
+Identity added: /Users/myc/.ssh/id_ed25519 (myc@MYCdeMacBook-Pro.local)
+Lifetime set to 1800 seconds
+stable 3 4
+Identity added: /Users/myc/.ssh/id_ed25519 (myc@MYCdeMacBook-Pro.local)
+Lifetime set to 1800 seconds
+Identity added: /Users/myc/.ssh/id_ed25519 (myc@MYCdeMacBook-Pro.local)
+Lifetime set to 1800 seconds
+d-model-switch
+Identity added: /Users/myc/.ssh/id_ed25519 (myc@MYCdeMacBook-Pro.local)
+Lifetime set to 1800 seconds
+Identity added: /Users/myc/.ssh/id_ed25519 (myc@MYCdeMacBook-Pro.local)
+Lifetime set to 1800 seconds
+Identity added: /Users/myc/.ssh/id_ed25519 (myc@MYCdeMacBook-Pro.local)
+Lifetime set to 1800 seconds
+Identity added: /Users/myc/.ssh/id_ed25519 (myc@MYCdeMacBook-Pro.local)
+Lifetime set to 1800 seconds
+d-restore
+Identity added: /Users/myc/.ssh/id_ed25519 (myc@MYCdeMacBook-Pro.local)
+Lifetime set to 1800 seconds
+Identity added: /Users/myc/.ssh/id_ed25519 (myc@MYCdeMacBook-Pro.local)
+Lifetime set to 1800 seconds
+Identity added: /Users/myc/.ssh/id_ed25519 (myc@MYCdeMacBook-Pro.local)
+Lifetime set to 1800 seconds
+Traceback (most recent call last):
+  File "/tmp/ride-head-ops.py", line 16, in <module>
+    sp.run(['ssh-agent','sh','-c','ssh-add -t 1800 "$HOME/.ssh/id_ed25519" >&2 && exec "$@"','ride-head','ssh','-A',*cmd(50034)[1:],*sys.argv[1:]],check=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ssh-agent', 'sh', '-c', 'ssh-add -t 1800 "$HOME/.ssh/id_ed25519" >&2 && exec "$@"', 'ride-head', 'ssh', '-A', '-oBatchMode=yes', '-oStrictHostKeyChecking=yes', '-oProxyCommand=ssh -oBatchMode=yes -oStrictHostKeyChecking=yes -oProxyCommand=none -W %h:%p campus-via-91-jump', 'campus-50034', 'cd ~/.local/share/ride-acceptance/20261208-a6000 && python3 cli/inspect_replicas.py cli/four-a6000.json /home/yancan/ride/a6000-native/state/verify-f40e522c160146bcb2f8ce4cb9e6a7fd.json known_hosts audit-final-service.json']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/tmp/ride-continue-final.py", line 24, in <module>
+    op('d-restore','rollback');receipt('final-service');audit('final-service',four);catalog('final-service')
+  File "/tmp/ride-continue-final.py", line 9, in audit
+    remote(f'cd {root} && python3 cli/inspect_replicas.py cli/{config} {shlex.quote(path)} known_hosts {dest}')
+  File "/tmp/ride-continue-final.py", line 4, in remote
+    return sp.check_output(['python3','/tmp/ride-head-ops.py',text],text=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 424, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '/tmp/ride-head-ops.py', 'cd ~/.local/share/ride-acceptance/20261208-a6000 && python3 cli/inspect_replicas.py cli/four-a6000.json /home/yancan/ride/a6000-native/state/verify-f40e522c160146bcb2f8ce4cb9e6a7fd.json known_hosts audit-final-service.json']' returned non-zero exit status 1.

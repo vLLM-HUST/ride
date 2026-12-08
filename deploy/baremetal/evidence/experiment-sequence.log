@@ -1,0 +1,41 @@
+Identity added: /Users/myc/.ssh/id_ed25519 (myc@MYCdeMacBook-Pro.local)
+Lifetime set to 1800 seconds
+stable 4 4
+c-scale-two
+campus-50030 jm
+Tue Dec  8 08:51:21 UTC 2026
+ 
+campus-50032 tm2
+Tue Dec  8 08:51:21 UTC 2026
+ 
+campus-50033 tm3
+Tue Dec  8 08:51:21 UTC 2026
+GPU-bcba43a6-eda3-826e-cf0c-2eda4c2e5240, 2460425, 13872 MiB
+ 
+campus-50034 tm4
+Tue Dec  8 08:51:21 UTC 2026
+GPU-bd39cf18-24d2-f0ea-f260-77ec997a76a6, 776281, 13832 MiB
+ 
+c-scale-four
+campus-50030 jm
+Tue Dec  8 08:56:21 UTC 2026
+GPU-4d611587-c1f5-9f74-a585-a7fc97665b8a, 1923626, 13828 MiB
+ 
+campus-50032 tm2
+Tue Dec  8 08:56:21 UTC 2026
+GPU-a1a8d289-2757-7c59-2f62-c18b6313beaa, 2424452, 13868 MiB
+ 
+campus-50033 tm3
+Tue Dec  8 08:56:21 UTC 2026
+GPU-bcba43a6-eda3-826e-cf0c-2eda4c2e5240, 2460425, 13872 MiB
+ 
+campus-50034 tm4
+Tue Dec  8 08:56:21 UTC 2026
+GPU-bd39cf18-24d2-f0ea-f260-77ec997a76a6, 776281, 13832 MiB
+ 
+c-replica-fault
+c-worker-fault
+Identity added: /Users/myc/.ssh/id_ed25519 (myc@MYCdeMacBook-Pro.local)
+Lifetime set to 1800 seconds
+b-uninstall-four
+b-install-three

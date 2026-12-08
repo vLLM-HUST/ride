@@ -1,0 +1,29 @@
+{
+  "command": "if test -r /var/lib/kubelet/device-plugins/kubelet_internal_checkpoint; then\npython3 - <<'PY'\nimport json\np=\"/var/lib/kubelet/device-plugins/kubelet_internal_checkpoint\"\nx=json.load(open(p))[\"Data\"]\nif isinstance(x,str): x=json.loads(x)\nprint([(e[\"PodUID\"],e[\"ResourceName\"],e[\"DeviceIDs\"]) for e in (x.get(\"PodDeviceEntries\") or []) if \"nvidia\" in e[\"ResourceName\"]])\nPY\nelse echo 'device allocation checkpoint inaccessible to operator'; fi\ncommand -v kubectl; if test -r ~/.kube/config && command -v kubectl >/dev/null; then kubectl auth can-i list pods --all-namespaces --request-timeout=4s; fi\nnvidia-smi --query-compute-apps=gpu_uuid,pid,used_memory --format=csv\n",
+  "nodes": [
+    {
+      "host": "campus-50030",
+      "rc": 0,
+      "out": "device allocation checkpoint inaccessible to operator\ngpu_uuid, pid, used_gpu_memory [MiB]\n",
+      "err": ""
+    },
+    {
+      "host": "campus-50032",
+      "rc": 0,
+      "out": "device allocation checkpoint inaccessible to operator\ngpu_uuid, pid, used_gpu_memory [MiB]\n",
+      "err": ""
+    },
+    {
+      "host": "campus-50033",
+      "rc": 0,
+      "out": "device allocation checkpoint inaccessible to operator\ngpu_uuid, pid, used_gpu_memory [MiB]\n",
+      "err": ""
+    },
+    {
+      "host": "campus-50034",
+      "rc": 0,
+      "out": "device allocation checkpoint inaccessible to operator\ngpu_uuid, pid, used_gpu_memory [MiB]\n",
+      "err": ""
+    }
+  ]
+}

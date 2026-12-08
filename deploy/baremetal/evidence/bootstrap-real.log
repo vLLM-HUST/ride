@@ -1,0 +1,169 @@
+
+PLAY [Install the locked native engine environment on a physical host] *********
+
+TASK [Inspect target directory] ************************************************
+ok: [n0]
+ok: [n1]
+ok: [n3]
+ok: [n2]
+
+TASK [Read existing deployment identity] ***************************************
+skipping: [n0]
+skipping: [n1]
+skipping: [n2]
+skipping: [n3]
+
+TASK [Refuse to adopt other directories] ***************************************
+skipping: [n0]
+skipping: [n1]
+skipping: [n2]
+skipping: [n3]
+
+TASK [Make the user-owned installation] ****************************************
+changed: [n3] => (item=)
+changed: [n2] => (item=)
+changed: [n1] => (item=)
+changed: [n0] => (item=)
+changed: [n0] => (item=models)
+changed: [n3] => (item=models)
+changed: [n1] => (item=models)
+changed: [n2] => (item=models)
+changed: [n0] => (item=engine)
+changed: [n3] => (item=engine)
+changed: [n1] => (item=engine)
+changed: [n2] => (item=engine)
+changed: [n0] => (item=tmp)
+changed: [n3] => (item=tmp)
+changed: [n1] => (item=tmp)
+changed: [n2] => (item=tmp)
+
+TASK [Persist ownership] *******************************************************
+changed: [n0]
+changed: [n3]
+changed: [n1]
+changed: [n2]
+
+TASK [Stage runtime, lifecycle adapter and public probe] ***********************
+changed: [n0] => (item=image_node.py)
+changed: [n3] => (item=image_node.py)
+changed: [n1] => (item=image_node.py)
+changed: [n2] => (item=image_node.py)
+changed: [n0] => (item=image_app.py)
+changed: [n3] => (item=image_app.py)
+changed: [n1] => (item=image_app.py)
+changed: [n2] => (item=image_app.py)
+changed: [n0] => (item=baremetal.py)
+changed: [n1] => (item=baremetal.py)
+changed: [n3] => (item=baremetal.py)
+changed: [n2] => (item=baremetal.py)
+changed: [n0] => (item=probe.py)
+changed: [n1] => (item=probe.py)
+changed: [n3] => (item=probe.py)
+changed: [n2] => (item=probe.py)
+
+TASK [Stage protected shared configuration] ************************************
+changed: [n0] => (item=None)
+changed: [n3] => (item=None)
+changed: [n1] => (item=None)
+changed: [n2] => (item=None)
+changed: [n0] => (item=None)
+changed: [n1] => (item=None)
+changed: [n3] => (item=None)
+changed: [n2] => (item=None)
+changed: [n0] => (item=None)
+changed: [n3] => (item=None)
+changed: [n1] => (item=None)
+changed: [n2] => (item=None)
+changed: [n0] => (item=None)
+changed: [n0]
+changed: [n3] => (item=None)
+changed: [n3]
+changed: [n1] => (item=None)
+changed: [n1]
+changed: [n2] => (item=None)
+changed: [n2]
+
+TASK [Stage physical placement] ************************************************
+changed: [n0]
+changed: [n1]
+changed: [n3]
+changed: [n2]
+
+TASK [Transfer immutable assets from head using rsync] *************************
+changed: [n0 -> localhost] => (item={'source': 'engine.sqfs', 'destination': 'engine.sqfs'})
+changed: [n0 -> localhost] => (item={'source': 'engine.sha256', 'destination': 'engine.sha256'})
+changed: [n0 -> localhost] => (item={'source': 'tools/fuse/', 'destination': 'fuse/'})
+changed: [n0 -> localhost] => (item={'source': 'overlay/', 'destination': 'overlay/'})
+changed: [n0 -> localhost] => (item={'source': '0.5B/', 'destination': 'models/7ae557604adf67be50417f59c2c2f167def9a775/'})
+changed: [n2 -> localhost] => (item={'source': 'engine.sqfs', 'destination': 'engine.sqfs'})
+changed: [n1 -> localhost] => (item={'source': 'engine.sqfs', 'destination': 'engine.sqfs'})
+changed: [n3 -> localhost] => (item={'source': 'engine.sqfs', 'destination': 'engine.sqfs'})
+changed: [n2 -> localhost] => (item={'source': 'engine.sha256', 'destination': 'engine.sha256'})
+changed: [n1 -> localhost] => (item={'source': 'engine.sha256', 'destination': 'engine.sha256'})
+changed: [n3 -> localhost] => (item={'source': 'engine.sha256', 'destination': 'engine.sha256'})
+changed: [n2 -> localhost] => (item={'source': 'tools/fuse/', 'destination': 'fuse/'})
+changed: [n1 -> localhost] => (item={'source': 'tools/fuse/', 'destination': 'fuse/'})
+changed: [n3 -> localhost] => (item={'source': 'tools/fuse/', 'destination': 'fuse/'})
+changed: [n2 -> localhost] => (item={'source': 'overlay/', 'destination': 'overlay/'})
+changed: [n1 -> localhost] => (item={'source': 'overlay/', 'destination': 'overlay/'})
+changed: [n3 -> localhost] => (item={'source': 'overlay/', 'destination': 'overlay/'})
+changed: [n3 -> localhost] => (item={'source': '0.5B/', 'destination': 'models/7ae557604adf67be50417f59c2c2f167def9a775/'})
+changed: [n2 -> localhost] => (item={'source': '0.5B/', 'destination': 'models/7ae557604adf67be50417f59c2c2f167def9a775/'})
+changed: [n1 -> localhost] => (item={'source': '0.5B/', 'destination': 'models/7ae557604adf67be50417f59c2c2f167def9a775/'})
+
+TASK [Verify rootfs and mount it read-only] ************************************
+changed: [n3]
+changed: [n0]
+changed: [n1]
+changed: [n2]
+
+TASK [Check model bytes and run engine-side real device computation] ***********
+changed: [n3]
+changed: [n2]
+changed: [n1]
+changed: [n0]
+
+TASK [ansible.builtin.debug] ***************************************************
+ok: [n0] => {
+    "identity.stdout": {
+        "device": "NVIDIA RTX A6000",
+        "engine": "0.30.1rc1.dev535+gd2125ea68",
+        "ray": "2.60.0",
+        "torch": "2.13.0+cu130",
+        "value": 1.0
+    }
+}
+ok: [n1] => {
+    "identity.stdout": {
+        "device": "NVIDIA RTX A6000",
+        "engine": "0.30.1rc1.dev535+gd2125ea68",
+        "ray": "2.60.0",
+        "torch": "2.13.0+cu130",
+        "value": 1.0
+    }
+}
+ok: [n2] => {
+    "identity.stdout": {
+        "device": "NVIDIA RTX A6000",
+        "engine": "0.30.1rc1.dev535+gd2125ea68",
+        "ray": "2.60.0",
+        "torch": "2.13.0+cu130",
+        "value": 1.0
+    }
+}
+ok: [n3] => {
+    "identity.stdout": {
+        "device": "NVIDIA RTX A6000",
+        "engine": "0.30.1rc1.dev535+gd2125ea68",
+        "ray": "2.60.0",
+        "torch": "2.13.0+cu130",
+        "value": 1.0
+    }
+}
+
+PLAY RECAP *********************************************************************
+n0                         : ok=10   changed=8    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+n1                         : ok=10   changed=8    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+n2                         : ok=10   changed=8    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+n3                         : ok=10   changed=8    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+

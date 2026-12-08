@@ -1,0 +1,3 @@
+2026-12-08 08:39:27,502	INFO worker.py:1841 -- Connecting to existing Ray cluster at address: 11.11.11.34:24730...
+2026-12-08 08:39:30,873	INFO worker.py:2029 -- Connected to Ray cluster. View the dashboard at [1m[32mhttp://127.0.0.1:24731 [39m[22m
+{"11.11.11.34": {"node_id": "2d7d22a3b6e0592453b391026bc9a7ea525c647d740032e8c259bf7a", "gpu": 1.0}, "11.11.11.30": {"node_id": "d0d1348171fe8889cd1347e726845144cfb6da327151345850ab69ad", "gpu": 1.0}, "11.11.11.33": {"node_id": "e76722ef16786854b133ea4d9f3c3af027357b4a2894d64aba02d2dc", "gpu": 1.0}, "11.11.11.32": {"node_id": "c1e6a127e0941c184094dbc30c9ebc06d4e59589db0906d9a86ae13d", "gpu": 1.0}}

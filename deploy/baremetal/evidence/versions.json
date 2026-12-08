@@ -1,0 +1,75 @@
+{
+  "node": "tm4",
+  "model": {
+    "gpu_memory_utilization": 0.3,
+    "id": "qwen-onehalf",
+    "max_model_len": 2048,
+    "replicas": 4,
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "tp": 1
+  },
+  "weights": {
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "files": {
+      "LICENSE": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab",
+      "config.json": "f81ead14ab072d65a07817f83a3ee0e5a1890d10",
+      "generation_config.json": "dfc11073787daf1b0f9c0f1499487ab5f4c93738",
+      "merges.txt": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+      "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "tokenizer.json": "443909a61d429dff23010e5bddd28ff530edda00",
+      "tokenizer_config.json": "07bfe0640cb5a0037f9322287fbfc682806cf672",
+      "vocab.json": "4783fe10ac3adce15ac8f358ef5462739852c569"
+    }
+  },
+  "sha256": {
+    "image_app.py": "30f4f7f991f0bf1b032fe7cd9962b0b5f1da0ca641ed7f6156a8abc4445a7460",
+    "image_node.py": "9269859449537e7eddf9e83af1b739541965da67fa43635f02a7a0f15c4187e8",
+    "baremetal.py": "a7339a7b5bb56289bc52ec96581005a0f671a8629b225ff5aeddb94b5beedcd4"
+  },
+  "engine": {
+    "cuda_api": 13000,
+    "engine": "0.30.1rc1.dev535+gd2125ea68",
+    "manifest_sha256": "5ec4779226f0fa877acfcceabd23d7b89ee0b40365235ad4b716e59934789e29",
+    "repository": "https://11.11.11.31:32050/nvidia-cloud/devbox-vllm"
+  },
+  "local_match": true,
+  "source_sha": "ca89e6b882ce7ad73cbaa28e5c0d753c04df716f",
+  "overlay": {
+    "boto3-1.40.70-py3-none-any.whl": "e8c2f4f4cb36297270f1023ebe5b100333e0e88ab6457a9687d80143d2e15bf9",
+    "botocore-1.40.70-py3-none-any.whl": "4a394ad25f5d9f1ef0bed610365744523eeb5c22de6862ab25d8c93f9f6d295c",
+    "grpcio_reflection-1.76.0-py3-none-any.whl": "d7c43f2047a2a9c9320a5905aa7133c677977436b5f63e6a868e507864a11c73",
+    "jmespath-1.0.1-py3-none-any.whl": "02e2e4cc71b5bcab88332eebf907519190dd9e6e82107fa7f83b1003a6252980",
+    "pyarrow-22.0.0-cp312-cp312-manylinux_2_28_x86_64.whl": "c6c791b09c57ed76a18b03f2631753a4960eefbbca80f846da8baefc6491fcfe",
+    "ray-2.60.0-cp312-cp312-manylinux2014_x86_64.whl": "b951b40965947a63615830916be04f26440d234de1e9a29dbf2155d03fa9ad2a",
+    "ray_haproxy-2.8.25-py3-none-manylinux_2_17_x86_64.whl": "51671f11afb571ed5b37042f9287daf48de235f2d32ad18b732ee9587e9ad076",
+    "ride_control_plane-0.3.5rc2-py3-none-any.whl": "867f53379a11416587c295794fd5cfd3faabf235f1c4cc21ef715cde35d5e6e2",
+    "ride_instance_controller-0.1.7+serve260.4-py3-none-any.whl": "df824956ef395e3cc37b55e01880623600ba29de2a06aecf42e54c54f726d4e1",
+    "s3transfer-0.14.0-py3-none-any.whl": "ea3b790c7077558ed1f02a3072fb3cb992bbbd253392f4b6e9e8976941c7d456",
+    "setuptools-79.0.1-py3-none-any.whl": "e147c0549f27767ba362f9da434eab9c5dc0045d5304feb602a0af001089fc51",
+    "supervisor-4.2.5-py2.py3-none-any.whl": "2ecaede32fc25af814696374b79e42644ecaba5c09494c51016ffda9602d0f08"
+  },
+  "engine_provenance": {
+    "oci_manifest": "5ec4779226f0fa877acfcceabd23d7b89ee0b40365235ad4b716e59934789e29",
+    "oci_config": "sha256:903fb910774b8b17b4d83bb2671472eebc593bce12a30982b8b6ba40a22ab865",
+    "layers": 45,
+    "layers_bytes": 22903333061,
+    "squashfs_sha256": "07283d1142eaab9755224a3724c60f093404d01294cc1d9152152f6e9121dcd8",
+    "squashfs_bytes": 7025950720,
+    "overlay": {
+      "boto3-1.40.70-py3-none-any.whl": "e8c2f4f4cb36297270f1023ebe5b100333e0e88ab6457a9687d80143d2e15bf9",
+      "botocore-1.40.70-py3-none-any.whl": "4a394ad25f5d9f1ef0bed610365744523eeb5c22de6862ab25d8c93f9f6d295c",
+      "grpcio_reflection-1.76.0-py3-none-any.whl": "d7c43f2047a2a9c9320a5905aa7133c677977436b5f63e6a868e507864a11c73",
+      "jmespath-1.0.1-py3-none-any.whl": "02e2e4cc71b5bcab88332eebf907519190dd9e6e82107fa7f83b1003a6252980",
+      "pyarrow-22.0.0-cp312-cp312-manylinux_2_28_x86_64.whl": "c6c791b09c57ed76a18b03f2631753a4960eefbbca80f846da8baefc6491fcfe",
+      "ray-2.60.0-cp312-cp312-manylinux2014_x86_64.whl": "b951b40965947a63615830916be04f26440d234de1e9a29dbf2155d03fa9ad2a",
+      "ray_haproxy-2.8.25-py3-none-manylinux_2_17_x86_64.whl": "51671f11afb571ed5b37042f9287daf48de235f2d32ad18b732ee9587e9ad076",
+      "ride_control_plane-0.3.5rc2-py3-none-any.whl": "867f53379a11416587c295794fd5cfd3faabf235f1c4cc21ef715cde35d5e6e2",
+      "ride_instance_controller-0.1.7+serve260.4-py3-none-any.whl": "df824956ef395e3cc37b55e01880623600ba29de2a06aecf42e54c54f726d4e1",
+      "s3transfer-0.14.0-py3-none-any.whl": "ea3b790c7077558ed1f02a3072fb3cb992bbbd253392f4b6e9e8976941c7d456",
+      "setuptools-79.0.1-py3-none-any.whl": "e147c0549f27767ba362f9da434eab9c5dc0045d5304feb602a0af001089fc51",
+      "supervisor-4.2.5-py2.py3-none-any.whl": "2ecaede32fc25af814696374b79e42644ecaba5c09494c51016ffda9602d0f08"
+    }
+  }
+}

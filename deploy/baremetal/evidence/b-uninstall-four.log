@@ -1,0 +1,29 @@
+Identity added: /Users/myc/.ssh/id_ed25519 (myc@MYCdeMacBook-Pro.local)
+Lifetime set to 1800 seconds
+Operation evidence /home/yancan/.local/state/ride-images/a6000-native/20261208-170647-7n60an4a
+g 4 replicas from Deployment(name='LLMServer:qwen-half', app='ride-v01-a6000-native-06000000').
+[36m(ServeController pid=766590)[0m INFO 2026-12-08 09:06:55,469 controller 766590 -- Removing 1 replica from Deployment(name='OpenAiIngress', app='ride-v01-a6000-native-06000000').
+[36m(JobSupervisor pid=767432)[0m 2026-12-08 09:06:56,352	INFO job_supervisor.py:417 -- Job a6000-native-management-2329f51e76da has been terminated gracefully with SIGTERM. job_id=03000000 worker_id=1ad86cc37c3dbdd544fe778beb017c39f08b9c11bc2c264eee8bde9c node_id=2d7d22a3b6e0592453b391026bc9a7ea525c647d740032e8c259bf7a actor_id=2dcbbd2f0ac023600c53d2b203000000 task_id=44bfa4a5859b21ac2dcbbd2f0ac023600c53d2b203000000 task_name=JobSupervisor.run task_func_name=ray.dashboard.modules.job.job_supervisor.JobSupervisor.run actor_name=_ray_internal_job_actor_a6000-native-management-2329f51e76da timestamp_ns=1796720816353102786
+[36m(ServeReplica:ride-v01-a6000-native-06000000:LLMServer:qwen-half pid=1919994, ip=11.11.11.30)[0m (EngineCore pid=1922446) INFO 12-08 09:06:57 [core.py:1460] [shutdown] EngineCore: trigger received signal=SIGTERM
+[36m(ServeReplica:ride-v01-a6000-native-06000000:LLMServer:qwen-half pid=1919994, ip=11.11.11.30)[0m (EngineCore pid=1922446) INFO 12-08 09:06:57 [core.py:1609] [shutdown] EngineCore: start mode=abort timeout=0s
+[36m(ServeReplica:ride-v01-a6000-native-06000000:LLMServer:qwen-half pid=1919994, ip=11.11.11.30)[0m (EngineCore pid=1922446) INFO 12-08 09:06:57 [core.py:1640] [shutdown] EngineCore: request processing complete; starting resource teardown
+[36m(ServeReplica:ride-v01-a6000-native-06000000:LLMServer:qwen-half pid=1919994, ip=11.11.11.30)[0m (EngineCore pid=1922446) INFO 12-08 09:06:57 [core.py:1473] [shutdown] EngineCore: exiting busy loop
+[36m(ServeController pid=766590)[0m INFO 2026-12-08 09:06:57,491 controller 766590 -- Replica(id='t4n5e5e9', deployment='LLMServer:qwen-half', app='ride-v01-a6000-native-06000000') is stopped.
+[36m(ServeController pid=766590)[0m INFO 2026-12-08 09:06:57,496 controller 766590 -- Replica(id='h6o4600i', deployment='LLMServer:qwen-half', app='ride-v01-a6000-native-06000000') is stopped.
+[36m(ServeController pid=766590)[0m INFO 2026-12-08 09:06:57,501 controller 766590 -- Replica(id='1963prth', deployment='LLMServer:qwen-half', app='ride-v01-a6000-native-06000000') is stopped.
+[36m(ServeController pid=766590)[0m INFO 2026-12-08 09:06:57,506 controller 766590 -- Replica(id='18dsybn6', deployment='LLMServer:qwen-half', app='ride-v01-a6000-native-06000000') is stopped.
+[36m(ServeController pid=766590)[0m INFO 2026-12-08 09:06:57,508 controller 766590 -- Replica(id='15nyl9tv', deployment='OpenAiIngress', app='ride-v01-a6000-native-06000000') is stopped.
+[36m(ServeReplica:ride-v01-a6000-native-06000000:LLMServer:qwen-half pid=2488835, ip=11.11.11.33)[0m (EngineCore pid=2491112) INFO 12-08 09:06:57 [core.py:1460] [shutdown] EngineCore: trigger received signal=SIGTERM[32m [repeated 3x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(ServeReplica:ride-v01-a6000-native-06000000:LLMServer:qwen-half pid=2488835, ip=11.11.11.33)[0m (EngineCore pid=2491112) INFO 12-08 09:06:57 [core.py:1609] [shutdown] EngineCore: start mode=abort timeout=0s[32m [repeated 3x across cluster][0m
+[36m(ServeReplica:ride-v01-a6000-native-06000000:LLMServer:qwen-half pid=2488835, ip=11.11.11.33)[0m (EngineCore pid=2491112) INFO 12-08 09:06:57 [core.py:1640] [shutdown] EngineCore: request processing complete; starting resource teardown[32m [repeated 3x across cluster][0m
+[36m(ServeReplica:ride-v01-a6000-native-06000000:LLMServer:qwen-half pid=2488835, ip=11.11.11.33)[0m (EngineCore pid=2491112) INFO 12-08 09:06:57 [core.py:1473] [shutdown] EngineCore: exiting busy loop[32m [repeated 3x across cluster][0m
+
+Shut down
+{"retired": "/home/yancan/ride/a6000-native.retired-1796720820963565020", "root_exists": false, "mount_released": true}
+Shut down
+{"retired": "/home/yancan/ride/a6000-native.retired-1796720824832932243", "root_exists": false, "mount_released": true}
+Shut down
+{"retired": "/home/yancan/ride/a6000-native.retired-1796720828716444395", "root_exists": false, "mount_released": true}
+Shut down
+{"retired": "/home/yancan/ride/a6000-native.retired-1796720832308502554", "root_exists": false, "mount_released": true}
+Completed operation uninstall evidence /home/yancan/.local/state/ride-images/a6000-native/20261208-170647-7n60an4a

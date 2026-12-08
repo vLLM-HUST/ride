@@ -1,0 +1,41 @@
+{
+  "command": "ssh -oBatchMode=yes -oStrictHostKeyChecking=yes -oConnectTimeout=4 -oConnectionAttempts=1 HOST uname -sm",
+  "result": [
+    {
+      "host": "campus-50007",
+      "rc": 255,
+      "stdout": "",
+      "stderr": "Connection timed out during banner exchange\nConnection to UNKNOWN port 65535 timed out\n"
+    },
+    {
+      "host": "campus-50030",
+      "rc": 255,
+      "stdout": "",
+      "stderr": "Connection timed out during banner exchange\nConnection to UNKNOWN port 65535 timed out\n"
+    },
+    {
+      "host": "campus-50031",
+      "rc": 255,
+      "stdout": "",
+      "stderr": "Connection timed out during banner exchange\nConnection to UNKNOWN port 65535 timed out\n"
+    },
+    {
+      "host": "campus-50032",
+      "rc": 255,
+      "stdout": "",
+      "stderr": "Connection timed out during banner exchange\nConnection to UNKNOWN port 65535 timed out\n"
+    },
+    {
+      "host": "campus-50033",
+      "rc": 255,
+      "stdout": "",
+      "stderr": "Connection timed out during banner exchange\nConnection to UNKNOWN port 65535 timed out\n"
+    },
+    {
+      "host": "campus-50034",
+      "rc": 255,
+      "stdout": "",
+      "stderr": "Connection timed out during banner exchange\nConnection to UNKNOWN port 65535 timed out\n"
+    }
+  ]
+}

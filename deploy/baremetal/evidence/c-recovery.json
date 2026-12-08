@@ -1,0 +1,1531 @@
+{
+  "app": "ride-v01-a6000-native-06000000",
+  "capacity": {
+    "application": "ride-v01-a6000-native-06000000",
+    "deployed_at": 1796719256.1011374,
+    "deployment": "LLMServer:qwen-half",
+    "ready": 4,
+    "replicas": [
+      {
+        "actor_id": "6ea9950ce58fa4c107f64b6102000000",
+        "node_id": "2d7d22a3b6e0592453b391026bc9a7ea525c647d740032e8c259bf7a",
+        "node_ip": "11.11.11.34",
+        "pid": 769702,
+        "replica_id": "t4n5e5e9",
+        "state": "RUNNING"
+      },
+      {
+        "actor_id": "6a6f0c9dae94abc83ac94f4e02000000",
+        "node_id": "d0d1348171fe8889cd1347e726845144cfb6da327151345850ab69ad",
+        "node_ip": "11.11.11.30",
+        "pid": 1919994,
+        "replica_id": "h6o4600i",
+        "state": "RUNNING"
+      },
+      {
+        "actor_id": "da57088d0366d170468626a902000000",
+        "node_id": "c1e6a127e0941c184094dbc30c9ebc06d4e59589db0906d9a86ae13d",
+        "node_ip": "11.11.11.32",
+        "pid": 2408380,
+        "replica_id": "1963prth",
+        "state": "RUNNING"
+      },
+      {
+        "actor_id": "38650d20da1a2e1ea588220a02000000",
+        "node_id": "f4ac52bb4623a54b8baecd14b3bb9eb36bbe06cd57efa4017e0a6ea9",
+        "node_ip": "11.11.11.33",
+        "pid": 2488835,
+        "replica_id": "18dsybn6",
+        "state": "RUNNING"
+      }
+    ],
+    "target": 4
+  },
+  "deployment": "LLMServer:qwen-half",
+  "mod": {
+    "controller_ready": true,
+    "endpoint": "http://127.0.0.1:24731",
+    "executor": "ray",
+    "id": "instance-a6000-native",
+    "identity": {
+      "application": "ride-v01-a6000-native-06000000",
+      "binding": "473cc4de6ca5df2c4542ba1c897141f3f0f47fb80d8daf6ec952cbaf788839ac",
+      "deployment": "LLMServer:qwen-half"
+    },
+    "job_id": "ride-controller-a6000-native-5e88724d9d4d49d593dbfebadbc8736d-9cd9d1a2",
+    "job_status": "RUNNING",
+    "kind": "controllers",
+    "ready": true,
+    "status": {
+      "application": "ride-v01-a6000-native-06000000",
+      "binding": "473cc4de6ca5df2c4542ba1c897141f3f0f47fb80d8daf6ec952cbaf788839ac",
+      "deployed_at": 1796719256.1011374,
+      "deployment": "LLMServer:qwen-half",
+      "ready": 4,
+      "replicas": [
+        {
+          "actor_id": "6ea9950ce58fa4c107f64b6102000000",
+          "node_id": "2d7d22a3b6e0592453b391026bc9a7ea525c647d740032e8c259bf7a",
+          "node_ip": "11.11.11.34",
+          "pid": 769702,
+          "replica_id": "t4n5e5e9",
+          "state": "RUNNING"
+        },
+        {
+          "actor_id": "6a6f0c9dae94abc83ac94f4e02000000",
+          "node_id": "d0d1348171fe8889cd1347e726845144cfb6da327151345850ab69ad",
+          "node_ip": "11.11.11.30",
+          "pid": 1919994,
+          "replica_id": "h6o4600i",
+          "state": "RUNNING"
+        },
+        {
+          "actor_id": "da57088d0366d170468626a902000000",
+          "node_id": "c1e6a127e0941c184094dbc30c9ebc06d4e59589db0906d9a86ae13d",
+          "node_ip": "11.11.11.32",
+          "pid": 2408380,
+          "replica_id": "1963prth",
+          "state": "RUNNING"
+        },
+        {
+          "actor_id": "38650d20da1a2e1ea588220a02000000",
+          "node_id": "f4ac52bb4623a54b8baecd14b3bb9eb36bbe06cd57efa4017e0a6ea9",
+          "node_ip": "11.11.11.33",
+          "pid": 2488835,
+          "replica_id": "18dsybn6",
+          "state": "RUNNING"
+        }
+      ],
+      "target": 4
+    },
+    "type": "instance-serve-scaling"
+  },
+  "nodes": {
+    "11.11.11.30": {
+      "gpu": 1.0,
+      "node_id": "d0d1348171fe8889cd1347e726845144cfb6da327151345850ab69ad"
+    },
+    "11.11.11.32": {
+      "gpu": 1.0,
+      "node_id": "c1e6a127e0941c184094dbc30c9ebc06d4e59589db0906d9a86ae13d"
+    },
+    "11.11.11.33": {
+      "gpu": 1.0,
+      "node_id": "f4ac52bb4623a54b8baecd14b3bb9eb36bbe06cd57efa4017e0a6ea9"
+    },
+    "11.11.11.34": {
+      "gpu": 1.0,
+      "node_id": "2d7d22a3b6e0592453b391026bc9a7ea525c647d740032e8c259bf7a"
+    }
+  },
+  "requests": [
+    {
+      "request_id": "ride-accept-f1cbf3ea385448bc9c7a798f949084c7",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "The planet of 0 is an intriguing and mysterious world that lies beyond our understanding, characterized by its unique chemical composition and the bizarre phenomena it exhibits, such as",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720801,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-f1cbf3ea385448bc9c7a798f949084c7",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 38,
+          "prompt_tokens_details": null,
+          "total_tokens": 70
+        }
+      },
+      "server_request_id": "ride-accept-f1cbf3ea385448bc9c7a798f949084c7"
+    },
+    {
+      "request_id": "ride-accept-b6e907001b6e48539561934b13b3601f",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Planet 1 is a fascinating and unique world in the universe, known for its rich diversity of life forms that have adapted to its extreme conditions, including a thick",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720801,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-b6e907001b6e48539561934b13b3601f",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 38,
+          "prompt_tokens_details": null,
+          "total_tokens": 70
+        }
+      },
+      "server_request_id": "ride-accept-b6e907001b6e48539561934b13b3601f"
+    },
+    {
+      "request_id": "ride-accept-126105c724d8474c8f70b2d5c55365db",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Planet 2 is a fascinating and intriguing celestial body that orbits in the same region of our solar system as Earth. This makes it an ideal candidate for studying its",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720801,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-126105c724d8474c8f70b2d5c55365db",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 38,
+          "prompt_tokens_details": null,
+          "total_tokens": 70
+        }
+      },
+      "server_request_id": "ride-accept-126105c724d8474c8f70b2d5c55365db"
+    },
+    {
+      "request_id": "ride-accept-52e855f8e53f4e12989cb00dbcbddc05",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "The planet named 3 is a fascinating world in the universe that orbits a star much like our Sun. It's known for its unique atmosphere, which is composed",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720801,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-52e855f8e53f4e12989cb00dbcbddc05",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 38,
+          "prompt_tokens_details": null,
+          "total_tokens": 70
+        }
+      },
+      "server_request_id": "ride-accept-52e855f8e53f4e12989cb00dbcbddc05"
+    },
+    {
+      "request_id": "ride-accept-2169b9eff804491a90b722bd7a59db58",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Planet 4 is a distant and potentially habitable exoplanet located beyond the orbit of Neptune in the Kuiper Belt. It orbits within the system's Ro",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720801,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-2169b9eff804491a90b722bd7a59db58",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 38,
+          "prompt_tokens_details": null,
+          "total_tokens": 70
+        }
+      },
+      "server_request_id": "ride-accept-2169b9eff804491a90b722bd7a59db58"
+    },
+    {
+      "request_id": "ride-accept-6e75b2781bfc4eaeb95dca04bf1684c7",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Planet 5 is a unique and fascinating celestial body that orbits the star system of 40 Cygni. Its discovery marked a significant milestone in our understanding of",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720801,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-6e75b2781bfc4eaeb95dca04bf1684c7",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 38,
+          "prompt_tokens_details": null,
+          "total_tokens": 70
+        }
+      },
+      "server_request_id": "ride-accept-6e75b2781bfc4eaeb95dca04bf1684c7"
+    },
+    {
+      "request_id": "ride-accept-92c2f5d90d7546729442208cc83dbabf",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Planet 6 is a unique and fascinating celestial body orbiting the star HD 209458, located approximately 130 light-years away",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720801,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-92c2f5d90d7546729442208cc83dbabf",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 38,
+          "prompt_tokens_details": null,
+          "total_tokens": 70
+        }
+      },
+      "server_request_id": "ride-accept-92c2f5d90d7546729442208cc83dbabf"
+    },
+    {
+      "request_id": "ride-accept-bb5b9cfb7701427989fd22ba89ef82df",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Planet 7 is a hypothetical planet located in the habitable zone of its star system, where conditions for life as we know it could potentially exist.",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720801,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-bb5b9cfb7701427989fd22ba89ef82df",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 31,
+          "completion_tokens_details": null,
+          "prompt_tokens": 38,
+          "prompt_tokens_details": null,
+          "total_tokens": 69
+        }
+      },
+      "server_request_id": "ride-accept-bb5b9cfb7701427989fd22ba89ef82df"
+    },
+    {
+      "request_id": "ride-accept-d716c40902bb485fb190cad44a33aa21",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Planet 8 is an exoplanet discovered in the Kuiper Belt, located approximately 10 billion kilometers from Earth and beyond our solar system. It was",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720801,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-d716c40902bb485fb190cad44a33aa21",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 38,
+          "prompt_tokens_details": null,
+          "total_tokens": 70
+        }
+      },
+      "server_request_id": "ride-accept-d716c40902bb485fb190cad44a33aa21"
+    },
+    {
+      "request_id": "ride-accept-68e9b9d79a8a4b99a034ff8b166c8a67",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Planet 9 is an uncharted celestial body that orbits within the solar system and has been observed by astronomers as it passes through our solar system's habitable zone",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720801,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-68e9b9d79a8a4b99a034ff8b166c8a67",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 38,
+          "prompt_tokens_details": null,
+          "total_tokens": 70
+        }
+      },
+      "server_request_id": "ride-accept-68e9b9d79a8a4b99a034ff8b166c8a67"
+    },
+    {
+      "request_id": "ride-accept-cbb87e56bc6c430aa4354df21df6570c",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Planet 10 is a fascinating and enigmatic world, located in the habitable zone of its star system, which makes it an ideal environment for life as",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720801,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-cbb87e56bc6c430aa4354df21df6570c",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-cbb87e56bc6c430aa4354df21df6570c"
+    },
+    {
+      "request_id": "ride-accept-04f1bedd796a4467b694c9e72d35f9b2",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Planet 11 is a hypothetical exoplanet orbiting the star HD 189733b, located approximately 4 light-years from Earth",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720801,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-04f1bedd796a4467b694c9e72d35f9b2",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-04f1bedd796a4467b694c9e72d35f9b2"
+    },
+    {
+      "request_id": "ride-accept-23ea9c1cc63d4b308525dc4fb59a69fc",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Planet 12 is an exoplanet located in the habitable zone of its star system, making it within the range where liquid water could potentially exist on",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720801,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-23ea9c1cc63d4b308525dc4fb59a69fc",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-23ea9c1cc63d4b308525dc4fb59a69fc"
+    },
+    {
+      "request_id": "ride-accept-aebbbd2128b0401485dc96419663ec5d",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Planet 13 is a distant and mysterious world orbiting the star HD 102864, located in the constellation of Cepheus",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720801,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-aebbbd2128b0401485dc96419663ec5d",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-aebbbd2128b0401485dc96419663ec5d"
+    },
+    {
+      "request_id": "ride-accept-010a1f273dfb496da7a625041566d21e",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Planet 14 is an exoplanet located in the habitable zone of its star system, making it potentially suitable for life as we know it on Earth",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720801,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-010a1f273dfb496da7a625041566d21e",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-010a1f273dfb496da7a625041566d21e"
+    },
+    {
+      "request_id": "ride-accept-1715c33c75e749aca4f522bd5e670d27",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "In the vast universe of our galaxy, there exists a distant world called Planet 15, orbiting its star at an eccentric and perilous distance from it",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720801,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-1715c33c75e749aca4f522bd5e670d27",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-1715c33c75e749aca4f522bd5e670d27"
+    },
+    {
+      "request_id": "ride-accept-401e155fa9db4cb19534604a73eec247",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Planet 16 is an enigmatic and distant exoplanet orbiting a red dwarf star located approximately 50 light-years from Earth. It has been",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720802,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-401e155fa9db4cb19534604a73eec247",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-401e155fa9db4cb19534604a73eec247"
+    },
+    {
+      "request_id": "ride-accept-1a10def352104033b6aa1a43e82a7076",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "The planet 17 is a fascinating and unique system with several intriguing characteristics that make it stand out from the rest of our solar neighborhood.",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720802,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-1a10def352104033b6aa1a43e82a7076",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 29,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 68
+        }
+      },
+      "server_request_id": "ride-accept-1a10def352104033b6aa1a43e82a7076"
+    },
+    {
+      "request_id": "ride-accept-81aea0c46bcc442c8dd86863e6427e44",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Planet 18 is an intriguing and unique celestial body located in the distant reaches of our solar system, approximately 30 light-years away from Earth. This",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720802,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-81aea0c46bcc442c8dd86863e6427e44",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-81aea0c46bcc442c8dd86863e6427e44"
+    },
+    {
+      "request_id": "ride-accept-b38dbf6b7beb4770ae5deadf461e3491",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "The planet 19 is a distant and potentially habitable exoplanet located in the habitable zone of its star system. Its proximity to Earth suggests that",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720802,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-b38dbf6b7beb4770ae5deadf461e3491",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-b38dbf6b7beb4770ae5deadf461e3491"
+    },
+    {
+      "request_id": "ride-accept-e1f9dba3446c4c8aadbabbc5b4641994",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "The planet 20 is an intriguing and fascinating place in the vast universe of our solar system, known for its unique characteristics and potential to support life as we",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720802,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-e1f9dba3446c4c8aadbabbc5b4641994",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-e1f9dba3446c4c8aadbabbc5b4641994"
+    },
+    {
+      "request_id": "ride-accept-abd006ac1eb84bb68eff7f038f9ac692",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Planet 21 is a distant and inhospitable world located in the outer reaches of our solar system. It appears to be an anomaly in the cosmic landscape",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720802,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-abd006ac1eb84bb68eff7f038f9ac692",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-abd006ac1eb84bb68eff7f038f9ac692"
+    },
+    {
+      "request_id": "ride-accept-0fb3c0e8d929436f9a31033ed75457f2",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Planet 22 is a unique and intriguing world in our solar system, characterized by its eccentric orbit around the sun, which has led to the development of complex",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720802,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-0fb3c0e8d929436f9a31033ed75457f2",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-0fb3c0e8d929436f9a31033ed75457f2"
+    },
+    {
+      "request_id": "ride-accept-6caf1f2268e94edaa5c9f1a2837dfc9d",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Planet 23 is a distant and inhospitable world, with an atmosphere that hovers around the surface, freezing the planet's oceans to solid ice.",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720802,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-6caf1f2268e94edaa5c9f1a2837dfc9d",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-6caf1f2268e94edaa5c9f1a2837dfc9d"
+    },
+    {
+      "request_id": "ride-accept-f13c9ad57d7149f8b0b2c4bab9686fc3",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Planet 24 is a distant and potentially habitable world located in the Alpha Centauri system, approximately 100 light-years away from Earth.",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720802,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-f13c9ad57d7149f8b0b2c4bab9686fc3",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-f13c9ad57d7149f8b0b2c4bab9686fc3"
+    },
+    {
+      "request_id": "ride-accept-1726b39f3f3f466ca633d0747eb94fdc",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Planet 25 is a distant, cold, and potentially habitable exoplanet orbiting a red dwarf star in the Alpha Centauri system. It",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720802,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-1726b39f3f3f466ca633d0747eb94fdc",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-1726b39f3f3f466ca633d0747eb94fdc"
+    },
+    {
+      "request_id": "ride-accept-981ff20314f8441e9eb2d693ded7f652",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Planet 26 is an unusual and intriguing world in the universe, characterized by its unique composition of organic materials that allow it to support life beyond Earth.",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720802,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-981ff20314f8441e9eb2d693ded7f652",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-981ff20314f8441e9eb2d693ded7f652"
+    },
+    {
+      "request_id": "ride-accept-5bfaaeee567f4832b3619c115a260645",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "The planet 27 is a distant and potentially habitable exoplanet located in the habitable zone of its star system, making it an intriguing candidate for",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720802,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-5bfaaeee567f4832b3619c115a260645",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-5bfaaeee567f4832b3619c115a260645"
+    },
+    {
+      "request_id": "ride-accept-134859ec90c84a05abdeba3aca89b6ba",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "In the vast expanse of space beyond our own solar system, there exists a distant world known as Planet 28, orbiting a star unlike any other",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720802,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-134859ec90c84a05abdeba3aca89b6ba",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-134859ec90c84a05abdeba3aca89b6ba"
+    },
+    {
+      "request_id": "ride-accept-038adbe300fa47d8bc99a7bc62000783",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Planet 29 is an exoplanet located in the habitable zone of its star system, making it a potential candidate for life as we know it on",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720802,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-038adbe300fa47d8bc99a7bc62000783",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-038adbe300fa47d8bc99a7bc62000783"
+    },
+    {
+      "request_id": "ride-accept-95cca93d5c68404faf0405b598271bb1",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "In the vast expanse of space beyond our own solar system, there exists a fascinating world called Planet 30, which orbits around its star in an unusual",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720802,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-95cca93d5c68404faf0405b598271bb1",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-95cca93d5c68404faf0405b598271bb1"
+    },
+    {
+      "request_id": "ride-accept-8665d424af014488a17dc5cf4577513c",
+      "response": {
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "logprobs": null,
+            "message": {
+              "annotations": null,
+              "audio": null,
+              "content": "Planet 31 is an exoplanet located in the habitable zone of its star system, making it potentially suitable for life as we know it on Earth",
+              "function_call": null,
+              "reasoning": null,
+              "refusal": null,
+              "role": "assistant"
+            },
+            "routed_experts": null,
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "created": 1796720802,
+        "ec_transfer_params": null,
+        "id": "chatcmpl-ride-accept-8665d424af014488a17dc5cf4577513c",
+        "kv_transfer_params": null,
+        "metrics": null,
+        "model": "qwen-half",
+        "object": "chat.completion",
+        "prompt_logprobs": null,
+        "prompt_text": null,
+        "prompt_token_ids": null,
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.30.1rc1.dev535+gd2125ea68-ad493892",
+        "usage": {
+          "completion_tokens": 32,
+          "completion_tokens_details": null,
+          "prompt_tokens": 39,
+          "prompt_tokens_details": null,
+          "total_tokens": 71
+        }
+      },
+      "server_request_id": "ride-accept-8665d424af014488a17dc5cf4577513c"
+    }
+  ]
+}

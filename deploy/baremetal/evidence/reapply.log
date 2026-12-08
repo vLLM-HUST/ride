@@ -1,0 +1,10 @@
+Identity added: /Users/myc/.ssh/id_ed25519 (myc@MYCdeMacBook-Pro.local)
+Lifetime set to 1800 seconds
+Operation evidence /home/yancan/.local/state/ride-images/a6000-native/20261208-164833-sw6wqc7m
+Command '['/home/yancan/.local/share/ride-acceptance/20261208-a6000/operator/bin/ansible-playbook', '-i', '/home/yancan/.local/state/ride-images/a6000-native/20261208-164833-sw6wqc7m/hosts.json', '/home/yancan/.local/share/ride-acceptance/20261208-a6000/cli/image-prepare.yml']' returned non-zero exit status 2.
+Traceback (most recent call last):
+  File "/tmp/ride-head-ops.py", line 16, in <module>
+    sp.run(['ssh-agent','sh','-c','ssh-add -t 1800 "$HOME/.ssh/id_ed25519" >&2 && exec "$@"','ride-head','ssh','-A',*cmd(50034)[1:],*sys.argv[1:]],check=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ssh-agent', 'sh', '-c', 'ssh-add -t 1800 "$HOME/.ssh/id_ed25519" >&2 && exec "$@"', 'ride-head', 'ssh', '-A', '-oBatchMode=yes', '-oStrictHostKeyChecking=yes', '-oProxyCommand=ssh -oBatchMode=yes -oStrictHostKeyChecking=yes -oProxyCommand=none -W %h:%p campus-via-91-jump', 'campus-50034', 'set -eu; cd ~/.local/share/ride-acceptance/20261208-a6000; PATH=$PWD/operator/bin:$PATH python3 cli/baremetal.py apply cli/four-a6000.json --assets $PWD --model-asset 0.5B --known-hosts $PWD/known_hosts ']' returned non-zero exit status 1.

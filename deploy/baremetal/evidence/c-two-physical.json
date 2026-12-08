@@ -1,0 +1,29 @@
+{
+  "command": "hostname; date -u; nvidia-smi --query-compute-apps=gpu_uuid,pid,used_gpu_memory --format=csv,noheader\n",
+  "nodes": [
+    {
+      "host": "campus-50030",
+      "rc": 0,
+      "out": "jm\nTue Dec  8 08:51:21 UTC 2026\n",
+      "err": ""
+    },
+    {
+      "host": "campus-50032",
+      "rc": 0,
+      "out": "tm2\nTue Dec  8 08:51:21 UTC 2026\n",
+      "err": ""
+    },
+    {
+      "host": "campus-50033",
+      "rc": 0,
+      "out": "tm3\nTue Dec  8 08:51:21 UTC 2026\nGPU-bcba43a6-eda3-826e-cf0c-2eda4c2e5240, 2460425, 13872 MiB\n",
+      "err": ""
+    },
+    {
+      "host": "campus-50034",
+      "rc": 0,
+      "out": "tm4\nTue Dec  8 08:51:21 UTC 2026\nGPU-bd39cf18-24d2-f0ea-f260-77ec997a76a6, 776281, 13832 MiB\n",
+      "err": ""
+    }
+  ]
+}

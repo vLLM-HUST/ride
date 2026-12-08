@@ -1,0 +1,29 @@
+{
+  "command": "for d in /data/nvidia-cloud /data/sage /opt/nvidia-cloud /opt/nvidia ~/.cache ~/models /data/models /mnt/models; do\n if test -d \"$d\"; then echo \"$d\"; ls \"$d\" 2>/dev/null | head -26; fi\ndone\nls -d /opt/*/models* /var/lib/rancher/k3s/agent/images /data/*/models /home/yancan/.local/share/* 2>/dev/null | head -30\nfor tool in apptainer singularity umoci skopeo podman proot unshare; do command -v \"$tool\"; done\nls /etc/ssh/ssh_host_ed25519_key.pub\n",
+  "nodes": [
+    {
+      "host": "campus-50030",
+      "rc": 0,
+      "out": "/opt/nvidia\nnsight-compute\nnsight-systems\n/home/yancan/.cache\ngstreamer-1.0\nmotd.legal-displayed\n/usr/bin/unshare\n/etc/ssh/ssh_host_ed25519_key.pub\n",
+      "err": ""
+    },
+    {
+      "host": "campus-50032",
+      "rc": 0,
+      "out": "/opt/nvidia-cloud\ngateway\nrecovery\nterraform-providers\n/home/yancan/.cache\ngstreamer-1.0\nmotd.legal-displayed\npip\n/usr/bin/unshare\n/etc/ssh/ssh_host_ed25519_key.pub\n",
+      "err": ""
+    },
+    {
+      "host": "campus-50033",
+      "rc": 0,
+      "out": "/home/yancan/.cache\ngstreamer-1.0\nmotd.legal-displayed\n/usr/bin/unshare\n/etc/ssh/ssh_host_ed25519_key.pub\n",
+      "err": ""
+    },
+    {
+      "host": "campus-50034",
+      "rc": 0,
+      "out": "/data/nvidia-cloud\nlonghorn-backup\nlonghorn-home\n/data/sage\nSAGE\n/home/yancan/.cache\ngstreamer-1.0\nmotd.legal-displayed\n/usr/bin/unshare\n/etc/ssh/ssh_host_ed25519_key.pub\n",
+      "err": ""
+    }
+  ]
+}
