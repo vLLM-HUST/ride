@@ -20,6 +20,21 @@ def check_generation(record, count, model):
     return {(r["node_id"], r["actor_id"], r["replica_id"]) for r in replicas}
 
 
+def check_devices(original, audit, identities):
+    expected = {r["request_id"] for r in original["requests"]}
+    assigned = []
+    assert len(audit["replicas"]) == len({r["gpu_uuid"] for r in audit["replicas"]}) == len(identities)
+    for r in audit["replicas"]:
+        assert any((a, b) == (r["actor_id"], r["replica_id"]) for _, a, b in identities)
+        physical = audit["source"][r["node_ip"]]
+        assert physical["hostname"] == r["host"]
+        assert any(p["in_project_image"] and p["gpu_uuid"] == r["gpu_uuid"] for p in physical["processes"])
+        found = {i for i in expected if any(i in m["line"] and r["replica_id"] in m["line"] and "CALL chat OK" in m["line"] for m in physical["matches"])}
+        assert found and found == set(r["request_ids"])
+        assigned.extend(found)
+    assert len(assigned) == len(expected) and set(assigned) == expected
+
+
 def check(folder, gate):
     def load(name):
         return json.loads((folder / (name + ".json")).read_text())
@@ -27,24 +42,18 @@ def check(folder, gate):
         original = load("experiment-a-first")
         identities = check_generation(original, 4, "qwen-half")
         audit = load("audit-a")
-        expected = {r["request_id"] for r in original["requests"]}
-        assigned = []
-        assert len(audit["replicas"]) == len({r["gpu_uuid"] for r in audit["replicas"]}) == 4
-        for r in audit["replicas"]:
-            assert any((a, b) == (r["actor_id"], r["replica_id"]) for _, a, b in identities)
-            physical = audit["source"][r["node_ip"]]
-            assert physical["hostname"] == r["host"]
-            assert any(p["in_project_image"] and p["gpu_uuid"] == r["gpu_uuid"] for p in physical["processes"])
-            found = {i for i in expected if any(i in m["line"] and r["replica_id"] in m["line"] and "CALL chat OK" in m["line"] for m in physical["matches"])}
-            assert found and found == set(r["request_ids"])
-            assigned.extend(found)
-        assert len(assigned) == len(expected) and set(assigned) == expected
+        check_devices(original, audit, identities)
     elif gate in ("repeat", "add"):
         left, right = ("experiment-a-first", "experiment-a-second") if gate == "repeat" else ("b-three", "b-four")
         a, b = load(left), load(right)
         prior = check_generation(a, 4 if gate == "repeat" else 3, "qwen-half")
         current = check_generation(b, 4, "qwen-half")
-        assert prior == current if gate == "repeat" else prior < current
+        if gate == "repeat":
+            assert prior == current
+        else:
+            assert prior < current
+            check_devices(a, load("audit-b-three"), prior)
+            check_devices(b, load("audit-b-four"), current)
         assert a["app"] == b["app"] and a["mod"]["job_id"] == b["mod"]["job_id"]
     elif gate == "scale":
         import re
@@ -79,10 +88,13 @@ def check(folder, gate):
         changed = [ip for ip in original["nodes"] if original["nodes"][ip]["node_id"] != recovery["nodes"][ip]["node_id"]]
         assert len(changed) == 1
         assert any(r["node_ip"] == changed[0] for r in recovery["capacity"]["replicas"])
-    elif gate == "switch":
-        check_generation(load("d-model"), 4, "qwen-onehalf")
-    elif gate == "restore":
-        check_generation(load("final-service"), 4, "qwen-half")
+    elif gate in ("switch", "restore"):
+        label, model = ("d-model", "qwen-onehalf") if gate == "switch" else ("final-service", "qwen-half")
+        record = load(label)
+        identities = check_generation(record, 4, model)
+        check_devices(record, load("audit-" + label), identities)
+        assert [m["id"] for m in load(label + "-catalog")["data"]] == [model]
+
 
 
 if __name__ == "__main__":

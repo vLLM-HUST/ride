@@ -21,3 +21,19 @@ status 输出 Ray 节点及 Serve/Controller 实时身份。verify 真正生成�
 ## 验收
 
 [四机合同](acceptance-a6000.json) 登记 A–D 的验收标准。驱动库探测、Ray 状态、模型生成和各副本物理归因分别核验。inspect_replicas.py 读取 Serve 副本记录，在对应主机查找真实请求 ID 和 GPU 进程。HTML 报告记录本次实际通过范围。
+
+## 复核本轮实机结果
+
+从本目录运行。复核器读取保存的 Ray 状态、逐请求生成结果、带 request ID 的引擎服务日志和 NVIDIA 进程表。每项缺失或不一致都会以非零状态退出。
+
+    for gate in first repeat add scale fault switch restore; do
+      python3 review_evidence.py evidence "$gate" || exit 1
+    done
+
+在集群内，推理客户端访问配置清单中 Head 的 Serve 端口。Mac 通过 SSH 本地转发后，可用下面的请求验证当前模型。Dashboard 使用单独的端口 24731。
+
+    curl -fsS http://127.0.0.1:24732/ride-v01-a6000-native/v1/chat/completions \
+      -H 'Content-Type: application/json' \
+      -d '{"model":"qwen-half","messages":[{"role":"user","content":"What is 2+2?"}],"max_tokens":16}'
+
+[自包含 HTML 报告](report.html) 内嵌实际回执。部署、卸载、扩缩和切换命令的参数保存在 [命令记录](evidence/executed-commands.json)。替换模型会排空并停止上一版本，然后启动新模型。在新模型完成加载之前，统一入口有维护中断。
