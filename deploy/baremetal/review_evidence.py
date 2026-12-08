@@ -46,6 +46,39 @@ def check(folder, gate):
         current = check_generation(b, 4, "qwen-half")
         assert prior == current if gate == "repeat" else prior < current
         assert a["app"] == b["app"] and a["mod"]["job_id"] == b["mod"]["job_id"]
+    elif gate == "scale":
+        import re
+        previous = {r["gpu_uuid"]: {p["pid"] for p in r["device_processes"]} for r in load("audit-a")["replicas"]}
+        def devices(name):
+            snapshot = load(name)["nodes"]
+            assert len(snapshot) == 4 and all(n["rc"] == 0 for n in snapshot)
+            return {gpu: int(pid) for n in snapshot for gpu, pid in re.findall(r"(GPU-[a-f0-9-]+), (\d+),", n["out"])}
+        low = devices("c-two-physical")
+        high = devices("c-four-physical")
+        assert len(low) == 2 and set(high) == set(previous)
+        assert all(high[g] in previous[g] for g in low)
+        assert all(high[g] not in previous[g] for g in set(high) - set(low))
+        for name, target in (("two", 2), ("four", 4)):
+            lines = (folder / ("c-scale-" + name + ".log")).read_text().splitlines()
+            observations = [json.loads(l) for l in lines if l.startswith('{"application":')]
+            assert observations[-1]["ready"] == observations[-1]["target"] == target
+            assert len(observations[-1]["replicas"]) == target
+    elif gate == "fault":
+        original = load("experiment-a-second")
+        recovery = load("c-recovery")
+        check_generation(recovery, 4, "qwen-half")
+        assert recovery["app"] == original["app"]
+        assert recovery["mod"]["job_id"] == original["mod"]["job_id"]
+        lines = (folder / "c-replica-fault.log").read_text().splitlines()
+        fault, = (json.loads(l) for l in lines if l.startswith('{"fault":'))
+        before = {r["actor_id"] for r in fault["before"]["replicas"]}
+        after = {r["actor_id"] for r in fault["after"]["replicas"]}
+        assert len(before) == len(after) == 4 and len(before & after) == 3
+        assert fault["fault"]["actor_id"] in before - after
+        assert original["nodes"].keys() == recovery["nodes"].keys()
+        changed = [ip for ip in original["nodes"] if original["nodes"][ip]["node_id"] != recovery["nodes"][ip]["node_id"]]
+        assert len(changed) == 1
+        assert any(r["node_ip"] == changed[0] for r in recovery["capacity"]["replicas"])
     elif gate == "switch":
         check_generation(load("d-model"), 4, "qwen-onehalf")
     elif gate == "restore":
@@ -55,7 +88,7 @@ def check(folder, gate):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("folder", type=Path)
-    parser.add_argument("gate", choices=["first", "repeat", "add", "switch", "restore"])
+    parser.add_argument("gate", choices=["first", "repeat", "add", "scale", "fault", "switch", "restore"])
     args = parser.parse_args()
     if not __debug__:
         parser.error("Run with assertions enabled")

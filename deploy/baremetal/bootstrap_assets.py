@@ -33,7 +33,10 @@ def tools(cache):
 
 def prepare(cfg,cache,model_asset):
     cache.mkdir(parents=True,exist_ok=True)
-    lock=read(HERE/"nvidia-overlay.lock.json")
+    lock_path=HERE/"nvidia-overlay.lock.json"
+    if cfg.get("lock") != lock_path.name or cfg.get("lock_sha256") != sha(lock_path):
+        raise ValueError("Native runtime dependency lock differs from inventory")
+    lock=read(lock_path)
     folder=cache/"overlay";folder.mkdir(exist_ok=True)
     for name,expected in lock.items():
         dest=folder/name

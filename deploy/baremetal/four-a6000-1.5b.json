@@ -53,8 +53,8 @@
     "gpu_memory_utilization": 0.3,
     "max_model_len": 2048
   },
-  "lock": "requirements.lock",
-  "lock_sha256": "REPLACE_WITH_LOCK_SHA256",
+  "lock": "nvidia-overlay.lock.json",
+  "lock_sha256": "940e6a6a51e4f34597f5e6db87e09c861c548ce40a5d927ded37238b7511219a",
   "mods": [],
   "image": {
     "repository": "https://11.11.11.31:32050/nvidia-cloud/devbox-vllm",
