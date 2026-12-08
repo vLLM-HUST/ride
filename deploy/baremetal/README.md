@@ -37,3 +37,13 @@ status 输出 Ray 节点及 Serve/Controller 实时身份。verify 真正生成�
       -d '{"model":"qwen-half","messages":[{"role":"user","content":"What is 2+2?"}],"max_tokens":16}'
 
 [自包含 HTML 报告](report.html) 内嵌实际回执。部署、卸载、扩缩和切换命令的参数保存在 [命令记录](evidence/executed-commands.json)。替换模型会排空并停止上一版本，然后启动新模型。在新模型完成加载之前，统一入口有维护中断。
+
+### 本次验收实例的 Dashboard
+
+本机入口为 [Ray Dashboard](http://127.0.0.1:24731/)。此实例已启用 Ray token 认证。首次打开时，在 Ray 登录框粘贴部署账户的集群 token。以下命令可在部署操作者的 Mac 上把它复制到剪贴板。凭据与集群绑定，切勿写入报告或聊天。
+
+    ssh -o BatchMode=yes -o StrictHostKeyChecking=yes \
+      -o 'ProxyCommand=ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ProxyCommand=none -W %h:%p campus-via-91-jump' \
+      campus-50034 'cat ~/ride/a6000-native/ray.token' | pbcopy
+
+本机端口转发由当前登录会话的 launchd 任务 ai.sage.ride.a6000-dashboard 持有。仅关闭转发可运行 `launchctl remove ai.sage.ride.a6000-dashboard`。集群内的模型服务独立运行。
