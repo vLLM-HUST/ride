@@ -54,7 +54,7 @@ class CacheControl:
     def __init__(self, cfg):
         self.cfg = cfg
         self.mode = cfg.get("kv_action", "observe")
-        if self.mode not in ("observe", "reset_prefix_cache", "copy_prefix"):
+        if self.mode not in ("observe", "reset_prefix_cache", "copy_prefix", "warm_prefix"):
             raise ValueError("Unsupported KV action")
         self.dashboard = PeerClient(cfg["endpoint"], token=os.environ.get("RAY_AUTH_TOKEN"), timeout=5)
         self.epoch = self.read_target()["deployed_at"]
@@ -88,22 +88,33 @@ class CacheControl:
             if self.mode == "copy_prefix":
                 reply = self.prefix.execute(request["operation_id"], parameters, before)
             else:
-                if (parameters or before["target"] != 1
+                if (before["target"] != 1
                         or len(before["replicas"]) != 1 or before["replicas"][0]["state"] != "RUNNING"):
-                    raise ValueError("Cache invalidation requires one stable Ready replica")
+                    raise ValueError("Replica-local KV maintenance requires one stable Ready replica")
                 guarded = self.cfg.get("guarded_model") is True
                 if before["route_prefix"] is not None and not guarded:
                     raise ValueError("Routable cache target requires isolated generation exclusion")
                 from ray import serve
                 handle = serve.get_deployment_handle(self.cfg["deployment"], app_name=self.cfg["application"])
                 replica = before["replicas"][0]["replica_id"]
-                if guarded:
+                if self.mode == "warm_prefix":
+                    if not guarded or set(parameters) != {"tokens"}:
+                        raise ValueError("Warmup requires a guarded replica and explicit token IDs")
+                    identity = "ride-kv-warm-" + hashlib.sha256(request["operation_id"].encode()).hexdigest()
+                    ack = handle.warm_idle_prefix.remote(credential, replica, parameters["tokens"], identity).result()
+                    if ack["replica"] != replica or ack["request_id"] != identity or ack["active_generations"]:
+                        raise RuntimeError("Guarded engine warmup response did not match the target")
+                    reply = dict(status="ENGINE_WARMUP_RETURNED", **ack)
+                elif parameters:
+                    raise ValueError("Cache invalidation does not accept parameters")
+                elif guarded:
                     ack = handle.reset_idle_prefix_cache.remote(credential,replica).result()
                     if ack != {"replica":replica,"active_generations":0}:
                         raise RuntimeError("Guarded engine response did not match the target")
                 else:
                     handle.reset_prefix_cache.remote().result()
-                reply = dict(status="ENGINE_RETURNED",replica=replica,guarded=guarded)
+                if self.mode == "reset_prefix_cache":
+                    reply = dict(status="ENGINE_RETURNED",replica=replica,guarded=guarded)
             after = self.read_target()
             if after != before:
                 raise RuntimeError("Target changed while executing; reconcile the external effect")

@@ -1,4 +1,5 @@
 """Opt-in Ray 2.60 LLMConfig.server_cls for an isolated KV maintenance target."""
+from contextlib import aclosing
 import hmac
 import os
 
@@ -45,13 +46,46 @@ class LLMServer(RayLLMServer):
     async def reset_prefix_cache(self):
         raise PermissionError("Use the authenticated idle-replica operation")
 
-    async def reset_idle_prefix_cache(self, credential, replica_id):
+    def _verify_target(self, credential, replica_id):
         if not isinstance(credential,str) or not hmac.compare_digest(
                 b"Bearer "+credential.encode(), self._reset_credential):
             raise PermissionError("KV credential rejected")
         current = serve.get_replica_context().replica_id.unique_id
         if current != replica_id or self.engine is None:
             raise RuntimeError("Engine or replica binding changed")
+        return current
+
+    async def warm_idle_prefix(self, credential, replica_id, tokens, request_id):
+        from vllm.entrypoints.openai.completion.protocol import CompletionRequest
+
+        current = self._verify_target(credential, replica_id)
+        if not isinstance(tokens, list) or not 1 <= len(tokens) <= 16384 or any(
+            type(token) is not int or token < 0 for token in tokens
+        ):
+            raise ValueError("Warmup requires 1–16384 nonnegative token IDs")
+        request = CompletionRequest(
+            model=self._llm_config.model_loading_config.model_id, prompt=tokens,
+            max_tokens=1, stream=False, temperature=0, request_id=request_id,
+        )
+        async with self._gate.reset():
+            try:
+                stream = await super()._run_request(request, engine_method="completions")
+                async with aclosing(stream):
+                    responses = [item async for item in stream]
+                if len(responses) != 1:
+                    raise RuntimeError("Unexpected bounded warmup response count")
+                response = responses[0]
+                usage = getattr(response, "usage", None)
+                if usage is None or usage.prompt_tokens != len(tokens) or usage.completion_tokens != 1:
+                    raise RuntimeError("Engine did not confirm the warmup generation")
+            except BaseException:
+                self._gate.uncertain_engine_state = True
+                raise
+        return {"replica": current, "request_id": request_id, "response_id": response.id,
+                "usage": usage.model_dump(), "active_generations": self._gate.active}
+
+    async def reset_idle_prefix_cache(self, credential, replica_id):
+        current = self._verify_target(credential, replica_id)
         async with self._gate.reset():
             await super().reset_prefix_cache()
             return {"replica":current, "active_generations":self._gate.active}
