@@ -1,5 +1,7 @@
 """Exclusive single-replica cache invalidation using the installed Serve engine."""
+from contextlib import nullcontext
 import hashlib
+from importlib import import_module
 import os
 import shlex
 import time
@@ -57,6 +59,12 @@ class CacheControl:
         if self.mode not in ("observe", "reset_prefix_cache", "copy_prefix", "warm_prefix"):
             raise ValueError("Unsupported KV action")
         self.dashboard = PeerClient(cfg["endpoint"], token=os.environ.get("RAY_AUTH_TOKEN"), timeout=5)
+        self.maintenance = nullcontext
+        if cfg.get("maintenance_context"):
+            module, separator, name = cfg["maintenance_context"].partition(":")
+            if not separator or not module or not name:
+                raise ValueError("Expected a configured maintenance context factory")
+            self.maintenance = getattr(import_module(module), name)
         self.epoch = self.read_target()["deployed_at"]
         self.owner = ExternalActionOwner(cfg, "KVState", self.mode)
         if self.mode == "copy_prefix":
@@ -81,7 +89,7 @@ class CacheControl:
         if self.mode == "observe":
             raise PermissionError("KV mutations are disabled for this binding")
 
-        def effect(parameters, before):
+        def execute(parameters, before):
             if not before["healthy"] or before["deployed_at"] != self.epoch:
                 raise ValueError("KV target changed or is unhealthy")
             started = time.monotonic()
@@ -119,5 +127,11 @@ class CacheControl:
             if after != before:
                 raise RuntimeError("Target changed while executing; reconcile the external effect")
             return dict(reply, elapsed_s=time.monotonic()-started)
+
+        def effect(parameters, before):
+            with self.maintenance(self.cfg, request, before) if self.cfg.get("maintenance_context") else nullcontext():
+                if self.read_target() != before:
+                    raise RuntimeError("KV target changed before executing the external effect")
+                return execute(parameters, before)
 
         return self.owner.apply(request, credential, self.read_target, effect)
