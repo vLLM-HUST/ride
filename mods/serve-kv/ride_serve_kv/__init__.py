@@ -78,7 +78,7 @@ class CacheControl:
                     deployed_at=row["last_deployed_time_s"], route_prefix=row["route_prefix"],
                     healthy=row["status"]=="RUNNING" and dep["status"]=="HEALTHY",
                     target=dep["target_num_replicas"], replicas=[
-                        {k:r[k] for k in ("replica_id","actor_id","state")} for r in dep["replicas"]])
+                        {k:r.get(k) for k in ("replica_id","actor_id","state")} for r in dep["replicas"]])
 
     def observe(self):
         obs = self.read_target()
@@ -97,7 +97,8 @@ class CacheControl:
                 reply = self.prefix.execute(request["operation_id"], parameters, before)
             else:
                 if (before["target"] != 1
-                        or len(before["replicas"]) != 1 or before["replicas"][0]["state"] != "RUNNING"):
+                        or len(before["replicas"]) != 1 or before["replicas"][0]["state"] != "RUNNING"
+                        or not all(before["replicas"][0][key] for key in ("replica_id", "actor_id"))):
                     raise ValueError("Replica-local KV maintenance requires one stable Ready replica")
                 guarded = self.cfg.get("guarded_model") is True
                 if before["route_prefix"] is not None and not guarded:
