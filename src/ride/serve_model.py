@@ -100,20 +100,22 @@ def proxy_routes(endpoint, *, empty):
         raise
 
 
-def main():
-    import ray
-    from ray import serve
-    from ray.serve.llm import build_openai_app
-    import os
-    config, _ = configuration(*sys.argv[1:])
-    if ray.__version__ != "2.60.0" or os.environ.get("RAY_SERVE_LLM_ROUTER_HTTP_TIMEOUT") != "-1":
-        raise RuntimeError("Requires verified Ray 2.60.0 unlimited-timeout runtime")
+def verify_llm_router_timeout():
     import asyncio
     from ray.llm._internal.serve.core.ingress.ingress import router_request_timeout
     async def check_timeout():
         async with router_request_timeout(-1):
             await asyncio.sleep(0.01)
     asyncio.run(check_timeout())
+
+
+def main():
+    import ray
+    from ray import serve
+    import os
+    config, _ = configuration(*sys.argv[1:])
+    if ray.__version__ != "2.60.0" or os.environ.get("RAY_SERVE_LLM_ROUTER_HTTP_TIMEOUT") != "-1":
+        raise RuntimeError("Requires verified Ray 2.60.0 unlimited-timeout runtime")
     stop = threading.Event()
     for sig in (signal.SIGINT, signal.SIGTERM):
         signal.signal(sig, lambda *_: stop.set())
@@ -134,6 +136,9 @@ def main():
             from .sdk.serve import build_application
             application = build_application(config["application_provider"])
         else:
+            from ray.serve.llm import build_openai_app
+
+            verify_llm_router_timeout()
             application = build_openai_app(config["args"])
         serve.run(application, name=name, route_prefix=prefix,
                   external_scaler_enabled=config.get("external_scaler_enabled", False))
