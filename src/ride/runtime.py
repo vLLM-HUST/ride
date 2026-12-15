@@ -277,6 +277,8 @@ class Runtime:
                     for route, key in [('/migration-identity', 'identity'), ('/health', 'health'), ('/programs', 'programs')]:
                         with urlopen(spec['endpoint'].rstrip('/') + route, timeout=2) as response: record[key] = json.load(response)
                     record['controller_ready'] = record['identity'].get('backends') == [spec['backend']] and record['identity'].get('scheduling_enabled') is True
+                    if 'admission' in spec or 'admission' in record['identity']:
+                        record['controller_ready'] &= record['identity'].get('admission') == spec.get('admission')
                     record['ready'] = record['controller_ready'] and record['engine_ready']
                 except Exception as error: record['probe_error'] = type(error).__name__
         return record

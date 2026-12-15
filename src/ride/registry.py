@@ -20,6 +20,14 @@ def command(kind, spec):
     if kind == 'controllers' and name == 'request-throttling':
         if not spec.get('backend') or not spec.get('endpoint'):
             raise ValueError('Controller requires --backend and reachable --endpoint')
+        if 'admission' in spec:
+            import json
+            from .managed_admission import validated
+            cfg = validated(spec['admission'])
+            return shlex.join(['python', '-m', 'ride.managed_admission',
+                '--endpoint', spec['backend'], '--listen', spec.get('listen', '0.0.0.0:9000'),
+                '--transport', spec.get('transport', 'no-keepalive'),
+                '--admission', json.dumps(cfg, sort_keys=True)])
         return shlex.join(['python', '-m', 'thunderagent_controller_mod',
             '--endpoint', spec['backend'], '--listen', spec.get('listen', '0.0.0.0:9000'),
             '--enable', '--transport', spec.get('transport', 'no-keepalive')])

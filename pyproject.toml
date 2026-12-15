@@ -9,6 +9,7 @@ description = "RIDE inference control plane"
 [project.optional-dependencies]
 test = ["pytest>=8,<9", "build>=1", "wheel", "setuptools>=68"]
 ray = ["ray[default]>=2.48,<3"]
+native-kv = ["ray[serve]==2.60.0", "ai-dynamo-runtime==1.7.1", "pyarrow==26.0.1", "pyzmq==27.3.0", "msgpack>=1.0,<2"]
 [project.scripts]
 ride = "ride.__main__:main"
 [tool.setuptools.packages.find]
