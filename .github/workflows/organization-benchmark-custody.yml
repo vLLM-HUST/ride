@@ -6,6 +6,10 @@ on:
         description: Existing PR number to inspect using trusted default-branch code
         required: true
         type: string
+  # Also attach the same pinned metadata-only policy to the PR merge check.
+  # A dispatch on the head SHA does not satisfy the PR check suite.
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
   pull_request_target:
     types: [opened, reopened, synchronize, ready_for_review]
 permissions:
