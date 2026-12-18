@@ -41,5 +41,4 @@ jobs:
       - name: Check dispatch, stop isolation and restart with the two installed plugins
         run: python examples/controller_walkthrough.py
         env:
-          NO_PROXY: 127.0.0.1,localhost
           no_proxy: 127.0.0.1,localhost
