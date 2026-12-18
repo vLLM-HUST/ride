@@ -1,6 +1,17 @@
 # 独立 Controller 的 RIDE SDK
 
-这是0.3.2开发分支的最小公共SDK，协议版本1。当前软件、云端和NPU验证范围见[跨项目路线图](../architecture/CONTROLLER_ROADMAP.md)，不由SDK版本自动授予。
+SDK 随 `ride-control-plane` 0.3.4 分发，协议版本 1。[先跑本地示例](FIRST_CONTROLLER.md)，或直接查看 [公开导出](../../src/ride/sdk/__init__.py)。
+
+| 写控制器时要做的事 | SDK 入口 |
+|---|---|
+| 注册进程、校验配置摘要和身份 | [PythonControllerAdapter、load_configuration](../../src/ride/sdk/adapter.py) |
+| 调用其他服务、管理模型、读取状态 | [PeerClient、RideClient、StateClient](../../src/ride/sdk/client.py) |
+| 保存操作与未知结果 | [Journal、UnknownOutcome](../../src/ride/sdk/journal.py) |
+| 校验对象快照、动作及结果 | [validate_snapshot、make_action、verify_action_result](../../src/ride/sdk/objects.py) |
+
+`python -c "import ride.sdk as s; print(s.__file__, s.PROTOCOL_VERSION)"` 可检查当前解释器实际加载的 SDK。业务策略由插件实现。当前软件、云端和NPU验证范围见[跨项目路线图](../architecture/CONTROLLER_ROADMAP.md)，不由SDK版本自动授予。
+
+以下片段展示模型管理调用，需预先准备管理服务和对应的 `model_spec`。
 
 ```python
 from ride.sdk import RideClient
@@ -32,6 +43,6 @@ SDK也提供PeerClient、ControllerAdapter协议、load_configuration及Controll
 
 ## 兼容与限制
 
-本分支从071976e隔离开发，已整合必要既有部署修复并通过有限真实功能验收；原工作树其他未提交研究改动不覆盖。RIDE管理服务为单实例单写者，原子比较只覆盖同一个Runtime，不宣称跨多个管理进程的分布式CAS或高可用。控制器可对只读观测失败重新读取，但不能因此重投未知动作。
+RIDE管理服务为单实例单写者，原子比较只覆盖同一个Runtime，不宣称跨多个管理进程的分布式CAS或高可用。控制器可对只读观测失败重新读取，但不能因此重投未知动作。
 
 测试：`PYTHONPATH=src python -m unittest discover -s tests -v`，再build并在干净环境安装wheel，核`import ride.sdk`、CLI与独立插件发现。测试内Ray/model执行为fixture；真实验收另按标准入口执行。

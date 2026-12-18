@@ -1,14 +1,35 @@
-# RIDE
+# RIDE · 分布式推理控制面
 
-RIDE is the inference **Control Plane**. Request Throttling is one Controller type.
-Ray is the process execution substrate: RIDE deploys independent Controller and
-`vllm serve` jobs, observes them, and manages only its persisted owned jobs.
-RIDE connects to an existing RayCluster. It never requires a new Coder template
-or workspace per deployment. An existing owner-only Coder App is optional. RIDE's management API is not on the model request path.
+RIDE 负责发现、启动和观测独立的控制器，跟踪自己提交的模型和控制器作业。开发者在插件中实现请求管理、KV 管理或副本管理策略。推理请求直接进入提供业务接口的控制器，管理 API 负责配置和生命周期。
 
-先从 [已有 Ray 集群的命令行操作说明](docs/guides/CLI_QUICKSTART.md) 开始。
+## 跑通第一条请求
 
-## 独立 Controller 与公共 SDK（0.3.2 开发分支）
+在 Linux 或 WSL 上准备 Python 3.10+、venv 和 Git。从本仓库根目录执行。首次安装需要访问 GitHub，运行示例只使用本机 CPU。
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+export NO_PROXY="127.0.0.1,localhost,${no_proxy:-${NO_PROXY:-}}"
+export no_proxy="$NO_PROXY"
+python -m pip install . -r examples/controller-requirements.txt
+python examples/controller_walkthrough.py
+```
+
+[示例](examples/controller_walkthrough.py) 启动一个 RIDE 管理进程、两个独立插件和两个模拟模型服务。请求依次经过 **并发控制 → 路由 → 后端 A 或 B**。前四次请求应交替到达 A、B、A、B。脚本随后只重启并发控制器，第五次请求回到 A，收到该后端的第三条回执 `mock-3`。看到 `PASS` 时临时进程已清理。
+
+## 接下来改哪里
+
+| 想做什么 | 入口 | 先看什么 |
+|---|---|---|
+| 找到 SDK | [公共接口](src/ride/sdk/) · [使用说明](docs/guides/SDK.md) | 安装包 `ride-control-plane`，导入名 `ride.sdk` |
+| 写一个路由策略 | [Template 的 policy.py](https://github.com/vLLM-HUST/ride-controller-template/blob/431d1acc16c1b59a581d87269305990e1eb32441/src/course_ride_controller/policy.py) | 改 `decide`，观察请求落点与失败行为 |
+| 看策略如何生效 | [Demo 的并发测试](https://github.com/vLLM-HUST/ride-controller-demo/blob/f4656914af5221f567b6cde0ffd3a5c915066ec1/tests/test_demo.py) | 让第一个请求等待，检查第二个请求是否排队 |
+| 开发独立插件 | [从安装到双插件联调](docs/guides/FIRST_CONTROLLER.md) · [接入契约](docs/guides/CONTROLLER_DEVELOPMENT.md) | 注册插件，校验身份与配置，读取运行状态 |
+| 使用已有 Ray 集群 | [部署示例](docs/guides/FIRST_CONTROLLER.md#ray) · [CLI](docs/guides/CLI_QUICKSTART.md) | 确认节点、配置和服务地址，按 Job ID 查日志 |
+
+上面的软件示例验证请求和生命周期。实际 Ray 部署、真模型推理和性能证据分别见[路线图](docs/architecture/CONTROLLER_ROADMAP.md)。
+
+## 独立 Controller 与公共 SDK（0.3.4 · 协议 1）
 
 RIDE 提供两部分：供各个 Controller 导入的轻量 `ride.sdk` 库，以及负责进程和模型生命周期的管理服务。每个 Controller 在自己的仓库实现策略、独立安装和发布；通过公开 API 协作。Ray 运行这些独立进程和模型，平台提供已有集群。新增策略不需要复制 RIDE，也不需要把策略写进 RIDE 核心。
 
@@ -37,85 +58,12 @@ CPU/CI 和 payload 检查不冒充实际 NPU 端到端证据。
 
 [指定机器一键部署](docs/guides/MACHINE_DEPLOYMENT.md)复用 Ray 官方 on-premise
 launcher，再托管管理服务、模型和 Controller。固定提交已完成双 devbox、双
-TP1 的 9 次真实生成、管理接管和停止隔离；最新 0.3.3 集成通过 103 项软件检查，
+TP1 的 9 次真实生成、管理接管和停止隔离；当时的 0.3.3 集成通过 103 项软件检查，
 尚未重跑 NPU。两个 devbox 同属一台物理主机，不代表跨物理主机或性能验收。
 
-Current deployment authority: [existing-Ray deployment policy](docs/reference/DEPLOYMENT_POLICY.md).
-CPU tests are prerequisites; complete acceptance requires real NPU/model/control actions.
+## 部署和管理参考
 
-## Compatible platform CLI
+- [CLI 与管理 API](docs/reference/RAY_CLI_AND_API.md) · [部署边界](docs/reference/DEPLOYMENT_POLICY.md) · [验收规程](docs/reference/ACCEPTANCE_PROCEDURE.md)
+- [文档导航](docs/README.md) · [系统设计](docs/reference/FRAMEWORK_SPEC.md)
 
-```sh
-python -m pip install '.[ray]'
-ride start --ray-address http://127.0.0.1:8265
-
-ride start model-service vllm --name model-main \
-  --model /models/Qwen --endpoint http://model-host:8000 \
-  --port 8000 --num-gpus 1
-
-ride start controller request-throttling --name throttle-main \
-  --backend http://model-host:8000 --endpoint http://controller-host:9000 \
-  --port 9000 --executor ray
-
-ride get model-services
-ride get controllers
-ride describe controller throttle-main
-ride logs model-service model-main
-ride stop controller throttle-main
-ride start controller throttle-main
-```
-
-The endpoints must be reachable from the management process and clients;
-`localhost` does not address another Ray node. GPU reservation uses
-`--num-gpus`; Ascend custom resources use e.g.
-`--resources '{"NPU": 1}'`, according to the actual Ray resource names.
-CPU/GPU requirements and `--runtime-env` must match the deployed environment.
-Model weights and pinned Controller dependencies must already exist in that
-runtime. RIDE does not download weights or assume accelerator compatibility.
-
-Names identify instances; `request-throttling` and `vllm` identify types.
-Same-name same-configuration start is idempotent; different configuration is
-rejected. YAML is not required. Optional `--config` currently reads JSON;
-YAML parsing is not implemented. `ride serve --config examples/ride.json`
-remains compatible. `ride start` runs the management process in the foreground.
-Clients use `--address` or `RIDE_ADDRESS` to reach it.
-
-Use `--model-service model-main` on Controller creation to require an owned
-model service to be Ready and its endpoint to match the Controller backend.
-Without that option, an external model backend is allowed. Stopping a
-Controller leaves both owned and external model services running.
-
-## Management API / UI
-
-- `GET /healthz`: management process health.
-- `GET /api/v1/status`: workspace identity, independent model and Controller states.
-- `GET /api/v1/{controllers|model-services}`: list instances.
-- `GET /api/v1/{kind}/{name}`: inspect an instance.
-- `GET /api/v1/{kind}/{name}/logs`: owned Ray job logs.
-- `POST /api/v1/{kind}/{name}/start`: create/start; JSON spec optional for existing instance.
-- `POST /api/v1/{kind}/{name}/stop`: stop only that persisted owned job.
-
-UI and CLI use the same API. Ray Running and service Ready are distinct; neither
-proves effective control or performance improvement. Submission outcomes that
-are uncertain retain the exact Job ID; a failed lookup does not create another
-Job. Persistent `.ride/state.json` supports management restart/adoption.
-
-## Current boundaries
-
-Ray execution manages both Controller and model Jobs. The local executor manages
-owned Controller processes only; model lifecycle remains external in that mode.
-Third-party discovery and the public health/identity/configuration contract are
-implemented. Policy algorithms and their state remain in the independent packages.
-High availability, authentication inside the management listener, and a general
-cross-Controller policy arbiter are not implemented. Restrict the listener to the
-workspace and use owner-only Coder access. A trusted owner can provide runtime
-environments and model arguments. Generic stop can interrupt in-flight requests;
-the Instance Controller explicitly coordinates request/KV drain before model stop.
-
-The unvalidated extension-manager Bundle draft remains excluded from the wheel.
-See [design](docs/reference/FRAMEWORK_SPEC.md), [refactor acceptance](docs/archive/PLATFORM_ENTRY_REFACTOR_20261010.md)
-and [historical workspace acceptance](docs/archive/WORKSPACE_E2E_ACCEPTANCE_20261010.md).
-
-Standardized acceptance is built in: `ride verify --controller <instance> --model-service <instance> --output evidence.json`. Add `--lifecycle` to explicitly test stop/restore, `--model <served-name>` for a real inference, and `--baseline <before-restart.json>` to verify management restart adoption. See [acceptance contract](docs/reference/ACCEPTANCE_CONTRACT.md). PASS only covers executed checks; NOT_RUN and performance scope remain explicit.
-
-Coding agents and reviewers: follow [mandatory acceptance procedure](docs/reference/ACCEPTANCE_PROCEDURE.md), using the plan and action templates in acceptance/.
+local 模式管理控制器进程，模型由外部提供。Ray 模式可以管理已登记的控制器和模型 Job。管理服务没有内置认证，请限制在工作区内访问。停止实例可能中断在途请求，回收模型前应先确认请求与 KV 排空。

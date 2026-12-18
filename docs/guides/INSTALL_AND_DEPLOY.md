@@ -22,6 +22,8 @@ owned Job 记录。跨主机访问需要自行提供受保护入口；不要把�
 
 ## 安装 Controller，再用统一命令提交
 
+新项目先读[冻结配置与部署](FIRST_CONTROLLER.md#ray)，下方给出旧版 Demo 平铺参数的兼容命令。两种配置不可混用。
+
 在管理环境及所有可能执行该 Job 的 Ray 节点安装 Controller；新装适配器后重启管理进程。
 也可以通过 Ray runtime_env 提供固定版本依赖。
 
