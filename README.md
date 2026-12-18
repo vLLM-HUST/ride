@@ -4,9 +4,13 @@ RIDE 负责发现、启动和观测独立的控制器，跟踪自己提交的模
 
 ## 跑通第一条请求
 
-在 Linux 或 WSL 上准备 Python 3.10+、venv 和 Git。从本仓库根目录执行。首次安装需要访问 GitHub，运行示例只使用本机 CPU。
+在 Linux 或 WSL 上准备 Git 和带 venv 的 Python 3.10+。首次安装需要访问 GitHub 和 Python 包索引，运行示例只使用本机 CPU。已经克隆仓库的读者从第三行开始。
+
+如果创建虚拟环境时报 `ensurepip is not available`，请使用带 venv 的解释器。Debian 或 Ubuntu 的系统 Python 可安装对应版本的 venv 包，例如 Python 3.12 使用 `python3.12-venv`。
 
 ```bash
+git clone https://github.com/vLLM-HUST/ride.git
+cd ride
 python3 -m venv .venv
 source .venv/bin/activate
 export NO_PROXY="127.0.0.1,localhost,${no_proxy:-${NO_PROXY:-}}"
@@ -33,11 +37,13 @@ python examples/controller_walkthrough.py
 
 RIDE 提供两部分：供各个 Controller 导入的轻量 `ride.sdk` 库，以及负责进程和模型生命周期的管理服务。每个 Controller 在自己的仓库实现策略、独立安装和发布；通过公开 API 协作。Ray 运行这些独立进程和模型，平台提供已有集群。新增策略不需要复制 RIDE，也不需要把策略写进 RIDE 核心。
 
+下表列出三个研究方向。首次运行只依赖公开的 [Template](https://github.com/vLLM-HUST/ride-controller-template) 和 [Demo](https://github.com/vLLM-HUST/ride-controller-demo)，安装命令已经包含二者。各方向的独立研究仓库需要额外权限。可直接阅读本仓的[控制职责与状态归属](docs/architecture/INDEPENDENT_CONTROLLERS.md#5-状态与动作的唯一管理者)和[阶段进展](docs/architecture/CONTROLLER_ROADMAP.md)。
+
 | 项目 | 自己负责什么 | 交给 RIDE 什么 |
 |---|---|---|
-| [Request Throttling](https://github.com/vLLM-HUST/request-throttling-controller/tree/codex/independent-request-controller) | 请求限流、多轮任务归属、请求排空 | 独立进程托管、状态与日志 |
-| [Instance Controller](https://github.com/yancanmao/instance-controller) | 何时扩缩容、Ready 后激活、请求和 KV 双排空 | 通过 SDK 启停准确的模型 Job |
-| [KV Controller](https://github.com/yancanmao/kv-controller) | KV 能力查询、动作验证和排空保护 | 进程托管、配置身份与日志 |
+| Request Throttling | 请求限流、多轮任务归属、请求排空 | 独立进程托管、状态与日志 |
+| Instance Controller | 何时扩缩容、Ready 后激活、请求和 KV 双排空 | 通过 SDK 启停准确的模型 Job |
+| KV Controller | KV 能力查询、动作验证和排空保护 | 进程托管、配置身份与日志 |
 
 Controller 只导入公共 `ride.sdk`，不导入彼此的策略实现。导入 SDK 不加载 Ray、Torch 或 vLLM，不启动服务。插件通过 `ride.controllers` 注册，遵守统一配置、身份与健康接口；策略循环由独立包运行。
 
@@ -47,7 +53,7 @@ Controller 只导入公共 `ride.sdk`，不导入彼此的策略实现。导入 
 
 ## 项目成果与验收总索引
 
-[RIDE × Request Throttling 一页总览](https://github.com/vLLM-HUST/request-throttling-controller/blob/main/docs/PROJECT_INDEX.md)
+[RIDE × Request Throttling 一页总览（需仓库权限）](https://github.com/vLLM-HUST/request-throttling-controller/blob/main/docs/PROJECT_INDEX.md)
 记录历史请求控制实验的系统责任边界、官方迁移、真机结果、图与原始数据索引，
 以及一键回收/报告及未完成项；它不是上述独立 KV/实例控制的收益验收。RIDE 是控制面，Controller 的性能结果单独验收；
 CPU/CI 和 payload 检查不冒充实际 NPU 端到端证据。
