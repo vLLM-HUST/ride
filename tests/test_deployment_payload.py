@@ -114,6 +114,7 @@ class StagingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory).resolve(); destination=root/'owned';module.initialize_staging(destination,self.identity)
             path,sha=self.archive(root);(destination/'payload').mkdir();a=destination/'payload/a';a.write_bytes(b'first')
+            a.chmod(0o644)  # Match the archive even under group-writable umasks.
             os.utime(a,ns=(1_000_000_000,1_000_000_000));stamp=a.stat().st_mtime_ns
             first=module.stage_archive(path,destination,self.identity,sha)
             second=module.stage_archive(path,destination,self.identity,sha)
