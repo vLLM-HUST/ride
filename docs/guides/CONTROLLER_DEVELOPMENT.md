@@ -55,6 +55,7 @@ python -m your_controller --backend http://model-host:8000 --listen 0.0.0.0:9011
 
 现在支持 Python entry point `ride.controllers`。独立包注册一个适配器，RIDE 自动发现。
 新建插件可用 [Template](https://github.com/vLLM-HUST/ride-controller-template)。并发限制实例见 [ride-controller-demo](https://github.com/vLLM-HUST/ride-controller-demo)。
+包含模型服务插件与真机集成验证记录的第三方实现示例见 [MORI KV Controller](https://github.com/Anjiangy/mori-kv)（提供 `mori-kv`、`mori-kv-request`、`mori-vllm` 入口；独立仓库，验收边界见该仓 `docs/ACCEPTANCE.md`）。
 
 ```toml
 [project.entry-points."ride.controllers"]
