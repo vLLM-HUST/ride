@@ -1,0 +1,34 @@
+"""Build a private R12 launch request. Never start or modify a serving process."""
+from ride.sdk import objects
+from ride.sdk.streaming import StreamAdmission
+
+
+def c24(*, fixed=False):
+    if type(fixed) is not bool:
+        raise ValueError("Select fixed or ramped admission explicitly")
+    return StreamAdmission(limit=24, initial=8 if fixed else 4, maximum=8, step=4)
+
+
+def select(snapshot, profile):
+    """Send the returned action to the pinned engine adapter for revalidation."""
+    objects.validate_snapshot(snapshot)
+    ref = snapshot["object"]
+    model = ref["name"]
+    generation = snapshot["owner_uid"]
+    state = snapshot["state"]
+    if (ref["kind"] != "Program" or snapshot["owner_id"] != "engine"
+            or ref["uid"] != generation or len(generation) > 96
+            or model not in ("qwen3.5-35b", "qwen3.5-9b", "intern-s2-preview")
+            or state != {"model": model, "tp": 2, "mtp": 2}
+            or any(type(state[k]) is not int for k in ("tp", "mtp"))):
+        raise ValueError("Unexpected R12 program")
+    allowed = {"original", "gdn-tiles"}
+    if model == "qwen3.5-9b":
+        allowed.update(("seat72", "mix4096", "finish-prefill", "dense-nz", "turns", "one"))
+    else:
+        allowed.add("shared-stream")
+    if profile not in allowed:
+        raise ValueError("Profile unavailable for this model")
+    return objects.make_action(snapshot, "SelectProfile", {"profile": profile},
+                               operation_id=generation + "-" + profile,
+                               actor_id="r12-qualification")

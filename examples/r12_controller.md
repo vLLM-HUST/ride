@@ -1,0 +1,30 @@
+# R12 单副本联动试验
+
+对应 [vllm-hust-engine 实验入口](https://github.com/vLLM-HUST/vllm-hust-engine/tree/codex/r12-joint-qualification-1222/model-profiles/r12/experiments/ride)。控制器与引擎各自保留策略白名单。引擎从已校验的启动参数生成 Program 快照，控制器调用 `select(snapshot, profile)`，再把序列化动作交给引擎 `apply`。引擎复核配置摘要、实例代次和几何。仅在独立副本启动前选择，退出副本后用原始参数和原引导器恢复。
+
+流式请求在排队前计时。首段非空内容到达后调用一次回调，保持租约至上游结束。所有请求共享同一事件循环内的一台副本控制器。固定模式和递增模式都限制 24 路总并发。
+
+```python
+from examples.r12_controller import c24
+
+controller = c24(fixed=False)
+
+async def relay(request_id, upstream):
+    async with controller.stream(request_id) as (revision, mark):
+        first = True
+        async for chunk in upstream():
+            if first and chunk.content:
+                mark()
+                first = False
+            yield chunk
+```
+
+调用方须在客户端中断时关闭异步生成器并取消上游。仅在完整验证过的独立环境中启用。对照运行使用各自全新的控制器。
+
+## 验证范围
+
+从仓库根目录将 src 加入 PYTHONPATH，执行 `python -B -m unittest discover -s tests -p test_streaming.py` 和 `python -B -m unittest discover -s tests -p test_r12_controller.py`。将本仓库根目录及 src 同时加入 PYTHONPATH，运行引擎试验目录中的 `check_controller.py` 复核两个仓库间的动作。
+
+- 已实现 FIFO 准入、按首个有效内容释放预填充额度、缩容排空、过期回调保护和显式策略选择。
+- 已执行软件测试和跨仓动作校验。双卡实测使用提交 `6c78b113a000a2267a07f16d4df7a9a40818fe05` 的 SDK 和私有适配器。这里抽取的通用控制器单独接受软件验证。
+- 尚未完成同版整包验收、管理服务、Ray、多副本和跨机验证。所有操作均不授权发布。
