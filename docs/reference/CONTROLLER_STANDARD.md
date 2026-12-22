@@ -1,5 +1,6 @@
 # RIDE Controller 开发与验收规范
 
+研究型项目另须完成[实验设计、图文报告、独立复现和技术答辩](../guides/CONTROLLER_RESEARCH.md)。
 所有新建、迁入和维护中的 Controller 都遵循本规范，包括 Template 和 Demo。以 [RTC 限流层](https://github.com/vLLM-HUST/request-throttling-controller/tree/06cbb3ebb37b2a93281365a9c507ce07a15dfe07) 的部署、排障和复现能力为工程参照。算法正确性由各自的控制目标和原实现判定。公开仓库的读者可直接按下表执行，无需访问 RTC。
 
 第一次写插件，先跑[双插件示例](../guides/FIRST_CONTROLLER.md)，再用[开发指南](../guides/CONTROLLER_DEVELOPMENT.md)实现自己的策略。提 PR 时复制文末交付表。维护已有项目时先标出缺项和负责人，旧结果只对应原提交。
