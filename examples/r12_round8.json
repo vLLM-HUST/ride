@@ -53,6 +53,19 @@
     "Intern-S2/4.1",
     "Intern-S2/4.2/hle"
   ],
+  "copies": {
+    "denominator_certified": false,
+    "per_rank": {
+      "batches": 234,
+      "bytes": 8792309760,
+      "checked": 23806648320,
+      "copies": 16260,
+      "identity": 90,
+      "shift": 900
+    },
+    "source": "cb98e5451f0d1621079d34ec2c0325fc31970ed1f251658045280d67eaaf9333",
+    "synthetic": true
+  },
   "deferred": [
     "9B/4.1"
   ],
@@ -188,6 +201,44 @@
     }
   },
   "held_package": "dff7b7374a80a43d5b45f3d172fea784a18fb177c4c29ac577f8bfa42e54ccf6",
+  "intern": {
+    "candidate": {
+      "correct": 26,
+      "drain_s": 185.92094410397112,
+      "duration": 564.864533809945,
+      "n": 200,
+      "per_case": "eb755a0bfa63eb473df5f6d03613e357e0139ec718b9e1f43eb3ab7741dc6b57",
+      "steady_ms": [
+        41.27630780744289,
+        41.284866444959455
+      ],
+      "tokens": 496688,
+      "tps": 879.3046301737121,
+      "truncations": 13,
+      "unresolved": 1
+    },
+    "control": {
+      "correct": 27,
+      "drain_s": 186.6193320583552,
+      "duration": 553.9319817684591,
+      "n": 200,
+      "per_case": "81dbf0dd8fee2d630cbcbb923b484f039aa515670dae507379275efd105b9fa2",
+      "steady_ms": [
+        42.29279609169503,
+        42.28863338818349
+      ],
+      "tokens": 484027,
+      "tps": 873.8022283073755,
+      "truncations": 14,
+      "unresolved": 1
+    },
+    "gained": 6,
+    "lost": 7,
+    "matching": 35,
+    "ratio": 1.0062970792338162,
+    "source": "14eb804500939bc9998b61296b8e74bc2f211d1d1f7cda2283785228336beff2",
+    "vs_B0": 1.9462407164353777
+  },
   "long_context": {
     "base": {
       "mean_ttft_s": 7.375380111473572,
