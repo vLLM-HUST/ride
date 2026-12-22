@@ -1,4 +1,13 @@
 {
+  "aligned_copies": {
+    "corrected": 84,
+    "denominator_certified": false,
+    "nonzero_pre": 234,
+    "post": 339,
+    "pre": 474,
+    "sha256": "da47f0ec2161484d1b95b8e4e514208cc46a6be6b0b372b52d38c70cdcfff53a",
+    "unknown_terminal_post": 359
+  },
   "blockers": [
     "35B/4.2/hle",
     "9B/4.2/hle",
