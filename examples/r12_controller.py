@@ -32,3 +32,8 @@ def select(snapshot, profile):
     return objects.make_action(snapshot, "SelectProfile", {"profile": profile},
                                operation_id=generation + "-" + profile,
                                actor_id="r12-qualification")
+
+
+def fill_c24():
+    """Test a faster ramp from four prefill credits toward twelve."""
+    return StreamAdmission(limit=24, initial=4, maximum=12, step=1)

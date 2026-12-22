@@ -2,12 +2,17 @@
 import asyncio
 import unittest
 
-from examples.r12_controller import c24
+from examples.r12_controller import c24, fill_c24
 
 
 class TestRamp(unittest.IsolatedAsyncioTestCase):
     async def test_ramp_and_drain(self):
-        control = c24()
+        await self._ramp(c24(), 8, 4)
+
+    async def test_fill_and_drain(self):
+        await self._ramp(fill_c24(), 12, 1)
+
+    async def _ramp(self, control, maximum, step):
         first = []
         wake = [asyncio.Event() for _ in range(48)]
         order = []
@@ -21,19 +26,20 @@ class TestRamp(unittest.IsolatedAsyncioTestCase):
         tasks = [asyncio.create_task(work(i)) for i in range(48)]
         await asyncio.sleep(0)
         self.assertEqual(order, list(range(4)))
-        for i in range(16):
+        saturated = 24 - maximum
+        for i in range(saturated):
             first[i]()
             await asyncio.sleep(0)
-            self.assertEqual(len(order), min(24, i + 1 + min(8, 4 + (i + 1) // 4)))
-        self.assertEqual(control.peak_prefill, 8)
+            self.assertEqual(len(order), min(24, i + 1 + min(maximum, 4 + (i + 1) // step)))
+        self.assertEqual(control.peak_prefill, maximum)
         self.assertEqual(control.peak_streams, 24)
-        for event in wake[:16]:
+        for event in wake[:saturated]:
             event.set()
-        await asyncio.gather(*tasks[:16])
+        await asyncio.gather(*tasks[:saturated])
         self.assertEqual(control.gate.slots, 4)
-        self.assertEqual(len(control.gate.active), 8)
+        self.assertEqual(len(control.gate.active), maximum)
         self.assertEqual(len(order), 24)
-        for event in wake[16:]:
+        for event in wake[saturated:]:
             event.set()
         await asyncio.wait_for(asyncio.gather(*tasks), 4)
         self.assertEqual(order, list(range(48)))
