@@ -24,7 +24,7 @@ def select(snapshot, profile):
         raise ValueError("Unexpected R12 program")
     allowed = {"original", "gdn-tiles", "gate-rows", "value64"}
     if model == "qwen3.5-9b":
-        allowed.update(("seat72", "mix4096", "finish-prefill", "dense-nz", "turns", "one", "slice2048"))
+        allowed.update(("seat72", "mix4096", "finish-prefill", "dense-nz", "turns", "one", "slice2048", "mc2down"))
     else:
         allowed.add("shared-stream")
     if profile not in allowed:
