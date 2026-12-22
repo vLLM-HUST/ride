@@ -1,4 +1,41 @@
 {
+  "35": {
+    "candidate": {
+      "correct": 12,
+      "drain_s": 192.34127449057996,
+      "duration": 491.3636483158916,
+      "n": 48,
+      "per_case": "2e0dd9d454d3e88f5573361a940aeaad3c8581b86debac0dcd99ec24789b8550",
+      "steady_ms": [
+        40.02123818449352,
+        40.028110243704006
+      ],
+      "tokens": 491665,
+      "tps": 1000.6132966594929,
+      "truncations": 27,
+      "unresolved": 0
+    },
+    "control": {
+      "correct": 11,
+      "drain_s": 200.58711818419397,
+      "duration": 481.17306771315634,
+      "n": 48,
+      "per_case": "27b7c05b99f2b3360f86e66c008444bbc85543211aa8ddb2f02d467eedf879d4",
+      "steady_ms": [
+        41.23172514474214,
+        41.239522784503535
+      ],
+      "tokens": 472791,
+      "tps": 982.5799316803135,
+      "truncations": 27,
+      "unresolved": 0
+    },
+    "gained": 3,
+    "lost": 2,
+    "matching": 3,
+    "ratio": 1.01835307683146,
+    "source": "7a754b481c637f2bfd657ab73a380e65bc2258243a5f47924c0161e696c3bb6c"
+  },
   "aligned_copies": {
     "corrected": 84,
     "denominator_certified": false,
