@@ -7,7 +7,10 @@ from statistics import median
 
 WORKER = "19e88461f13446c7de58ef126ce09f5bf5099fa1a0b72d8930ab3e720710e42d"
 STOCK = "135bac7406d18b2e58fde579d18c053abb3aba6d2c1a5f4b91c7a8a6931b9109"
-FULL = "3588af7cba9295b6a62166319f2d245f726827bc0aebd938dc839c4794a20ff6"
+PROFILES = {
+    "value-span": "cef67b27a4d799b95f7803a293cfb8eff35e633115fd3a0940f90759bf50d70f",
+    "value-stripe": "777a9c29dd483ad934d5b5c6dd84692d43a76de50d2eb3e07b3b6ef0599084df",
+}
 WIDTHS = (48, 24, 40, 12, 6, 3)
 
 
@@ -25,7 +28,7 @@ def check_row(row, width):
     return wins >= 32 and saving > .03 * median(x)
 
 
-def verify(folder, *, plan_sha, seal_sha, physical):
+def verify(folder, *, plan_sha, seal_sha, physical, profile):
     def read(path, expected):
         body = path.read_bytes()
         if hashlib.sha256(body).hexdigest() != expected:
@@ -35,13 +38,15 @@ def verify(folder, *, plan_sha, seal_sha, physical):
     if (len(physical) != 2 or len(set(physical)) != 2
             or not all(type(i) is int and i >= 0 for i in physical)):
         raise ValueError("Expected two physical NPUs")
+    if profile not in PROFILES:
+        raise ValueError("Profile not available")
     folder = Path(folder)
     plan = read(folder / "prepared.json", plan_sha)
     m = folder / "measurement"
     seal = read(m / "seal.json", seal_sha)
     if (plan["physical"] != list(physical) or plan["logical"] != [0, 1]
             or plan["worker"] != ["tile_worker.py", WORKER] or tuple(plan["widths"]) != WIDTHS
-            or plan["sources"] != {"stock": STOCK, "value_tiles": FULL}
+            or plan["sources"] != {"stock": STOCK, "value_tiles": PROFILES[profile]}
             or plan["qualified"] is not False or plan["release_authorized"] is not False):
         raise ValueError("Different experiment")
     for name, digest in seal.items():
@@ -71,6 +76,6 @@ def verify(folder, *, plan_sha, seal_sha, physical):
     if summary != dict(prepared=plan_sha, seal=seal_sha, candidate_widths=eligible,
                        formal=False, release_authorized=False):
         raise ValueError("Screen mismatch")
-    if 48 not in eligible:
-        raise ValueError("No eligible full decode batch")
-    return "value128"
+    if tuple(eligible) != WIDTHS:
+        raise ValueError("Missing eligible decode widths")
+    return profile
