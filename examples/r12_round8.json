@@ -19,6 +19,22 @@
   "deferred": [
     "9B/4.1"
   ],
+  "fill_c24": {
+    "by_device": [
+      80.37718128647005,
+      82.41260637478979
+    ],
+    "core_pct": 81.39489383062991,
+    "errors": 0,
+    "n": 392,
+    "p95_tpot_ms": 75.73301715447622,
+    "p95_ttft_ms": 4638.0163207650185,
+    "p99_ttft_ms": 14879.520239308476,
+    "prefill_peak": 12,
+    "source": "f1872833a9c8224a9b9cbedd38ccc6e96caed406f59af937abc008d54ff117f0",
+    "stream_peak": 24,
+    "tps": 329.00564265760335
+  },
   "formal": false,
   "gate_rows": {
     "admitted": [],
@@ -179,10 +195,10 @@
   "release_authorized": false,
   "state_ownership": {
     "cross_page": 471,
-    "cross_page_accepted_offset": 318,
     "denominator_certified": false,
     "direct": 169926,
     "native_values_verified": false,
+    "prior_nonzero_offset": 318,
     "reads": 170397,
     "source": "589a0ff7afb62d5aeff29df4266deafb4d7a7849e004e4edbef8d8958ac4fe7e",
     "waves": 2612
