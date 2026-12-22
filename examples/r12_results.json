@@ -1,5 +1,14 @@
 {
   "c24": {
+    "fixed8": {
+      "core_mean_pct": 80.40529403176032,
+      "failed": 0,
+      "n": 392,
+      "p95_ttft_ms": 5165.800638496876,
+      "p99_ttft_ms": 14388.330275192857,
+      "receipt_sha256": "6ed48b86f5a1af6067fd726fa31d3daa54ba5859eb82f04316a8090e2ddc889a",
+      "tps": 327.8443843411478
+    },
     "ramp": {
       "core_mean_pct": 80.38396615773374,
       "failed": 0,
