@@ -60,8 +60,17 @@
         "tps": 982.5799316803135
       },
       "gain_pct": 1.9441493002277488,
-      "quality_sha256": null,
-      "scores": null
+      "quality_sha256": "7e99e21b628f9c8adbe7c202916d0617e1411d7c1d8d7c304177a11cd1f4b8f0",
+      "scores": {
+        "control": [
+          11,
+          0
+        ],
+        "tile35": [
+          13,
+          0
+        ]
+      }
     },
     "9B": {
       "candidate": {
