@@ -34,7 +34,94 @@
     "lost": 2,
     "matching": 3,
     "ratio": 1.01835307683146,
-    "source": "7a754b481c637f2bfd657ab73a380e65bc2258243a5f47924c0161e696c3bb6c"
+    "source": "7a754b481c637f2bfd657ab73a380e65bc2258243a5f47924c0161e696c3bb6c",
+    "stream": {
+      "candidate": {
+        "characters_s": 3262.257561268236,
+        "frames_s": 396.65259319120577,
+        "native": 491665,
+        "retokenized": 491644,
+        "retokenized_s": 1104.2417855758786,
+        "seconds": 299.02237382531166,
+        "sum_abs_error": 21
+      },
+      "control": {
+        "characters_s": 3056.0083334161777,
+        "frames_s": 385.2616290354978,
+        "native": 472791,
+        "retokenized": 472769,
+        "retokenized_s": 1087.6738500710221,
+        "seconds": 280.5859495289624,
+        "sum_abs_error": 22
+      },
+      "formal": false,
+      "native_prefix_count": false,
+      "release_authorized": false,
+      "source": "e363f04fdf2992c6a0337e0c9a887eaa12c20abdb5a0ac867965eefb5020d2f8",
+      "tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+    }
+  },
+  "9": {
+    "candidate": {
+      "correct": 6,
+      "drain_s": 129.2939187604934,
+      "duration": 325.0827985126525,
+      "n": 48,
+      "per_case": "6d33512b3c1ea7b3703fa0c6c3511e9e10393ad770031218cb62ded1cb151f2a",
+      "steady_ms": [
+        32.39209295013417,
+        32.39160582152651
+      ],
+      "tokens": 309125,
+      "tps": 950.9115874919743,
+      "truncations": 12,
+      "unresolved": 0
+    },
+    "control": {
+      "correct": 5,
+      "drain_s": 175.8361966405064,
+      "duration": 370.24763546325266,
+      "n": 48,
+      "per_case": "9a0698fc6e1d994e8d951b791ed489dc77ab3d543babe12541d899eaa3138a26",
+      "steady_ms": [
+        31.574375668286756,
+        31.574050231533597
+      ],
+      "tokens": 338046,
+      "tps": 913.0267626882692,
+      "truncations": 12,
+      "unresolved": 0
+    },
+    "gained": 4,
+    "lost": 3,
+    "matching": 1,
+    "ratio": 1.0414936630029978,
+    "source": "6259f30deeb8d71b49332b7dd603562773f7a165832f3e1fe7ace8c0ad424ec9",
+    "stream": {
+      "candidate": {
+        "characters_s": 3552.7554010243994,
+        "frames_s": 481.72807423686123,
+        "native": 309125,
+        "retokenized": 309067,
+        "retokenized_s": 1305.9219722982268,
+        "seconds": 195.78887975215912,
+        "sum_abs_error": 58
+      },
+      "control": {
+        "characters_s": 3755.5146159155734,
+        "frames_s": 494.2404653854034,
+        "native": 338046,
+        "retokenized": 337995,
+        "retokenized_s": 1327.8128157641988,
+        "seconds": 194.41143882274628,
+        "sum_abs_error": 51
+      },
+      "formal": false,
+      "native_prefix_count": false,
+      "release_authorized": false,
+      "source": "0877220fea169a9e6b1e6fe8efb7509f79bfeed11e1180ca51465df1fb10cd06",
+      "tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+    }
   },
   "aligned_copies": {
     "corrected": 84,
@@ -237,6 +324,31 @@
     "matching": 35,
     "ratio": 1.0062970792338162,
     "source": "14eb804500939bc9998b61296b8e74bc2f211d1d1f7cda2283785228336beff2",
+    "stream": {
+      "candidate": {
+        "characters_s": 3297.570380978608,
+        "frames_s": 380.32726572965083,
+        "native": 496688,
+        "retokenized": 496511,
+        "retokenized_s": 1035.062258244611,
+        "seconds": 378.60814349912107,
+        "sum_abs_error": 185
+      },
+      "control": {
+        "characters_s": 3232.874538012606,
+        "frames_s": 370.89169359347534,
+        "native": 484027,
+        "retokenized": 483850,
+        "retokenized_s": 1007.5489036220564,
+        "seconds": 366.9400052651763,
+        "sum_abs_error": 181
+      },
+      "formal": false,
+      "native_prefix_count": false,
+      "release_authorized": false,
+      "source": "49b0ebdc49ac464ab903c8ca10d5270558b695a30f594d80d5e5a5878a21e33f",
+      "tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+    },
     "vs_B0": 1.9462407164353777
   },
   "long_context": {
