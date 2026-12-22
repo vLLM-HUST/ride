@@ -16,12 +16,12 @@ class TestProgram(unittest.TestCase):
         model = "qwen3.5-9b"
         snap = objects.make_snapshot("Program", model, "v1", "engine", "v1", "digest",
                                      dict(model=model, tp=2, mtp=2), {})
-        for label in ("seat72", "one", "slice2048", "mc2down", "turns", "gdn-tiles", "gate-rows", "value64", "value-span", "value-stripe", "original"):
+        for label in ("seat72", "one", "slice2048", "mc2down3072", "turns", "gdn-tiles", "gate-rows", "value64", "value-span", "value-stripe", "original"):
             action = select(snap, label)
             self.assertEqual(action["parameters"], {"profile": label})
             self.assertEqual(action["expected_resource_version"], "digest")
             self.assertEqual(action, select(snap, label))
-        for bad in ("unknown", "shared-stream"):
+        for bad in ("unknown", "shared-stream", "mc2down"):
             with self.assertRaises(ValueError):
                 select(snap, bad)
         for bad in (dict(snap, owner_uid="stale"), dict(snap, owner_id="other"),
