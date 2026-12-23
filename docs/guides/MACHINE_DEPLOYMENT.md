@@ -50,6 +50,10 @@ curl -fsS http://10.0.0.10:8000/v1/chat/completions \
 
 ```bash
 source /opt/lumina/venv/bin/activate
+# 仅在 U2 环境安装。PyArrow 27 导入时要求 NumPy 2，与原版 MOD 的 NumPy 1.26.4 冲突。
+python -m pip install 'pyarrow==20.0.0'
+python -I -m pip check
+python -I -c 'import datasets, numpy, pyarrow; print(datasets.__version__, numpy.__version__, pyarrow.__version__)'
 export U2_SOURCE=/opt/lumina/InternLumina-U2
 export VLLM_HUST_EXT_CONFIG=/opt/lumina/manager.json
 git clone --branch ascend-npu-support https://github.com/InternLM/InternLumina-U2.git "$U2_SOURCE"
