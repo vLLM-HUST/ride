@@ -26,7 +26,7 @@ def select(snapshot, profile):
     if model == "qwen3.5-35b":
         allowed.add("overlap48")
     if model == "qwen3.5-9b":
-        allowed.update(("seat72", "mix4096", "finish-prefill", "dense-nz", "turns", "one", "slice2048", "mc2down3072"))
+        allowed.update(("seat72", "mix4096", "finish-prefill", "dense-nz", "turns", "one", "slice2048", "mc2down3072", "mc2down4096"))
     else:
         allowed.add("shared-stream")
     if profile not in allowed:
