@@ -2,6 +2,8 @@
 
 RIDE 负责发现、启动和观测独立的控制器，跟踪自己提交的模型和控制器作业。开发者在插件中实现请求管理、KV 管理或副本管理策略。推理请求直接进入提供业务接口的控制器，管理 API 负责配置和生命周期。
 
+在专用机器上部署真实模型，见[一键启动 Ray、Serve 和 vLLM-HUST](docs/guides/MACHINE_DEPLOYMENT.md#裸机一键启动-rayserve-和-vllm-hust)。此能力使用可选的 `serve` 依赖，实机验收待完成。
+
 ## 跑通第一条请求
 
 在 Linux 或 WSL 上准备 Git 和带 venv 的 Python 3.10+。首次安装需要访问 GitHub 和 Python 包索引，运行示例只使用本机 CPU。已经克隆仓库的读者从第三行开始。

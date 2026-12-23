@@ -145,6 +145,9 @@ class Runtime:
                     raise ValueError('Local runtime_env supports env_vars only')
             if old and changes and spec != old:
                 raise ValueError('Instance configuration conflict; use a different instance name')
+            serving = kind == 'model_services' and spec.get('type') == 'ray-serve-vllm'
+            if serving and spec != self.config.get('serve_service'):
+                raise ValueError('Serve configuration must match the frozen machine deployment')
             cmd = command(kind, spec)
             key = self.key(kind, identifier)
             prior = self.state['jobs'].get(key)
@@ -181,6 +184,11 @@ class Runtime:
                 runtime_env=spec.get('runtime_env', {}), entrypoint_resources=spec.get('resources', {}))
             for option, field in [('entrypoint_num_cpus', 'num_cpus'), ('entrypoint_num_gpus', 'num_gpus')]:
                 if field in spec: kwargs[option] = spec[field]
+            if serving:
+                env = copy.deepcopy(kwargs['runtime_env'])
+                env.setdefault('env_vars', {}).update(RIDE_SERVE_SUBMISSION_ID=job_id,
+                    RAY_JOB_STOP_SIGNAL='SIGTERM', RAY_JOB_STOP_WAIT_TIME_S='180')
+                kwargs['runtime_env'] = env
             try:
                 self.client.submit_job(**kwargs)
             except Exception:
@@ -245,17 +253,26 @@ class Runtime:
         if kind == 'model_services':
             record['model'] = spec['model']
             record['evidence_type'] = 'mock' if spec.get('type')=='mock-vllm' else 'hardware'
-            adapter=model_service_adapter(record['type'])
+            try:
+                adapter=model_service_adapter(record['type'])
+            except Exception as error:
+                record['probe_error']=type(error).__name__
+                return record
             if adapter is not None:
                 if record['job_status']=='RUNNING':
                     try:
-                        observed=adapter.probe(spec)
+                        if record['type'] == 'ray-serve-vllm':
+                            observed = adapter.probe_runtime(spec, self.config['ray_address'], job_id)
+                        else:
+                            observed=adapter.probe(spec)
                         record['ready']=observed.get('model_ready') is True
                         for field in ('health','identity','status'):
                             if field in observed:record[field]=observed[field]
                     except Exception as error:record['probe_error']=type(error).__name__
-            else:
+            elif record['type'] in ('vllm', 'mock-vllm'):
                 record['ready'] = record['job_status'] == 'RUNNING' and self.health(spec['endpoint'])
+            else:
+                record['probe_error'] = 'AdapterNotInstalled'
         else:
             if spec.get('backend') is not None:
                 record['backend'] = spec['backend']

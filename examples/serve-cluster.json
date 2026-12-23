@@ -1,0 +1,23 @@
+{
+  "cluster_name": "ride-lab",
+  "provider": {
+    "type": "local",
+    "head_ip": "10.0.0.10",
+    "worker_ips": ["10.0.0.11", "10.0.0.12"]
+  },
+  "auth": {"ssh_user": "ride"},
+  "file_mounts": {"~/ride-release": "/opt/ride-release"},
+  "setup_commands": [
+    "test -s ~/.ray/auth_token && chmod 600 ~/.ray/auth_token",
+    "cd ~/ride-release && sha256sum -c SHA256SUMS",
+    "python3 -m venv --system-site-packages ~/ride-env",
+    "~/ride-env/bin/python -m pip install --no-index --find-links ~/ride-release 'ride-control-plane[serve]==0.4.0rc1'",
+    "~/ride-env/bin/python -c 'import ray, ray.serve, ride.serve_model; assert ray.__version__ == \"2.60.0\"'"
+  ],
+  "head_start_ray_commands": [
+    "source ~/ride-env/bin/activate && RAY_AUTH_MODE=token python -m ray.scripts.scripts start --head --port=6379 --include-dashboard=true --dashboard-host=10.0.0.10 --dashboard-port=8265 --autoscaling-config=$HOME/ray_bootstrap_config.yaml --resources='{\"ride-lab-head\":1}'"
+  ],
+  "worker_start_ray_commands": [
+    "source ~/ride-env/bin/activate && RAY_AUTH_MODE=token python -m ray.scripts.scripts start --address=$RAY_HEAD_IP:6379"
+  ]
+}

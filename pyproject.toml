@@ -3,13 +3,16 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "ride-control-plane"
-version = "0.3.4"
+version = "0.4.0rc1"
 requires-python = ">=3.10"
 description = "RIDE inference control plane"
 [project.optional-dependencies]
 test = ["pytest>=8,<9", "build>=1", "wheel", "setuptools>=68"]
 ray = ["ray[default]>=2.48,<3"]
+serve = ["ray[default,serve]==2.60.0", "aiohttp>=3.9,<4"]
 native-kv = ["ray[serve]==2.60.0", "ai-dynamo-runtime==1.7.1", "pyarrow==26.0.1", "pyzmq==27.3.0", "msgpack>=1.0,<2"]
+[project.entry-points."ride.model_services"]
+ray-serve-vllm = "ride.serve_model:Adapter"
 [project.scripts]
 ride = "ride.__main__:main"
 [tool.setuptools.packages.find]

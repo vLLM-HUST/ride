@@ -1,0 +1,78 @@
+{
+  "schema": "ride.deployment/v1",
+  "name": "ride-lab",
+  "ray": {
+    "mode": "bootstrap",
+    "dedicated": true,
+    "address": "http://10.0.0.10:8265",
+    "cluster_config": "serve-cluster.json"
+  },
+  "management": {
+    "node_ip": "10.0.0.10",
+    "endpoint": "http://127.0.0.1:19100",
+    "listen": "127.0.0.1:19100",
+    "state_file": "/home/ride/ride-lab/state.json",
+    "resources": {
+      "node:10.0.0.10": 0.001
+    }
+  },
+  "model_services": [
+    {
+      "id": "shared-inference",
+      "type": "ray-serve-vllm",
+      "endpoint": "http://10.0.0.10:8000",
+      "model": "small",
+      "resources": {
+        "node:10.0.0.10": 0.001
+      },
+      "num_cpus": 0.1,
+      "num_gpus": 0,
+      "runtime_env": {},
+      "serve": {
+        "start_proxy": true,
+        "vllm_commit": "bad323ac8c667c8f107ac02f143a5b0441e6155c",
+        "models": [
+          {
+            "id": "small",
+            "model": "/models/small",
+            "args": [
+              "--max-model-len",
+              "2048",
+              "--enforce-eager"
+            ],
+            "num_replicas": 1,
+            "ray_actor_options": {
+              "num_cpus": 2,
+              "resources": {
+                "NPU": 1
+              }
+            }
+          },
+          {
+            "id": "large",
+            "model": "/models/large",
+            "args": [
+              "--max-model-len",
+              "2048",
+              "--enforce-eager"
+            ],
+            "autoscaling_config": {
+              "min_replicas": 1,
+              "max_replicas": 2,
+              "target_ongoing_requests": 4
+            },
+            "max_ongoing_requests": 8,
+            "ray_actor_options": {
+              "num_cpus": 2,
+              "resources": {
+                "NPU": 1
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "controllers": [],
+  "readiness_timeout_seconds": 1200
+}

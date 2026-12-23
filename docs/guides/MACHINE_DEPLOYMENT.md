@@ -8,6 +8,38 @@
 入口自身的 PASS 只表示部署就绪检查通过，不证明真实推理、Controller 动作或性能收益。
 本功能在 RIDE 实现；gennova-d 后续消费，不复制部署器。
 
+## 裸机一键启动 Ray、Serve 和 vLLM-HUST
+
+0.4.0rc1 候选。使用 [机器清单](../../examples/serve-cluster.json) 和 [部署计划](../../examples/serve-deployment.json)。
+从 Head 运行，机器不需要安装 Kubernetes。部署过程为 Ray 官方 local launcher → Ray 集群成员与资源校验 → RIDE 管理 Job → Serve 应用 Job → 模型副本 → 可选 Controller。安装基础 SDK 不会安装 Ray 或 vLLM。
+
+### 首次准备
+
+1. 仅使用明确分配的专用 Linux 节点和可信隔离网。核对机器身份、主机密钥、空闲设备和端口。操作用户能从 Head 无交互 SSH 到自身和每台 Worker，预置专用登录身份、known_hosts、rsync、pgrep、Python 和 venv。Ray launcher 自身关闭严格 SSH 主机校验，入口会先按 known_hosts 检查全部节点，仍须保证网络可信。不要在清单中提供私钥。不要让不可信用户访问 Dashboard、管理端口或未提供应用认证的推理入口。
+2. 在专用账号各节点安全预置相同的 Ray 令牌文件 `~/.ray/auth_token`，权限 0600。使用 `RAY_AUTH_MODE=token`。管理 API 绑定 Head 回环地址。控制节点需有匹配的 Ray 2.60.0 和 RIDE。示例用 `file_mounts` 分发 Head 的 `/opt/ride-release` 离线 wheel 目录，含本版 wheel、serve extra 所有依赖及校验清单 SHA256SUMS。确保架构和 Python ABI 匹配。运行前审查所有 setup 和 start 命令，它们会以 SSH 用户身份执行。
+3. 设备节点的基础 Python 环境需能导入已验证的 vLLM-HUST 和匹配的设备后端。用固定 Git 提交的 VCS 安装或干净源码树，填入 `vllm_commit`。示例提交仅用于展示，需核实本次后端兼容性。不得同时装两个提供 vllm 的发行包。预置驱动、运行库、权重及节点可见设备。每个副本只使用一个节点，TP 等于该副本请求的整卡数。需要安装自有环境时用 Ray 的 `worker_setup_commands`，不要把设备依赖加入 SDK。
+4. 两个文件放在一起，按实际 IP、端口、用户、模型名、路径及资源修改。部署名称与 cluster_name 一致，Head 自定义资源为 `<名称>-head`，值 1。示例的两个模型合计最多使用 3 张 NPU。只有一张卡时保留第一个模型、固定一个副本，机器清单只列实际节点。GPU 配置使用 `ray_actor_options.num_gpus` 并移除 NPU。外层 Job 只负责应用生命周期，不占模型卡。
+
+### 启动与检查
+
+```bash
+python3 -m pip install '.[serve]'
+export RAY_AUTH_MODE=token
+bash scripts/one-click.sh machines-validate examples/serve-deployment.json .ride/lab
+bash scripts/one-click.sh machines-up examples/serve-deployment.json .ride/lab
+bash scripts/one-click.sh machines-status examples/serve-deployment.json .ride/lab
+curl -fsS http://10.0.0.10:8000/v1/models
+curl -fsS http://10.0.0.10:8000/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"small","messages":[{"role":"user","content":"2+2?"}],"max_tokens":16,"stream":true}'
+```
+
+安装 wheel 后也可执行 `python -m ride.deployment up PLAN DIRECTORY`。校验只读本地文件，部署按计划摘要记账，重复 up 使用原目录。先确认节点 IP、Head 标记、单副本资源及卡数上限，随后检查 Serve 应用名、部署状态、副本数和模型目录。资源检查不保证所有副本能同时放置。就绪不证明实际推理成功。分别请求每个模型，验证输出、流式结束、请求取消、未知模型拒绝和实际设备进程。验收时遵循下方实机流程。
+
+每个应用独占根路由。Serve ingress 按请求体的 model 精确选择对应 Deployment，模型副本通过私有 Unix socket 运行 vLLM-HUST。支持 `/v1/models`、`/v1/chat/completions`、`/v1/completions` 和 `/health`。每个模型的 router 默认 p2c，可选 round-robin。num_replicas 和 autoscaling_config 二选一，由 Serve 独占副本伸缩。该路径不依赖 Ray Serve LLM，不提供前缀或 KV 感知路由。
+
+仅 `bootstrap` 加 `dedicated: true` 时可设置 `start_proxy: true`。已有 Ray 需预先提供空闲的 Serve Proxy，并设置 `start_proxy: false`。停止时执行 `bash scripts/one-click.sh machines-stop examples/serve-deployment.json .ride/lab`。它先停依赖服务，核对模型 Job 终态及同名应用删除，再请求停止管理 Job。保留 Ray、Proxy、模型和平台资源。若 Job 被强杀，残留应用会阻断停止确认，须先核对应用归属与日志，禁止全局 shutdown。新计划使用新目录，先处理原计划的未知结果。
+
 ## 用户入口与责任
 
 安装仓库主干的 `ride-control-plane[ray]` 后，在可访问目标机器及服务地址的操作环境执行：
