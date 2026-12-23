@@ -10,7 +10,7 @@
 
 ## 裸机一键启动 Ray、Serve 和 vLLM-HUST
 
-0.4.0rc1 候选。使用 [机器清单](../../examples/serve-cluster.json) 和 [部署计划](../../examples/serve-deployment.json)。
+0.3.4+serve.1 候选。使用 [机器清单](../../examples/serve-cluster.json) 和 [部署计划](../../examples/serve-deployment.json)。
 从 Head 运行，机器不需要安装 Kubernetes。部署过程为 Ray 官方 local launcher → Ray 集群成员与资源校验 → RIDE 管理 Job → Serve 应用 Job → 模型副本 → 可选 Controller。安装基础 SDK 不会安装 Ray 或 vLLM。
 
 ### 首次准备
