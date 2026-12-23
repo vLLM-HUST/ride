@@ -44,3 +44,8 @@ def fill_c24():
 def balanced_c24():
     """Limit simultaneous prefill work to ten while maintaining 24 stream leases."""
     return StreamAdmission(limit=24, initial=4, maximum=10, step=1)
+
+
+def surge_c24():
+    """Open eight prefill slots and add one per two active decodes up to twelve."""
+    return StreamAdmission(limit=24, initial=8, maximum=12, step=2)
