@@ -1,4 +1,6 @@
 import asyncio
+import hashlib
+import os
 import json
 from pathlib import Path
 import sys
@@ -60,9 +62,7 @@ def test_real_child_and_result_contract(tmp_path):
         bridge._output(tmp_path, 't2i')
 
 
-def test_actor_task_response_and_cleanup(model):
-    replica = bridge.ModReplica.__new__(bridge.ModReplica)
-    replica.model = model
+def test_actor_task_response_and_cleanup(replica):
     paths = []
     async def execute(command, env, path):
         paths.append(path)
@@ -85,8 +85,8 @@ def test_cancel_terminates_task_group(tmp_path):
     assert [c.args for c in kill.call_args_list] == [(123, bridge.signal.SIGTERM), (123, bridge.signal.SIGKILL)]
 
 
-def test_assets_and_index(model, tmp_path):
-    import hashlib
+@pytest.fixture
+def assets(model, tmp_path):
     model["model"] = str(tmp_path)
     model["mod"]["atoken"] = str(tmp_path / "atoken-sod.pt")
     manifest = tmp_path / "weights.json"
@@ -99,6 +99,63 @@ def test_assets_and_index(model, tmp_path):
     index.write_text(json.dumps({'weight_map': mapping}))
     manifest.write_text(json.dumps({p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                                     for p in tmp_path.iterdir()}))
+    model['mod']['weights_manifest_sha256'] = hashlib.sha256(manifest.read_bytes()).hexdigest()
+    return model
+
+
+@pytest.fixture
+def replica(assets, tmp_path):
+    mod = assets['mod']
+    mod.update(venv=str(tmp_path), config=str(tmp_path / 'config.json'), source=str(tmp_path))
+    console = tmp_path / 'bin/vllm-hust-u2'
+    console.parent.mkdir()
+    console.touch(mode=0o700)
+    instance = bridge.ModReplica.__new__(bridge.ModReplica)
+    instance.model = assets
+    instance.identity = bridge._verify_weights(assets)
+    instance.check_health()
+    return instance
+
+
+def test_manifest_must_match_plan(assets):
+    mod = assets['mod']
+    for value in (None, 3, 'x'*64, '0'*63, '0'*65):
+        with pytest.raises(ValueError, match='SHA-256'):
+            bridge.validate_model(dict(assets, mod=dict(mod, weights_manifest_sha256=value)))
+    manifest = Path(mod['weights_manifest'])
+    manifest.write_bytes(manifest.read_bytes() + b' ')
+    with pytest.raises(RuntimeError, match='manifest checksum'):
+        bridge._verify_weights(assets)
+
+
+@pytest.mark.parametrize('filename', ['weights.json', 'atoken-sod.pt', 'model-00002-of-00007.safetensors'])
+def test_reject_replaced_assets_before_launch(replica, tmp_path, filename):
+    path = tmp_path / filename
+    stamp = path.stat().st_mtime_ns
+    replacement = tmp_path / 'replacement'
+    replacement.write_bytes(path.read_bytes())
+    os.utime(replacement, ns=(stamp, stamp))
+    replacement.replace(path)
+    async def request():
+        return [item async for item in replica('/v1/tasks', json.dumps(task()))]
+    with patch.object(bridge, '_execute') as launch, pytest.raises(RuntimeError, match='assets'):
+        asyncio.run(request())
+    launch.assert_not_called()
+
+
+def test_reject_in_place_change_with_restored_mtime(replica, tmp_path):
+    path = tmp_path / 'tokenizer.json'
+    stamp = path.stat().st_mtime_ns
+    path.write_bytes(b'changed')
+    os.utime(path, ns=(stamp, stamp))
+    with pytest.raises(RuntimeError, match='assets'):
+        replica.check_health()
+
+
+def test_assets_and_index(assets, tmp_path):
+    model = assets
+    index = tmp_path / 'model.safetensors.index.json'
+    mapping = json.loads(index.read_text())['weight_map']
     assert bridge._verify_weights(model)
     for name in ('tokenizer.json', 'atoken-sod.pt'):
         (tmp_path / name).write_bytes(b'')

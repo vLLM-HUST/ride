@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import signal
 import subprocess
 import sys
@@ -19,9 +20,13 @@ U2 = 'org.gennova.internlumina-u2'
 
 def validate_model(model):
     mod = model['mod']
-    if (not isinstance(mod, dict) or set(mod) - {'id', 'version', 'venv', 'source', 'config', 'weights_manifest', 'atoken'}
+    if (not isinstance(mod, dict) or set(mod) - {'id', 'version', 'venv', 'source', 'config',
+                                                'weights_manifest', 'weights_manifest_sha256', 'atoken'}
             or mod.get('id') != U2 or mod.get('version') != '0.1.1'):
         raise ValueError('Expected the InternLumina-U2 0.1.1 runtime bridge')
+    digest = mod.get('weights_manifest_sha256')
+    if not isinstance(digest, str) or not re.fullmatch('[0-9a-f]{64}', digest):
+        raise ValueError('Expected a SHA-256 digest for the MOD weight manifest')
     for field in ('venv', 'source', 'config', 'weights_manifest', 'atoken'):
         if field == 'atoken' and field not in mod:
             continue
@@ -175,10 +180,14 @@ def _files(model):
 
 def _verify_weights(model):
     files = _files(model)
-    expected = json.loads(Path(model['mod']['weights_manifest']).read_text())
+    mod = model['mod']
+    identity = _identity(files, mod)
+    raw = Path(mod['weights_manifest']).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != mod['weights_manifest_sha256']:
+        raise RuntimeError('MOD weight manifest checksum mismatch')
+    expected = json.loads(raw)
     if not isinstance(expected, dict) or set(expected) != set(files):
         raise RuntimeError('MOD weight manifest does not match the configured assets')
-    identity = _identity(files)
     for name, path in files.items():
         digest = hashlib.sha256()
         with path.open('rb') as stream:
@@ -186,16 +195,16 @@ def _verify_weights(model):
                 digest.update(block)
         if digest.hexdigest() != expected[name]:
             raise RuntimeError('MOD asset checksum mismatch for ' + name)
-    if _identity(files) != identity:
+    if _identity(files, mod) != identity:
         raise RuntimeError('MOD assets changed during verification')
     return identity
 
 
-def _identity(files):
+def _identity(files, mod):
     result = {}
-    for name, path in files.items():
+    for name, path in {**files, 'weights_manifest': Path(mod['weights_manifest'])}.items():
         stat = path.stat()
-        result[name] = (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns)
+        result[name] = (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
     return result
 
 
@@ -215,7 +224,7 @@ class ModReplica:
         mod = self.model['mod']
         if (not Path(mod['config']).is_file() or not Path(mod['source']).is_dir()
                 or not os.access(mod['venv'] + '/bin/vllm-hust-u2', os.X_OK)
-                or _identity(_files(self.model)) != self.identity):
+                or _identity(_files(self.model), mod) != self.identity):
             raise RuntimeError('Incomplete MOD environment or model assets')
 
     async def __call__(self, path, body):
@@ -227,6 +236,8 @@ class ModReplica:
             except ValueError:
                 status, result = 400, {'error': 'Unsupported task or missing AToken configuration'}
             else:
+                # Refuse stale weights even between two periodic Serve health probes.
+                self.check_health()
                 await _execute(command, _environment(self.model['mod']), directory)
                 status = 200
                 result = dict(model=payload['model'], task=payload['task'],

@@ -69,13 +69,16 @@ deactivate
 
 模型目录使用 [ascend 权重](https://huggingface.co/internlm/InternLumina-U2/tree/8e3d57f3cb190323334752952a622bb5b97086c1/ascend)，含 7 份 safetensors、索引、配置、tokenizer。仅文本任务可从计划移除 atoken。文生图另需 [AToken-So/D 与许可](https://github.com/apple/ml-atoken/blob/main/MODEL-LICENSE)，按许可用于科研，权重不随 RIDE 分发。两类权重合计约 35 GiB，另留运行时和缓存空间。
 
-核对可信来源后，冻结每个资产的 SHA-256。将 weights.json 和部署计划一起归档、校验和分发，清单放在只读路径，禁止在启动时重新生成。纯文本计划移除 atoken 后，清单也不含 AToken。副本启动时会顺序读取所有权重校验摘要，请为大模型预留足够时间。
+在有写入权限的独立准备目录中核对可信来源后，冻结每个资产的 SHA-256。示例假设准备目录是 `/data/model/InternLumina-U2`，其中 `ascend/` 保存模型文件，`atoken-sod.pt` 保存在同级。若 Worker 上已挂载只读目录，在挂载前的制品准备端生成清单，不要修改 Worker 的挂载权限。纯文本计划移除 atoken 后，清单也不含 AToken。
+
+部署计划的 `weights_manifest_sha256` 是清单文件本身的 SHA-256。示例中的 64 个零仅供演示格式，必须替换。先按实际机器修改示例的副本及相邻的 Ray 机器清单。以下命令只在准备端执行一次，将摘要写入单独的部署文件。
 
 ```bash
 python3.12 - <<'PY'
 import hashlib, json
 from pathlib import Path
-model = json.loads(Path('examples/serve-lumina.json').read_text())['model_services'][0]['serve']['models'][0]
+plan = json.loads(Path('examples/serve-lumina.json').read_text())
+model = plan['model_services'][0]['serve']['models'][0]
 root, mod = Path(model['model']), model['mod']
 paths = {p.name: p for p in root.glob('*.safetensors')}
 for name in ('model.safetensors.index.json', 'config.json', 'tokenizer.json', 'tokenizer_config.json', 'special_tokens_map.json'):
@@ -86,17 +89,23 @@ digests = {}
 for name, path in paths.items():
     with path.open('rb') as stream:
         digests[name] = hashlib.file_digest(stream, 'sha256').hexdigest()
-with open(mod['weights_manifest'], 'x') as stream:
-    json.dump(digests, stream, sort_keys=True)
+raw = json.dumps(digests, sort_keys=True).encode('utf-8')
+with open(mod['weights_manifest'], 'xb') as stream:
+    stream.write(raw)
+mod['weights_manifest_sha256'] = hashlib.sha256(raw).hexdigest()
+with open('examples/lumina-frozen.json', 'x') as stream:
+    json.dump(plan, stream, indent=2)
 PY
 ```
 
-在 Head 的 RIDE 环境运行以下命令。使用全新部署目录，已有应用时先按记录停止原应用，不要在同一集群同时执行两份独占根路由的计划。
+将归档的模型、AToken 和 `weights.json` 预先分发到每台可调度 U2 的 Worker（含可调度的 Head），以只读方式挂载到计划中的相同绝对路径。只允许受信的准备端修改资产。Ray 的 wheel 分发不会搬运这些文件。保留清单的原始字节，不要在节点启动时重新生成或格式化。每个副本启动时会按计划核对清单摘要，再顺序读取所有权重校验摘要，请为大模型预留时间。健康检查和每次请求前对比文件系统标识、inode、大小、修改和状态变更时间。需要更新资产时重新冻结并部署，不能就地替换。
+
+将冻结的计划和相邻机器清单放在 Head 的 `examples/` 下，在 Head 的 RIDE 环境运行以下命令。使用全新部署目录，已有应用时先按记录停止原应用，不要在同一集群同时执行两份独占根路由的计划。
 
 ```bash
 export RAY_AUTH_MODE=token
-bash scripts/one-click.sh machines-validate examples/serve-lumina.json .ride/lumina
-bash scripts/one-click.sh machines-up examples/serve-lumina.json .ride/lumina
+bash scripts/one-click.sh machines-validate examples/lumina-frozen.json .ride/lumina
+bash scripts/one-click.sh machines-up examples/lumina-frozen.json .ride/lumina
 curl -fsS http://10.0.0.10:8000/v1/tasks -H 'Content-Type: application/json' \
   -d '{"model":"lumina","task":"text","prompt":"What is the capital of France?"}'
 curl -fsS http://10.0.0.10:8000/v1/tasks -H 'Content-Type: application/json' \

@@ -33,15 +33,16 @@
         "models": [
           {
             "id": "lumina",
-            "model": "/models/InternLumina-U2/ascend",
+            "model": "/data/model/InternLumina-U2/ascend",
             "mod": {
               "id": "org.gennova.internlumina-u2",
               "version": "0.1.1",
               "venv": "/opt/lumina/venv",
               "source": "/opt/lumina/InternLumina-U2",
               "config": "/opt/lumina/manager.json",
-              "weights_manifest": "/opt/lumina/weights.json",
-              "atoken": "/models/atoken-sod.pt"
+              "weights_manifest": "/data/model/InternLumina-U2/weights.json",
+              "weights_manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "atoken": "/data/model/InternLumina-U2/atoken-sod.pt"
             },
             "num_replicas": 1,
             "max_ongoing_requests": 1,
