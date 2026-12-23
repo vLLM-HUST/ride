@@ -22,7 +22,7 @@ def select(snapshot, profile):
             or state != {"model": model, "tp": 2, "mtp": 2}
             or any(type(state[k]) is not int for k in ("tp", "mtp"))):
         raise ValueError("Unexpected R12 program")
-    allowed = {"original", "gdn-tiles", "gate-rows", "value64", "value-span", "value-stripe", "draft-pair"}
+    allowed = {"original", "gdn-tiles", "gate-rows", "value64", "value-span", "value-stripe", "bounded-pair"}
     if model == "qwen3.5-35b":
         allowed.add("overlap48")
     if model == "qwen3.5-9b":
