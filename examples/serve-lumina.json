@@ -1,0 +1,60 @@
+{
+  "schema": "ride.deployment/v1",
+  "name": "ride-lab",
+  "ray": {
+    "mode": "bootstrap",
+    "dedicated": true,
+    "address": "http://10.0.0.10:8265",
+    "cluster_config": "serve-cluster.json"
+  },
+  "management": {
+    "node_ip": "10.0.0.10",
+    "endpoint": "http://127.0.0.1:19100",
+    "listen": "127.0.0.1:19100",
+    "state_file": "/home/ride/ride-lab/state.json",
+    "resources": {
+      "node:10.0.0.10": 0.001
+    }
+  },
+  "model_services": [
+    {
+      "id": "shared-inference",
+      "type": "ray-serve-vllm",
+      "endpoint": "http://10.0.0.10:8000",
+      "model": "lumina",
+      "resources": {
+        "node:10.0.0.10": 0.001
+      },
+      "num_cpus": 0.1,
+      "num_gpus": 0,
+      "runtime_env": {},
+      "serve": {
+        "start_proxy": true,
+        "models": [
+          {
+            "id": "lumina",
+            "model": "/models/InternLumina-U2/ascend",
+            "mod": {
+              "id": "org.gennova.internlumina-u2",
+              "version": "0.1.1",
+              "venv": "/opt/lumina/venv",
+              "source": "/opt/lumina/InternLumina-U2",
+              "config": "/opt/lumina/manager.json",
+              "atoken": "/models/atoken-sod.pt"
+            },
+            "num_replicas": 1,
+            "max_ongoing_requests": 1,
+            "ray_actor_options": {
+              "num_cpus": 2,
+              "resources": {
+                "NPU": 1
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "controllers": [],
+  "readiness_timeout_seconds": 1200
+}

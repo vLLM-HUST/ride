@@ -1,4 +1,4 @@
-"""One RIDE model Job owns one Serve application and its vLLM-HUST replicas.
+"""One RIDE model Job owns one Serve application and its model replicas.
 
 Ray, Starlette and aiohttp are worker-only dependencies. Engines listen on
 private Unix sockets. Serve handles select replicas and propagate cancellation.
@@ -28,7 +28,7 @@ def _positive(value):
 def _check_model(model):
     if not isinstance(model, dict) or model.keys() - {
         "id", "model", "args", "num_replicas", "autoscaling_config",
-        "max_ongoing_requests", "ray_actor_options", "router",
+        "max_ongoing_requests", "ray_actor_options", "router", "mod",
     }:
         raise ValueError("Unexpected Serve model option")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,62}", model["id"]):
@@ -47,6 +47,12 @@ def _check_model(model):
     gpu, npu = actor.get("num_gpus", 0), resources.get("NPU", 0)
     if any(type(n) is not int or n < 0 for n in (gpu, npu)) or bool(gpu) == bool(npu):
         raise ValueError("Reserve whole GPUs or NPUs for each engine replica")
+    is_mod = "mod" in model
+    if is_mod:
+        from .serve_mod import validate_model
+        if npu != 1 or "args" in model or not isinstance(model["mod"], dict):
+            raise ValueError("MOD replicas require one NPU and no vLLM arguments")
+        validate_model(model)
     args = model.get("args", [])
     if not isinstance(args, list) or not all(isinstance(a, str) for a in args):
         raise ValueError("Expected an argument list")
@@ -62,8 +68,8 @@ def _check_model(model):
         value = next(it, "")
         if not value or value.startswith("-"):
             raise ValueError(f"Missing value for {flag}")
-    limit = model.get("max_ongoing_requests", 8)
-    if not _positive(limit):
+    limit = model.get("max_ongoing_requests", 1 if is_mod else 8)
+    if not _positive(limit) or (is_mod and limit != 1):
         raise ValueError("Invalid max_ongoing_requests")
     if "autoscaling_config" not in model:
         if not _positive(model.get("num_replicas")):
@@ -76,7 +82,8 @@ def _check_model(model):
             or not all(_positive(auto.get(k)) for k in (
                 "min_replicas", "max_replicas", "target_ongoing_requests"))
             or auto["min_replicas"] > auto["max_replicas"]
-            or auto["target_ongoing_requests"] >= limit
+            or (auto["target_ongoing_requests"] != 1 if is_mod
+                else auto["target_ongoing_requests"] >= limit)
             or any(type(auto[k]) not in (float, int) or not math.isfinite(auto[k])
                    or auto[k] < 0 for k in delays & auto.keys())):
         raise ValueError("Expected a single bounded Serve autoscaling policy")
@@ -90,13 +97,16 @@ def validate(spec):
     if spec.get("num_gpus") or spec.get("resources", {}).get("NPU"):
         raise ValueError("Reserve accelerators on engine replicas only")
     config = spec["serve"]
-    if (set(config) != {"start_proxy", "models", "vllm_commit"}
-            or type(config["start_proxy"]) is not bool
-            or not re.fullmatch("[a-f0-9]{40}", config["vllm_commit"])
-            or not isinstance(config["models"], list) or not config["models"]):
-        raise ValueError("Expected explicit proxy mode, models and frozen HUST commit")
+    if (set(config) - {"start_proxy", "models", "vllm_commit"}
+            or type(config.get("start_proxy")) is not bool
+            or not isinstance(config.get("models"), list) or not config["models"]):
+        raise ValueError("Expected explicit proxy mode and models")
     for model in config["models"]:
         _check_model(model)
+    if "vllm_commit" in config or any("mod" not in model for model in config["models"]):
+        commit = config.get("vllm_commit")
+        if not isinstance(commit, str) or not re.fullmatch("[a-f0-9]{40}", commit):
+            raise ValueError("Expected a frozen HUST commit")
     ids = [model["id"] for model in config["models"]]
     if len(ids) != len(set(ids)) or spec["model"] != ids[0]:
         raise ValueError("Expected distinct aliases and matching primary model")
@@ -260,9 +270,10 @@ class Engine:
 
 
 class Ingress:
-    def __init__(self, identity, handles):
+    def __init__(self, identity, handles, task_models=()):
         self.identity = identity
         self.handles = handles
+        self.task_models = frozenset(task_models)
 
     async def __call__(self, request):
         from starlette.responses import JSONResponse, StreamingResponse
@@ -273,14 +284,23 @@ class Ingress:
                 for key in self.handles]})
         if request.method == "GET" and path == "/health":
             return JSONResponse(self.identity)
-        if request.method != "POST" or path not in ("/v1/chat/completions", "/v1/completions"):
+        if request.method != "POST" or path not in ("/v1/chat/completions", "/v1/completions", "/v1/tasks"):
             return JSONResponse({"error": "Unsupported route"}, status_code=404)
         body = await request.body()
         try:
-            alias = json.loads(body)["model"]
+            payload = json.loads(body)
+            alias = payload["model"]
             handle = self.handles[alias]
         except (ValueError, KeyError, TypeError):
             return JSONResponse({"error": "Expected a configured model"}, status_code=400)
+        if (path == "/v1/tasks") != (alias in self.task_models):
+            return JSONResponse({"error": "Model does not support this route"}, status_code=400)
+        if path == "/v1/tasks":
+            from .serve_mod import validate_task
+            try:
+                validate_task(payload)
+            except ValueError:
+                return JSONResponse({"error": "Invalid task or prompt"}, status_code=400)
         result = handle.options(stream=True).remote(path, body)
         try:
             status, content_type = await anext(result)
@@ -300,17 +320,25 @@ class Ingress:
 def build_application(serve, spec, job):
     config = spec["serve"]
     handles = {}
+    task_models = []
     for model in config["models"]:
-        options = {k: v for k, v in model.items() if k not in ("model", "id", "args", "router")}
+        options = {k: v for k, v in model.items() if k not in ("model", "id", "args", "router", "mod")}
         if model.get("router") == "round-robin":
             from ray.serve.experimental.round_robin_router import RoundRobinRouter
             options["request_router_config"] = {"request_router_class": RoundRobinRouter}
-        options.setdefault("max_ongoing_requests", 8)
+        if "mod" in model:
+            from .serve_mod import ModReplica
+            task_models.append(model["id"])
+            options.setdefault("max_ongoing_requests", 1)
+            replica, args = ModReplica, (model,)
+        else:
+            options.setdefault("max_ongoing_requests", 8)
+            replica, args = Engine, (model, config["vllm_commit"])
         engine = serve.deployment(name="engine-" + model["id"], graceful_shutdown_timeout_s=60,
-                                  **options)(Engine)
-        handles[model["id"]] = engine.bind(model, config["vllm_commit"])
+                                  **options)(replica)
+        handles[model["id"]] = engine.bind(*args)
     return serve.deployment(name="ingress", num_replicas=1, max_ongoing_requests=256)(
-        Ingress).bind(_identity(spec, job), handles)
+        Ingress).bind(_identity(spec, job), handles, task_models)
 
 
 def main():

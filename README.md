@@ -2,7 +2,7 @@
 
 RIDE 负责发现、启动和观测独立的控制器，跟踪自己提交的模型和控制器作业。开发者在插件中实现请求管理、KV 管理或副本管理策略。推理请求直接进入提供业务接口的控制器，管理 API 负责配置和生命周期。
 
-在专用机器上部署真实模型，见[一键启动 Ray、Serve 和 vLLM-HUST](docs/guides/MACHINE_DEPLOYMENT.md#裸机一键启动-rayserve-和-vllm-hust)。此能力使用可选的 `serve` 依赖，实机验收待完成。
+在专用机器上部署真实模型，见[一键启动 Ray、Serve 和 vLLM-HUST](docs/guides/MACHINE_DEPLOYMENT.md#裸机一键启动-rayserve-和-vllm-hust)。[InternLumina-U2 实验](docs/guides/MACHINE_DEPLOYMENT.md#internlumina-u2-文本和文生图)通过同一入口提供文本和文生图任务。此能力使用可选的 `serve` 依赖，实机验收待完成。
 
 ## 跑通第一条请求
 

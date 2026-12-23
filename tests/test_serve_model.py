@@ -11,11 +11,41 @@ from unittest.mock import AsyncMock, MagicMock, patch
 from ride import serve_model as sm
 
 
-def sample():
-    return json.loads((Path(__file__).resolve().parents[1] / "examples/serve-deployment.json").read_text())["model_services"][0]
+def sample(name="serve-deployment"):
+    path = Path(__file__).resolve().parents[1] / "examples" / (name + ".json")
+    return json.loads(path.read_text())["model_services"][0]
 
 
 class ServeModelTest(unittest.TestCase):
+    def test_mod_only_and_mixed(self):
+        spec = sample("serve-lumina")
+        config = spec["serve"]
+        self.assertNotIn("vllm_commit", config)
+        self.assertEqual(sm.validate(json.loads(shlex.split(sm.Adapter.command(spec))[-1])), ["lumina"])
+        model = config["models"][0]
+        model.pop("autoscaling_config", None)
+        model["num_replicas"] = 2
+        self.assertEqual(sm.validate(spec), ["lumina"])
+        config["models"].append(sample()["serve"]["models"][0])
+        with self.assertRaisesRegex(ValueError, "HUST commit"):
+            sm.validate(spec)
+        config["vllm_commit"] = sample()["serve"]["vllm_commit"]
+        self.assertEqual(sm.validate(spec), ["lumina", "small"])
+
+    def test_invalid_mod_options(self):
+        for change in ({"args": ["--enforce-eager"]}, {"max_ongoing_requests": 2},
+                       {"ray_actor_options": {"resources": {"NPU": 2}}},
+                       {"ray_actor_options": {"num_gpus": 1}}, {"mod": None},
+                       {"autoscaling_config": {"min_replicas": 1, "max_replicas": 2,
+                                               "target_ongoing_requests": 2}}):
+            spec = sample("serve-lumina")
+            model = spec["serve"]["models"][0]
+            if "autoscaling_config" in change:
+                model.pop("num_replicas", None)
+            model.update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                sm.validate(spec)
+
     def test_round_trip(self):
         tokens = shlex.split(sm.Adapter.command(sample()))
         self.assertEqual(tokens[:-1], ["exec", "python3", "-m", "ride.serve_model"])
@@ -109,7 +139,7 @@ class ServeModelTest(unittest.TestCase):
                 sm.main()
             ray.serve.delete.assert_called_once_with("work")
 
-    def test_native_graph(self):
+    def _graph(self, spec):
         try:
             import ray
         except ImportError:
@@ -118,10 +148,35 @@ class ServeModelTest(unittest.TestCase):
             self.skipTest("Requires Ray 2.60.0")
         from ray import serve
         from ray.serve._private.build_app import build_app
-        spec = sample()
-        spec["serve"]["models"][1]["router"] = "round-robin"
         app = sm.build_application(serve, spec, "work")
         graph = build_app(app, name="work")
+        self.assertFalse(ray.is_initialized())
+        return graph
+
+    def test_mod_graph(self):
+        spec = sample("serve-lumina")
+        mod = spec["serve"]["models"][0]
+        mod.pop("num_replicas", None)
+        mod.pop("max_ongoing_requests", None)
+        mod["autoscaling_config"] = {"min_replicas": 1, "max_replicas": 2, "target_ongoing_requests": 1}
+        self.assertEqual(sm.validate(spec), ["lumina"])
+        self.assertEqual({d.name for d in self._graph(spec).deployments}, {"engine-lumina", "ingress"})
+        from ride.serve_mod import ModReplica
+        mixed = sample()
+        mixed["serve"]["models"].append(mod)
+        graph = self._graph(mixed)
+        engines = {d.name: d for d in graph.deployments}
+        self.assertIs(engines["engine-lumina"].func_or_class, ModReplica)
+        self.assertIs(engines["engine-small"].func_or_class, sm.Engine)
+        config = engines["engine-lumina"]._deployment_config
+        self.assertEqual(config.max_ongoing_requests, 1)
+        self.assertEqual(config.autoscaling_config.target_ongoing_requests, 1)
+        self.assertEqual(engines["ingress"].init_args[2], ["lumina"])
+
+    def test_native_graph(self):
+        spec = sample()
+        spec["serve"]["models"][1]["router"] = "round-robin"
+        graph = self._graph(spec)
         self.assertEqual({d.name for d in graph.deployments}, {"ingress", "engine-small", "engine-large"})
         configs = {d.name: d._deployment_config for d in graph.deployments}
         self.assertTrue(configs["engine-small"].request_router_config.request_router_class.endswith(
@@ -129,15 +184,43 @@ class ServeModelTest(unittest.TestCase):
         self.assertTrue(configs["engine-large"].request_router_config.request_router_class.endswith(
             "RoundRobinRouter"))
         self.assertEqual(configs["engine-large"].autoscaling_config.max_replicas, 2)
-        self.assertFalse(ray.is_initialized())
 
 
 class RouterTest(unittest.IsolatedAsyncioTestCase):
-    async def test_stream_and_cancel(self):
+    def setUp(self):
         try:
             import starlette
         except ImportError:
             self.skipTest("Requires optional Starlette")
+
+    async def test_task_models_are_isolated(self):
+        mod, vllm = MagicMock(), MagicMock()
+        ingress = sm.Ingress({}, {"lumina": mod, "small": vllm}, ["lumina"])
+        req = SimpleNamespace(method="POST", url=SimpleNamespace(path="/v1/tasks"), body=AsyncMock())
+        base = {"model": "lumina", "task": "text", "prompt": "山"}
+        for change in ({"model": "small"}, {"model": []}, {"task": "video"}, {"prompt": " "},
+                       {"prompt": "a" * 4097}, {"prompt": "a\0"}, {"prompt": 123}, {"path": "/tmp"}):
+            req.body.return_value = json.dumps({**base, **change}).encode()
+            self.assertEqual((await ingress(req)).status_code, 400)
+        for path in ("/v1/chat/completions", "/v1/completions"):
+            req.url.path = path
+            req.body.return_value = json.dumps(base).encode()
+            self.assertEqual((await ingress(req)).status_code, 400)
+        mod.options.assert_not_called()
+        vllm.options.assert_not_called()
+        req.url.path = "/v1/tasks"
+        for task in ("text", "t2i"):
+            body = json.dumps({**base, "task": task}).encode()
+            req.body.return_value = body
+            stream = mod.options.return_value.remote.return_value
+            stream.__anext__.return_value = (200, "application/json")
+            stream.__aiter__.return_value = [b'{"ok":true}']
+            response = await ingress(req)
+            self.assertEqual([c async for c in response.body_iterator], [b'{"ok":true}'])
+            mod.options.return_value.remote.assert_called_with("/v1/tasks", body)
+        vllm.options.assert_not_called()
+
+    async def test_stream_and_cancel(self):
         small = MagicMock()
         large = MagicMock()
         ingress = sm.Ingress({}, {"small": small, "large": large})

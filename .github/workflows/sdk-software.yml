@@ -58,5 +58,6 @@ jobs:
       - name: Check the native Serve graph and machine plan without launching services
         run: |
           python -c 'import ray.serve,starlette; assert ray.__version__ == "2.60.0"'
-          python -m pytest -q tests/test_serve_model.py tests/test_serve_deployment.py
+          python -m pytest -q tests/test_serve_model.py tests/test_serve_deployment.py tests/test_serve_mod.py
           bash scripts/one-click.sh machines-validate examples/serve-deployment.json .ride/lab
+          bash scripts/one-click.sh machines-validate examples/serve-lumina.json .ride/lumina

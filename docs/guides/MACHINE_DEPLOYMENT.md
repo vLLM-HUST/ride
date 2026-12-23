@@ -40,6 +40,50 @@ curl -fsS http://10.0.0.10:8000/v1/chat/completions \
 
 仅 `bootstrap` 加 `dedicated: true` 时可设置 `start_proxy: true`。已有 Ray 需预先提供空闲的 Serve Proxy，并设置 `start_proxy: false`。停止时执行 `bash scripts/one-click.sh machines-stop examples/serve-deployment.json .ride/lab`。它先停依赖服务，核对模型 Job 终态及同名应用删除，再请求停止管理 Job。保留 Ray、Proxy、模型和平台资源。若 Job 被强杀，残留应用会阻断停止确认，须先核对应用归属与日志，禁止全局 shutdown。新计划使用新目录，先处理原计划的未知结果。
 
+### InternLumina-U2 文本和文生图
+
+[目录原版 Ascend MOD](https://vllm-hust.sage.org.ai/plugins.html#internlumina-u2) 的执行入口是独立的 `vllm-hust-u2`。RIDE 复用 Extension Manager 校验启用状态和兼容性。每个任务在一张 NPU 上启动一次原版进程，模型加载和建图时间计入请求。Ray Serve 负责部署副本和路由，管理 API 和 SDK 均不导入模型。此路径与 R11 OpenAI 文本适配器分开。
+
+使用 [U2 计划](../../examples/serve-lumina.json) 替换上例的部署计划。共用同一份 Ray 机器清单，实际只有一个 Worker 时将 worker_ips 改为该机器地址。只需 U2 时不安装 vLLM。需要混部时将 U2 模型条目追加到 vLLM 计划的 serve.models 数组，保留 vllm_commit 和原首模型别名，保证副本有不同的设备配额。
+
+每个可调度 U2 的节点预置独立的 Python 3.12 环境和 CANN/OPP 9.1.1。按目录原版安装 0.1.1 MOD、Extension Manager 0.3.1.dev1（b544e54）、torch 2.10.0、torch-npu 2.10.0.post4、Triton-Ascend 3.2.2 与 MOD 自身 requirements。保持与 Ray 环境分离，确保 Worker 启动时已加载 CANN 运行库。准备独立的上游源码和管理器配置，首次安装时执行以下步骤。已 prepare 的目录不可再次应用补丁。
+
+```bash
+source /opt/lumina/venv/bin/activate
+export U2_SOURCE=/opt/lumina/InternLumina-U2
+export VLLM_HUST_EXT_CONFIG=/opt/lumina/manager.json
+git clone --branch ascend-npu-support https://github.com/InternLM/InternLumina-U2.git "$U2_SOURCE"
+git -C "$U2_SOURCE" checkout --detach 7fa4d2c24831824f23a91745600de7fd8601434d
+vllm-hust-u2-prepare "$U2_SOURCE"
+vllm-hust-ext extension validate org.gennova.internlumina-u2
+vllm-hust-ext extension check org.gennova.internlumina-u2
+```
+
+确认输出同时含 compatible 和 configured 后，仅在该配置中启用此 MOD。
+
+```bash
+vllm-hust-ext extension enable org.gennova.internlumina-u2
+vllm-hust-ext extension plan org.gennova.internlumina-u2
+deactivate
+```
+
+模型目录使用 [ascend 权重](https://huggingface.co/internlm/InternLumina-U2/tree/8e3d57f3cb190323334752952a622bb5b97086c1/ascend)，含 7 份 safetensors、索引、配置、tokenizer。仅文本任务可从计划移除 atoken。文生图另需 [AToken-So/D 与许可](https://github.com/apple/ml-atoken/blob/main/MODEL-LICENSE)，按许可用于科研，权重不随 RIDE 分发。两类权重合计约 35 GiB，另留运行时和缓存空间。
+
+在 Head 的 RIDE 环境运行以下命令。使用全新部署目录，已有应用时先按记录停止原应用，不要在同一集群同时执行两份独占根路由的计划。
+
+```bash
+export RAY_AUTH_MODE=token
+bash scripts/one-click.sh machines-validate examples/serve-lumina.json .ride/lumina
+bash scripts/one-click.sh machines-up examples/serve-lumina.json .ride/lumina
+curl -fsS http://10.0.0.10:8000/v1/tasks -H 'Content-Type: application/json' \
+  -d '{"model":"lumina","task":"text","prompt":"What is the capital of France?"}'
+curl -fsS http://10.0.0.10:8000/v1/tasks -H 'Content-Type: application/json' \
+  -d '{"model":"lumina","task":"t2i","prompt":"A red ceramic cup on a wooden table"}' \
+  | python3 -c 'import base64,json,sys; open("cup.png","xb").write(base64.b64decode(json.load(sys.stdin)["b64_json"],validate=True))'
+```
+
+请求只接受 model、task、prompt 三项。文本结果在 text，图片结果在 b64_json。固定文本上限 64 token，图片为 512×512。任务失败后核查对应 Ray Serve 副本日志。验收需分别验证文本、图片内容、取消和资源释放，不能用已发现 MOD 或配置校验替代。
+
 ## 用户入口与责任
 
 安装仓库主干的 `ride-control-plane[ray]` 后，在可访问目标机器及服务地址的操作环境执行：
