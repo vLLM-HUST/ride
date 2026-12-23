@@ -39,3 +39,8 @@ def select(snapshot, profile):
 def fill_c24():
     """Test a faster ramp from four prefill credits toward twelve."""
     return StreamAdmission(limit=24, initial=4, maximum=12, step=1)
+
+
+def balanced_c24():
+    """Limit simultaneous prefill work to ten while maintaining 24 stream leases."""
+    return StreamAdmission(limit=24, initial=4, maximum=10, step=1)
