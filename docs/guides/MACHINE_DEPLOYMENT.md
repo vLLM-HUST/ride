@@ -69,6 +69,28 @@ deactivate
 
 模型目录使用 [ascend 权重](https://huggingface.co/internlm/InternLumina-U2/tree/8e3d57f3cb190323334752952a622bb5b97086c1/ascend)，含 7 份 safetensors、索引、配置、tokenizer。仅文本任务可从计划移除 atoken。文生图另需 [AToken-So/D 与许可](https://github.com/apple/ml-atoken/blob/main/MODEL-LICENSE)，按许可用于科研，权重不随 RIDE 分发。两类权重合计约 35 GiB，另留运行时和缓存空间。
 
+核对可信来源后，冻结每个资产的 SHA-256。将 weights.json 和部署计划一起归档、校验和分发，清单放在只读路径，禁止在启动时重新生成。纯文本计划移除 atoken 后，清单也不含 AToken。副本启动时会顺序读取所有权重校验摘要，请为大模型预留足够时间。
+
+```bash
+python3.12 - <<'PY'
+import hashlib, json
+from pathlib import Path
+model = json.loads(Path('examples/serve-lumina.json').read_text())['model_services'][0]['serve']['models'][0]
+root, mod = Path(model['model']), model['mod']
+paths = {p.name: p for p in root.glob('*.safetensors')}
+for name in ('model.safetensors.index.json', 'config.json', 'tokenizer.json', 'tokenizer_config.json', 'special_tokens_map.json'):
+    paths[name] = root / name
+if 'atoken' in mod:
+    paths['atoken-sod.pt'] = Path(mod['atoken'])
+digests = {}
+for name, path in paths.items():
+    with path.open('rb') as stream:
+        digests[name] = hashlib.file_digest(stream, 'sha256').hexdigest()
+with open(mod['weights_manifest'], 'x') as stream:
+    json.dump(digests, stream, sort_keys=True)
+PY
+```
+
 在 Head 的 RIDE 环境运行以下命令。使用全新部署目录，已有应用时先按记录停止原应用，不要在同一集群同时执行两份独占根路由的计划。
 
 ```bash

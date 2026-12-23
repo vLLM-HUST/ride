@@ -5,6 +5,7 @@ fixed recipe and the Ray-assigned device to the installed console command.
 """
 import asyncio
 import base64
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -18,10 +19,10 @@ U2 = 'org.gennova.internlumina-u2'
 
 def validate_model(model):
     mod = model['mod']
-    if (not isinstance(mod, dict) or set(mod) - {'id', 'version', 'venv', 'source', 'config', 'atoken'}
+    if (not isinstance(mod, dict) or set(mod) - {'id', 'version', 'venv', 'source', 'config', 'weights_manifest', 'atoken'}
             or mod.get('id') != U2 or mod.get('version') != '0.1.1'):
         raise ValueError('Expected the InternLumina-U2 0.1.1 runtime bridge')
-    for field in ('venv', 'source', 'config', 'atoken'):
+    for field in ('venv', 'source', 'config', 'weights_manifest', 'atoken'):
         if field == 'atoken' and field not in mod:
             continue
         if not isinstance(mod.get(field), str) or not Path(mod[field]).is_absolute():
@@ -95,7 +96,21 @@ def _command(model, payload, directory):
                       '--cfg_scale', '4', '--temperature', '0.9', '--seed', '42']
 
 
-def _output(directory, task):
+_VERIFY_IMAGE = """
+from io import BytesIO
+from PIL import Image
+import sys
+data = sys.stdin.buffer.read()
+with Image.open(BytesIO(data), formats=['PNG']) as image:
+    if image.size != (512, 512) or image.mode != 'RGB' or image.is_animated:
+        raise ValueError('Expected a single 512x512 RGB image')
+    image.verify()
+with Image.open(BytesIO(data), formats=['PNG']) as image:
+    image.load()
+"""
+
+
+def _output(directory, task, mod=None):
     pattern = 'text_result_*.txt' if task == 'text' else 't2i_*.png'
     paths = list(directory.glob(pattern))
     if len(paths) != 1 or paths[0].is_symlink() or not paths[0].is_file() or paths[0].stat().st_size > 4 << 20:
@@ -105,7 +120,11 @@ def _output(directory, task):
         _, marker, text = data.decode().partition('=== Generated ===\n')
         if marker and text.strip():
             return {'text': text.strip()}
-    elif data.startswith(b'\x89PNG\r\n\x1a\n') and data[16:24] == b'\x00\x00\x02\x00' * 2 and data.endswith(b'IEND\xaeB`\x82'):
+    elif task == 't2i' and mod:
+        check = subprocess.run([mod['venv'] + '/bin/python', '-I', '-c', _VERIFY_IMAGE],
+                               env=_environment(mod), input=data, timeout=15)
+        if check.returncode:
+            raise RuntimeError('Invalid MOD image')
         return {'b64_json': base64.b64encode(data).decode('ascii')}
     raise RuntimeError('Missing text or invalid 512x512 PNG')
 
@@ -119,15 +138,65 @@ async def _execute(command, env, directory):
         if await proc.wait():
             raise RuntimeError('MOD process failed')
     finally:
+        # A launcher may exit before its descendants. Signal only this request's
+        # private process group, including when the leader already exited.
+        try:
+            os.killpg(proc.pid, signal.SIGTERM)
+            await asyncio.wait_for(proc.wait(), 20)
+        except asyncio.TimeoutError:
+            pass
+        except ProcessLookupError:
+            pass
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
         if proc.returncode is None:
-            try:
-                os.killpg(proc.pid, signal.SIGTERM)
-                await asyncio.wait_for(proc.wait(), 20)
-            except asyncio.TimeoutError:
-                os.killpg(proc.pid, signal.SIGKILL)
-                await proc.wait()
-            except ProcessLookupError:
-                await proc.wait()
+            await proc.wait()
+
+
+def _files(model):
+    checkpoint, mod = Path(model['model']), model['mod']
+    shards = {f'model-{i:05d}-of-00007.safetensors' for i in range(1, 8)}
+    names = shards | {'model.safetensors.index.json', 'config.json', 'tokenizer.json',
+                      'tokenizer_config.json', 'special_tokens_map.json'}
+    files = {name: checkpoint / name for name in names}
+    if 'atoken' in mod:
+        files['atoken-sod.pt'] = Path(mod['atoken'])
+    if any(not file.is_file() or not file.stat().st_size for file in files.values()):
+        raise RuntimeError('Missing or empty MOD asset')
+    index = json.loads(files['model.safetensors.index.json'].read_text())
+    mapping = index.get('weight_map')
+    if (not isinstance(mapping, dict) or set(mapping.values()) != shards
+            or {file.name for file in checkpoint.glob('*.safetensors')} != shards):
+        raise RuntimeError('U2 index and checkpoint shards differ')
+    return files
+
+
+def _verify_weights(model):
+    files = _files(model)
+    expected = json.loads(Path(model['mod']['weights_manifest']).read_text())
+    if not isinstance(expected, dict) or set(expected) != set(files):
+        raise RuntimeError('MOD weight manifest does not match the configured assets')
+    identity = _identity(files)
+    for name, path in files.items():
+        digest = hashlib.sha256()
+        with path.open('rb') as stream:
+            for block in iter(lambda: stream.read(4 << 20), b''):
+                digest.update(block)
+        if digest.hexdigest() != expected[name]:
+            raise RuntimeError('MOD asset checksum mismatch for ' + name)
+    if _identity(files) != identity:
+        raise RuntimeError('MOD assets changed during verification')
+    return identity
+
+
+def _identity(files):
+    result = {}
+    for name, path in files.items():
+        stat = path.stat()
+        result[name] = (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns)
+    return result
 
 
 class ModReplica:
@@ -138,18 +207,15 @@ class ModReplica:
         if not device.isdecimal() or ray.get_runtime_context().get_accelerator_ids().get('NPU') != [device]:
             raise RuntimeError('Expected a single Ray-assigned NPU')
         self.model = model
-        self.check_health()
         _preflight(model['mod'])
+        self.identity = _verify_weights(model)
+        self.check_health()
 
     def check_health(self):
         mod = self.model['mod']
-        checkpoint = Path(self.model['model'])
         if (not Path(mod['config']).is_file() or not Path(mod['source']).is_dir()
                 or not os.access(mod['venv'] + '/bin/vllm-hust-u2', os.X_OK)
-                or not (checkpoint / 'config.json').is_file()
-                or len(list(checkpoint.glob('*.safetensors'))) != 7
-                or not any(checkpoint.glob('*.safetensors.index.json'))
-                or ('atoken' in mod and not Path(mod['atoken']).is_file())):
+                or _identity(_files(self.model)) != self.identity):
             raise RuntimeError('Incomplete MOD environment or model assets')
 
     async def __call__(self, path, body):
@@ -164,6 +230,6 @@ class ModReplica:
                 await _execute(command, _environment(self.model['mod']), directory)
                 status = 200
                 result = dict(model=payload['model'], task=payload['task'],
-                              **_output(directory, payload['task']))
+                              **_output(directory, payload['task'], self.model['mod']))
         yield status, 'application/json'
         yield json.dumps(result).encode()

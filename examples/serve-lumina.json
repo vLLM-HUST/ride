@@ -40,6 +40,7 @@
               "venv": "/opt/lumina/venv",
               "source": "/opt/lumina/InternLumina-U2",
               "config": "/opt/lumina/manager.json",
+              "weights_manifest": "/opt/lumina/weights.json",
               "atoken": "/models/atoken-sod.pt"
             },
             "num_replicas": 1,

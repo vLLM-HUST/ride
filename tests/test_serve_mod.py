@@ -78,8 +78,81 @@ def test_actor_task_response_and_cleanup(model):
 
 def test_cancel_terminates_task_group(tmp_path):
     proc = AsyncMock(pid=123, returncode=None)
-    proc.wait.side_effect = [asyncio.CancelledError, -15]
+    proc.wait.side_effect = [asyncio.CancelledError, -15, -15]
     with patch.object(asyncio, 'create_subprocess_exec', return_value=proc), \
             patch.object(bridge.os, 'killpg') as kill, pytest.raises(asyncio.CancelledError):
         asyncio.run(bridge._execute(['fixture'], {}, tmp_path))
-    kill.assert_called_once_with(proc.pid, bridge.signal.SIGTERM)
+    assert [c.args for c in kill.call_args_list] == [(123, bridge.signal.SIGTERM), (123, bridge.signal.SIGKILL)]
+
+
+def test_assets_and_index(model, tmp_path):
+    import hashlib
+    model["model"] = str(tmp_path)
+    model["mod"]["atoken"] = str(tmp_path / "atoken-sod.pt")
+    manifest = tmp_path / "weights.json"
+    model["mod"]["weights_manifest"] = str(manifest)
+    mapping = {str(i): f"model-{i:05d}-of-00007.safetensors" for i in range(1, 8)}
+    for name in [*mapping.values(), 'config.json', 'tokenizer_config.json', 'tokenizer.json',
+                 'special_tokens_map.json', 'atoken-sod.pt']:
+        (tmp_path / name).write_bytes(b'fixture')
+    index = tmp_path / 'model.safetensors.index.json'
+    index.write_text(json.dumps({'weight_map': mapping}))
+    manifest.write_text(json.dumps({p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                                    for p in tmp_path.iterdir()}))
+    assert bridge._verify_weights(model)
+    for name in ('tokenizer.json', 'atoken-sod.pt'):
+        (tmp_path / name).write_bytes(b'')
+        with pytest.raises(RuntimeError, match='empty'):
+            bridge._verify_weights(model)
+        (tmp_path / name).write_bytes(b'fixture')
+    (tmp_path / mapping['1']).write_bytes(b'wrong')
+    with pytest.raises(RuntimeError, match='checksum'):
+        bridge._verify_weights(model)
+    mapping['1'] = 'wrong.safetensors'
+    index.write_text(json.dumps({'weight_map': mapping}))
+    with pytest.raises(RuntimeError, match='index'):
+        bridge._verify_weights(model)
+
+
+def test_png_requires_complete_image(model, tmp_path):
+    image = pytest.importorskip('PIL.Image')
+    mod = dict(model['mod'], venv=sys.prefix)
+    file = tmp_path / 't2i_result.png'
+    file.write_bytes(b'\x89PNG\r\n\x1a\n' + b'X'*8 + b'\x00\x00\x02\x00'*2 + b'IEND\xaeB`\x82')
+    with pytest.raises(RuntimeError, match='Invalid'):
+        bridge._output(tmp_path, 't2i', mod)
+    image.new('RGB', (512, 512)).save(file)
+    assert bridge._output(tmp_path, 't2i', mod)['b64_json'].startswith('iVBOR')
+    file.write_bytes(file.read_bytes()[:-20])
+    with pytest.raises(RuntimeError, match='Invalid'):
+        bridge._output(tmp_path, 't2i', mod)
+
+
+def test_descendant_cannot_outlive_cancel(tmp_path):
+    async def run():
+        # The child ignores SIGTERM, unlike the leader.
+        code = """import os, pathlib, signal, time
+if os.fork() == 0:
+    signal.signal(signal.SIGTERM, signal.SIG_IGN)
+    pathlib.Path('pid').write_text(str(os.getpid()))
+time.sleep(15)
+"""
+        job = asyncio.create_task(bridge._execute([sys.executable, '-c', code], {}, tmp_path))
+        for _ in range(100):
+            if (tmp_path / 'pid').exists():
+                break
+            await asyncio.sleep(.02)
+        pid = int((tmp_path / 'pid').read_text())
+        job.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await job
+        proc = Path(f'/proc/{pid}/stat')
+        for _ in range(100):
+            try:
+                if proc.read_text().split()[2] == 'Z':
+                    return
+            except FileNotFoundError:
+                return
+            await asyncio.sleep(.02)
+        pytest.fail('descendant remained running')
+    asyncio.run(run())
