@@ -6,16 +6,16 @@
 
 ## 已经测到了什么
 
-以下数字按原报告的设备、版本、负载和比较对象解释。整批耗时、单请求尾延迟和满足 SLO 的吞吐分别判断。实验分支的结果不自动适用于已发布包。
+定量结果由各行链接的 benchmark 报告统一归档。下列判断按原报告的设备、版本、负载和比较对象解释。整批耗时、单请求尾延迟和满足 SLO 的吞吐分别判断。实验分支的结果不自动适用于已发布包。
 
 | 方向 | 有效范围 | 反例或尚未证明的部分 |
 |---|---|---|
-| 请求管理 · RTC / ThunderAgent | [四副本高 KV 压力](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/controller-9455-a6000-20261128/README.md)，192 个程序，交换顺序两对整批加速 2.17×、2.25×，每臂完成 576/576 请求。[35B 重复回放](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/controller-r8-20261122-repeat/README.md)也观察到批次缩短 | 前者首轮 TTFT P95 从约 205 秒升至 286、277 秒。[48 并发预算实验](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/controller-35b-c48-budget-20261126/README.md)中收紧静态预算也能比默认限流层快 2.09×，各配置仅一次。现有对照不能分离动态预算的贡献 |
-| 请求管理 · CONCUR | [14B 调优实验版](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/concur-14b-tuned-20261205/README.md)在一个冻结负载上整批耗时从 796.77 降至 579.74 秒 | 未触发缩窗。尚不能归因于自适应调节，也不能外推至正式包 |
-| 请求管理 · Prefix Router | [35B SWE C4 eager 诊断](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/tech-outcomes-20261117/prefix-router/README.md)中独立插件相对随机路由，三轮 TTFT P95 均值下降 36.98% | 输出吞吐变化 −0.56%。需对照原生前缀亲和，不能归为 RIDE 的吞吐增益 |
-| 请求与 KV · 缓存感知路由 | [KV Controller 0.1.6 实验版](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/kv-controller-routing-20261119/README.md)，双 A6000、0.5B、48 程序三对，整批耗时中位下降 14.71%，吞吐提升 17.25% | 24 程序仅下降 4.35%，未过该实验 5% 门槛。路由用复用估计修正负载，没有证明跨副本搬运有效 |
-| KV 管理 · 预热与保留 | [24 程序预热](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/kv-controller-swe-smith-20261114/README.md)两种顺序仅缩短 1.51%、2.07% | TokenCake 组合虽减少 Prefill，整批反而慢 8.36%、16.37%。[单卡回放](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/shared-kv-replay-20261221/README.md)不能替代跨副本状态恢复 |
-| 实例管理 · 扩缩 | [Instance 0.1.12.dev3 实验版](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/instance-controller-scaling-20261120/README.md)相对固定两副本，单峰 P95 降 23.4% | 双峰 P95 升 0.3%。两轮平均预约 2.085、2.060 均超预算 2，每种仅一对，未实现时延和资源共同达标 |
+| 请求管理 · RTC / ThunderAgent | [四副本高 KV 压力](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/controller-9455-a6000-20261128/README.md)，交换顺序后两对均缩短整批时间，所有请求完成。[35B 重复回放](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/controller-r8-20261122-repeat/README.md)也观察到批次缩短 | 前者首轮等待上尾恶化。[48 并发预算实验](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/controller-35b-c48-budget-20261126/README.md)中收紧静态预算也明显优于默认限流层，各配置仅一次。现有对照不能分离动态预算的贡献 |
+| 请求管理 · CONCUR | [14B 调优实验版](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/concur-14b-tuned-20261205/README.md)在一个冻结负载上相比原生缩短整批耗时 | 未触发缩窗。尚不能归因于自适应调节，也不能外推至正式包 |
+| 请求管理 · Prefix Router | [35B SWE C4 eager 诊断](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/tech-outcomes-20261117/prefix-router/README.md)中独立插件相对随机路由，三轮平均首 token 尾延迟下降 | 输出吞吐略降。需对照原生前缀亲和，不能归为 RIDE 的吞吐增益 |
+| 请求与 KV · 缓存感知路由 | [KV Controller 0.1.6 实验版](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/kv-controller-routing-20261119/README.md)，双 A6000、0.5B、48 程序三对，整批耗时改善达到该实验门槛 | 24 程序改善未达门槛。路由用复用估计修正负载，没有证明跨副本搬运有效 |
+| KV 管理 · 预热与保留 | [24 程序预热](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/kv-controller-swe-smith-20261114/README.md)两种顺序仅小幅缩短整批耗时 | TokenCake 组合虽减少 Prefill，两种顺序整批反而更慢。[单卡回放](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/shared-kv-replay-20261221/README.md)不能替代跨副本状态恢复 |
+| 实例管理 · 扩缩 | [Instance 0.1.12.dev3 实验版](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/instance-controller-scaling-20261120/README.md)相对固定两副本，单峰尾延迟下降 | 双峰略有退化。两轮平均预约均超预算，每种仅一对，未实现时延和资源共同达标 |
 | 工作流 · 真实 Agent | [单任务六次执行](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/request-throttling-real-agent-single-task-20261124/README.md)覆盖真实评分链路 | 均未通过评分。不能从回放提速推出任务成功率或生产率提升 |
 
 ## 下一步按什么顺序做
