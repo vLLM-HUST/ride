@@ -22,11 +22,11 @@ def select(snapshot, profile):
             or state != {"model": model, "tp": 2, "mtp": 2}
             or any(type(state[k]) is not int for k in ("tp", "mtp"))):
         raise ValueError("Unexpected R12 program")
-    allowed = {"original", "gdn-tiles", "gate-rows", "value64", "value-span", "value-stripe", "bounded-pair", "greedy-rows", "target-shards"}
+    allowed = {"original", "gdn-tiles", "gate-rows", "value64", "value-span", "value-stripe", "bounded-pair", "greedy-rows", "target-shards", "aligned-shards"}
     if model == "qwen3.5-35b":
         allowed.add("overlap48")
     if model == "qwen3.5-9b":
-        allowed.update(("seat72", "mix4096", "finish-prefill", "dense-nz", "turns", "one", "slice2048", "mc2down3072", "mc2down4096", "mix-ffn4096", "layout4096", "dense4096"))
+        allowed.update(("seat72", "mix4096", "finish-prefill", "dense-nz", "turns", "one", "slice2048", "mc2down3072", "mc2down4096", "mix-ffn4096", "layout4096", "dense4096", "burst4096"))
     else:
         allowed.add("shared-stream")
     if profile not in allowed:
@@ -49,3 +49,8 @@ def balanced_c24():
 def surge_c24():
     """Open eight prefill slots and add one per two active decodes up to twelve."""
     return StreamAdmission(limit=24, initial=8, maximum=12, step=2)
+
+
+def ramp_c24():
+    """Test six initial FIFO credits with one more per active decode, capped at twelve."""
+    return StreamAdmission(limit=24, initial=6, maximum=12, step=1)
