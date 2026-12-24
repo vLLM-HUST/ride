@@ -5,7 +5,7 @@ import hashlib
 import json
 import math
 
-from examples.r12_draft import check_mtp
+from examples.r12_draft import check_extents
 
 
 def effects(rows, metrics, waves):
@@ -56,7 +56,7 @@ def verify(directory, outputs):
     raw = (directory / "binding.json").read_bytes()
     binding = json.loads(raw)
     slots = json.loads((directory / "extent.json").read_bytes())
-    check_mtp(binding, slots, outputs)
+    check_extents(binding, slots, outputs)
     if slots["binding"] != hashlib.sha256(raw).hexdigest():
         raise ValueError("Wrong producer binding")
     rounds = []
