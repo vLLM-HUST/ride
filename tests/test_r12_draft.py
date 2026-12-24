@@ -1,5 +1,5 @@
 import unittest
-from examples.r12_draft import check_mtp, matrix_components
+from examples.r12_draft import check_extents, check_mtp, matrix_components
 
 
 class DraftTests(unittest.TestCase):
@@ -16,3 +16,8 @@ class DraftTests(unittest.TestCase):
     def test_clocks_rejected(self):
         with self.assertRaises(ValueError):
             check_mtp(dict(formal=False, clock_eligible=True), {}, {})
+
+    def test_refuse_mixed_extents(self):
+        a = dict(formal=False, clock_eligible=False, release_authorized=False, source="a")
+        with self.assertRaises(ValueError):
+            check_extents(a, dict(a, source="b"), a)

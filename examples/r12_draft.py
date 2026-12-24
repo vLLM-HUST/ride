@@ -56,3 +56,45 @@ def check_mtp(binding, slots, outputs):
     if len(totals) != 3:
         raise ValueError("Incomplete observations")
     return dict(rounds=totals, denominator_certified=False, efficiency_percent=None, release_authorized=False)
+
+
+def check_extents(binding, report, outputs):
+    """Refuse to certify any arithmetic that relies on an inconsistent second pass."""
+    for rec in (binding, report, outputs):
+        if any(rec[k] is not False for k in ("formal", "clock_eligible", "release_authorized")):
+            raise ValueError("Not a diagnostic observation")
+    if (report["source"] != binding["source"] or report["audit"] != binding["audit"]
+            or outputs["source"] != report["audit"] or report["denominator_certified"] is not False
+            or report["kv_payload_verified"] is not False):
+        raise ValueError("Unbound observation")
+    rows = []
+    for prod, item, pair in zip(binding["rounds"], report["rounds"], outputs["pairs"], strict=True):
+        m = item["metrics"]
+        if any(type(v) is not int or v < 0 for v in m.values()):
+            raise ValueError("Invalid observation count")
+        if (pair["matches"] != 200 or pair["prefix"] != [256] * 200 or prod["retained"] != 51200
+                or prod["waves"] * 2 != m["paged"] + m["uncached"]
+                or sum(m[f"delta_{n}"] for n in range(3)) != prod["producer_request_slots"]
+                or item["kv_payload_verified"] is not False or item["precision_impact"] is not None
+                or item["closure_rejected"] != "The second MTP step does not extend the same actual prefix once"):
+            raise ValueError("Unexpected closure evidence")
+        for n in range(3):
+            if sum(m.get(f"delta_{n}_kept_{k}", 0) for k in range(-1, 3)) != m[f"delta_{n}"]:
+                raise ValueError("Incorrect retention partition")
+        totals = [sum(m.get(f"delta_{n}_kept_{k}", 0) for n in range(3)) for k in range(3)]
+        if (sum(totals) != prod["consuming_rows"] or sum(totals[1:]) != prod["retained_first_drafts"]
+                or totals[2] != prod["retained_second_drafts"]):
+            raise ValueError("Missing draft consumer")
+        excess = m["delta_1"] + 2 * m["delta_2"]
+        kept = m.get("delta_1_kept_2", 0) + 2 * m.get("delta_2_kept_2", 0)
+        if (not excess or sum(v for k, v in m.items() if k.startswith("extra_")) != excess
+                or sum(v for k, v in m.items() if k.startswith("retained_extra_")) != kept
+                or m.get("same_step_collision", 0)):
+            raise ValueError("Incorrect excess position accounting")
+        rows.append(dict(extended=m["delta_1"] + m["delta_2"], excess=excess,
+                         adopted=m.get("delta_1_kept_2", 0) + m.get("delta_2_kept_2", 0),
+                         other_request=m.get("extra_other_request", 0),
+                         retained_other_request=m.get("retained_extra_other_request", 0)))
+    if len(rows) != 3:
+        raise ValueError("Missing repetitions")
+    return dict(rounds=rows, accepted=False, efficiency_percent=None, release_authorized=False)
