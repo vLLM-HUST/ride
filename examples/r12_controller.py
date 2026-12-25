@@ -26,7 +26,7 @@ def select(snapshot, profile):
     if model in ("qwen3.5-9b", "qwen3.5-35b"):
         allowed.add("joint-pair")
     if model == "intern-s2-preview":
-        allowed.add("intern-kv")
+        allowed.update(("intern-kv", "intern-kv-fp32"))
     if model == "qwen3.5-35b":
         allowed.add("overlap48")
     if model == "qwen3.5-9b":
