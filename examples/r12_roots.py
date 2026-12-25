@@ -3,7 +3,7 @@ from .r12_draft import matrix_components
 
 
 def check(report, binding, physical):
-    if (report["mode"] not in ("guard", "shadow", "entry")
+    if (report["mode"] not in ("guard", "shadow", "entry", "origin")
             or not report["source"] == binding["source"] == physical["source"]
             or report["binding"] != physical["binding"]
             or not report["audit"] == binding["audit"] == physical["audit"]
@@ -41,7 +41,7 @@ def check(report, binding, physical):
 
 def entry_summary(report, binding, physical, extent, opening):
     review = check(report, binding, physical)
-    if (report["mode"] != "entry" or extent["source"] != report["source"]
+    if (report["mode"] not in ("entry", "origin") or extent["source"] != report["source"]
             or extent["binding"] != report["binding"] or opening["source"] != report["audit"]
             or opening["clock_eligible"] is not False or extent["denominator_certified"] is not False):
         raise ValueError("Unexpected input or timing claim")
@@ -58,4 +58,37 @@ def entry_summary(report, binding, physical, extent, opening):
                 or not measured.get("closure_rejected")):
             raise ValueError("Unknown entry dependence or mismatched output")
         review["entry"].append(dict(equal=count, nonzero=count-zeros, sensitive=detail["unseen_kept_sensitive"]))
+    return review
+
+
+def verify_origins(report, binding, physical, extent, opening, sources):
+    """Check completeness of the provenance partition without admitting a model clock."""
+    review = entry_summary(report, binding, physical, extent, opening)
+    if (report["mode"] != "origin" or sources["capture"] != report["source"]
+            or any(sources[k] is not False for k in ("formal", "release_authorized", "denominator_certified"))):
+        raise ValueError("Unexpected provenance claim")
+    labels = ("warmup", "earlier_round", "prewarm_zero", "ambiguous", "unmatched", "unknown")
+    review["origin"] = []
+    for n, (expected, row) in enumerate(zip(review["entry"], sources["rounds"], strict=True), 1):
+        counts = row["counts"]
+        if (row["round"] != n or row["compared"] != expected["equal"]
+                or set(counts) - {k+s for k in labels for s in ("", "_zero", "_nonzero", "_sensitive")}
+                or any(type(v) is not int or v < 0 for v in counts.values())
+                or (n == 1 and counts.get("earlier_round", 0))
+                or counts.get("prewarm_zero_nonzero", 0)):
+            raise ValueError("Invalid source partition")
+        for label in labels:
+            count = counts.get(label, 0)
+            if (count != counts.get(label+"_nonzero", 0) + counts.get(label+"_zero", 0)
+                    or counts.get(label+"_sensitive", 0) > count):
+                raise ValueError("Inconsistent source counts")
+        for suffix, key in (("", "equal"), ("_nonzero", "nonzero"), ("_sensitive", "sensitive")):
+            if sum(counts.get(k+suffix, 0) for k in labels) != expected[key]:
+                raise ValueError("Source totals do not match read evidence")
+        unresolved = sum(counts.get(k, 0) for k in ("ambiguous", "unmatched", "unknown"))
+        if (len(row["layer"]) != 1 or row["prewarm_zero"] != [True, True]
+                or row["warm_calls"] < 1):
+            unresolved = row["compared"]
+        review["origin"].append(dict(compared=row["compared"], unresolved=unresolved,
+                                     external_writes=sum(counts.get(k, 0) for k in labels[:2])))
     return review

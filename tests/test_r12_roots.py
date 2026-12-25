@@ -1,7 +1,7 @@
 from copy import deepcopy
 from unittest import TestCase
 
-from examples.r12_roots import entry_summary, matrix_components
+from examples.r12_roots import entry_summary, matrix_components, verify_origins
 
 
 class EntryEvidence(TestCase):
@@ -36,3 +36,24 @@ class EntryEvidence(TestCase):
         self.report["rounds"][0]["missing_replaced"] = True
         with self.assertRaises(ValueError):
             entry_summary(*args)
+
+    def test_bind_producers(self):
+        self.report["mode"] = self.physical["mode"] = "origin"
+        src = dict(capture="s", formal=False, release_authorized=False, denominator_certified=False,
+                   rounds=[dict(round=n, compared=1, layer=["draft"], prewarm_zero=[True, True], warm_calls=2,
+                                counts=dict(warmup=1, warmup_nonzero=1, warmup_sensitive=1))
+                           for n in range(1, 4)])
+        args = [self.report, self.binding, self.physical, self.entry, self.output, src]
+        result = verify_origins(*args)
+        self.assertFalse(result["denominator_certified"] or result["release_authorized"])
+        self.assertEqual(result["origin"][0]["external_writes"], 1)
+        src["rounds"][0]["layer"] = []
+        self.assertEqual(verify_origins(*args)["origin"][0]["unresolved"], 1)
+        for key in ("warmup", "warmup_nonzero", "warmup_sensitive"):
+            trial = deepcopy(args)
+            trial[-1]["rounds"][1]["counts"][key] = 0
+            with self.assertRaises(ValueError):
+                verify_origins(*trial)
+        src["rounds"][0]["counts"] = dict(earlier_round=1, earlier_round_nonzero=1, earlier_round_sensitive=1)
+        with self.assertRaises(ValueError):
+            verify_origins(*args)
