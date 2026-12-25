@@ -57,3 +57,22 @@ class EntryEvidence(TestCase):
         src["rounds"][0]["counts"] = dict(earlier_round=1, earlier_round_nonzero=1, earlier_round_sensitive=1)
         with self.assertRaises(ValueError):
             verify_origins(*args)
+
+    def test_linked_work(self):
+        from examples.r12_roots import check_linked_work
+        self.report.update(config="c", tool="t", tool2="t2")
+        data = deepcopy(self.report)
+        for item in data["rounds"]:
+            components = {**item["known_matrix_components"], "target_vocabulary": 1,
+                          "target_causal_qk_av": 2, "target_gdn_recurrence": 3, "target_active_expert": 4,
+                          "target.moe_router": 5, "draft.full_moe_router": 6}
+            item.update(components=components, requests=200, target_inputs=500, target_final=600,
+                        prefill=[10, 20], external_production_included=False, necessary_work_certified=False,
+                        efficiency_percent=None, conditional_totals=[sum(components.values())+v for v in (10, 20)])
+        self.assertFalse(check_linked_work(self.report, data)["denominator_certified"])
+        for key, bad in (("target_inputs", 601), ("efficiency_percent", 0), ("conditional_totals", [1, 2]),
+                         ("necessary_work_certified", True), ("external_production_included", True)):
+            trial = deepcopy(data)
+            trial["rounds"][0][key] = bad
+            with self.assertRaises(ValueError):
+                check_linked_work(self.report, trial)

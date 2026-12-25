@@ -92,3 +92,30 @@ def verify_origins(report, binding, physical, extent, opening, sources):
         review["origin"].append(dict(compared=row["compared"], unresolved=unresolved,
                                      external_writes=sum(counts.get(k, 0) for k in labels[:2])))
     return review
+
+
+def check_linked_work(walk, ledger):
+    """Compare physical roots and in-run component sums. External state remains separate."""
+    if (walk["mode"] != ledger["mode"] or walk["mode"] not in ("entry", "origin")
+            or any(walk[k] != ledger[k] for k in ("source", "binding", "audit", "config", "tool", "tool2"))
+            or len(ledger["rounds"]) != 3
+            or any(ledger[k] is not False for k in ("formal", "clock_eligible", "denominator_certified",
+                                                   "release_authorized"))):
+        raise ValueError("Mismatched trace")
+    result = []
+    for detail, item in zip(walk["rounds"], ledger["rounds"], strict=True):
+        parts = item["components"]
+        low, high = item["prefill"]
+        if (item["requests"] != 200 or not 0 < item["target_inputs"] <= item["target_final"]
+                or not 0 < low <= high
+                or any(type(v) is not int or v < 0 for v in parts.values())
+                or any(parts.get(k) != v for k, v in detail["known_matrix_components"].items())
+                or not {"target_vocabulary", "target_causal_qk_av", "target_gdn_recurrence",
+                        "target_active_expert", "target.moe_router", "draft.full_moe_router"} <= set(parts)
+                or any(item[k] is not False for k in ("external_production_included", "necessary_work_certified",
+                                                      "denominator_certified"))
+                or item["efficiency_percent"] is not None
+                or [sum(parts.values()) + n for n in (low, high)] != item["conditional_totals"]):
+            raise ValueError("Invalid in-run work accounting")
+        result.append(item["conditional_totals"])
+    return dict(in_run_only=result, denominator_certified=False, release_authorized=False)
