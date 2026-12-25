@@ -1,5 +1,7 @@
 ## 变更与边界
 
+仅新立项的 Controller 请按[新项目命名](https://github.com/vLLM-HUST/ride/blob/main/docs/reference/CONTROLLER_STANDARD.md#新项目命名)给出项目短名和一句话决策说明。已有项目沿用原名。
+
 - 解决的问题、控制动作、受影响组件与回滚方法
 - 接口、状态归属、依赖和生命周期变化
 
