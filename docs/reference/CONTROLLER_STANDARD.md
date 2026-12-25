@@ -5,6 +5,23 @@
 
 第一次写插件，先跑[双插件示例](../guides/FIRST_CONTROLLER.md)，再用[开发指南](../guides/CONTROLLER_DEVELOPMENT.md)实现自己的策略。提 PR 时复制文末交付表。维护已有项目时先标出缺项和负责人，旧结果只对应原提交。
 
+## 新项目命名
+
+本节仅适用于规范合入后新立项的 Controller，包括集合仓库中新立的项目。已有项目在维护、升级或迁入时沿用原名、仓库地址、Issue 标题和运行时标识。
+
+立项时先写一句话说明「在什么条件下，谁对什么对象做什么决定」。查阅已有 Controller 和 Issue，若只是换算法或阈值，在原项目下标明策略版本。控制职责不同才另取项目名。
+
+项目短名用小写英文和下划线，格式为 `<控制对象>_<控制动作>`。只有决策依赖特定场景时才在前面加场景名，例如依赖 Prefill 和 Decode 分离的决策加 `pd_`。论文名、算法代号和预期收益写在说明里。以下仅为命名示例。
+
+| 实际决策 | 项目短名 | README 展示名 |
+|---|---|---|
+| Decode 拥塞时，决定是否把新请求交给 Prefill 副本完成生成 | `pd_decode_offloading` | PD Decode Offloading Controller |
+| 在候选供体中选择权重来源，传输由加载器执行 | `weight_source_selection` | Weight Source Selection Controller |
+
+- 新立项 Issue 用 `[项目短名] 具体决策`，例如 `[pd_decode_offloading] 在请求派发前决定是否由 Prefill 副本承担生成`。
+- 新建单一 Controller 仓库时，将短名的下划线换成连字符，再加 `-controller`，例如 `pd-decode-offloading-controller`。集合仓库内用短名区分项目，不要求拆仓。
+- 短名用于文档和检索。插件注册类型、协议中的 `role` 和运行实例名按[接入指南](../guides/CONTROLLER_DEVELOPMENT.md)分别配置，不从项目短名自动推导。
+
 ## 1. 先说明要证明什么
 
 | 要交付的能力 | 至少要给出的证据 |

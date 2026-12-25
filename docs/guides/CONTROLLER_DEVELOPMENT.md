@@ -8,6 +8,8 @@
 RIDE 是控制平面；Controller 是策略与服务实现；Ray 是进程执行底座。
 [首次上手](FIRST_CONTROLLER.md) · 本指南对应 SDK 0.3.4、协议版本1。接口说明见[公共SDK](SDK.md)，当前实机及未验收范围见[跨仓库路线图](../architecture/CONTROLLER_ROADMAP.md)。不把协议版本、插件发现或健康检查当作策略正确性证明。
 
+新立项时先按[新项目命名](../reference/CONTROLLER_STANDARD.md#新项目命名)确定控制对象和动作，再创建 Issue 和仓库。接入已有项目保留原名。
+
 ## 1. 系统责任与运行路径
 
 ```mermaid
