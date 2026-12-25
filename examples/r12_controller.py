@@ -24,9 +24,9 @@ def select(snapshot, profile):
         raise ValueError("Unexpected R12 program")
     allowed = {"original", "gdn-tiles", "gate-rows", "value64", "value-span", "value-stripe", "bounded-pair", "greedy-rows", "target-shards", "aligned-shards"}
     if model in ("qwen3.5-9b", "qwen3.5-35b"):
-        allowed.add("joint-pair")
+        allowed.update(("joint-pair", "native-pair"))
     if model == "intern-s2-preview":
-        allowed.update(("intern-kv", "intern-kv-fp32"))
+        allowed.update(("intern-kv", "intern-kv-fp32", "intern-kv-experts"))
     if model == "qwen3.5-35b":
         allowed.add("overlap48")
     if model == "qwen3.5-9b":
