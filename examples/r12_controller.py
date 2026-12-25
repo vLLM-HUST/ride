@@ -30,7 +30,7 @@ def select(snapshot, profile):
     if model == "qwen3.5-35b":
         allowed.add("overlap48")
     if model == "qwen3.5-9b":
-        allowed.update(("seat72", "mix4096", "finish-prefill", "dense-nz", "turns", "one", "slice2048", "mc2down3072", "mc2down4096", "mix-ffn4096", "layout4096", "dense4096", "burst4096", "resident4096"))
+        allowed.update(("seat72", "mix4096", "finish-prefill", "dense-nz", "turns", "one", "slice2048", "mc2down3072", "mc2down4096", "mix-ffn4096", "layout4096", "dense4096", "burst4096", "resident4096", "drain4096"))
     else:
         allowed.add("shared-stream")
     if profile not in allowed:
@@ -63,3 +63,8 @@ def ramp_c24():
 def rise_c24():
     """Compare seven initial FIFO credits with the previous six, same cap and refill."""
     return StreamAdmission(limit=24, initial=7, maximum=12, step=1)
+
+
+def capped_c24():
+    """Keep six initial FIFO credits and narrow peak prefill contention by one."""
+    return StreamAdmission(limit=24, initial=6, maximum=11, step=1)
