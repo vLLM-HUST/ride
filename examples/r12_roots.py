@@ -3,7 +3,7 @@ from .r12_draft import matrix_components
 
 
 def check(report, binding, physical):
-    if (report["mode"] not in ("guard", "shadow")
+    if (report["mode"] not in ("guard", "shadow", "entry")
             or not report["source"] == binding["source"] == physical["source"]
             or report["binding"] != physical["binding"]
             or not report["audit"] == binding["audit"] == physical["audit"]
@@ -37,3 +37,25 @@ def check(report, binding, physical):
                            observed_other_request=extra.get("other_request", 0), unresolved_slots=slots))
     return dict(rounds=result, isolated_control=controlled, denominator_certified=False,
                 efficiency_percent=None, release_authorized=False)
+
+
+def entry_summary(report, binding, physical, extent, opening):
+    review = check(report, binding, physical)
+    if (report["mode"] != "entry" or extent["source"] != report["source"]
+            or extent["binding"] != report["binding"] or opening["source"] != report["audit"]
+            or opening["clock_eligible"] is not False or extent["denominator_certified"] is not False):
+        raise ValueError("Unexpected input or timing claim")
+    review["entry"] = []
+    for row, measured, outputs in zip(report["rounds"], extent["rounds"], opening["pairs"], strict=True):
+        detail = measured["entry"]
+        count = detail["unseen_kept"]
+        zeros = detail.get("unseen_kept_zero", 0)
+        if (outputs["matches"] != 200 or outputs["prefix"] != [256]*200
+                or count != measured["metrics"]["retained_extra_unseen"]
+                or count != row["excess"]["unseen"] or count != detail["unseen_kept_entry_equal"]
+                or not (0 <= zeros <= count)
+                or detail["unseen_kept_sensitive"] != row["excess"]["unseen_sensitive"]
+                or not measured.get("closure_rejected")):
+            raise ValueError("Unknown entry dependence or mismatched output")
+        review["entry"].append(dict(equal=count, nonzero=count-zeros, sensitive=detail["unseen_kept_sensitive"]))
+    return review
