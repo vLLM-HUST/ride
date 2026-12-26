@@ -9,6 +9,7 @@ from contextlib import contextmanager
 import copy
 import fcntl
 import hashlib
+import ipaddress
 import json
 import math
 import os
@@ -51,7 +52,13 @@ def validate_plan(plan):
     if ray.get('mode') not in ('existing', 'bootstrap'):
         raise ValueError('Explicit Ray mode required')
     RideClient(ray['address']); RideClient(management['endpoint'])
-    validate_resources(management)
+    if management.get('node_ip'):
+        if (urlsplit(management['endpoint']).hostname != '127.0.0.1'
+                or management['listen'].split(':')[0] != '127.0.0.1'):
+            raise ValueError('Separate placement requires loopback management')
+        validate_resources(dict(management, endpoint='http://' + management['node_ip']))
+    else:
+        validate_resources(management)
     if not Path(management['state_file']).is_absolute():
         raise ValueError('Management state_file must be persistent absolute path')
     if not management.get('resources') or not any(
@@ -61,6 +68,7 @@ def validate_plan(plan):
         raise ValueError('Management working_dir is reserved for frozen deployment configuration')
     if not isinstance(management.get('listen'), str) or ':' not in management['listen']:
         raise ValueError('Explicit management listen address required')
+    serve_services = []
     models = {}; endpoints = {management['endpoint']}
     for kind in ('model_services', 'controllers'):
         specs = plan.get(kind, [])
@@ -84,11 +92,20 @@ def validate_plan(plan):
             if kind == 'model_services':
                 if not spec.get('model'):
                     raise ValueError('Explicit model path or identifier required')
+                if spec['type'] == 'ray-serve-vllm':
+                    from .serve_model import validate
+                    validate(spec)
+                    if spec['serve'].get('start_proxy') and (
+                            ray['mode'] != 'bootstrap' or ray.get('dedicated') is not True):
+                        raise ValueError('Starting a Serve proxy requires a dedicated bootstrap')
+                    serve_services.append(spec)
                 models[name] = spec
             elif spec.get('model_service'):
                 model = models.get(spec['model_service'])
                 if model is None or spec.get('backend') != model['endpoint']:
                     raise ValueError('Controller model dependency and backend must match')
+    if len(serve_services) > 1:
+        raise ValueError('Use one Serve application with a shared model catalog')
     if not models:
         raise ValueError('At least one explicit model service required')
     controllers = {spec['id'] for spec in plan.get('controllers', [])}
@@ -115,14 +132,52 @@ def validate_plan(plan):
         nodes = [provider['head_ip'], *provider['worker_ips']]
         if len(set(nodes)) != len(nodes):
             raise ValueError('Duplicate cluster node')
+        if serve_services:
+            validate_serve_cluster(plan, cluster, serve_services[0])
     canonical(plan)  # Reject non-JSON values and NaN before any effect.
     return plan
+
+
+def validate_serve_cluster(plan, cluster, service):
+    provider = cluster['provider']
+    head = provider['head_ip']
+    nodes = [head, *provider['worker_ips']]
+    if 'coordinator_address' in provider or any(
+            not isinstance(ip, str) or str(ipaddress.IPv4Address(ip)) != ip for ip in nodes):
+        raise ValueError('Dedicated Serve bootstrap requires explicit IPv4 addresses')
+    management = plan['management']
+    if (management.get('node_ip', urlsplit(management['endpoint']).hostname) != head
+            or urlsplit(plan['ray']['address']).hostname != head
+            or urlsplit(service['endpoint']).hostname != head):
+        raise ValueError('Dashboard, management and Serve must match the inventory head')
+    # The local launcher defaults include a global ray stop. Never inherit them.
+    for role in ('head', 'worker'):
+        commands = cluster.get(role + '_start_ray_commands')
+        if not isinstance(commands, list) or not commands or not all(
+                isinstance(cmd, str) and cmd.strip() for cmd in commands):
+            raise ValueError('Explicit Ray start commands required for ' + role)
+        if any(re.search(r'\bray\s+stop\b', cmd) for cmd in commands):
+            raise ValueError('Global ray stop is forbidden')
+    if not re.fullmatch(r'[a-z_][a-z0-9_-]*', cluster.get('auth', {}).get('ssh_user', '')):
+        raise ValueError('Expected a dedicated SSH user')
+    if 'ssh_private_key' in cluster['auth']:
+        raise ValueError('Do not copy SSH private keys to the head. Use dedicated node identities')
+    if plan['name'] + '-head' not in ' '.join(cluster['head_start_ray_commands']):
+        raise ValueError('Declare the deployment-specific head resource in Ray start')
+    if plan['ray'].get('dedicated') is not True:
+        raise ValueError('Serve bootstrap requires a dedicated inventory')
 
 
 class Deployment:
     def __init__(self, plan, directory, *, ray_factory=None, management_factory=RideClient,
                  run=None):
         self.plan = copy.deepcopy(validate_plan(plan))
+        self.serve = next((spec for spec in self.plan['model_services']
+                           if spec['type'] == 'ray-serve-vllm'), None)
+        if self.serve and ray_factory is None:
+            override = os.getenv('RAY_API_SERVER_ADDRESS') or os.getenv('RAY_ADDRESS')
+            if override and override != self.plan['ray']['address']:
+                raise ValueError('Ray environment overrides the planned Dashboard address')
         self.root = Path(directory).resolve()
         self.root.mkdir(parents=True, exist_ok=True, mode=0o700)
         self.journal = Journal(self.root / 'deployment.sqlite', 'ride-deployment')
@@ -206,6 +261,9 @@ class Deployment:
                       ray_address=self.plan['ray']['address'],
                       state_file=self.plan['management']['state_file'],
                       model_services=[], controllers=[])
+        if self.serve:
+            config['serve_service'] = dict(self.serve, job_name_prefix=self.serve.get(
+                'job_name_prefix', self.serve['id']))
         staging = self.root / 'management'
         staging.mkdir(exist_ok=True)
         path = staging / 'ride-deployment.json'
@@ -213,7 +271,11 @@ class Deployment:
         if path.exists() and path.read_text() != content:
             raise ValueError('Staged management configuration changed')
         path.write_text(content)
-        environment = dict(self.plan['management'].get('runtime_env', {}), working_dir=str(staging))
+        environment = copy.deepcopy(self.plan['management'].get('runtime_env', {}))
+        environment['working_dir'] = str(staging)
+        if self.serve:
+            # Ray sets RAY_ADDRESS to GCS inside a Job. Bind nested Jobs to our Dashboard.
+            environment.setdefault('env_vars', {})['RAY_API_SERVER_ADDRESS'] = config['ray_address']
         identifier = self.plan['name'] + '-management-' + self.fingerprint[:12]
         if generation:
             identifier += '-g' + str(generation)
@@ -223,6 +285,49 @@ class Deployment:
                     runtime_env=environment, entrypoint_num_cpus=0.1, entrypoint_num_gpus=0,
                     entrypoint_resources=self.plan['management']['resources'],
                     metadata={'ride_deployment': self.fingerprint})
+
+    def verify_capacity(self, resources):
+        # Bound aggregate device demand and per-replica fit. Ray owns placement.
+        demand = {'NPU': 0, 'GPU': 0}
+        for model in self.serve['serve']['models']:
+            actor = model['ray_actor_options']
+            requested = dict(actor.get('resources', {}), CPU=actor.get('num_cpus', 1),
+                             GPU=actor.get('num_gpus', 0))
+            if not any(all(node.get(key, 0) >= value for key, value in requested.items())
+                       for node in resources):
+                raise ValueError('No single Ray node can host replica ' + model['id'])
+            count = model.get('num_replicas') or model['autoscaling_config']['max_replicas']
+            for device in demand:
+                demand[device] += count * requested.get(device, 0)
+        for device, count in demand.items():
+            if count > sum(node.get(device, 0) for node in resources):
+                raise ValueError('Serve replica bounds exceed inventory for ' + device)
+
+    def verify_inventory(self, cluster):
+        from ray.util.state import list_nodes
+        provider = cluster['provider']
+        head = provider['head_ip']
+        expected = {head, *provider['worker_ips']}
+
+        def observe():
+            nodes = list_nodes(address=self.plan['ray']['address'], filters=[('state', '=', 'ALIVE')],
+                               timeout=10, limit=max(len(expected) + 1, 100))
+            live = {node.node_ip: node.node_id for node in nodes}
+            marker = self.plan['name'] + '-head'
+            if any(node.is_head_node and node.resources_total.get(marker) != 1 for node in nodes):
+                raise ValueError('Ray head is missing the dedicated deployment resource')
+            if (len(live) != len(nodes) or live.keys() - expected
+                    or any(node.is_head_node != (node.node_ip == head) for node in nodes)):
+                raise ValueError('Unexpected Ray cluster membership or head')
+            if live.keys() == expected:
+                self.verify_capacity([n.resources_total for n in nodes])
+            return live
+
+        live = self.wait(observe, lambda current: set(current) == expected, 'Ray inventory')
+        def bind(state):
+            if state.setdefault('serve_nodes', live) != live:
+                raise ValueError('Ray node identities changed since bootstrap')
+        self.journal.mutate(bind)
 
     def up(self):
         with self.locked():
@@ -234,15 +339,23 @@ class Deployment:
             if self.journal.snapshot().get('stopping'):
                 raise ValueError('Deployment is stopping or stopped; use a new deployment directory')
             if self.plan['ray']['mode'] == 'bootstrap':
-                current = hashlib.sha256(Path(self.plan['ray']['cluster_config']).read_bytes()).hexdigest()
+                raw = Path(self.plan['ray']['cluster_config']).read_bytes()
+                current = hashlib.sha256(raw).hexdigest()
                 if current != self.cluster_sha256:
                     raise ValueError('Ray cluster configuration changed after validation')
                 args = ['ray', 'up', '-y', '--no-restart', self.plan['ray']['cluster_config']]
+                if self.serve:
+                    # The launcher must read exactly the bytes whose digest we verified.
+                    frozen = self.root / 'cluster.json'
+                    frozen.write_bytes(raw)
+                    args[-1] = str(frozen)
                 self.journal.execute('bootstrap-ray', {'args': args}, lambda: self._bootstrap(args))
             # Ray start returning does not prove that the Jobs HTTP API is up.
             # This is a read-only connection retry, never a Job submission retry.
             ray = self.wait(lambda: {'client': self.ray()},
                             lambda observed: 'client' in observed, 'Ray Jobs API')['client']
+            if self.serve and self.plan['ray']['mode'] == 'bootstrap':
+                self.verify_inventory(json.loads(raw))
             submission = self.management_submission()
             generation = self.journal.snapshot().get('management_generation', 0)
             operation = 'start-management' + ('-' + str(generation) if generation else '')
@@ -303,6 +416,16 @@ class Deployment:
                 self.journal.execute('bind-' + binding['controller'] + '-' + name, body, activate)
 
     def _bootstrap(self, args):
+        if self.serve:
+            cluster = json.loads(Path(args[-1]).read_text())
+            provider = cluster['provider']
+            # Ray's launcher disables SSH host key checking. Check all hosts
+            # before allowing it to distribute any artifacts or run setup.
+            for ip in [provider['head_ip'], *provider['worker_ips']]:
+                self.run(['ssh', '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes',
+                          '-o', 'ConnectTimeout=10', cluster['auth']['ssh_user'] + '@' + ip,
+                          'command -v rsync && command -v pgrep && '
+                          'if pgrep -x "raylet|gcs_server"; then exit 1; else test $? = 1; fi'])
         self.run(args)
         return {'command': args, 'status': 'PASS'}
 
@@ -436,6 +559,14 @@ class Deployment:
                     stop_operation = 'stop-' + kind + '-' + spec['id']
                     self.journal.execute(stop_operation, started, lambda api=api, spec=spec, started=started:
                         api.stop(spec['id'], expected_job_id=started['job_id']))
+                    if kind == 'model_services' and spec['type'] == 'ray-serve-vllm':
+                        from .serve_model import Adapter
+                        def stopped():
+                            status = ray.get_job_info(started['job_id']).status.value
+                            return {'terminal': status in ('STOPPED', 'SUCCEEDED', 'FAILED'),
+                                    'deleted': Adapter.deleted(self.plan['ray']['address'], started['job_id'])}
+                        self.wait(stopped, lambda result: result.get('terminal') and result.get('deleted'),
+                                  'Serve application removal')
             submission = self.management_submission()
             job = submission['submission_id']
             self.journal.execute('stop-management', {'job_id': job}, lambda: {'stopped': ray.stop_job(job)})
@@ -452,6 +583,10 @@ def main(argv=None):
     deployment = None
     try:
         plan = json.loads(args.plan.read_text())
+        if isinstance(plan, dict) and plan.get('ray', {}).get('mode') == 'bootstrap':
+            cluster = Path(plan['ray']['cluster_config'])
+            if not cluster.is_absolute():
+                plan['ray']['cluster_config'] = str((args.plan.parent / cluster).resolve())
         validate_plan(plan)
         if args.action == 'validate':
             print(json.dumps({'status': 'PASS', 'scope': 'configuration only; no remote checks'}))

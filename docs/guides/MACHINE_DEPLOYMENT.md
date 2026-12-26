@@ -8,6 +8,117 @@
 入口自身的 PASS 只表示部署就绪检查通过，不证明真实推理、Controller 动作或性能收益。
 本功能在 RIDE 实现；gennova-d 后续消费，不复制部署器。
 
+## 裸机一键启动 Ray、Serve 和 vLLM-HUST
+
+0.3.4+serve.1 候选。使用 [机器清单](../../examples/serve-cluster.json) 和 [部署计划](../../examples/serve-deployment.json)。
+从 Head 运行，机器不需要安装 Kubernetes。部署过程为 Ray 官方 local launcher → Ray 集群成员与资源校验 → RIDE 管理 Job → Serve 应用 Job → 模型副本 → 可选 Controller。安装基础 SDK 不会安装 Ray 或 vLLM。
+
+### 首次准备
+
+1. 仅使用明确分配的专用 Linux 节点和可信隔离网。核对机器身份、主机密钥、空闲设备和端口。操作用户能从 Head 无交互 SSH 到自身和每台 Worker，预置专用登录身份、known_hosts、rsync、pgrep、Python 和 venv。Ray launcher 自身关闭严格 SSH 主机校验，入口会先按 known_hosts 检查全部节点，仍须保证网络可信。不要在清单中提供私钥。不要让不可信用户访问 Dashboard、管理端口或未提供应用认证的推理入口。
+2. 在专用账号各节点安全预置相同的 Ray 令牌文件 `~/.ray/auth_token`，权限 0600。使用 `RAY_AUTH_MODE=token`。管理 API 绑定 Head 回环地址。控制节点需有匹配的 Ray 2.60.0 和 RIDE。示例用 `file_mounts` 分发 Head 的 `/opt/ride-release` 离线 wheel 目录，含本版 wheel、serve extra 所有依赖及校验清单 SHA256SUMS。确保架构和 Python ABI 匹配。运行前审查所有 setup 和 start 命令，它们会以 SSH 用户身份执行。
+3. 设备节点的基础 Python 环境需能导入已验证的 vLLM-HUST 和匹配的设备后端。用固定 Git 提交的 VCS 安装或干净源码树，填入 `vllm_commit`。示例提交仅用于展示，需核实本次后端兼容性。不得同时装两个提供 vllm 的发行包。预置驱动、运行库、权重及节点可见设备。每个副本只使用一个节点，TP 等于该副本请求的整卡数。需要安装自有环境时用 Ray 的 `worker_setup_commands`，不要把设备依赖加入 SDK。
+4. 两个文件放在一起，按实际 IP、端口、用户、模型名、路径及资源修改。部署名称与 cluster_name 一致，Head 自定义资源为 `<名称>-head`，值 1。示例的两个模型合计最多使用 3 张 NPU。只有一张卡时保留第一个模型、固定一个副本，机器清单只列实际节点。GPU 配置使用 `ray_actor_options.num_gpus` 并移除 NPU。外层 Job 只负责应用生命周期，不占模型卡。
+
+### 启动与检查
+
+```bash
+python3 -m pip install '.[serve]'
+export RAY_AUTH_MODE=token
+bash scripts/one-click.sh machines-validate examples/serve-deployment.json .ride/lab
+bash scripts/one-click.sh machines-up examples/serve-deployment.json .ride/lab
+bash scripts/one-click.sh machines-status examples/serve-deployment.json .ride/lab
+curl -fsS http://10.0.0.10:8000/v1/models
+curl -fsS http://10.0.0.10:8000/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"small","messages":[{"role":"user","content":"2+2?"}],"max_tokens":16,"stream":true}'
+```
+
+安装 wheel 后也可执行 `python -m ride.deployment up PLAN DIRECTORY`。校验只读本地文件，部署按计划摘要记账，重复 up 使用原目录。先确认节点 IP、Head 标记、单副本资源及卡数上限，随后检查 Serve 应用名、部署状态、副本数和模型目录。资源检查不保证所有副本能同时放置。就绪不证明实际推理成功。分别请求每个模型，验证输出、流式结束、请求取消、未知模型拒绝和实际设备进程。验收时遵循下方实机流程。
+
+每个应用独占根路由。Serve ingress 按请求体的 model 精确选择对应 Deployment，模型副本通过私有 Unix socket 运行 vLLM-HUST。支持 `/v1/models`、`/v1/chat/completions`、`/v1/completions` 和 `/health`。每个模型的 router 默认 p2c，可选 round-robin。num_replicas 和 autoscaling_config 二选一，由 Serve 独占副本伸缩。该路径不依赖 Ray Serve LLM，不提供前缀或 KV 感知路由。
+
+仅 `bootstrap` 加 `dedicated: true` 时可设置 `start_proxy: true`。已有 Ray 需预先提供空闲的 Serve Proxy，并设置 `start_proxy: false`。停止时执行 `bash scripts/one-click.sh machines-stop examples/serve-deployment.json .ride/lab`。它先停依赖服务，核对模型 Job 终态及同名应用删除，再请求停止管理 Job。保留 Ray、Proxy、模型和平台资源。若 Job 被强杀，残留应用会阻断停止确认，须先核对应用归属与日志，禁止全局 shutdown。新计划使用新目录，先处理原计划的未知结果。
+
+### InternLumina-U2 文本和文生图
+
+[目录原版 Ascend MOD](https://vllm-hust.sage.org.ai/plugins.html#internlumina-u2) 的执行入口是独立的 `vllm-hust-u2`。RIDE 复用 Extension Manager 校验启用状态和兼容性。每个任务在一张 NPU 上启动一次原版进程，模型加载和建图时间计入请求。Ray Serve 负责部署副本和路由，管理 API 和 SDK 均不导入模型。此路径与 R11 OpenAI 文本适配器分开。
+
+使用 [U2 计划](../../examples/serve-lumina.json) 替换上例的部署计划。共用同一份 Ray 机器清单，实际只有一个 Worker 时将 worker_ips 改为该机器地址。只需 U2 时不安装 vLLM。需要混部时将 U2 模型条目追加到 vLLM 计划的 serve.models 数组，保留 vllm_commit 和原首模型别名，保证副本有不同的设备配额。
+
+每个可调度 U2 的节点预置独立的 Python 3.12 环境和 CANN/OPP 9.1.1。按目录原版安装 0.1.1 MOD、Extension Manager 0.3.1.dev1（b544e54）、torch 2.10.0、torch-npu 2.10.0.post4、Triton-Ascend 3.2.2 与 MOD 自身 requirements。保持与 Ray 环境分离，确保 Worker 启动时已加载 CANN 运行库。准备独立的上游源码和管理器配置，首次安装时执行以下步骤。已 prepare 的目录不可再次应用补丁。
+
+```bash
+source /opt/lumina/venv/bin/activate
+# 仅在 U2 环境安装。PyArrow 27 导入时要求 NumPy 2，与原版 MOD 的 NumPy 1.26.4 冲突。
+python -m pip install 'pyarrow==20.0.0'
+python -I -m pip check
+python -I -c 'import datasets, numpy, pyarrow; print(datasets.__version__, numpy.__version__, pyarrow.__version__)'
+export U2_SOURCE=/opt/lumina/InternLumina-U2
+export VLLM_HUST_EXT_CONFIG=/opt/lumina/manager.json
+git clone --branch ascend-npu-support https://github.com/InternLM/InternLumina-U2.git "$U2_SOURCE"
+git -C "$U2_SOURCE" checkout --detach 7fa4d2c24831824f23a91745600de7fd8601434d
+vllm-hust-u2-prepare "$U2_SOURCE"
+vllm-hust-ext extension validate org.gennova.internlumina-u2
+vllm-hust-ext extension check org.gennova.internlumina-u2
+```
+
+确认输出同时含 compatible 和 configured 后，仅在该配置中启用此 MOD。
+
+```bash
+vllm-hust-ext extension enable org.gennova.internlumina-u2
+vllm-hust-ext extension plan org.gennova.internlumina-u2
+deactivate
+```
+
+模型目录使用 [ascend 权重](https://huggingface.co/internlm/InternLumina-U2/tree/8e3d57f3cb190323334752952a622bb5b97086c1/ascend)，含 7 份 safetensors、索引、配置、tokenizer。仅文本任务可从计划移除 atoken。文生图另需 [AToken-So/D 与许可](https://github.com/apple/ml-atoken/blob/main/MODEL-LICENSE)，按许可用于科研，权重不随 RIDE 分发。两类权重合计约 35 GiB，另留运行时和缓存空间。
+
+在有写入权限的独立准备目录中核对可信来源后，冻结每个资产的 SHA-256。示例假设准备目录是 `/data/model/InternLumina-U2`，其中 `ascend/` 保存模型文件，`atoken-sod.pt` 保存在同级。若 Worker 上已挂载只读目录，在挂载前的制品准备端生成清单，不要修改 Worker 的挂载权限。纯文本计划移除 atoken 后，清单也不含 AToken。
+
+部署计划的 `weights_manifest_sha256` 是清单文件本身的 SHA-256。示例中的 64 个零仅供演示格式，必须替换。先按实际机器修改示例的副本及相邻的 Ray 机器清单。以下命令只在准备端执行一次，将摘要写入单独的部署文件。
+
+```bash
+python3.12 - <<'PY'
+import hashlib, json
+from pathlib import Path
+plan = json.loads(Path('examples/serve-lumina.json').read_text())
+model = plan['model_services'][0]['serve']['models'][0]
+root, mod = Path(model['model']), model['mod']
+paths = {p.name: p for p in root.glob('*.safetensors')}
+for name in ('model.safetensors.index.json', 'config.json', 'tokenizer.json', 'tokenizer_config.json', 'special_tokens_map.json'):
+    paths[name] = root / name
+if 'atoken' in mod:
+    paths['atoken-sod.pt'] = Path(mod['atoken'])
+digests = {}
+for name, path in paths.items():
+    with path.open('rb') as stream:
+        digests[name] = hashlib.file_digest(stream, 'sha256').hexdigest()
+raw = json.dumps(digests, sort_keys=True).encode('utf-8')
+with open(mod['weights_manifest'], 'xb') as stream:
+    stream.write(raw)
+mod['weights_manifest_sha256'] = hashlib.sha256(raw).hexdigest()
+with open('examples/lumina-frozen.json', 'x') as stream:
+    json.dump(plan, stream, indent=2)
+PY
+```
+
+将归档的模型、AToken 和 `weights.json` 预先分发到每台可调度 U2 的 Worker（含可调度的 Head），以只读方式挂载到计划中的相同绝对路径。只允许受信的准备端修改资产。Ray 的 wheel 分发不会搬运这些文件。保留清单的原始字节，不要在节点启动时重新生成或格式化。每个副本启动时会按计划核对清单摘要，再顺序读取所有权重校验摘要，请为大模型预留时间。健康检查和每次请求前对比文件系统标识、inode、大小、修改和状态变更时间。需要更新资产时重新冻结并部署，不能就地替换。
+
+将冻结的计划和相邻机器清单放在 Head 的 `examples/` 下，在 Head 的 RIDE 环境运行以下命令。使用全新部署目录，已有应用时先按记录停止原应用，不要在同一集群同时执行两份独占根路由的计划。
+
+```bash
+export RAY_AUTH_MODE=token
+bash scripts/one-click.sh machines-validate examples/lumina-frozen.json .ride/lumina
+bash scripts/one-click.sh machines-up examples/lumina-frozen.json .ride/lumina
+curl -fsS http://10.0.0.10:8000/v1/tasks -H 'Content-Type: application/json' \
+  -d '{"model":"lumina","task":"text","prompt":"What is the capital of France?"}'
+curl -fsS http://10.0.0.10:8000/v1/tasks -H 'Content-Type: application/json' \
+  -d '{"model":"lumina","task":"t2i","prompt":"A red ceramic cup on a wooden table"}' \
+  | python3 -c 'import base64,json,sys; open("cup.png","xb").write(base64.b64decode(json.load(sys.stdin)["b64_json"],validate=True))'
+```
+
+请求只接受 model、task、prompt 三项。文本结果在 text，图片结果在 b64_json。固定文本上限 64 token，图片为 512×512。任务失败后核查对应 Ray Serve 副本日志。验收需分别验证文本、图片内容、取消和资源释放，不能用已发现 MOD 或配置校验替代。
+
 ## 用户入口与责任
 
 安装仓库主干的 `ride-control-plane[ray]` 后，在可访问目标机器及服务地址的操作环境执行：

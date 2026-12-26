@@ -1,0 +1,9 @@
+include scripts/one-click.sh
+include scripts/*.py
+include examples/*.json
+include examples/*.py
+include examples/*.txt
+include docs/guides/MACHINE_DEPLOYMENT.md
+include docs/reference/DEPLOYMENT_POLICY.md
+include docs/reference/ACCEPTANCE_PROCEDURE.md
+include acceptance/plan-template.json
