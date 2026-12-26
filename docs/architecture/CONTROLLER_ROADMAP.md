@@ -1,21 +1,46 @@
 # RIDE 与 Controller 项目统一路线图
 
-项目目标、范围与阶段验收：[中长期规划](../PROJECT_PLAN.md)。系统边界：[统一技术设计](INDEPENDENT_CONTROLLERS.md)。本表是唯一跨仓库任务状态，更新于2026-11-06；软件、云端托管、真模型和收益分别核销。
+更新于 2026-12-24 · [中长期规划](../PROJECT_PLAN.md) · [职责边界](INDEPENDENT_CONTROLLERS.md) · [验证契约](CONTROLLER_EVALUATION.md)
 
-## 当前研究顺序（2026-11-06用户确认逐项推进）
+**先验证多轮准入，再验证缓存路由。** 两者都有特定负载下的端到端正结果。当前最值得回答的问题是，保持相同的会话分组和起始预算，在线调节能否超过调优后的固定上限，同时让新会话及时获得首轮服务。
 
-**唯一活动主线：第一项Instance，当前为前置资格及测量准备；本轮只制定计划，未提交新资源、模型或性能作业。** 各项问题、基线、周期和出口见[中长期规划第2–4节](../PROJECT_PLAN.md#2-未来三至六个月按顺序完成四项研究)。下面勾选仅代表该项完整出口通过，不用旧软件通过或历史模型功能替代。
+## 已经测到了什么
 
-- [ ] 前置：新组合真实Ray/模型生命周期；输入/输出工作量核验；单副本容量与启动成本标定。
-- [ ] 第一项Instance：成熟工作量感知策略接入，强基线、独立重复、留出、收益/负结果与边界判读。
-- [ ] 第二项缓存感知路由：固定副本，隔离真实缓存/负载取舍，完成强基线与效力边界；尚未启动。
-- [ ] 第三项KV：单一真实后端状态资格，再测保留/恢复与重算成本；尚未启动新策略。
-- [ ] 第四项协同：以实测冲突为前提，比独立组合验证增量及消融；尚未启动。
-- [ ] 后续完整控制域：引擎/P-D、模型/LoRA、并行拓扑、工作流/SLO与外部复用按依赖逐项立题；尚未启动。
+定量结果由各行链接的 benchmark 报告统一归档。下列判断按原报告的设备、版本、负载和比较对象解释。整批耗时、单请求尾延迟和满足 SLO 的吞吐分别判断。实验分支的结果不自动适用于已发布包。
 
-立即下一份交付物：Instance容量与启动标定、工作量核验及首个匹配发现对照的冻结方案；先核来源/基线与所需观察字段，再按既有授权和资源门禁执行。每周按规划第5节五问复盘；只有本表更新任务状态。
+| 方向 | 有效范围 | 反例或尚未证明的部分 |
+|---|---|---|
+| 请求管理 · RTC / ThunderAgent | [四副本高 KV 压力](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/controller-9455-a6000-20261128/README.md)，交换顺序后两对均缩短整批时间，所有请求完成。[35B 重复回放](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/controller-r8-20261122-repeat/README.md)也观察到批次缩短 | 前者首轮等待上尾恶化。[48 并发预算实验](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/controller-35b-c48-budget-20261126/README.md)中收紧静态预算也明显优于默认限流层，各配置仅一次。现有对照不能分离动态预算的贡献 |
+| 请求管理 · CONCUR | [14B 调优实验版](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/concur-14b-tuned-20261205/README.md)在一个冻结负载上相比原生缩短整批耗时 | 未触发缩窗。尚不能归因于自适应调节，也不能外推至正式包 |
+| 请求管理 · Prefix Router | [35B SWE C4 eager 诊断](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/tech-outcomes-20261117/prefix-router/README.md)中独立插件相对随机路由，三轮平均首 token 尾延迟下降 | 输出吞吐略降。需对照原生前缀亲和，不能归为 RIDE 的吞吐增益 |
+| 请求与 KV · 缓存感知路由 | [KV Controller 0.1.6 实验版](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/kv-controller-routing-20261119/README.md)，双 A6000、0.5B、48 程序三对，整批耗时改善达到该实验门槛 | 24 程序改善未达门槛。路由用复用估计修正负载，没有证明跨副本搬运有效 |
+| KV 管理 · 预热与保留 | [24 程序预热](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/kv-controller-swe-smith-20261114/README.md)两种顺序仅小幅缩短整批耗时 | TokenCake 组合虽减少 Prefill，两种顺序整批反而更慢。[单卡回放](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/shared-kv-replay-20261221/README.md)不能替代跨副本状态恢复 |
+| 实例管理 · 扩缩 | [Instance 0.1.12.dev3 实验版](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/instance-controller-scaling-20261120/README.md)相对固定两副本，单峰尾延迟下降 | 双峰略有退化。两轮平均预约均超预算，每种仅一对，未实现时延和资源共同达标 |
+| 工作流 · 真实 Agent | [单任务六次执行](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/6da0b83d7a20292ad764aade3e189cfd358a5e12/reports/request-throttling-real-agent-single-task-20261124/README.md)覆盖真实评分链路 | 均未通过评分。不能从回放提速推出任务成功率或生产率提升 |
 
-## 项目对齐表
+## 下一步按什么顺序做
+
+本表只排 RIDE 联合验证顺序。P0 是当前问题，P1 依次复验，P2 等待明确依赖。独立仓库保留各自排期。
+
+| 优先级 | 交付对象 | 下一次能改变判断的对照 |
+|---|---|---|
+| P0 | [RTC](https://github.com/vLLM-HUST/request-throttling-controller/issues/15) 多轮准入 | 同亲和与到达计划比较原生、校准静态、在线。后两者同初值，分别统计首次调节前后、未获首轮的程序、整批完成与 SLO 达标产出。CONCUR 作为同问题的对照 |
+| P1.1 | KV 路由 | 固定副本，用同入口对照 P2C、原生前缀亲和、会话亲和与负载修正。复测高低共享及热点，核对实际重算、整批耗时和尾延迟 |
+| P1.2 | Instance | 先调 Ray Serve 原生扩缩，计入下令到首单的延迟。以固定容量和等资源预算复测长峰、短峰、双峰，检查排空与释放 |
+| P2 | KV 数据动作与多控制器协同 | 先证明目标能续跑、源能释放、恢复比重算划算。仅在独立策略组合发生可重复冲突时再做联合策略 |
+| 待立项 | 模型版本与 LoRA、并行拓扑、工作流 SLO | 先给出真实需求、现有运行时缺口和强基线。暂无联合收益结论 |
+
+## 接入进度与专项边界
+
+- RIDE 已合入[机器部署](https://github.com/vLLM-HUST/ride/pull/4)、[原生路由](https://github.com/vLLM-HUST/ride/pull/5)和[开发示例](https://github.com/vLLM-HUST/ride/pull/6)。[开发规范提案](https://github.com/vLLM-HUST/ride/pull/17)和[部署提案](https://github.com/vLLM-HUST/ride/pull/18)按各自合并状态追踪。SDK 管理发现、配置和生命周期，沿用 Ray Serve 的副本执行路径。
+- [单轮准入示例](../guides/ADMISSION_MOD.md)与多轮程序预算分开评估。[GenNova KV 视图](../../src/ride/native_kv.py)提供选路信息，不能证明物理复制。[MORI 示例](https://github.com/vLLM-HUST/ride/pull/16)的接入不代表收益。迁移对照未见稳定提升，仍需单独验证异常恢复和相对原生的策略收益。
+- PD 专项独立跟踪。模型加载需分开核算上游传输、本地缓存判断和动态选源。扩缩链路跑通后仍需验证供体干扰与集群达标吞吐。原生并发调优后再比较互借与固定等待，暂不推荐默认开启。受限实验明细保留在所属仓库。
+
+## 历史快照 · 2026-11-06
+
+以下保留当时的版本、验收和失败记录。“当前”和“下一项”仅指该次快照，后续优先级以页首为准。
+
+### 项目对齐表
 
 | 项目 | 责任 | 本轮实际进度 | 下一项 |
 |---|---|---|---|
@@ -27,7 +52,7 @@
 | ride-website | 解释架构与真实验收范围 | 本轮不发布 | 后续明确授权后，依据实际结果更新 |
 | gennova-d | GenNova 集成，复用公共 RIDE 与独立 Controller | 外部模型插件与公共 SDK 兼容验证 | 固定依赖升级及 GenNova Ray/NPU 资格仍未执行；项目任务在下游维护 |
 
-## 里程碑与验收
+### 里程碑与验收
 
 2026-11-06 新优先项（本对话）：机器部署基础底座，先 RIDE，后 GenNova。
 `codex/devbox-deployment` 独立 worktree 实现 `machines-*` 入口，复用官方 Ray
@@ -50,13 +75,13 @@ GenNova 尚未消费该入口；单模型跨机器及跨物理主机另验。
 - [ ] M5.3：在已存在且明确支持的后端上验证真实KV动作/目标续轮/源保留。r19主动复制失败仍开放，不以扩大后端种类代替解决。
 - [ ] M6：按[效果验证契约](CONTROLLER_EVALUATION.md)固定同条件完整批次、强基线、至少三组交替重复和留出；收益、负结果与开销分别报告，最后按明确授权发布。契约完成不等于实验完成。
 
-## 历史验证证据与边界
+### 历史验证证据与边界
 
 来源、逐轮原始结果摘要、失败及负结果已按组织规范迁存到[固定路线图快照](https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/427c452767d6f7a820da96f4de70dcca786198d8/reports/ride-control-plane-20261106/source/docs/architecture/CONTROLLER_ROADMAP.md)。[迁存清单](https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/427c452767d6f7a820da96f4de70dcca786198d8/reports/ride-control-plane-20261106/manifest.json)记录原提交、原路径与SHA256；SDK早期软件记录及来源清单见[同目录原件](https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/427c452767d6f7a820da96f4de70dcca786198d8/reports/ride-control-plane-20261106/source/docs/evidence/)。原字节保留，活动任务仍只由本表维护。
 
 旧r19主动复制失败仍开放，非空Router恢复、跨服务一致快照、多副本高可用、真实KV动作与完整收益验收未完成。历史功能和软件结果不能外推新组合的硬件或性能资格；历史失败不重标，网站未发布。未知归属的资源和其他研究聊天保持独立。
 
-## 2026-11-06 代码审查整改
+### 2026-11-06 代码审查整改
 
 本轮只做软件整改，不启动云端/NPU。审查六项负例原件保存在私有`runtime/code-review-20261106-r1/`，不回写旧结果。
 
@@ -67,7 +92,7 @@ GenNova 尚未消费该入口；单模型跨机器及跨物理主机另验。
 
 四仓固定源码前后逐文件SHA不变，本地标准检查通过：RIDE82、Instance39、KV43、Request105通过/4可选跳过；CLI/安装CLI/构建通过，跨包正常及丢回执协作通过。RIDE、Instance、KV新版Linux软件CI通过；Request新版CI因账户付款/额度未启动；该次执行时组织数据review仍开放，现有公开记录已按上方清单迁存benchmark。最终源码与完整命令/日志存于私有`runtime/review-fixes-20261106-r1/final-software-receipt.json`，不发布原始环境。旧NPU0.3.2/0.1.3等结果不升级为新版本通过。该轮尚未实现通用对象schema及状态版本/CAS；后续软件进展见下。跨服务一致快照、真正UNKNOWN结果的外部核销、真实KV动作仍未完成；M5/M6硬件及收益边界保持。
 
-## 2026-11-06 公共对象与条件动作：Coder软件资格
+### 2026-11-06 公共对象与条件动作：Coder软件资格
 
 RIDE0.3.4/Instance0.1.6/KV0.1.4/Request0.1.2已分别提交，固定源码在9443标准CPU工作区`myc-ride-contract-1106-r1`完整运行原`tools/check.py`：90/43/45/107通过（Request另4可选跳过），CLI/安装CLI/构建及跨包CPU协作用例通过；源文件前后SHA不变。仅Instance成员视图实际接入，不以schema列出其他kind表示其功能已完成。动作身份/版本检查、本地转换与回执在接收方同事务提交；跨服务不原子。调用方UNKNOWN只查原回执，404不重投；排空另取实时观察，观察值不由成员版本冻结。
 
