@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ride-u3-omni"
+version = "0.1.0.dev1"
+description = "Isolated DDUMM step-2100 text-to-image experiment for vLLM-Omni"
+requires-python = ">=3.12,<3.13"
+dependencies = ["vllm-omni==0.23.0rc1"]
+
+[project.entry-points."vllm.general_plugins"]
+ride_u3_omni = "ride_u3_omni:register"
+
+[project.entry-points."vllm_omni.general_plugins"]
+ride_u3_omni = "ride_u3_omni:register"
+
+[tool.setuptools]
+packages = ["ride_u3_omni"]
+
+[tool.setuptools.package-data]
+ride_u3_omni = ["model/model_index.json", "model/transformer/config.json"]
