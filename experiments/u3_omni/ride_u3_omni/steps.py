@@ -36,7 +36,7 @@ def encode(service, request, state):
     state.extra.update(prefix=prefix, params=params)
 
 
-def _branch(model, states, current, branch):
+def _branch(model, states, current, branch, projection):
     # The upstream event builder accepts one row. Assemble its outputs along
     # the batch axis before the single model invocation for this CFG branch.
     prefixes = [state.extra["prefix"] for state in states]
@@ -58,15 +58,26 @@ def _branch(model, states, current, branch):
             values = [torch.nn.functional.pad(v, (0, ids.shape[1] - v.shape[1]), value=False) for v in values]
         extras[key] = torch.cat(values, dim=0)
     start = prefixes[0].input_ids.shape[1]
-    indices = torch.arange(start, start + current.shape[1], device=ids.device)
+    if projection is None:
+        indices = torch.arange(start, start + current.shape[1], device=ids.device)
+        keep = indices.expand(len(states), -1).contiguous()
+        metrics = {}
+    else:
+        _, counts, keep = projection
+        metrics = dict(variant=_VARIANT, valid_positions=counts,
+                       padding_positions=keep.numel() - sum(counts))
     logits = model(input_ids=ids, position_ids=positions, attention_mask=mask,
-                   logits_to_keep=indices.expand(len(states), -1).contiguous(), **metadata, **extras).logits
+                   logits_to_keep=keep, **metadata, **extras).logits
     if logits.ndim != 3 or logits.shape[0] != len(states):
         raise RuntimeError("DDUMM did not return one logit grid per row")
     print("U3_BATCH " + json.dumps(dict(
         rows=ids.shape[0], request_ids=[s.request_id for s in states], steps=[s.step_index for s in states],
-        branch=branch.name, prefix_tokens=start, input_shape=list(ids.shape), logits_shape=list(logits.shape)
+        branch=branch.name, prefix_tokens=start, input_shape=list(ids.shape), logits_shape=list(logits.shape), **metrics
     )), flush=True)
+    if projection is not None:
+        if logits.shape[1] != keep.shape[1]:
+            raise RuntimeError("Unexpected batch projection width")
+        return logits
     return logits if logits.shape[1] == current.shape[1] else logits.index_select(1, indices)
 
 
@@ -75,20 +86,27 @@ def _sample_group(model, states, current):
         return [_single(model, states[0], current)]
     params = states[0].extra["params"]
     scale = params.cfg_scale
-    branches = {b: _branch(model, states, current, b)
+    projection = _projection(states, current)
+    branches = {b: _branch(model, states, current, b, projection)
                 for b in gen.required_cfg_branches_028(scale, scale)}
     # Combine one row at a time to bound temporary full-vocabulary memory.
     # Forward is batched, but a row's confidence is never ranked against peers.
     predictions = []
     for row, state in enumerate(states):
-        logits = gen.combine_cfg_logits_028({k: v[row:row + 1] for k, v in branches.items()},
+        valid = current.shape[1] if projection is None else projection[1][row]
+        logits = gen.combine_cfg_logits_028({k: v[row:row + 1, :valid] for k, v in branches.items()},
                                             g_text=scale, g_image=scale)
         sampled, probability = gen._sample_tokens_028(
             logits, registry=state.extra["prefix"].registry, role=gen.OutputRole028.IMAGE_SPAN,
             temperature=params.temperature, top_k=params.top_k, top_p=params.top_p)
         # All Bard token IDs fit exactly in float32. Omni slices the leading
         # dimension before handing this compact pair to step_scheduler.
-        predictions.append(torch.stack((sampled.float(), probability.float()), dim=-1))
+        pair = torch.stack((sampled.float(), probability.float()), dim=-1)
+        if projection is not None and valid < current.shape[1]:
+            # Fill the original position grid before top-k to preserve tie order.
+            target = pair.new_zeros((1, current.shape[1], 2))
+            pair = target.index_copy_(1, projection[0][row, :valid], pair)
+        predictions.append(pair)
         del logits
     return predictions
 
@@ -108,7 +126,7 @@ def predict(model, states, latents):
 
 
 def advance(state, prediction):
-    if _VARIANT in ("fixed", "output") and _eligible(state):
+    if _VARIANT in ("fixed", "output", "p0", "p1") and _eligible(state):
         return _advance_fixed(state, prediction)
     params = state.extra["params"]
     current = state.latents
@@ -143,9 +161,9 @@ def decode(service, state):
     response = service._image_result_response(Task028.T2I, result, prefix=Task028.T2I.value)
     return extract_image(service, response, params.width)
 
-_VARIANT = 'output'
+_VARIANT = 'p0'
 
-# Bench-only path. Original branches apply verbatim to untested shapes and grouped rows.
+# The singleton path follows output. Multi-row projection is local to each exact-prefix group.
 def _eligible(state):
     p = state.extra["params"]
     return (p.width == p.height == 512 and p.steps == state.total_steps == 8
@@ -185,7 +203,7 @@ def _single(model, state, current):
     pos = torch.arange(current.shape[1], device=current.device)
     if _VARIANT == "active":
         select = torch.where(current[0] == prefix.registry.mask_token_id)[0]
-    elif _VARIANT in ("fixed", "output"):
+    elif _VARIANT in ("fixed", "output", "p0", "p1"):
         active = current[0] == prefix.registry.mask_token_id
         remaining = state.extra.get("u3_remaining", current.shape[1])
         # All active positions sort before all inactive ones; integer keys are unique.
@@ -205,7 +223,7 @@ def _single(model, state, current):
         print("U3_BATCH " + json.dumps(dict(
             rows=1, request_ids=[state.request_id], steps=[state.step_index],
             branch=branch.name, prefix_tokens=start, input_shape=list(ids.shape),
-            logits_shape=list(logits.shape), variant=_VARIANT
+            logits_shape=list(logits.shape), variant="output"
         )), flush=True)
     logits = gen.combine_cfg_logits_028(branches, g_text=p.cfg_scale, g_image=p.cfg_scale)
     sampled, prob = gen._sample_tokens_028(
@@ -234,3 +252,32 @@ def _advance_fixed(state, prediction):
         state.latents = torch.where(transfer & active, prediction[..., 0].long(), current)
     state.extra["u3_remaining"] = remaining - count
     state.step_index += 1
+
+
+def _projection(states, current):
+    # Each group already shares prefix length, not necessarily denoising step.
+    if not 2 <= len(states) <= 4 or not all(_eligible(s) for s in states):
+        return None
+    if _VARIANT == "p0" and len({s.step_index for s in states}) != 1:
+        return None
+    mask_id = states[0].extra["prefix"].registry.mask_token_id
+    if any(s.extra["prefix"].registry.mask_token_id != mask_id for s in states):
+        return None
+    n = current.shape[1]
+    counts = [s.extra.get("u3_remaining", n) for s in states]
+    if any(not 0 < k <= n for k in counts):
+        return None
+    width = max(counts)
+    if _VARIANT == "p0" and min(counts) != width:
+        return None
+    start = states[0].extra["prefix"].input_ids.shape[1]
+    positions = torch.arange(n, device=current.device)
+    if min(counts) == n:
+        selected = positions.expand(len(states), -1)
+    else:
+        # Active keys are [0,n); inactive keys sort after them. An inactive
+        # padding slot projects its own in-bounds column and is never sampled.
+        keys = torch.where(current == mask_id, positions, positions + n)
+        ordered = keys.sort(dim=1).values[:, :width]
+        selected = torch.where(ordered < n, ordered, ordered - n)
+    return selected, counts, (selected + start).contiguous()
