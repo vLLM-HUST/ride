@@ -134,3 +134,26 @@ exact_own_c1 均按同提示词与相应单并发结果比较。rows 统计实�
 普通 Omni 与原生 32/32 逐像素一致。分步 B1 对原生重算 8/8 一致，对默认 KV
 为 0/8。真正合批的 B2、B4 与分步 B1 也有差异，不能保证固定种子跨批量复现。
 本轮不评价画质，未通过生产验收。
+
+## U3 实验分支与 [benchmark #893](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/issues/893)
+
+上表和 metrics.json 记录的是 [PR #21 的原版](https://github.com/vLLM-HUST/ride/commit/dd8ab1c471a4273883811ef91c9361e7c6a6e5f7)
+实验。本分支只变更分步路径。独立回放与服务实验使用同一份 steps.py，
+服务另有 Diffusion Resident 适配。本分支未包含该适配，原版 online.py
+的 AsyncOmni 入口仍需在目标环境复验。请在隔离环境中从当前提交重新构建
+并核对已安装 steps.py 的 SHA-256，包版本号沿用原实验版本。
+
+### 对照组 output
+
+固定 512 方图、8 步、CFG 4、贪心采样、无选择噪声、余弦调度和
+scheduled_topk。其他配置按原路径执行。每次生成从 1024 个遮蔽位置开始，
+每步按计划填入若干位置。剩余数量按请求维护，省去每步读回设备计数。
+单行组缓存请求内各 CFG 分支的位置和可见性信息，每步更新图像 token。
+注意力仍重算完整序列，只对尚未填入的位置计算词表输出。采样后回填
+完整网格再排置信度，保留相同分数时的排序输入。组大小变化时，位置
+选择仍以当前请求的掩码为准。此路径要求每次选出的 token 都能解除遮蔽。
+
+符合上述条件的图片直接由 InsightTok 解码成 RGB，省去生成中间 PNG
+和重新读盘。计时对比需注明这项差异。回退到原版需重装上面链接的
+提交。output 对应 steps.py SHA-256 为
+`fe9152fb88efdcdf595ea324ae7f59512ec8172600821f3ef08d3f147108bb0f`。

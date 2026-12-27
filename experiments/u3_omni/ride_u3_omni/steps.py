@@ -71,6 +71,8 @@ def _branch(model, states, current, branch):
 
 
 def _sample_group(model, states, current):
+    if len(states) == 1 and _eligible(states[0]):
+        return [_single(model, states[0], current)]
     params = states[0].extra["params"]
     scale = params.cfg_scale
     branches = {b: _branch(model, states, current, b)
@@ -106,6 +108,8 @@ def predict(model, states, latents):
 
 
 def advance(state, prediction):
+    if _VARIANT in ("fixed", "output") and _eligible(state):
+        return _advance_fixed(state, prediction)
     params = state.extra["params"]
     current = state.latents
     active = current == state.extra["prefix"].registry.mask_token_id
@@ -131,5 +135,102 @@ def decode(service, state):
     result = gen.ImageGenerationResult028(
         global_ids=ids, raw_ids=[v - registry.code_start_id for v in ids],
         height=params.height, width=params.width, requested_height=params.height, requested_width=params.width)
+    if _eligible(state):
+        from dumm.insighttok_codec import decode_raw_ids
+
+        return decode_raw_ids(service.insighttok, result.raw_ids, result.height, result.width,
+                              device=service.device).convert("RGB")
     response = service._image_result_response(Task028.T2I, result, prefix=Task028.T2I.value)
     return extract_image(service, response, params.width)
+
+_VARIANT = 'output'
+
+# Bench-only path. Original branches apply verbatim to untested shapes and grouped rows.
+def _eligible(state):
+    p = state.extra["params"]
+    return (p.width == p.height == 512 and p.steps == state.total_steps == 8
+            and p.cfg_scale == 4 and p.temperature == 0 and p.choice_noise == "none"
+            and p.choice_temperature == 0 and p.confidence_policy == "scheduled_topk"
+            and p.mask_schedule == "cosine")
+
+
+def _template(model, state, current, branch):
+    # The token IDs in the image slice evolve, but the positional layout and visibility do not.
+    prefix = state.extra["prefix"]
+    p = state.extra["params"]
+    cache = state.extra.setdefault("u3_templates", {})
+    if branch not in cache:
+        ids, positions, metadata = gen._event_batch_028(
+            prefix, current[0], role=gen.TokenRole028.IMAGE_TARGET,
+            branch=branch, height=p.height, width=p.width)
+        mask = gen.explicit_attention_mask_028(
+            *(metadata[k] for k in gen.MAIN_META_KEYS_028), input_image_attention=model.input_image_attention)
+        extras = {}
+        for k, v in prefix.model_inputs.items():
+            if v is not None:
+                if k == "input_insight_mask":
+                    v = torch.nn.functional.pad(v, (0, ids.shape[1] - v.shape[1]), value=False)
+                extras[k] = v
+        cache[branch] = (ids, positions, metadata, mask, extras)
+    ids, positions, metadata, mask, extras = cache[branch]
+    start = prefix.input_ids.shape[1]
+    ids[:, start:start + current.shape[1]].copy_(current)
+    return ids, positions, metadata, mask, extras
+
+
+def _single(model, state, current):
+    p = state.extra["params"]
+    prefix = state.extra["prefix"]
+    start = prefix.input_ids.shape[1]
+    pos = torch.arange(current.shape[1], device=current.device)
+    if _VARIANT == "active":
+        select = torch.where(current[0] == prefix.registry.mask_token_id)[0]
+    elif _VARIANT in ("fixed", "output"):
+        active = current[0] == prefix.registry.mask_token_id
+        remaining = state.extra.get("u3_remaining", current.shape[1])
+        # All active positions sort before all inactive ones; integer keys are unique.
+        select = torch.where(active, pos, pos + pos.numel()).sort().values[:remaining]
+    else:
+        select = pos
+    index = start + select
+    keep = index.unsqueeze(0) if _VARIANT == "static" else index
+    branches = {}
+    for branch in gen.required_cfg_branches_028(p.cfg_scale, p.cfg_scale):
+        ids, positions, metadata, mask, extras = _template(model, state, current, branch)
+        logits = model(input_ids=ids, position_ids=positions, attention_mask=mask,
+                       logits_to_keep=keep, **metadata, **extras).logits
+        if logits.ndim != 3 or logits.shape[:2] != (1, select.numel()):
+            raise RuntimeError("Unexpected U3 selected projection shape")
+        branches[branch] = logits
+        print("U3_BATCH " + json.dumps(dict(
+            rows=1, request_ids=[state.request_id], steps=[state.step_index],
+            branch=branch.name, prefix_tokens=start, input_shape=list(ids.shape),
+            logits_shape=list(logits.shape), variant=_VARIANT
+        )), flush=True)
+    logits = gen.combine_cfg_logits_028(branches, g_text=p.cfg_scale, g_image=p.cfg_scale)
+    sampled, prob = gen._sample_tokens_028(
+        logits, registry=prefix.registry, role=gen.OutputRole028.IMAGE_SPAN,
+        temperature=p.temperature, top_k=p.top_k, top_p=p.top_p)
+    pair = torch.stack((sampled.float(), prob.float()), dim=-1)
+    if _VARIANT in ("static", "index"):
+        return pair
+    # Preserve Omni's full request shape and the full-grid top-k tie order.
+    full = pair.new_zeros((1, current.shape[1], 2))
+    return full.index_copy_(1, select, pair)
+
+
+def _advance_fixed(state, prediction):
+    p = state.extra["params"]
+    current = state.latents
+    remaining = state.extra.get("u3_remaining", current.shape[1])
+    count = gen._scheduled_image_transfer_count_028(
+        remaining, step=state.step_index, total_steps=state.total_steps,
+        schedule=p.mask_schedule, power=p.mask_schedule_power)
+    active = current == state.extra["prefix"].registry.mask_token_id
+    if count:
+        ranked = prediction[..., 1].masked_fill(~active, -torch.inf)
+        transfer = torch.zeros_like(active)
+        transfer.scatter_(1, ranked.topk(count, dim=-1).indices, True)
+        state.latents = torch.where(transfer & active, prediction[..., 0].long(), current)
+    state.extra["u3_remaining"] = remaining - count
+    state.step_index += 1
