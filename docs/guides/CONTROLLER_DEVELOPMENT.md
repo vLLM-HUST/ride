@@ -1,5 +1,7 @@
 > 当前部署边界：[复用已有 RayCluster](../reference/DEPLOYMENT_POLICY.md)。RIDE 只管理自己的 Jobs；不得按验收新建 Coder 模板／工作区。CPU 测试不替代真实 NPU 端到端验收。
 
+所有 Controller 按[统一开发与验收规范](../reference/CONTROLLER_STANDARD.md)开发、提交与复核。首次接入请先看能力分级和交付表。
+
 # Controller 开发与 RIDE 接入指南
 
 目标是让开发者实现自己的 Controller，然后用统一命令将独立进程部署到已有 Ray。

@@ -1,5 +1,7 @@
 # 验收执行规范：计划、动作账本、证据与结论
 
+所有 Controller 按[统一开发与验收规范](CONTROLLER_STANDARD.md)开发、提交与复核。首次接入请先看能力分级和交付表。
+
 本规范约束所有 coding agent。依据现有 ride.acceptance/v1、Demo npu_acceptance.py、
 上游迁移来源/语义/性能门禁及重新验收计划制定。它是执行规程，不宣称现有脚本自动覆盖全部门禁。
 

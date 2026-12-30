@@ -1,5 +1,7 @@
 > 当前统一开发契约：[RIDE 开发与变更契约](docs/reference/DEVELOPMENT_CONTRACT.md)。旧文中“新建集群”必须通过 Coder admin 标准 RayCluster 工作区；不得直接创建 Kubernetes RayCluster。用户已授权按契约继续；门禁实现与验收状态须分别记录。
 
+所有 Controller 按[统一开发与验收规范](docs/reference/CONTROLLER_STANDARD.md)开发、提交与复核。首次接入请先看能力分级和交付表。
+
 # RIDE project execution rules
 
 2026-11-06 user-approved extension: treat explicitly assigned Coder devboxes as
