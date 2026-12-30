@@ -1,5 +1,7 @@
 """Omni request-local discrete denoising with DDUMM's explicit recompute path."""
+from contextvars import ContextVar
 import json
+from types import MethodType
 
 import torch
 from dumm import generation_experiment028 as gen
@@ -196,6 +198,69 @@ def _template(model, state, current, branch):
     return ids, positions, metadata, mask, extras
 
 
+def _qk_forward(original, scope, rms_norm, ones, heads):
+    def forward(self, hidden_states):
+        counts = scope.get()
+        if (not counts or self.training or torch.is_grad_enabled()
+                or hidden_states.shape != (1, counts["length"], heads, 128)
+                or hidden_states.device != ones.device or hidden_states.dtype != torch.bfloat16
+                or self.weight.device != ones.device or self.weight.dtype != torch.bfloat16):
+            return original(hidden_states)
+        normalized = rms_norm(hidden_states, ones, epsilon=self.variance_epsilon)[0]
+        # Preserve the BF16 rounding boundary before multiplying the learned weight.
+        if normalized.dtype != torch.bfloat16:
+            raise RuntimeError("Unexpected Q/K RMSNorm output dtype")
+        counts[heads] += 1
+        return self.weight * normalized
+
+    return forward
+
+
+def _install_qk(model):
+    """Once per resident DDUMM model, before the first request. No class changes."""
+    if hasattr(model, "_ride_qk_scope") or type(model).__name__ != "Experiment028Model":
+        return False
+    layers = [m for m in model.modules() if type(m).__name__ == "BardVLTextDecoderLayer"]
+    if len(layers) != 36:
+        return False
+    targets = []
+    for layer in layers:
+        attention = getattr(layer, "self_attn", None)
+        if type(attention).__name__ != "BardVLTextAttention":
+            return False
+        capture = getattr(layer, "_detail_qk_capture_028", None)
+        for name, heads, callback in (("q_norm", 32, "_capture_query"), ("k_norm", 8, "_capture_key")):
+            norm = getattr(attention, name, None)
+            if (type(norm).__name__ != "BardVLTextRMSNorm" or norm.training
+                    or "forward" in vars(norm) or norm._forward_pre_hooks
+                    or norm.weight.shape != (128,) or norm.weight.dtype != torch.bfloat16
+                    or norm.weight.device.type != "npu" or not hasattr(norm, "variance_epsilon")):
+                return False
+            # DDUMM installs these two persistent observers when Detail is enabled.
+            # Rebinding forward keeps __call__, the module and both hook handles intact.
+            hooks = tuple(norm._forward_hooks.values())
+            if capture is not None:
+                if (type(capture).__name__ != "_PostRoPEQKCapture028"
+                        or hooks != (getattr(capture, callback, None),)):
+                    return False
+            elif hooks:
+                return False
+            targets.append((norm, heads))
+    if len({id(m) for m, _ in targets}) != 72 or len({m.weight.device for m, _ in targets}) != 1:
+        return False
+    import torch_npu
+
+    rms_norm = getattr(torch_npu, "npu_rms_norm", None)
+    if not callable(rms_norm):
+        return False
+    scope = ContextVar("ride_u3_qk", default=False)
+    ones = torch.ones_like(targets[0][0].weight)
+    for norm, heads in targets:
+        norm.forward = MethodType(_qk_forward(norm.forward, scope, rms_norm, ones, heads), norm)
+    model._ride_qk_scope = scope
+    return True
+
+
 def _single(model, state, current):
     p = state.extra["params"]
     prefix = state.extra["prefix"]
@@ -212,18 +277,29 @@ def _single(model, state, current):
         select = pos
     index = start + select
     keep = index.unsqueeze(0) if _VARIANT == "static" else index
+    scope = getattr(model, "_ride_qk_scope", None)
+    if _VARIANT != "p0" or current.shape != (1, 1024) or not _eligible(state):
+        scope = None
     branches = {}
     for branch in gen.required_cfg_branches_028(p.cfg_scale, p.cfg_scale):
         ids, positions, metadata, mask, extras = _template(model, state, current, branch)
-        logits = model(input_ids=ids, position_ids=positions, attention_mask=mask,
-                       logits_to_keep=keep, **metadata, **extras).logits
+        counts = {32: 0, 8: 0, "length": start + 1025}
+        token = scope.set(counts) if scope is not None else None
+        try:
+            logits = model(input_ids=ids, position_ids=positions, attention_mask=mask,
+                           logits_to_keep=keep, **metadata, **extras).logits
+        finally:
+            if token is not None:
+                scope.reset(token)
+            q_hits, k_hits = counts[32], counts[8]
+            counts.clear()  # Invalidate a copied context after the synchronous forward.
         if logits.ndim != 3 or logits.shape[:2] != (1, select.numel()):
             raise RuntimeError("Unexpected U3 selected projection shape")
         branches[branch] = logits
         print("U3_BATCH " + json.dumps(dict(
             rows=1, request_ids=[state.request_id], steps=[state.step_index],
             branch=branch.name, prefix_tokens=start, input_shape=list(ids.shape),
-            logits_shape=list(logits.shape), variant="output"
+            logits_shape=list(logits.shape), variant="output", q_norm=q_hits, k_norm=k_hits
         )), flush=True)
     logits = gen.combine_cfg_logits_028(branches, g_text=p.cfg_scale, g_image=p.cfg_scale)
     sampled, prob = gen._sample_tokens_028(

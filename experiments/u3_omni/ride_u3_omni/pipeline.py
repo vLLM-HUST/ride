@@ -31,6 +31,8 @@ class RideU3Pipeline(torch.nn.Module):
         with set_default_torch_dtype(torch.float32):
             self.service = load_service()
         self._close = weakref.finalize(self, self.service.close)
+        from .steps import _install_qk
+        _install_qk(self.service.dumm.model)
         return set()  # No nn.Parameters outside InferenceService028.
 
     def _args(self, prompts, params):
