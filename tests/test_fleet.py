@@ -68,6 +68,13 @@ def test_one_ingress_routes_and_shuts_down():
                 async with session.post(url, json={"id": 5}) as r:
                     assert r.status == 200 and await r.json() == {"id": 5}
                     assert r.headers["X-Ride-Rank"] == "0"
+                    assert int(r.headers["X-Ride-Forward-Us"]) >= int(r.headers["X-Ride-Backend-Us"]) > 0
+                    assert int(r.headers["X-Ride-Queue-Us"]) >= 0
+                async with session.post(url, json={}, headers={"X-Ride-Index": "1"}) as r:
+                    assert r.status == 400
+                cfg["allow_static"] = True
+                async with session.post(url, json={}, headers={"X-Ride-Index": "1"}) as r:
+                    assert r.status == 200 and r.headers["X-Ride-Order"] == "2"
                 async with session.post(url, data="no") as r:
                     assert r.status == 415
                 async with session.get(f"http://127.0.0.1:{cfg['port']}/ready") as r:
@@ -76,4 +83,17 @@ def test_one_ingress_routes_and_shuts_down():
             await serve(cfg, 0, client)
         finally:
             await runner.cleanup()
+    asyncio.run(run())
+
+
+def test_static_does_not_block_other_peers():
+    async def run():
+        pool = Scheduler(2, 1)
+        async with pool.acquire(1):
+            with pytest.raises(asyncio.TimeoutError):
+                await asyncio.wait_for(pool.acquire(1).__aenter__(), 0.01)
+            async with pool.acquire() as other:
+                assert other == 0
+        assert pool.active == [0, 0]
+        assert pool.counts == [1, 1]
     asyncio.run(run())

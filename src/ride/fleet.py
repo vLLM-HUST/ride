@@ -27,21 +27,29 @@ class Scheduler:
         self.counts = [0] * size
         self.peak = [0] * size
         self.next = 0
-        self.available = asyncio.Semaphore(size * limit)
+        self.available = asyncio.Condition()
 
     @asynccontextmanager
-    async def acquire(self):
+    async def acquire(self, preferred=None):
+        n = len(self.active)
+        require(preferred is None or 0 <= preferred < n, "invalid target")
         async with self.available:
-            n = len(self.active)
-            rank = min(range(n), key=lambda i: (self.active[i], (i - self.next) % n))
-            self.next = (rank + 1) % n
+            if preferred is None:
+                await self.available.wait_for(lambda: min(self.active) < self.limit)
+                rank = min(range(n), key=lambda i: (self.active[i], (i - self.next) % n))
+                self.next = (rank + 1) % n
+            else:
+                rank = preferred
+                await self.available.wait_for(lambda: self.active[rank] < self.limit)
             self.active[rank] += 1
             self.peak[rank] = max(self.active[rank], self.peak[rank])
             self.counts[rank] += 1
-            try:
-                yield rank
-            finally:
+        try:
+            yield rank
+        finally:
+            async with self.available:
                 self.active[rank] -= 1
+                self.available.notify_all()
 
 
 def topology(data, rank):
@@ -78,6 +86,7 @@ async def serve(config, rank, exercise):
         if request.content_type != "application/json":
             raise web.HTTPUnsupportedMediaType()
         body = await request.read()
+        start = time.monotonic_ns()
         try:
             async with client.post(url, data=body, headers=headers, allow_redirects=False) as r:
                 data = bytearray()
@@ -87,8 +96,13 @@ async def serve(config, rank, exercise):
                     data.extend(block)
                 if 300 <= r.status < 400:
                     raise web.HTTPBadGateway()
+                elapsed = str((time.monotonic_ns() - start) // 1000)
+                timing = {"X-Ride-Rank": str(target), "X-Ride-Backend-Us": elapsed}
+                if client is remote:
+                    timing["X-Ride-Forward-Us"] = elapsed
+                    timing["X-Ride-Backend-Us"] = r.headers.get("X-Ride-Backend-Us", "missing")
                 return web.Response(body=bytes(data), status=r.status, content_type="application/json",
-                                    headers={"X-Ride-Rank": str(target)})
+                                    headers=timing)
         except (aiohttp.ClientError, asyncio.TimeoutError):
             raise web.HTTPBadGateway() from None
 
@@ -110,8 +124,24 @@ async def serve(config, rank, exercise):
             return await forward(engine, backend, request, {"Content-Type": "application/json"}, rank)
 
         async def dispatch(request):
-            async with scheduler.acquire() as i:
-                return await forward(remote, base[i]+"/task", request, headers, i)
+            if request.content_type != "application/json":
+                raise web.HTTPUnsupportedMediaType()
+            preferred = None
+            if "X-Ride-Index" in request.headers:
+                index = request.headers["X-Ride-Index"]
+                if not (config.get("allow_static") and index.isascii() and
+                        index.isdecimal() and len(index) <= 12):
+                    raise web.HTTPBadRequest()
+                preferred = int(index) % len(peers)
+            start = time.monotonic_ns()
+            async with scheduler.acquire(preferred) as i:
+                wait = (time.monotonic_ns() - start) // 1000
+                active = scheduler.active[i]
+                order = sum(scheduler.counts)
+                response = await forward(remote, base[i]+"/task", request, headers, i)
+                response.headers.update({"X-Ride-Queue-Us": str(wait),
+                                         "X-Ride-Active": str(active), "X-Ride-Order": str(order)})
+                return response
 
         async def join(i):
             end = time.monotonic() + ready
