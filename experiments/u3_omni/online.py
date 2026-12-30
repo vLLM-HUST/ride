@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 from time import perf_counter
+import zlib
 
 from ride_u3_omni import MODEL_DIR, generate, load_service, register
 
@@ -83,7 +84,7 @@ async def benchmark(args):
                     rgb = image.convert("RGB")
                     if rgb.size != (512, 512) or not any(a < b for a, b in rgb.getextrema()):
                         raise RuntimeError("Invalid output")
-                    rgb.save(path / f"{rid}.png")
+                    rgb.save(path / f"{rid}.png", compress_level=1, compress_type=zlib.Z_RLE)
                     row = dict(mode=args.mode, batch=args.batch, concurrency=c, request=rid,
                                prompt=PROMPTS[index], index=index, elapsed=elapsed,
                                start=before - t0, finish=after - t0, seconds=after - before,
