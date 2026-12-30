@@ -64,4 +64,10 @@ python3 -B route.py --smoke
 
 [DiT-Serve](https://openreview.net/pdf?id=NGNRc7rZBg) 研究去噪步级协调，[DiLaServe](https://arxiv.org/abs/2606.29094) 涉及扩散语言模型的质量与调度权衡，[DisagFusion](https://arxiv.org/abs/2605.25550) 研究分阶段服务与弹性调度。固定质量的单请求串行引擎不能直接假设具备步间迁移、连续合批或缓存复用。简单最短队列本身是基线，研究价值取决于能否解释跨层状态失真以及何时值得传播更细信息。
 
-[配套 benchmark 研究目录](https://github.com/vLLM-HUST/vllm-hust-benchmark/tree/research/u3-route-1230/reports/u3-routing-20261230) 汇总实测口径与复算步骤，评审期间以对应 PR 中的提交为准。
+[配套 benchmark 研究目录](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/tree/e9bddb708307144fb46986f60dbef782d20b32a2/reports/u3-routing-20261230) 汇总实测口径与复算步骤，详见[数据归档 PR](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/pull/911)。
+
+## 首轮后的路线修订
+
+- 持续流和突发流都出现了抽样未覆盖空闲副本。先测空闲列表加有限候选，保留简单轮询。固定服务时间和规则到达有利于轮询，不能用弱基线独立立题。
+- 更浅的队列会把等待移到分配前。真实工作进程尚未出现足够多的深队列，需要按实际峰值判断上限是否真的形成了不同实验条件。
+- 下一步先用同一模型和硬件验证真实 Serve 入口，记录预留、拒绝、重试、候选年龄、工作进程开始、结果传递及最终释放。工作进程能否提前上报空闲、控制器能否安全兑现是两个问题。若默认路由已经解决漏选，则优先查结果传输和阶段抖动。
