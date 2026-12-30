@@ -114,3 +114,37 @@ def test_running_driver_cannot_be_replaced(tmp_path):
                                 cwd=ROOT, capture_output=True, text=True)
     assert result.returncode and "BlockingIOError" in result.stderr
     assert not (tmp_path / "state.json").exists()
+
+
+@pytest.mark.parametrize("action", ["offline-serve", "offline-benchmark"])
+def test_installed_child_enters_run_before_resident_lookup(tmp_path, monkeypatch, action):
+    """Both cold paths re-exec after install has already written state.json."""
+    import sys
+
+    monkeypatch.chdir(tmp_path)
+    profile = {"benchmark": ["original"]}
+    Path("profile.json").write_text(json.dumps(profile))
+    Path("state.json").write_text('{"phase": "installed"}')
+    monkeypatch.setattr(sys, "argv", ["offline", action, str(tmp_path)])
+    monkeypatch.setattr(sys, "prefix", str(tmp_path / "control-env"))
+    monkeypatch.setattr(sys, "path", sys.path.copy())
+    monkeypatch.setenv("RIDE_OFFLINE_CHILD", str(tmp_path))
+    monkeypatch.setattr(offline.signal, "signal", lambda *_: None)
+    calls = []
+    monkeypatch.setattr(offline, "run", lambda *args: calls.append(args))
+    offline.main()
+    assert calls == [(tmp_path, profile, action)]
+    assert not Path("evaluate.request").exists()
+
+
+def test_external_benchmark_rejects_install_in_progress(tmp_path, monkeypatch):
+    import sys
+
+    monkeypatch.chdir(tmp_path)
+    Path("profile.json").write_text('{"benchmark": ["original"]}')
+    Path("state.json").write_text('{"phase": "installed"}')
+    monkeypatch.setattr(sys, "argv", ["offline", "offline-benchmark", str(tmp_path)])
+    monkeypatch.delenv("RIDE_OFFLINE_CHILD", raising=False)
+    with pytest.raises(RuntimeError, match="No matching resident service"):
+        offline.main()
+    assert not Path("evaluate.request").exists()

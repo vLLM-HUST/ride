@@ -184,6 +184,16 @@ def main():
         elif state["phase"] != "benchmark_complete":
             raise SystemExit(3)
         return
+    # The installer re-execs this driver after writing its own installed state.
+    if os.environ.pop("RIDE_OFFLINE_CHILD", None) == str(root) and sys.prefix == str(root / "control-env"):
+        sys.path.insert(0, str(root))
+        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+        try:
+            run(root, cfg, args.action)
+        except BaseException as e:
+            event("failed", error=type(e).__name__)
+            raise
+        return
     if args.action == "offline-benchmark" and Path("state.json").is_file():
         state = json.loads(Path("state.json").read_text())
         if state["phase"] != "serving" or cfg["benchmark"][0] != state["mode"]:
@@ -196,15 +206,6 @@ def main():
             json.dump({"application": state["application"]}, f)
         os.link("benchmark.tmp", "evaluate.request")
         print("Benchmark requested. Check offline-status for completion.")
-        return
-    if os.environ.pop("RIDE_OFFLINE_CHILD", None) == str(root) and sys.prefix == str(root / "control-env"):
-        sys.path.insert(0, str(root))
-        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
-        try:
-            run(root, cfg, args.action)
-        except BaseException as e:
-            event("failed", error=type(e).__name__)
-            raise
         return
     with Path("run.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
