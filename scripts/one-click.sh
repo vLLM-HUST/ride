@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if [[ $# -eq 2 && ( "$1" == offline-serve || "$1" == offline-benchmark || "$1" == offline-status ) ]]; then
+  exec "${RIDE_PYTHON:-python3}" -I -u "$root/scripts/offline_serve.py" "$1" "$2"
+fi
 if [[ $# -ge 3 && ( "$1" == machines-validate || "$1" == machines-up || "$1" == machines-status || "$1" == machines-stop || "$1" == machines-restart ) ]]; then
   exec "${RIDE_PYTHON:-python3}" -m ride.deployment "${1#machines-}" "${@:2}"
 fi
