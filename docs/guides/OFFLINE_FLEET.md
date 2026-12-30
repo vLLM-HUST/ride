@@ -24,3 +24,9 @@ Start with the [offline bundle](OFFLINE_SERVE.md). Include the matching scripts/
 ```
 
 Use only a trusted, isolated allocation. Peers allow requests from the coordinator address with the matching run ID. These checks are not cryptographic authentication. Use a private network with workload isolation, no public port or NAT between peers. Only JSON POST requests are forwarded. The router does not replay model requests. Failure to join, a failed exercise or missing shutdown acknowledgement fails the run. Reserve a separate platform deadline and a zero retry budget to contain crashes and pending tasks. Never reuse a failed working directory. Archive receipts first and release the owned allocation on exit.
+
+## Matched scheduling controls
+
+For closed-loop experiments set `allow_static` to true in fleet.json. Requests with an unsigned decimal `X-Ride-Index` (up to 12 digits) wait for capacity on host index modulo host count. Omit this header for least-in-flight dispatch. Both policies share the same per-host concurrency ceiling. Run separate waves and drain each before the next. Keep input order, seeds, verification work, and client concurrency fixed. Report the whole-wave makespan including verification separately from HTTP latency.
+
+Successful forwarded responses carry integer header values. `X-Ride-Order` counts admissions starting at one, `X-Ride-Active` includes this call on the selected host, and `X-Ride-Queue-Us` measures admission wait. `X-Ride-Forward-Us` measures the coordinator's upstream round trip and includes `X-Ride-Backend-Us`, the peer's local HTTP round trip. Each duration uses a local monotonic clock. The difference includes proxy work and transport. None of these values measures kernel time. Invalid media types are rejected before admission.
