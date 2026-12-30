@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 from time import perf_counter
+import zlib
 from contextlib import contextmanager
 
 from ride_u3_omni import MODEL_DIR, generate, load_service, register
@@ -76,7 +77,11 @@ def main():
                     if rgb.size != (size, size) or not any(a < b for a, b in rgb.getextrema()):
                         raise RuntimeError("Invalid image output")
                     name = f"{size}-{iteration}-{i}.png"
-                    rgb.save(args.output / name)
+                    # PNG encoding is outside the measured generation time.
+                    if size == 512:
+                        rgb.save(args.output / name, compress_level=1, compress_type=zlib.Z_RLE)
+                    else:
+                        rgb.save(args.output / name)
                     row = dict(engine=args.engine, packages=packages, init_seconds=init,
                                size=size, iteration=iteration, index=i, prompt=prompt, seed=42,
                                steps=8, seconds=seconds, file=name,
