@@ -56,3 +56,5 @@ bash scripts/one-click.sh offline-benchmark /work/experiment
 3. probe(mode) 返回每个副本的一条回执，包含唯一的 replica、status 为 200、ok 为 true 和经解码验证的 RGB 数据的十六进制 rgb_sha256。适配器应对预热设定超时，并记录失败请求的副本、异常和资源状态。
 4. measure(mode) 运行固定负载，预热不计入统计。模式切换前释放当前模型和原生子进程。应用应在退出时清理自身创建的子进程。
 5. verify_results(modes) 对所有配置执行事先声明的完整性检查。比较固定输入、分辨率、随机种子、采样步数、并发、成功率、成功吞吐和端到端延迟。像素一致性与语义质量分开报告。
+
+For a bounded multi-host allocation with a single request entry, see [offline fleet](OFFLINE_FLEET.md).

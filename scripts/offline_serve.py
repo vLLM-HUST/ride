@@ -144,7 +144,10 @@ def run(root, cfg, action):
                 modes.extend(cfg["benchmark"][1:])
                 action = "offline-benchmark"
                 event("evaluating", mode=mode)
-            application.measure(mode)
+            if action == "offline-fleet":
+                command(root / "env/bin/python", "-u", "ride_fleet.py", timeout=1400)
+            else:
+                application.measure(mode)
             event("measured", mode=mode)
             if app is not None:
                 serve.delete(name)
@@ -166,7 +169,7 @@ def run(root, cfg, action):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("action", choices=["offline-serve", "offline-benchmark", "offline-status"])
+    p.add_argument("action", choices=["offline-serve", "offline-benchmark", "offline-status", "offline-fleet"])
     p.add_argument("directory", type=Path)
     args = p.parse_args()
     root = args.directory.resolve(strict=True)

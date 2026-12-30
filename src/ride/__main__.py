@@ -37,6 +37,8 @@ def parser():
             s.add_argument('--port',type=int);s.add_argument('--num-cpus',type=float);s.add_argument('--num-gpus',type=float)
             s.add_argument('--runtime-env',help='JSON object');s.add_argument('--resources',help='Ray custom resources JSON object')
             s.add_argument('--model-arg',action='append',help='vllm argument; use --model-arg=--option for flags')
+    fleet=sub.add_parser('fleet',help='Run a trusted, bounded multi-host offline profile')
+    fleet.add_argument('directory',type=Path)
     v=sub.add_parser('verify',help='Execute standardized acceptance and save evidence')
     v.add_argument('--address',default=os.environ.get('RIDE_ADDRESS','http://127.0.0.1:19100'))
     v.add_argument('--controller',required=True);v.add_argument('--model-service',required=True)
@@ -47,6 +49,9 @@ def parser():
 def main(argv=None):
     p=parser();a=p.parse_args(argv)
     try:
+        if a.command=='fleet':
+            from .fleet import launch
+            return launch(a.directory)
         if a.command=='verify':
             from .acceptance import run
             report=run(a.address,a.controller,a.model_service,a.output,a.lifecycle,a.model,a.baseline,a.timeout)
