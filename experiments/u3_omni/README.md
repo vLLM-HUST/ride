@@ -151,3 +151,26 @@ P0 路径的 512²、8 步、CFG 4、零温单行前向可以使用 NPU RMSNorm�
 每个成功使用该路径的单行分支都会在 U3_BATCH 中记录 q_norm 和 k_norm 各 36 次。
 8 步各执行正负分支，单图应各命中 576 次。核对时同时检查逐题 RGB 与网格，
 不能从日志出现算子名推断质量相同。回退时恢复此提交前的插件并重新加载模型。
+
+### 单请求保真 KV 与 Q/K、CFG 组合实验（#893）
+
+`tests/kv_replay.py` 只适用于独占的单进程实验。它临时替换单请求预测函数，并在该模型实例上安装 #38 的 Q/K 包装器，退出进程后释放。请勿导入在线服务或共享模型。默认插件、批处理与 SDK 不变。
+
+沿用上面的 DDUMM、权重和 NPU 环境，在本目录运行。将 `PROMPTS` 指向 #893 的 80 条有序 JSONL（每行含 prompt）。使用普通 Python，保留断言。
+
+```bash
+PYTHONPATH="tests:.:$PYTHONPATH" python - <<'PY'
+import json, os
+from kv_replay import replay
+with open(os.environ["PROMPTS"]) as prompts:
+    replay([json.loads(line)["prompt"] for line in prompts])
+PY
+```
+
+每臂预热一次（i = -1），之后按题交替顺序。只比较 U3 step 2100、512×512、BF16、8 步、CFG 4、seed 42、贪心的单图。每条 U3_REPLAY 包含题号、实验臂、耗时、命中计数、八步网格和 RGB 摘要。计时从请求构造到同步完成，含解码、PNG、Base64，排除权重加载、HTTP 和哈希。两臂共享同一模型，各请求独立持有两个前缀缓存。首步通过 DDUMM 建立缓存，后七步检查缓存长度并重算图像目标。依赖当前 DDUMM 的前向参数和图像词表布局，布局变化时应停止并重新验证。
+
+- kvselect 仅投影待填位置。both 在相同矩阵形状上使用 #38 的 Q/K RMSNorm，保持乘权重前的 BF16 舍入。每图 Q、K 各命中 576 次。
+- CFG 按列独立。完整投影后只在连续的 16,384 个图像候选上组合正负分支。全局采样器依赖原词表位置，局部贪心须把索引映射回去，并保留 softmax 置信度供下一步选位。
+- 910B2 同卡 80 对复测，2.1782 → 2.0977 秒，平均节省 80.44 ms，按题配对重采样 10,000 次的 95% 区间为 77.76–83.20 ms。640/640 网格和 80/80 RGB 一致。仅验证组合相对保真 KV 的收益。单独 CFG 的 HTTP 收益未确认，不能将本结果外推到并发或其他采样配置。
+
+本次有序 JSONL SHA-256 为 `20e7bb414c28b31112e2d2ea920dde73aae2c19dd1bc78aa56e24ae65aa9e3a5`。
