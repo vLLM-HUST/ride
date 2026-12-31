@@ -4,8 +4,10 @@ Run in a dedicated process. Supply a reference sampler's adapter base, local
 backend, segmentation function and CFG function. No server or scheduler runs
 here. Timings include the prompt, sampling, decoding and segmentation.
 The eight-anchor budget reproduces a diagnostic configuration, not the
-training default. Widths 2/4/8 are explicit negative controls: the backbone
-is batched, the output projection stays row-wise. Never deploy this helper.
+training default. Explicit widths 2/4/8 batch attention and normalization.
+The seven decoder projections and the output head keep one sequence per
+GEMM. gate_shapes counts outer calls, gate_linear_shapes counts the actual
+first gate's per-sequence linear inputs. Never deploy this helper.
 """
 
 import hashlib
@@ -47,6 +49,37 @@ def _batched_norm(single):
     def forward(x):
         return single(x.flatten(0, 1).unsqueeze(0)).view_as(x)
     return forward
+
+
+def _rowwise(fn, observed):
+    def forward(x):
+        assert x.ndim == 3
+        if x.size(0) == 1:
+            if observed is not None:
+                observed[tuple(x.shape)] += 1
+            return fn(x)
+        parts = []
+        for row in x.split(1):
+            if observed is not None:
+                observed[tuple(row.shape)] += 1
+            parts.append(fn(row))
+        return torch.cat(parts, dim=0)
+    return forward
+
+
+def _protect_linears(stack, model, gate, observed):
+    projections = []
+    for layer in model.modules():
+        if type(layer).__name__ == "BardVLTextDecoderLayer":
+            attn, mlp = layer.self_attn, layer.mlp
+            projections.extend((attn.q_proj, attn.k_proj, attn.v_proj, attn.o_proj,
+                                mlp.gate_proj, mlp.up_proj, mlp.down_proj))
+    assert len(projections) == len(set(projections)) == 36 * 7 and gate in projections
+    for module in projections:
+        if type(module) is not torch.nn.Linear or module.training or "forward" in vars(module):
+            raise RuntimeError("Expected a fresh frozen dense projection")
+        wrapped = _rowwise(module.forward, observed if module is gate else None)
+        stack.enter_context(patch.object(module, "forward", wrapped))
 
 
 def _candidate(stack, model, steps, start):
@@ -171,10 +204,14 @@ def compare_group(prompt, seeds, adapter_type, backend_type, build_specs, guidan
                 return logits.expand(len(mask_flags), -1, -1).contiguous()
 
         gate = next(m.gate_proj for m in model.modules() if type(m).__name__ == "BardVLTextMLP")
-        shapes = Counter()
+        shapes, linear_shapes = Counter(), Counter()
 
         def watch(_, args):
-            shapes[tuple(args[0].shape)] += 1
+            shape = tuple(args[0].shape)
+            shapes[shape] += 1
+            # Unpatched nn.Linear calls its original forward on the outer input.
+            if width is None or width == 1:
+                linear_shapes[shape] += 1
 
         stack.callback(gate.register_forward_pre_hook(watch).remove)
         records = []
@@ -182,6 +219,10 @@ def compare_group(prompt, seeds, adapter_type, backend_type, build_specs, guidan
             if width == batches[0]:
                 _candidate(stack, model, steps, start)
             size = width or 1
+            protected = ExitStack()
+            stack.callback(protected.close)
+            if size > 1:
+                _protect_linears(protected, model, gate, linear_shapes)
             # Untimed shape warmup. The actual sampler gets a fresh adapter.
             warm = Adapter(width is None)
             state = warm.prepare_prompt(prompt)
@@ -194,6 +235,7 @@ def compare_group(prompt, seeds, adapter_type, backend_type, build_specs, guidan
             warm.decode_codes(codes[0])
             del warm, state
             shapes.clear()
+            linear_shapes.clear()
             adapter = Adapter(width is None)
             backend = backend_type(adapter)
             torch.npu.synchronize()
@@ -214,6 +256,8 @@ def compare_group(prompt, seeds, adapter_type, backend_type, build_specs, guidan
             assert shapes == expected and len(outputs) == 8, shapes
             digests = [_evidence(o, s, num_steps, budget) for o, s in zip(outputs, segments, strict=True)]
             gate_shapes = list(shapes.items())
+            gate_linear_shapes = list(linear_shapes.items())
+            assert linear_shapes == Counter({(1, length, 4096): sum(k[0] * v for k, v in shapes.items())})
             if width is None:
                 # Replay identical second-step inputs outside the measured region.
                 canvas = torch.stack([torch.as_tensor(o.trace.final_ids).long() for o in outputs])
@@ -242,10 +286,13 @@ def compare_group(prompt, seeds, adapter_type, backend_type, build_specs, guidan
                 diff.append(("group", "duplicate_final_ids"))
             result = dict(arm="native" if width is None else f"B{size}", prompt_sha256=_digest(prompt.encode()),
                           seeds=seeds, steps=num_steps, budget=budget, seconds=seconds, peak_bytes=peak,
-                          gate_shapes=gate_shapes, second_max_error=max_error, distinct=distinct,
+                          gate_shapes=gate_shapes, gate_linear_shapes=gate_linear_shapes,
+                          rowwise_decoder_projections=7 if size > 1 else 0,
+                          second_max_error=max_error, distinct=distinct,
                           digests=digests, differences=diff)
             print("ROLLOUT_GROUP", json.dumps(result, allow_nan=False), flush=True)
             records.append(result)
+            protected.close()
             del adapter, backend, outputs, segments
         failed = [record["arm"] for record in records if record["differences"]]
         if failed:
