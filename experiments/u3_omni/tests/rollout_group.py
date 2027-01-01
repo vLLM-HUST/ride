@@ -67,7 +67,29 @@ def _rowwise(fn, observed):
     return forward
 
 
-def _protect_linears(stack, model, gate, observed):
+def _direct_write(fn, observed):
+    """Keep one sequence per GEMM and write each result directly to its output row."""
+    module = fn.__self__
+    if module.bias is not None or not module.weight.is_contiguous():
+        raise RuntimeError("Expected contiguous, bias-free decoder weights")
+    weight = module.weight.detach().t()
+
+    def forward(x):
+        batch, length, hidden = x.shape
+        assert hidden == weight.shape[0] and x.dtype == weight.dtype
+        if observed is not None:
+            observed[1, length, hidden] += batch
+        if batch == 1:
+            return fn(x)
+        output = x.new_empty((batch, length, weight.shape[1]))
+        for src, dst in zip(x.unbind(0), output.unbind(0), strict=True):
+            torch.mm(src, weight, out=dst)
+        return output
+
+    return forward
+
+
+def _protect_linears(stack, model, gate, observed, direct=False):
     projections = []
     for layer in model.modules():
         if type(layer).__name__ == "BardVLTextDecoderLayer":
@@ -75,10 +97,11 @@ def _protect_linears(stack, model, gate, observed):
             projections.extend((attn.q_proj, attn.k_proj, attn.v_proj, attn.o_proj,
                                 mlp.gate_proj, mlp.up_proj, mlp.down_proj))
     assert len(projections) == len(set(projections)) == 36 * 7 and gate in projections
+    wrap = _direct_write if direct else _rowwise
     for module in projections:
         if type(module) is not torch.nn.Linear or module.training or "forward" in vars(module):
             raise RuntimeError("Expected a fresh frozen dense projection")
-        wrapped = _rowwise(module.forward, observed if module is gate else None)
+        wrapped = wrap(module.forward, observed if module is gate else None)
         stack.enter_context(patch.object(module, "forward", wrapped))
 
 
@@ -125,8 +148,12 @@ def _inputs(steps, model, state, current, branch):
 
 
 def compare_group(prompt, seeds, adapter_type, backend_type, build_specs, guidance, *,
-                  batches=(1,), num_steps=32, budget=8):
-    """Emit one record per arm, then reject any disagreement with serial native."""
+                  batches=(1,), num_steps=32, budget=8, direct_order=()):
+    """Emit one record per arm, then reject any disagreement with serial native.
+
+    With batches=(8,), direct_order selects repeated B8 trials in the given
+    order. False uses row concatenation and True uses direct writes.
+    """
     if not __debug__:
         raise RuntimeError("Assertions must be enabled")
     seeds, batches = tuple(seeds), tuple(batches)
@@ -136,6 +163,10 @@ def compare_group(prompt, seeds, adapter_type, backend_type, build_specs, guidan
     assert batches and len(set(batches)) == len(batches)
     assert all(type(b) is int and b in (1, 2, 4, 8) for b in batches)
     assert num_steps in (8, 16, 32, 64) and 1 <= budget <= num_steps
+    direct_order = tuple(direct_order)
+    if direct_order:
+        assert batches == (8,) and all(type(flag) is bool for flag in direct_order)
+        batches = (8,) * len(direct_order)
     with closing(load_service()) as service, torch.inference_mode(), ExitStack() as stack:
         from dumm.insighttok_codec import decode_raw_ids
         from ride_u3_omni import steps
@@ -215,14 +246,15 @@ def compare_group(prompt, seeds, adapter_type, backend_type, build_specs, guidan
 
         stack.callback(gate.register_forward_pre_hook(watch).remove)
         records = []
-        for width in (None, *batches):
-            if width == batches[0]:
+        for index, width in enumerate((None, *batches)):
+            direct = direct_order[index - 1] if index and direct_order else False
+            if index == 1:
                 _candidate(stack, model, steps, start)
             size = width or 1
             protected = ExitStack()
             stack.callback(protected.close)
             if size > 1:
-                _protect_linears(protected, model, gate, linear_shapes)
+                _protect_linears(protected, model, gate, linear_shapes, direct)
             # Untimed shape warmup. The actual sampler gets a fresh adapter.
             warm = Adapter(width is None)
             state = warm.prepare_prompt(prompt)
@@ -284,7 +316,8 @@ def compare_group(prompt, seeds, adapter_type, backend_type, build_specs, guidan
             distinct = len({d["final_ids"] for d in digests})
             if distinct != 8:
                 diff.append(("group", "duplicate_final_ids"))
-            result = dict(arm="native" if width is None else f"B{size}", prompt_sha256=_digest(prompt.encode()),
+            arm = "native" if width is None else f"B{size}"
+            result = dict(arm=arm + ("-direct" if direct else ""), prompt_sha256=_digest(prompt.encode()),
                           seeds=seeds, steps=num_steps, budget=budget, seconds=seconds, peak_bytes=peak,
                           gate_shapes=gate_shapes, gate_linear_shapes=gate_linear_shapes,
                           rowwise_decoder_projections=7 if size > 1 else 0,
