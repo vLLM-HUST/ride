@@ -1,4 +1,4 @@
-"""Single-process, frozen U3 #43 experiment. G/C/D are approximate, never the default."""
+"""Single-process, frozen U3 #43 experiment. G/C/D/U are approximate, never the default."""
 from contextlib import ExitStack
 from unittest.mock import patch
 import math
@@ -63,6 +63,8 @@ class Cache:
     def _clear(self):
         self.mode = None
         self.saved = {}
+        self.index = None
+        self.scores = {}
         self.metrics = []
         self.n = self.hits = 0
         self.expected_layer = 36
@@ -72,8 +74,10 @@ class Cache:
         self.stack.close()
 
     def begin(self, mode, k=0, *, late=False):
-        if self.mode is not None or mode not in ('P', 'A', 'G', 'C', 'D'):
+        if self.mode is not None or mode not in ('P', 'A', 'G', 'C', 'D', 'U'):
             raise RuntimeError('Missing end() or invalid mode')
+        if mode == 'U' and (k != 32 or late):
+            raise ValueError('Online selection requires k=32 and the alternating schedule')
         if mode == 'P':
             self.drift = None
         if mode in ('G', 'C', 'D') and self.drift is None:
@@ -93,10 +97,45 @@ class Cache:
             return 0
         if (step, branch) != divmod(self.n, 2) or self.n >= 128 or self.expected_layer != 36:
             raise RuntimeError((step, branch, self.n, self.expected_layer))
+        if self.mode == 'U' and branch == 0 and step in range(2, 64, 2):
+            self._choose(step)
         self.t, self.b = step, branch
         self.n += 1
         self.expected_layer = 0
         return len(self.plan.get(step, ()))
+
+    def _choose(self, step):
+        # Use only the most recent pair of *computed* CFG branches. One common
+        # plan per B8 group, no individual sequence gets a different GEMM shape.
+        if len(self.saved) != 68:
+            raise RuntimeError('Incomplete CFG residuals')
+        ref = self.saved[0, 1][1]
+        if self.index is None:
+            start = ref.size(1) - 1025
+            self.index = torch.arange(start, start + 1024, 64, device=ref.device, dtype=torch.int32)
+
+        def samples(branch):
+            rows = []
+            for i in range(1, 35):
+                stamp, delta = self.saved[branch, i]
+                if (stamp != step - 1 or delta.shape != ref.shape or delta.device != ref.device
+                        or delta.dtype != torch.bfloat16 or delta.size(0) != 8):
+                    raise RuntimeError('Wrong CFG cache age, shape, device or dtype')
+                rows.append(delta.index_select(1, self.index))
+            # Convert only the 16 sampled image positions per sequence.
+            return torch.stack(rows).flatten(1).float()
+
+        full, null = samples(0), samples(1)
+        denom = full.square().sum(1) + null.square().sum(1) + 1e-12
+        scores = ((full - null).square().sum(1) / denom).cpu().tolist()
+        if not all(math.isfinite(v) for v in scores):
+            raise RuntimeError('Nonfinite CFG metric')
+        self.scores[str(step)] = scores
+        protected = sorted(range(1, 35), key=lambda i: (-scores[i - 1], i))[:2]
+        self.plan[step] = frozenset(range(1, 35)).difference(protected)
+        for b in (0, 1):
+            for i in protected:
+                del self.saved[b, i]
 
     def _wrap(self, layer, original):
         def run(hidden_states, *args, **kwargs):
@@ -110,11 +149,11 @@ class Cache:
             self.expected_layer += 1
             key = self.b, layer
             if layer in self.plan.get(self.t, ()):
-                stamp, delta = self.saved.pop((key, 1))
+                stamp, delta = self.saved.pop(key if self.mode == 'U' else (key, 1))
                 if stamp != self.t - 1 or delta.shape != x.shape:
                     raise RuntimeError('Wrong cache age or shape')
                 self.hits += 1
-                if self.mode in ('G', 'D'):
+                if self.mode in ('G', 'D', 'U'):
                     return x + delta
                 old_stamp, old = self.saved.pop((key, 2))
                 if old_stamp != self.t - 2 or old.shape != x.shape:
@@ -132,6 +171,9 @@ class Cache:
                     self.metrics.append(((r - prev).square().sum() /
                                          prev.square().sum().clamp_min(1e-24)).sqrt())
                 self.saved[key] = r
+            elif self.mode == 'U':
+                if 1 <= layer <= 34 and self.t in range(1, 63, 2):
+                    self.saved[key] = self.t, y - x
             elif layer in self.plan.get(self.t + 1, ()):
                 r = y - x if self.mode in ('G', 'D') else y.float() - x.float()
                 self.saved[key, 1] = self.t, r
@@ -155,6 +197,11 @@ class Cache:
                 return dict(hits=0, drift=self.drift)
             if self.saved or self.hits != 2 * sum(map(len, self.plan.values())):
                 raise RuntimeError(('Invalid hits', self.hits))
-            return dict(hits=self.hits, plan={str(t): sorted(ls) for t, ls in self.plan.items()})
+            out = dict(hits=self.hits, plan={str(t): sorted(ls) for t, ls in self.plan.items()})
+            if self.mode == 'U':
+                if len(self.scores) != 31 or self.hits != 1984:
+                    raise RuntimeError('Incomplete CFG metrics')
+                out['scores'] = self.scores
+            return out
         finally:
             self._clear()
