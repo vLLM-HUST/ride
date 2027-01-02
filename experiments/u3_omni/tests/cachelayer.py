@@ -1,4 +1,4 @@
-"""Single-process, frozen U3 #43 experiment. G/C/D/U are approximate, never the default."""
+"""Single-process, frozen U3 #43 experiment. G/C/D/U/V are approximate, never the default."""
 from contextlib import ExitStack
 from unittest.mock import patch
 import math
@@ -74,9 +74,9 @@ class Cache:
         self.stack.close()
 
     def begin(self, mode, k=0, *, late=False):
-        if self.mode is not None or mode not in ('P', 'A', 'G', 'C', 'D', 'U'):
+        if self.mode is not None or mode not in ('P', 'A', 'G', 'C', 'D', 'U', 'V'):
             raise RuntimeError('Missing end() or invalid mode')
-        if mode == 'U' and (k != 32 or late):
+        if mode in ('U', 'V') and (k != 32 or late):
             raise ValueError('Online selection requires k=32 and the alternating schedule')
         if mode == 'P':
             self.drift = None
@@ -97,7 +97,7 @@ class Cache:
             return 0
         if (step, branch) != divmod(self.n, 2) or self.n >= 128 or self.expected_layer != 36:
             raise RuntimeError((step, branch, self.n, self.expected_layer))
-        if self.mode == 'U' and branch == 0 and step in range(2, 64, 2):
+        if self.mode in ('U', 'V') and branch == 0 and step in range(2, 64, 2):
             self._choose(step)
         self.t, self.b = step, branch
         self.n += 1
@@ -112,7 +112,12 @@ class Cache:
         ref = self.saved[0, 1][1]
         if self.index is None:
             start = ref.size(1) - 1025
-            self.index = torch.arange(start, start + 1024, 64, device=ref.device, dtype=torch.int32)
+            if self.mode == 'V':
+                # 32x32 raster in target-code order. One sample per 8x8 tile.
+                centers = [start + 32*r + c for r in range(4, 32, 8) for c in range(4, 32, 8)]
+                self.index = torch.tensor(centers, device=ref.device, dtype=torch.int32)
+            else:
+                self.index = torch.arange(start, start + 1024, 64, device=ref.device, dtype=torch.int32)
 
         def samples(branch):
             rows = []
@@ -149,11 +154,11 @@ class Cache:
             self.expected_layer += 1
             key = self.b, layer
             if layer in self.plan.get(self.t, ()):
-                stamp, delta = self.saved.pop(key if self.mode == 'U' else (key, 1))
+                stamp, delta = self.saved.pop(key if self.mode in ('U', 'V') else (key, 1))
                 if stamp != self.t - 1 or delta.shape != x.shape:
                     raise RuntimeError('Wrong cache age or shape')
                 self.hits += 1
-                if self.mode in ('G', 'D', 'U'):
+                if self.mode in ('G', 'D', 'U', 'V'):
                     return x + delta
                 old_stamp, old = self.saved.pop((key, 2))
                 if old_stamp != self.t - 2 or old.shape != x.shape:
@@ -171,7 +176,7 @@ class Cache:
                     self.metrics.append(((r - prev).square().sum() /
                                          prev.square().sum().clamp_min(1e-24)).sqrt())
                 self.saved[key] = r
-            elif self.mode == 'U':
+            elif self.mode in ('U', 'V'):
                 if 1 <= layer <= 34 and self.t in range(1, 63, 2):
                     self.saved[key] = self.t, y - x
             elif layer in self.plan.get(self.t + 1, ()):
@@ -198,7 +203,7 @@ class Cache:
             if self.saved or self.hits != 2 * sum(map(len, self.plan.values())):
                 raise RuntimeError(('Invalid hits', self.hits))
             out = dict(hits=self.hits, plan={str(t): sorted(ls) for t, ls in self.plan.items()})
-            if self.mode == 'U':
+            if self.mode in ('U', 'V'):
                 if len(self.scores) != 31 or self.hits != 1984:
                     raise RuntimeError('Incomplete CFG metrics')
                 out['scores'] = self.scores
