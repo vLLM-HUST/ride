@@ -1,4 +1,4 @@
-"""Single-process, frozen U3 #43 experiment. G is approximate, never the default."""
+"""Single-process, frozen U3 #43 experiment. G/C are approximate, never the default."""
 from contextlib import ExitStack
 from unittest.mock import patch
 import math
@@ -12,6 +12,17 @@ def select(drift, k):
     return {t: frozenset(sorted(range(1, 35),
                 key=lambda l: max(drift[b][l][t] for b in (0, 1)))[:k])
             for t in range(2, 64, 2)}
+
+
+def select_late(drift, k):
+    if k != 4:
+        raise ValueError(k)
+    # Zero-based. Each reuse has two *computed* predecessors for both arms.
+    plan = {}
+    for t in range(32, 64, 3):
+        ranked = sorted((max(drift[0][i][t], drift[1][i][t]), i) for i in range(1, 35))
+        plan[t] = frozenset(i for score, i in ranked[:k] if score <= 0.08)
+    return plan
 
 
 class Cache:
@@ -42,14 +53,17 @@ class Cache:
         self._clear()
         self.stack.close()
 
-    def begin(self, mode, k=0):
-        if self.mode is not None or mode not in ('P', 'A', 'G'):
+    def begin(self, mode, k=0, *, late=False):
+        if self.mode is not None or mode not in ('P', 'A', 'G', 'C'):
             raise RuntimeError('Missing end() or invalid mode')
         if mode == 'P':
             self.drift = None
-        if mode == 'G' and self.drift is None:
+        if mode in ('G', 'C') and self.drift is None:
             raise RuntimeError('Missing calibration')
-        self.plan = select(self.drift, k) if mode == 'G' else {}
+        if mode == 'C' and not late:
+            raise ValueError('Trend compensation requires two fresh predecessors')
+        selector = select_late if late else select
+        self.plan = selector(self.drift, k) if mode in ('G', 'C') else {}
         self.mode, self.k = mode, k
 
     def enter(self, step, branch):
@@ -74,11 +88,17 @@ class Cache:
             self.expected_layer += 1
             key = self.b, layer
             if layer in self.plan.get(self.t, ()):
-                stamp, delta = self.saved.pop(key)
+                stamp, delta = self.saved.pop((key, 1))
                 if stamp != self.t - 1 or delta.shape != x.shape:
                     raise RuntimeError('Wrong cache age or shape')
                 self.hits += 1
-                return x + delta
+                if self.mode == 'G':
+                    return x + delta
+                old_stamp, old = self.saved.pop((key, 2))
+                if old_stamp != self.t - 2 or old.shape != x.shape:
+                    raise RuntimeError('Wrong second cache age or shape')
+                predicted = delta + 0.5 * (delta - old)
+                return (x.float() + predicted).to(x.dtype)
             y = original(x, *args, **kwargs)
             if y.dtype != x.dtype or y.shape != x.shape:
                 raise RuntimeError('Unexpected decoder output')
@@ -91,7 +111,10 @@ class Cache:
                                          prev.square().sum().clamp_min(1e-24)).sqrt())
                 self.saved[key] = r
             elif layer in self.plan.get(self.t + 1, ()):
-                self.saved[key] = self.t, y - x
+                r = y - x if self.mode == 'G' else y.float() - x.float()
+                self.saved[key, 1] = self.t, r
+            elif self.mode == 'C' and layer in self.plan.get(self.t + 2, ()):
+                self.saved[key, 2] = self.t, y.float() - x.float()
             return y
         return run
 
@@ -108,7 +131,7 @@ class Cache:
                     raise RuntimeError('Nonfinite layer metric')
                 self.drift = [[[None] + layer for layer in branch] for branch in raw]
                 return dict(hits=0, drift=self.drift)
-            if self.saved or self.hits != 62 * self.k:
+            if self.saved or self.hits != 2 * sum(map(len, self.plan.values())):
                 raise RuntimeError(('Invalid hits', self.hits))
             return dict(hits=self.hits, plan={str(t): sorted(ls) for t, ls in self.plan.items()})
         finally:
