@@ -1,0 +1,174 @@
+{
+  "cards": {
+    "h": {
+      "physical": "5",
+      "order": "NPAELF",
+      "drift_diff": 0.0,
+      "A": 92.37544154701754,
+      "A_times": [
+        92.37544154701754
+      ],
+      "Apeak": 21.502277851104736,
+      "N": 129.43977632233873,
+      "P": 93.58363141585141,
+      "E": {
+        "seconds": 91.28470820561051,
+        "hits": 62,
+        "vs_A": 1.0119486972445622,
+        "vs_N": 1.4179787487602786,
+        "peak": 21.631306171417236,
+        "identical": {
+          "final_ids": 0,
+          "reveal_step": 8,
+          "step_top1_ids": 0,
+          "rollout_token_logp": 0,
+          "step_entropy": 0,
+          "specs": 1,
+          "rgb": 0,
+          "second_logits": 8
+        },
+        "exact": false,
+        "changed_tokens_pct": 89.00146484375,
+        "top1_pct": 94.8404312133789,
+        "logp_mae": 2.4457935094833374,
+        "entropy_mae": 0.33773358166217804,
+        "rgb_mae": 26.056028604507446
+      },
+      "L": {
+        "seconds": 88.23827774683014,
+        "hits": 248,
+        "vs_A": 1.0468862709679987,
+        "vs_N": 1.4669345280482733,
+        "peak": 22.01840114593506,
+        "identical": {
+          "final_ids": 0,
+          "reveal_step": 8,
+          "step_top1_ids": 0,
+          "rollout_token_logp": 0,
+          "step_entropy": 0,
+          "specs": 0,
+          "rgb": 0,
+          "second_logits": 8
+        },
+        "exact": false,
+        "changed_tokens_pct": 89.8681640625,
+        "top1_pct": 95.63179016113281,
+        "logp_mae": 2.5162760615348816,
+        "entropy_mae": 0.32692570239305496,
+        "rgb_mae": 28.169726133346558
+      },
+      "F": {
+        "seconds": 62.83012152696028,
+        "hits": 1736,
+        "vs_A": 1.4702413317373486,
+        "vs_N": 2.060154797994404,
+        "peak": 25.11509656906128,
+        "identical": {
+          "final_ids": 0,
+          "reveal_step": 8,
+          "step_top1_ids": 0,
+          "rollout_token_logp": 0,
+          "step_entropy": 0,
+          "specs": 0,
+          "rgb": 0,
+          "second_logits": 8
+        },
+        "exact": false,
+        "changed_tokens_pct": 90.41748046875,
+        "top1_pct": 95.89385986328125,
+        "logp_mae": 2.509008139371872,
+        "entropy_mae": 0.3275907412171364,
+        "rgb_mae": 29.348561763763428
+      }
+    },
+    "w": {
+      "physical": "2",
+      "order": "NPFLEA",
+      "drift_diff": 0.0,
+      "A": 90.05588361527771,
+      "A_times": [
+        90.05588361527771
+      ],
+      "Apeak": 21.502277851104736,
+      "N": 129.48568836972117,
+      "P": 93.01151095796376,
+      "F": {
+        "seconds": 62.33120302809402,
+        "hits": 1736,
+        "vs_A": 1.4447961733497678,
+        "vs_N": 2.077381505236778,
+        "peak": 25.11509656906128,
+        "identical": {
+          "final_ids": 0,
+          "reveal_step": 8,
+          "step_top1_ids": 0,
+          "rollout_token_logp": 0,
+          "step_entropy": 0,
+          "specs": 0,
+          "rgb": 0,
+          "second_logits": 8
+        },
+        "exact": false,
+        "changed_tokens_pct": 90.41748046875,
+        "top1_pct": 95.89385986328125,
+        "logp_mae": 2.509008139371872,
+        "entropy_mae": 0.3275907412171364,
+        "rgb_mae": 29.348561763763428
+      },
+      "L": {
+        "seconds": 88.08243112079799,
+        "hits": 248,
+        "vs_A": 1.0224046097430404,
+        "vs_N": 1.4700512545134221,
+        "peak": 22.018393993377686,
+        "identical": {
+          "final_ids": 0,
+          "reveal_step": 8,
+          "step_top1_ids": 0,
+          "rollout_token_logp": 0,
+          "step_entropy": 0,
+          "specs": 0,
+          "rgb": 0,
+          "second_logits": 8
+        },
+        "exact": false,
+        "changed_tokens_pct": 89.8681640625,
+        "top1_pct": 95.63179016113281,
+        "logp_mae": 2.5162760615348816,
+        "entropy_mae": 0.32692570239305496,
+        "rgb_mae": 28.169726133346558
+      },
+      "E": {
+        "seconds": 89.02538862172514,
+        "hits": 62,
+        "vs_A": 1.011575293402326,
+        "vs_N": 1.4544804619715233,
+        "peak": 21.631306171417236,
+        "identical": {
+          "final_ids": 0,
+          "reveal_step": 8,
+          "step_top1_ids": 0,
+          "rollout_token_logp": 0,
+          "step_entropy": 0,
+          "specs": 1,
+          "rgb": 0,
+          "second_logits": 8
+        },
+        "exact": false,
+        "changed_tokens_pct": 89.00146484375,
+        "top1_pct": 94.8404312133789,
+        "logp_mae": 2.4457935094833374,
+        "entropy_mae": 0.33773358166217804,
+        "rgb_mae": 26.056028604507446
+      },
+      "replicated_N": true,
+      "replicated_P": true,
+      "replicated_F": true,
+      "replicated_L": true,
+      "replicated_E": true,
+      "replicated_A": true
+    }
+  },
+  "hbm": 30727,
+  "samples": 402
+}
