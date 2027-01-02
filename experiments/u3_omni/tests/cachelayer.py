@@ -1,4 +1,4 @@
-"""Single-process, frozen U3 #43 experiment. G/C are approximate, never the default."""
+"""Single-process, frozen U3 #43 experiment. G/C/D are approximate, never the default."""
 from contextlib import ExitStack
 from unittest.mock import patch
 import math
@@ -12,6 +12,24 @@ def select(drift, k):
     return {t: frozenset(sorted(range(1, 35),
                 key=lambda l: max(drift[b][l][t] for b in (0, 1)))[:k])
             for t in range(2, 64, 2)}
+
+
+def select_dynamic(drift, k):
+    """Global budget on a frozen calibration grid, independent of current samples."""
+    if k != 28:
+        raise ValueError(k)
+    plan = {t: set() for t in range(2, 64, 2)}
+    ranked = []
+    for t in plan:
+        for layer in range(1, 35):
+            scores = drift[0][layer][t], drift[1][layer][t]
+            if not all(math.isfinite(v) and v >= 0 for v in scores):
+                raise ValueError(('Invalid calibration score', t, layer))
+            ranked.append((max(scores), t, layer))
+    # Deterministic ties: earlier step, then earlier layer. Retain empty steps.
+    for _, t, layer in sorted(ranked)[:31 * k]:
+        plan[t].add(layer)
+    return {t: frozenset(ls) for t, ls in plan.items()}
 
 
 def select_late(drift, k):
@@ -54,16 +72,20 @@ class Cache:
         self.stack.close()
 
     def begin(self, mode, k=0, *, late=False):
-        if self.mode is not None or mode not in ('P', 'A', 'G', 'C'):
+        if self.mode is not None or mode not in ('P', 'A', 'G', 'C', 'D'):
             raise RuntimeError('Missing end() or invalid mode')
         if mode == 'P':
             self.drift = None
-        if mode in ('G', 'C') and self.drift is None:
+        if mode in ('G', 'C', 'D') and self.drift is None:
             raise RuntimeError('Missing calibration')
         if mode == 'C' and not late:
             raise ValueError('Trend compensation requires two fresh predecessors')
         selector = select_late if late else select
-        self.plan = selector(self.drift, k) if mode in ('G', 'C') else {}
+        if mode == 'D':
+            if late:
+                raise ValueError('Cannot combine late and global schedules')
+            selector = select_dynamic
+        self.plan = selector(self.drift, k) if mode in ('G', 'C', 'D') else {}
         self.mode, self.k = mode, k
 
     def enter(self, step, branch):
@@ -92,7 +114,7 @@ class Cache:
                 if stamp != self.t - 1 or delta.shape != x.shape:
                     raise RuntimeError('Wrong cache age or shape')
                 self.hits += 1
-                if self.mode == 'G':
+                if self.mode in ('G', 'D'):
                     return x + delta
                 old_stamp, old = self.saved.pop((key, 2))
                 if old_stamp != self.t - 2 or old.shape != x.shape:
@@ -111,7 +133,7 @@ class Cache:
                                          prev.square().sum().clamp_min(1e-24)).sqrt())
                 self.saved[key] = r
             elif layer in self.plan.get(self.t + 1, ()):
-                r = y - x if self.mode == 'G' else y.float() - x.float()
+                r = y - x if self.mode in ('G', 'D') else y.float() - x.float()
                 self.saved[key, 1] = self.t, r
             elif self.mode == 'C' and layer in self.plan.get(self.t + 2, ()):
                 self.saved[key, 2] = self.t, y.float() - x.float()
